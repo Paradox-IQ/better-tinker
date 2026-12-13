@@ -2,6 +2,16 @@
 
 Русский | English - [README](README.md) | [Гайд (RU)](FEATURES.md) | [Feature Guide (EN)](FEATURES_EN.md) | [Direct Download](https://github.com/Paradox-IQ/better-tinker/releases/latest/download/tinker_pro.lua)
 
+## v1.0.1
+
+### Русский
+- Убраны лишние иконки у вкладок меню (Додж турелями и Боевая логика) - теперь все 4 вкладки в едином чистом стиле
+- Добавлен общий стек карточек автообновления (_G.__better_upd_cards): при одновременном апдейте нескольких скриптов линейки Better карточки выстраиваются столбиком друг под другом без наложения и закрываются по одной
+
+### English
+- Removed extra icons from menu tabs (Turret Dodger and Combat) so all 4 top tabs match Umbrella's clean style
+- Added shared auto-updater card stack (_G.__better_upd_cards): simultaneous update cards from multiple Better scripts now stack vertically without overlapping and close one by one
+
 ## v1.0.0
 
 ### Русский

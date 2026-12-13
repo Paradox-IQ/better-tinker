@@ -1427,25 +1427,30 @@ local K = {
 	SCRIPT_TITLE = "Tinker Pro",
 	DB_KEY = "tinker_pro",
 	FINGERPRINT_KEY = "tnk_group_main",
-	VERSION = "v1.0.0",
+	VERSION = "v1.0.1",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Первый публичный релиз Better Tinker (патч 7.42): умный автофарм линий, двойных кемпов, автостаки :53-:55, прекаст пачек, Алтарь мудрости и деф вышек",
-			"Боевой движок из 5 стилей + Конструктор: Авто-Динамик, Прокаст/Starforge (с предиктом бегущей свинки и кастом под контроль тимы), Перма-Лок Шард+Турели, Орбитальный Кайт и Осада (Марши + дальние Турели + Аганим-хил)",
-			"Умный боевой Блинк с проверкой линии видимости и обходом Хроносферы, Блэкхола и других опасных AoE",
-			"Рабочее сбитие Линки, Глиммер в канале Rearm, Смарт-Эскейп (к курсору, фонтану или башне), Автододжер Турелями с антифейл-синергией к Auto-Disabler и быстрые бейджи ВКЛ/ВЫКЛ на инвентаре",
-			"Интерактивная карта спотов, живой трекер GPM, профили конфигов с кодами TNK1 и встроенное автообновление",
+			"Убраны лишние иконки у вкладок меню (Додж турелями и Боевая логика) - теперь все 4 вкладки в едином чистом стиле",
+			"Добавлен общий стек карточек автообновления (_G.__better_upd_cards): при одновременном апдейте нескольких скриптов линейки Better карточки выстраиваются столбиком друг под другом без наложения и закрываются по одной",
 		},
 		en = {
-			"First public release of Better Tinker (Patch 7.42): smart Auto-Farm for safe lanes, double camps, :53-:55 auto-stacking, wave precast, Wisdom Shrine, and tower defense",
-			"5 tactical combat styles + Constructor: Dynamic Auto, Burst/Starforge (with moving Hex prediction and allied CC follow-up), Perma-Lock (Shard+Turrets), Orbital Kite, and Siege (smart-aimed March + max-range Turrets + Aghs Heal)",
-			"Line-of-sight safe Blink and automatic avoidance of Chronosphere, Black Hole, and enemy AoE danger zones",
-			"Reliable Linken Breaker, Glimmer during Rearm channel, Smart Escape (Cursor/Fountain/Tower), Turret Auto-Dodger synced with Auto-Disabler, and inventory ON/OFF badges",
-			"Interactive Farm Map HUD, live GPM tracker, TNK1 config profiles, and built-in auto-updater",
+			"Removed extra icons from menu tabs (Turret Dodger and Combat) so all 4 top tabs match Umbrella's clean style",
+			"Added shared auto-updater card stack (_G.__better_upd_cards): simultaneous update cards from multiple Better scripts now stack vertically without overlapping and close one by one",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.0.1",
+			ru = {
+				"Убраны лишние иконки у вкладок меню (Додж турелями и Боевая логика) - теперь все 4 вкладки в едином чистом стиле",
+				"Добавлен общий стек карточек автообновления (_G.__better_upd_cards): при одновременном апдейте нескольких скриптов линейки Better карточки выстраиваются столбиком друг под другом без наложения и закрываются по одной",
+			},
+			en = {
+				"Removed extra icons from menu tabs (Turret Dodger and Combat) so all 4 top tabs match Umbrella's clean style",
+				"Added shared auto-updater card stack (_G.__better_upd_cards): simultaneous update cards from multiple Better scripts now stack vertically without overlapping and close one by one",
+			},
+		},
 		{
 			ver = "v1.0.0",
 			ru = {
@@ -2802,9 +2807,6 @@ do
 	ui.upd_reload:Visible(false)
 
 	local p_dodge = tab:Create(L("tnk_tab_dodge"))
-	if type(p_dodge.Icon) == "function" then
-		p_dodge:Icon("\u{f3ed}")
-	end
 	local g_dodge = p_dodge:Create("tnk_group_dodge", Enum.GroupSide.Left)
 	local g_drules = p_dodge:Create("tnk_group_dodge_rules", Enum.GroupSide.Right)
 
@@ -2838,9 +2840,6 @@ do
 	ui.dodge_melee_min:ToolTip("tnk_dodge_melee_min_tip")
 
 	local p_combat = tab:Create(L("tnk_tab_combat"))
-	if type(p_combat.Icon) == "function" then
-		p_combat:Icon("\u{f0e7}")
-	end
 	local g_cmb_main = p_combat:Create("tnk_group_combat", Enum.GroupSide.Left)
 	local g_cmb_hud = p_combat:Create("tnk_group_combat_hud", Enum.GroupSide.Left)
 	local g_cmb_items = p_combat:Create("tnk_group_combat_items", Enum.GroupSide.Right)
@@ -14440,9 +14439,80 @@ function H.upd_draw_btn(id, bx, by, bw, bh, label, accent_fill, e, ac)
 	Render.Text(R.font_b, 12, label, Vec2(bx + math.floor((bw - tsz.x) * 0.5), by + math.floor((bh - tsz.y) * 0.5)), txt)
 end
 
+function H.upd_stack_clear()
+	local reg = _G and _G.__better_upd_cards
+	if type(reg) == "table" then
+		reg[K.DB_KEY] = nil
+	end
+end
+
+function H.upd_stack_pos(w, h, scr, clk, opened_at)
+	if not _G then
+		return math.max(12, math.floor(scr.x - w - 20)), 64
+	end
+	if type(_G.__better_upd_cards) ~= "table" then
+		_G.__better_upd_cards = {}
+	end
+	local reg = _G.__better_upd_cards
+	reg[K.DB_KEY] = { id = K.DB_KEY, w = w, h = h, opened_at = opened_at or clk, ts = clk }
+	local list = {}
+	for k, v in pairs(reg) do
+		if type(v) == "table" and (clk - (v.ts or 0)) <= 0.45 then
+			list[#list + 1] = v
+		else
+			reg[k] = nil
+		end
+	end
+	table.sort(list, function(a, b)
+		if a.opened_at ~= b.opened_at then
+			return (a.opened_at or 0) < (b.opened_at or 0)
+		end
+		return tostring(a.id) < tostring(b.id)
+	end)
+	local col = 0
+	local y_cur = 64
+	for i = 1, #list do
+		local it = list[i]
+		if it.id == K.DB_KEY then
+			if y_cur > 64 and (y_cur + h) > (scr.y - 24) then
+				col = col + 1
+				y_cur = 64
+			end
+			break
+		end
+		local ih = it.h or 260
+		if y_cur > 64 and (y_cur + ih) > (scr.y - 24) then
+			col = col + 1
+			y_cur = 64
+		end
+		y_cur = y_cur + ih + 12
+	end
+	local px = math.max(12, math.floor(scr.x - w - 20 - col * (w + 14)))
+	return px, y_cur
+end
+
+function H.upd_is_top_card(clk)
+	local reg = _G and _G.__better_upd_cards
+	if type(reg) ~= "table" then return true end
+	local me_rec = reg[K.DB_KEY]
+	if not me_rec then return true end
+	local top_id, top_t = me_rec.id, me_rec.opened_at or 0
+	for _, v in pairs(reg) do
+		if type(v) == "table" and (clk - (v.ts or 0)) <= 0.45 then
+			local vt = v.opened_at or 0
+			if vt > top_t or (vt == top_t and tostring(v.id) > tostring(top_id)) then
+				top_t = vt
+				top_id = v.id
+			end
+		end
+	end
+	return top_id == K.DB_KEY
+end
+
 function H.upd_draw_card()
 	local u = state.upd
 	if not u.card_open then
+		H.upd_stack_clear()
 		if u.card_rect ~= nil then
 			u.card_rect = nil
 			u.btns = {}
@@ -14454,6 +14524,7 @@ function H.upd_draw_card()
 	local in_game = Engine and type(Engine.IsInGame) == "function" and Engine.IsInGame()
 	if in_game and u.card_mode == "done" then
 		u.card_open = false
+		H.upd_stack_clear()
 		u.card_rect = nil
 		u.btns = {}
 		u.sb_rect = nil
@@ -14490,8 +14561,9 @@ function H.upd_draw_card()
 	local footer_h = 30
 	local h = pad + header_h + 10 + view_h + extra_h + 10 + footer_h + pad
 
-	local px = math.max(12, math.floor(scr.x - w - 20))
-	local py = math.floor(64 + (1 - e) * 8)
+	local px_s, py_s = H.upd_stack_pos(w, h, scr, clk, u.card_opened_at or clk)
+	local px = px_s
+	local py = math.floor(py_s + (1 - e) * 8)
 	u.card_rect = { x = px, y = py, w = w, h = h }
 	u.btns = {}
 
@@ -14674,7 +14746,11 @@ function H.upd_on_key(data)
 		return true
 	end
 	if data.key == Enum.ButtonCode.KEY_ESCAPE and data.event == Enum.EKeyEvent.EKeyEvent_KEY_DOWN then
+		if not H.upd_is_top_card(os.clock()) then
+			return true
+		end
 		u.card_open = false
+		H.upd_stack_clear()
 		u.sb_drag = nil
 		return false
 	end
@@ -14741,11 +14817,13 @@ function H.upd_on_key(data)
 				if mx >= b.x and mx <= b.x + b.w and my >= b.y and my <= b.y + b.h then
 					if b.id == "close" or b.id == "later" or b.id == "ok" then
 						u.card_open = false
+						H.upd_stack_clear()
 					elseif b.id == "skip" then
 						if u.latest then
 							H.upd_kv_set("upd_skip_ver", u.latest)
 						end
 						u.card_open = false
+						H.upd_stack_clear()
 					elseif b.id == "update" then
 						if u.latest then
 							H.upd_install(u.latest, true)
