@@ -1460,21 +1460,30 @@ local K = {
 	SCRIPT_TITLE = "Tinker Pro",
 	DB_KEY = "tinker_pro",
 	FINGERPRINT_KEY = "tnk_group_main",
-	VERSION = "v1.0.8",
+	VERSION = "v1.0.9",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Починен критический баг расчета урона в тройке и на двойных кемпах: Тинкер больше не улетает на ТП после 1 Марша с полной маной и не оставляет недобитых эншентов, добавлен запас урона для жирных эншентов и запрещен ранний сброс Реарма в лесу",
-			"Починен перекрестный каст Маршей на двойных кемпах (включая 7+21): убраны дублирующиеся углы в одном направлении, выбор точки стояния теперь требует перпендикулярную пару углов (влево + вверх под 90 градусов)",
-			"Улучшено разбиение кемпов на пары (оптимальный подбор максимума пар вместо жадного) и авто-переключение соло-цели в пару при респавне соседа, чтобы скрипт не фармил кемп в соло рядом с живым парным кемпом",
+			"Починен дедлок в комбо 1: Авто и 2: Прокаст с Meteor Hammer / Starforge и Шардом: раньше Метеор ждал Warp Grenade, а Warp ждал Метеор, из-за чего Тинкер спамил только Лазер + Реарм; теперь Метеор кастуется сразу с защитой падения от сбития Warp",
+			"Починены Турели в 1: Авто и 2: Прокаст: в режиме Авто турели теперь всегда ставятся в радиусе боя (а не только по оглушенной цели), добавлено умное боевое применение Caduceus (добивание и подтягивание идущего на тебя врага)",
 		},
 		en = {
-			"Fixed critical double-camp and Triangle damage calculation bug: Tinker no longer TPs out after 1 March with full mana or leaves tanky Ancients alive, added extra damage buffer for Ancients and disabled early Rearm skip on neutral camps",
-			"Fixed cross-hatch March angles on double camps (including 7+21): removed near-duplicate angles and required genuinely non-parallel perpendicular cast directions (e.g. left + up at 90 degrees) when picking stand spots",
-			"Upgraded double-camp pairing to maximum-cardinality matching plus automatic solo-to-pair upgrade on respawn so Tinker never farms a camp solo when its pair partner is alive nearby",
+			"Fixed deadlock in 1: Auto and 2: Burst with Meteor Hammer / Starforge and Shard: previously Meteor waited for Warp Grenade while Warp waited for Meteor, leaving Tinker spamming only Laser + Rearm; Meteor now casts immediately while shielding its fall from Warp knockback",
+			"Fixed Deploy Turrets in 1: Auto and 2: Burst: Auto turret mode now always deploys turrets in combat range (not only on stunned targets), plus added smart offensive Caduceus casts (lethal finish and pulling approaching enemies)",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.0.9",
+			ru = {
+				"Починен дедлок в комбо 1: Авто и 2: Прокаст с Meteor Hammer / Starforge и Шардом: раньше Метеор ждал Warp Grenade, а Warp ждал Метеор, из-за чего Тинкер спамил только Лазер + Реарм; теперь Метеор кастуется сразу с защитой падения от сбития Warp",
+				"Починены Турели в 1: Авто и 2: Прокаст: в режиме Авто турели теперь всегда ставятся в радиусе боя (а не только по оглушенной цели), добавлено умное боевое применение Caduceus (добивание и подтягивание идущего на тебя врага)",
+			},
+			en = {
+				"Fixed deadlock in 1: Auto and 2: Burst with Meteor Hammer / Starforge and Shard: previously Meteor waited for Warp Grenade while Warp waited for Meteor, leaving Tinker spamming only Laser + Rearm; Meteor now casts immediately while shielding its fall from Warp knockback",
+				"Fixed Deploy Turrets in 1: Auto and 2: Burst: Auto turret mode now always deploys turrets in combat range (not only on stunned targets), plus added smart offensive Caduceus casts (lethal finish and pulling approaching enemies)",
+			},
+		},
 		{
 			ver = "v1.0.8",
 			ru = {
@@ -17005,7 +17014,7 @@ function H.combat_cast_items(me, target, chk, style, dist, now)
 				local my_pos = Entity.GetAbsOrigin(me)
 				local sf_it = ui.cmb_use_items:Get("tnk_ci_starforge")
 					and (NPC.GetItem(me, "item_starforge", true) or NPC.GetItem(me, "item_meteor_hammer", true)) or nil
-				local sf_pend = sf_it and H.can_cast(sf_it, me) and dist <= H.combat_cast_range(me, sf_it, 600) + 25
+				local sf_pend = (sf_it and H.can_cast(sf_it, me) and dist <= H.combat_cast_range(me, sf_it, 600) + 25) or (now < (state.combat.sf_impact_until or 0))
 				if style == "siege" then
 					if my_pos and my_hp_pct >= 0.70 and dist >= 460 then
 						local al_h = Heroes.InRadius(my_pos, H.combat_cast_range(me, cad, 600), Entity.GetTeamNum(me), Enum.TeamType.TEAM_FRIEND) or {}
@@ -17024,6 +17033,18 @@ function H.combat_cast_items(me, target, chk, style, dist, now)
 				elseif not chk.controlled and not chk.hexed and not sf_pend and (dist < 285 or (my_hp_pct < 0.50 and dist < 350)) then
 					if H.combat_cast_force_away(me, target, chk, chk.pos, now) then
 						return true
+					end
+				elseif not sf_pend and not chk.linken and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) and my_pos then
+					local cad_en_r = 850 + H.get_cast_range_bonus(me)
+					if dist <= cad_en_r + 15 then
+						local cad_lethal = chk.hp <= (175 * (chk.magic_mult or 0.75))
+						local ang_to_me = (NPC.FindRotationAngle and NPC.FindRotationAngle(target, my_pos)) or 3.14
+						local pull_chase = (not chk.controlled) and dist >= 560 and ang_to_me <= 0.75
+						if (cad_lethal or pull_chase) and H.cast_target(me, cad, target, true, "tnk_cmb") then
+							state.combat.last_cast_at = now
+							state.combat.next_order_at = now + 0.10
+							return true
+						end
 					end
 				end
 			end
@@ -17367,12 +17388,6 @@ function H.combat_cast_starforge(me, target, chk, dist, now, force_custom)
 		local has_hex = ui.cmb_use_items:Get("tnk_ci_hex") and NPC.GetItem(me, "item_sheepstick", true) or nil
 		local hex_ready = has_hex and H.can_cast(has_hex, me)
 		if hex_ready and not chk.controlled and not chk.linken then return false end
-		if not chk.controlled then
-			local warp = NPC.GetAbility(me, "tinker_warp_grenade")
-			if warp and H.can_cast(warp, me) and dist <= H.combat_cast_range(me, warp, 700) then
-				return false
-			end
-		end
 	end
 
 	local me_pos = Entity.GetAbsOrigin(me)
@@ -17411,9 +17426,10 @@ function H.combat_cast_starforge(me, target, chk, dist, now, force_custom)
 	end
 
 	if H.cast_pos(me, sf, cast_p, true, "tnk_cmb") then
-		state.combat.starforge_until = now + 0.35
+		state.combat.starforge_until = now + 0.55
+		state.combat.sf_impact_until = now + H.combat_starforge_timing(sf)
 		state.combat.last_cast_at = now
-		state.combat.next_order_at = now + 0.22
+		state.combat.next_order_at = now + 0.24
 		H.log_dbg(string.format("COMBAT: Starforge cast (imm=%.2fs hex=%.2fs)", chk.cc_immobile_rem or 0, chk.cc_hex_rem or 0))
 		return true
 	end
@@ -17632,7 +17648,8 @@ function H.combat_cast_burst(me, target, chk, dist, now, dyn_opts)
 		end
 	end
 
-	local skip_warp = (warp_no_cc and (chk.hexed or chk.rooted_or_stunned)) or (sf_ready and dist <= main_rng + 40)
+	local sf_falling = (now < (state.combat.sf_impact_until or 0))
+	local skip_warp = (warp_no_cc and (chk.hexed or chk.rooted_or_stunned)) or sf_falling
 	if not skip_warp and warp and H.can_cast(warp, me) and dist <= w_rng + 20 and not chk.linken and not (resp_bkb and chk.bkb) then
 		if not (resp_lotus and chk.lotus) then
 			if H.cast_target(me, warp, target, true, "tnk_cmb") then
@@ -17645,11 +17662,12 @@ function H.combat_cast_burst(me, target, chk, dist, now, dyn_opts)
 
 	local tmode = ui.cmb_turret_mode and ui.cmb_turret_mode:Get() or 0
 	if turrets and H.can_cast(turrets, me) and now >= (state.farm.mobility_lock_until or 0) then
-		if tmode == 3 or (tmode ~= 2 and dist < safe_d * 0.56) then
+		local t_rng_b = H.combat_cast_range(me, turrets, K.TURRET_CAST_BASE)
+		if tmode == 3 or (tmode ~= 2 and (not sf_falling) and (not sf_ready) and dist < safe_d * 0.56) then
 			if H.combat_cast_turret_push(me, chk.pos, 0, now) then
 				return true
 			end
-		elseif tmode == 1 or tmode == 2 or (chk.controlled and dist <= H.combat_cast_range(me, turrets, K.TURRET_CAST_BASE) + 220) then
+		elseif tmode == 1 or tmode == 2 or dist <= (t_rng_b + 480) then
 			if H.combat_cast_turret_pull(me, target, chk, now) then
 				return true
 			end
@@ -17775,7 +17793,8 @@ function H.combat_cast_lock(me, target, chk, dist, now)
 	end
 
 	local has_warp = warp and (Ability.GetLevel(warp) or 0) > 0
-	local warp_ready = has_warp and H.can_cast(warp, me) and dist <= w_rng + 20 and not chk.linken and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus)
+	local sf_falling_l = (now < (state.combat.sf_impact_until or 0))
+	local warp_ready = has_warp and (not sf_falling_l) and H.can_cast(warp, me) and dist <= w_rng + 20 and not chk.linken and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus)
 	local turrets_ready = turrets and H.can_cast(turrets, me) and now >= (state.farm.mobility_lock_until or 0) and dist <= (t_rng + 480)
 
 	if turrets_ready and warp_ready and dist <= (t_rng - 25) and (dist + 300) > t_rng then
@@ -18310,7 +18329,7 @@ function H.combat_cast_dynamic(me, target, chk, dist, now)
 	local c = state.combat
 	local prev_sub = c.dyn_sub
 	local me_bkb = NPC.HasModifier(me, "modifier_black_king_bar_immune")
-	local safe_sf = me_bkb or (not ev.interrupt_threat and ev.en_mid_near <= 1) or ((chk.cc_immobile_rem or 0) >= 1.05 and ev.en_mid_near <= 2)
+	local safe_sf = me_bkb or (not ev.interrupt_threat and ev.en_mid_near <= 2) or ((chk.cc_immobile_rem or 0) >= 1.05 and ev.en_mid_near <= 3)
 
 	local function switch_log(sub)
 		if sub ~= prev_sub then
@@ -20534,6 +20553,8 @@ function H.tick_combat(me, now)
 		c.active = false
 		c.target = nil
 		c.laser_pending = nil
+		c.starforge_until = 0
+		c.sf_impact_until = 0
 		return false
 	end
 	if ui.combat_slot then
@@ -20554,6 +20575,8 @@ function H.tick_combat(me, now)
 		c.active = false
 		c.target = nil
 		c.laser_pending = nil
+		c.starforge_until = 0
+		c.sf_impact_until = 0
 		c.custom_step = 1
 		c.status_text = ""
 		return false

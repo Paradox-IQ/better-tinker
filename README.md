@@ -4,7 +4,7 @@ Better Tinker (Патч 7.42) для Umbrella (Dota 2): умный автофа�
 
 Better Tinker (Patch 7.42) for Umbrella Dota 2: smart Auto-Farm, 4 Combat styles + Combo Constructor, Siege (March + Turrets), predicted Starforge, Smart Escape, Turret Auto-Dodger, and built-in auto-updater.
 
-Latest Version: **v1.0.8** (`844784` bytes, SHA-256 `F7FA90B5678E`)
+Latest Version: **v1.0.9** (`846477` bytes, SHA-256 `1FEB71432B00`)
 
 ## Download / Скачать
 
@@ -15,14 +15,12 @@ Latest Version: **v1.0.8** (`844784` bytes, SHA-256 `F7FA90B5678E`)
 
 ---
 
-## What's New in v1.0.8 / Что нового в v1.0.8
+## What's New in v1.0.9 / Что нового в v1.0.9
 
 ### Русский
-- Починен критический баг расчета урона в тройке и на двойных кемпах: Тинкер больше не улетает на ТП после 1 Марша с полной маной и не оставляет недобитых эншентов, добавлен запас урона для жирных эншентов и запрещен ранний сброс Реарма в лесу
-- Починен перекрестный каст Маршей на двойных кемпах (включая 7+21): убраны дублирующиеся углы в одном направлении, выбор точки стояния теперь требует перпендикулярную пару углов (влево + вверх под 90 градусов)
-- Улучшено разбиение кемпов на пары (оптимальный подбор максимума пар вместо жадного) и авто-переключение соло-цели в пару при респавне соседа, чтобы скрипт не фармил кемп в соло рядом с живым парным кемпом
+- Починен дедлок в комбо 1: Авто и 2: Прокаст с Meteor Hammer / Starforge и Шардом: раньше Метеор ждал Warp Grenade, а Warp ждал Метеор, из-за чего Тинкер спамил только Лазер + Реарм; теперь Метеор кастуется сразу с защитой падения от сбития Warp
+- Починены Турели в 1: Авто и 2: Прокаст: в режиме Авто турели теперь всегда ставятся в радиусе боя (а не только по оглушенной цели), добавлено умное боевое применение Caduceus (добивание и подтягивание идущего на тебя врага)
 
 ### English
-- Fixed critical double-camp and Triangle damage calculation bug: Tinker no longer TPs out after 1 March with full mana or leaves tanky Ancients alive, added extra damage buffer for Ancients and disabled early Rearm skip on neutral camps
-- Fixed cross-hatch March angles on double camps (including 7+21): removed near-duplicate angles and required genuinely non-parallel perpendicular cast directions (e.g. left + up at 90 degrees) when picking stand spots
-- Upgraded double-camp pairing to maximum-cardinality matching plus automatic solo-to-pair upgrade on respawn so Tinker never farms a camp solo when its pair partner is alive nearby
+- Fixed deadlock in 1: Auto and 2: Burst with Meteor Hammer / Starforge and Shard: previously Meteor waited for Warp Grenade while Warp waited for Meteor, leaving Tinker spamming only Laser + Rearm; Meteor now casts immediately while shielding its fall from Warp knockback
+- Fixed Deploy Turrets in 1: Auto and 2: Burst: Auto turret mode now always deploys turrets in combat range (not only on stunned targets), plus added smart offensive Caduceus casts (lethal finish and pulling approaching enemies)
