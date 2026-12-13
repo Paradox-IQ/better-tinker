@@ -1460,25 +1460,34 @@ local K = {
 	SCRIPT_TITLE = "Tinker Pro",
 	DB_KEY = "tinker_pro",
 	FINGERPRINT_KEY = "tnk_group_main",
-	VERSION = "v1.0.5",
+	VERSION = "v1.0.6",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Починен боевой Блинк и защита канала Rearm: убран штраф фермерского риска, добавлены тумблеры Блинк к курсору в комбо и Бежать к курсору в комбо, комбо больше не сбивает собственный Rearm",
-			"Переработан полноценный Hit & Run (догоняет цель на точную ренжу с предиктом) + строгий порядок шагов в Конструкторе, режим Авто (слот 1) не залипает в Осаде, убраны дубли турелей (18 иконок)",
-			"Исправлены фантомные ~TP WAVE и беготня у Т3/Фонтана: убран слепой TP WAVE, добавлены проверки линии фронта, базы и наличия крипов, снят лок старой точки линии и цикл PRE-WAVE",
-			"Исправлен фарм в лейте и тройке: убраны тычки по кемпам в лейте (учтен уровень и LATE-фаза), убраны подвисания WAIT / CHECK / PEEK и лишний кайт при высоком ХП, согласованы точки тройки и прыжок турелями",
-			"Исправлены зоны фарма нижнего леса (слияние Camps.GetAll и JungleCampsManager, правильное деление сторон у реки, пары до 2180, дефолты v4) и стак боковых кемпов рядом с тройкой",
+			"Усилен запас урона Маршей в лейте и на двойных кемпах (минимум 2 Марша на живую пару и перекрестные направления каста), чтобы эншенты и кемпы не выживали при отводе во время ТП",
+			"Умный выбор крипа для Keen Conveyance: не телепортируется на одиночного дальника под фокусом без милишников впереди и предпочитает свежую вторую пачку позади",
+			"Фильтр ТП на линию: не тратит Keen Conveyance на умирающую пачку из 2 крипов",
 		},
 		en = {
-			"Fixed Combat Blink and Rearm channel shield: removed farm risk penalty, added Blink to Cursor and Move to Cursor in Combo toggles, and prevented Combo orders from canceling Rearm",
-			"Rebuilt full Hit & Run chasing into exact cast range + strict sequential execution in Combo Constructor, fixed Auto mode (slot 1) falling into Siege, and merged duplicate Turret icons (18 clean icons)",
-			"Fixed Auto-Farm phantom ~TP WAVE and T3/Fountain loops (removed blind TP WAVE, added frontline/base/creep checks, unlocked stale lane stand_pos, fixed PRE-WAVE loop)",
-			"Fixed late-game Auto-Farm and Triangle routing: disabled camp auto-attacks in LATE/high-level phase, removed WAIT / CHECK / PEEK stalls and unnecessary high-HP camp kiting, and synced Triangle safe-stand + turret jump",
-			"Fixed bottom jungle farm zones (merged Camps.GetAll + JungleCampsManager, fixed river team split, 2180u pair range, v4 defaults) and side-camp stacking next to the triangle",
+			"Increased late-game and double-camp March overkill margin (minimum 2 Marches on live pairs with cross-hatch cast angles) so Ancients and camps do not survive when chasing during TP",
+			"Smarter Keen Conveyance creep anchor selection: avoids exposed lone ranged creeps without melee shields and prefers the fresh approaching wave right behind",
+			"Tightened lane wave TP filter so Tinker does not waste Keen Conveyance on 2 dying lane creeps",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.0.6",
+			ru = {
+				"Усилен запас урона Маршей в лейте и на двойных кемпах (минимум 2 Марша на живую пару и перекрестные направления каста), чтобы эншенты и кемпы не выживали при отводе во время ТП",
+				"Умный выбор крипа для Keen Conveyance: не телепортируется на одиночного дальника под фокусом без милишников впереди и предпочитает свежую вторую пачку позади",
+				"Фильтр ТП на линию: не тратит Keen Conveyance на умирающую пачку из 2 крипов",
+			},
+			en = {
+				"Increased late-game and double-camp March overkill margin (minimum 2 Marches on live pairs with cross-hatch cast angles) so Ancients and camps do not survive when chasing during TP",
+				"Smarter Keen Conveyance creep anchor selection: avoids exposed lone ranged creeps without melee shields and prefers the fresh approaching wave right behind",
+				"Tightened lane wave TP filter so Tinker does not waste Keen Conveyance on 2 dying lane creeps",
+			},
+		},
 		{
 			ver = "v1.0.5",
 			ru = {
@@ -5384,9 +5393,11 @@ function H.build_double_pairs()
 					for di = 1, #d_list do
 						local dv = d_list[di]
 						if dv ~= b_fwd then
-							local opp_f = ((dv.fwd or 1) ~= (b_fwd.fwd or 1)) and 260 or 0
+							local dot = dv.x * b_fwd.x + dv.y * b_fwd.y
+							local ang_b = (dot > 0.85) and -600 or ((math.abs(dot) <= 0.65) and 360 or 240)
+							local opp_f = ((dv.fwd or 1) ~= (b_fwd.fwd or 1)) and 200 or 0
 							local opp_c = ((dv.cr or 1) ~= (b_fwd.cr or 1)) and 120 or 0
-							local sc = dir_rank(dv) + opp_f + opp_c
+							local sc = dir_rank(dv) + ang_b + opp_f + opp_c
 							if sc > b_rev_sc then b_rev_sc = sc; b_rev = dv end
 						end
 					end
@@ -8619,8 +8630,9 @@ function H.select_keen_anchor(me, dest_pos, now, allow_rearm)
 							end
 						end
 						local under_fire = false
+						local combat_pen = 0
 						if not near_etw then
-							local en_c = NPCs.InRadius(cpos, 460, my_team, Enum.TeamType.TEAM_ENEMY, false, true) or {}
+							local en_c = NPCs.InRadius(cpos, 640, my_team, Enum.TeamType.TEAM_ENEMY, false, true) or {}
 							local en_cnt = 0
 							for ei = 1, #en_c do
 								local eu = en_c[ei]
@@ -8628,8 +8640,26 @@ function H.select_keen_anchor(me, dest_pos, now, allow_rearm)
 									en_cnt = en_cnt + 1
 								end
 							end
-							if (not is_back and en_cnt >= 1) or (en_cnt >= 3 and hp_f < 0.88) then
-								under_fire = true
+							if en_cnt >= 1 then
+								local ally_front = 0
+								if fpos_c then
+									local d_cr_f = H.dist2d(cpos, fpos_c)
+									local al_near_c = NPCs.InRadius(cpos, 460, my_team, Enum.TeamType.TEAM_FRIEND, false, true) or {}
+									for ai = 1, #al_near_c do
+										local au = al_near_c[ai]
+										if au and au ~= cr and Entity.IsAlive(au) and NPC.IsLaneCreep(au) then
+											local ap = Entity.GetAbsOrigin(au)
+											if ap and H.dist2d(ap, fpos_c) > (d_cr_f + 45) then
+												ally_front = ally_front + 1
+											end
+										end
+									end
+								end
+								if (not is_back) or (is_rng and ally_front == 0) or (en_cnt >= 2 and hp_f < 0.92) then
+									under_fire = true
+								else
+									combat_pen = 2.2
+								end
 							end
 						end
 						if not near_etw and not under_fire then
@@ -8637,7 +8667,7 @@ function H.select_keen_anchor(me, dest_pos, now, allow_rearm)
 							if (d_land + 850) < d_walk then
 								local sg_bonus = is_sg and -0.6 or 0
 								local home_bias = (fpos_c and cpos) and ((H.dist2d(cpos, fpos_c) - H.dist2d(dest_pos, fpos_c)) * (is_back and 0.0004 or 0.0014)) or 0
-								local eta = rearm_extra + 3.0 + d_land / ms + tw_pen + sg_bonus + home_bias
+								local eta = rearm_extra + 3.0 + d_land / ms + tw_pen + sg_bonus + home_bias + combat_pen
 								if is_back then
 									if not back_c or eta < back_c.eta then
 										back_c = { eta = eta, pos = land, key = key, ent = cr }
@@ -9709,7 +9739,24 @@ function H.pick_best_target(me, now)
 					break
 				end
 			end
-			local enough_creeps = (not use_tp) or (res.alive_count >= 4) or (near_ally_tw and res.alive_count >= 3)
+			local healthy_c = 0
+			for ci = 1, #w.creeps do
+				local cu = w.creeps[ci]
+				if cu and Entity.IsAlive(cu) and (Entity.GetHealth(cu) or 0) >= 220 then
+					healthy_c = healthy_c + 1
+				end
+			end
+			local al_clash = NPCs.InRadius(w.pos, 700, my_team, Enum.TeamType.TEAM_FRIEND, false, true) or {}
+			local al_clash_n = 0
+			for ai = 1, #al_clash do
+				if al_clash[ai] and Entity.IsAlive(al_clash[ai]) and NPC.IsLaneCreep(al_clash[ai]) then
+					al_clash_n = al_clash_n + 1
+				end
+			end
+			local min_hp_tp = (al_clash_n >= 3) and 1350 or 1050
+			local enough_creeps = (not use_tp)
+				or (res.alive_count >= 4 and healthy_c >= 3 and (res.total_hp or 0) >= min_hp_tp)
+				or (near_ally_tw and res.alive_count >= 3 and healthy_c >= 3 and (res.total_hp or 0) >= 900)
 			local mana_req = H.calc_clear_mana(me, m_req, use_tp)
 			local one_m_mana = H.calc_clear_mana(me, 1, use_tp)
 			local partial_lane_ok = (not use_tp) and d <= 1950 and (eff_avail >= (one_m_mana + 15))
@@ -11486,7 +11533,15 @@ function H.tick_autofarm(me, now)
 				or (t_cur.kind == "camp" and t_cur.camp and t_cur.camp.tier == 3)
 				or (r_chk and r_chk.top_unit and H.is_fat_neutral(r_chk.top_unit))
 			local is_late_el = (H.get_farm_phase(me) == "LATE")
-			local need_ovk = is_late_el and (is_hard_el and 1.15 or 1.05) or ((not aa_ok_el) and (is_hard_el and 1.32 or 1.15) or ((r_chk and r_chk.alive_count == 1) and 1.65 or ((r_chk and (r_chk.top_hp or 0) > 160) and 1.45 or 1.28)))
+			local need_ovk = is_late_el and (is_hard_el and 1.55 or 1.38) or ((not aa_ok_el) and (is_hard_el and 1.50 or 1.32) or ((r_chk and r_chk.alive_count == 1) and 1.75 or ((r_chk and (r_chk.top_hp or 0) > 160) and 1.55 or 1.35)))
+			local pair_min_ok = true
+			if t_cur.kind == "pair" and t_cur.pair and (f.pair_casts_done or 0) < 2 then
+				if (not H.is_camp_cleared(t_cur.pair.c1, now)) and (not H.is_camp_cleared(t_cur.pair.c2, now)) then
+					if (not r_chk) or (r_chk.overkill_ratio or 0) < 1.75 then
+						pair_min_ok = false
+					end
+				end
+			end
 			local aa_dmg_el = ((NPC.GetTrueDamage(me) or 45) + (NPC.GetTrueMaximumDamage(me) or 55)) * 0.5
 			local aa_cap_el = aa_ok_el and (ui.fin_aa_max_hits and ui.fin_aa_max_hits:Get() or 3) or 0
 			local aa_finish_el = fat_alive_el
@@ -11498,7 +11553,7 @@ function H.tick_autofarm(me, now)
 					aa_finish_el = true
 				end
 			end
-			if r_fog_el == 0 and (not aa_finish_el) and ((not r_chk) or (r_chk.marches_needed == 0 and not r_chk.finisher and (r_chk.overkill_ratio or 0) >= need_ovk)) then
+			if pair_min_ok and r_fog_el == 0 and (not aa_finish_el) and ((not r_chk) or (r_chk.marches_needed == 0 and not r_chk.finisher and (r_chk.overkill_ratio or 0) >= need_ovk)) then
 				local dt_early = H.dota_time(now)
 				local sec_early = dt_early % 60
 				local m_early = NPC.GetAbility(me, "tinker_march_of_the_machines")
@@ -12149,6 +12204,22 @@ function H.tick_autofarm(me, now)
 						end
 					end
 				end
+				if tgt.kind == "lane" and not tgt.pre_wave_tp and tgt.pos then
+					local chk_tp_l = NPCs.InRadius(tgt.pos, 1050, Entity.GetTeamNum(me), Enum.TeamType.TEAM_ENEMY, false, true) or {}
+					local tp_lc_n, tp_lc_hp = 0, 0
+					for li = 1, #chk_tp_l do
+						local lu = chk_tp_l[li]
+						if lu and Entity.IsAlive(lu) and not Entity.IsDormant(lu) and NPC.IsLaneCreep(lu) and not H.is_siege_creep(lu) then
+							tp_lc_n = tp_lc_n + 1
+							tp_lc_hp = tp_lc_hp + (Entity.GetHealth(lu) or 0)
+						end
+					end
+					if tp_lc_n < 3 or tp_lc_hp < 850 then
+						H.set_farm_target(nil, now)
+						f.next_decide_at = 0
+						return
+					end
+				end
 				if H.step_safe_for_tp(me, now) then return end
 				if H.cast_keen_smart(me, keen, anchor, anchor_key, anchor_ent, now) then
 					f.keen_try = { key = anchor_key, at = now }
@@ -12618,7 +12689,13 @@ function H.tick_autofarm(me, now)
 				or (tgt.kind == "camp" and tgt.camp and tgt.camp.tier == 3)
 				or (res.top_unit and H.is_fat_neutral(res.top_unit))
 			local is_late_sl = (H.get_farm_phase(me) == "LATE")
-			local safe_ovk_req = is_late_sl and (is_hard_sl and 1.15 or 1.05) or ((not aa_ok_sl) and (is_hard_sl and 1.32 or 1.15) or (lone_surv and 1.65 or (fat_rem and 1.45 or 1.28)))
+			local safe_ovk_req = is_late_sl and (is_hard_sl and 1.55 or 1.38) or ((not aa_ok_sl) and (is_hard_sl and 1.50 or 1.32) or (lone_surv and 1.75 or (fat_rem and 1.55 or 1.35)))
+			local pair_min_sl = true
+			if tgt.kind == "pair" and tgt.pair and (f.pair_casts_done or 0) < 2 then
+				if (not H.is_camp_cleared(tgt.pair.c1, now)) and (not H.is_camp_cleared(tgt.pair.c2, now)) and (res.overkill_ratio or 0) < 1.75 then
+					pair_min_sl = false
+				end
+			end
 			local aa_dmg_sl = ((NPC.GetTrueDamage(me) or 45) + (NPC.GetTrueMaximumDamage(me) or 55)) * 0.5
 			local aa_cap_sl = aa_ok_sl and (ui.fin_aa_max_hits and ui.fin_aa_max_hits:Get() or 3) or 0
 			local hold_for_aa = fat_alive_sl
@@ -12631,7 +12708,7 @@ function H.tick_autofarm(me, now)
 				end
 			end
 			local safe_leave = (tgt.kind == "lane" and (((f.casts_done or 0) >= 2) or ((res.overkill_ratio or 0) >= 0.95)))
-				or ((not hold_for_aa) and tgt.kind ~= "lane" and ((res.overkill_ratio or 0) >= safe_ovk_req or (not aa_ok_sl and (res.overkill_ratio or 0) >= 1.02)))
+				or (pair_min_sl and (not hold_for_aa) and tgt.kind ~= "lane" and (res.overkill_ratio or 0) >= safe_ovk_req)
 			if safe_leave then
 				if tgt.kind == "lane" and H.try_prewave_lane(me, tgt, me_pos, now) then
 					return
@@ -12678,13 +12755,17 @@ function H.tick_autofarm(me, now)
 				f.next_decide_at = 0
 				return
 			end
-			f.farm_last_action_at = now
-			if aa_ok_sl and tgt.kind ~= "lane" and (hp_frac >= 0.36 or hold_for_aa) and res.top_unit and Entity.IsAlive(res.top_unit) then
-				if H.try_camp_aa(me, me_pos, tgt, res.top_unit, live_creeps, now, hp_frac, false) then
-					return
+			if not safe_leave and (not aa_ok_sl) and tgt.kind ~= "lane" and (f.casts_done or 0) < 5 and march and rearm and Ability.GetLevel(rearm) >= 1 then
+				res.marches_needed = 1
+			else
+				f.farm_last_action_at = now
+				if aa_ok_sl and tgt.kind ~= "lane" and (hp_frac >= 0.36 or hold_for_aa) and res.top_unit and Entity.IsAlive(res.top_unit) then
+					if H.try_camp_aa(me, me_pos, tgt, res.top_unit, live_creeps, now, hp_frac, false) then
+						return
+					end
 				end
+				return
 			end
-			return
 		else
 			f.finishing_aa = false
 			res.marches_needed = 1
@@ -12899,8 +12980,18 @@ function H.tick_autofarm(me, now)
 			local rem_cap = (tgt.kind == "lane") and (((f.casts_done or 0) >= 2) and 275 or 180) or 320
 			local lane_dying = (tgt.kind == "lane" and ((f.casts_done or 0) >= 2 or (res.top_hp or 999) <= 230))
 			local is_late_sr = (H.get_farm_phase(me) == "LATE")
-			local camp_lethal_sr = (tgt.kind ~= "lane") and (raw_ovk >= (is_late_sr and 1.08 or 1.22) or (raw_ovk >= 0.98 and rem_r <= 85))
-			if fresh_cov and (tgt.kind == "lane" and (raw_ovk >= ovk_lim or rem_r <= rem_cap or lane_dying) or camp_lethal_sr or ((not is_late_sr) and (raw_ovk >= ovk_lim or rem_r <= rem_cap))) then
+			local is_hard_sr = (tgt.kind == "pair" and tgt.pair and (tgt.pair.c1.tier == 3 or tgt.pair.c2.tier == 3))
+				or (tgt.kind == "camp" and tgt.camp and tgt.camp.tier == 3)
+				or (res.top_unit and H.is_fat_neutral(res.top_unit))
+			local pair_sr_ok = true
+			if tgt.kind == "pair" and tgt.pair and (f.pair_casts_done or 0) < 2 then
+				if (not H.is_camp_cleared(tgt.pair.c1, now)) and (not H.is_camp_cleared(tgt.pair.c2, now)) and raw_ovk < 1.75 then
+					pair_sr_ok = false
+				end
+			end
+			local camp_ovk_thr = is_hard_sr and 1.52 or 1.35
+			local camp_lethal_sr = (tgt.kind ~= "lane") and pair_sr_ok and (raw_ovk >= camp_ovk_thr or (raw_ovk >= 1.22 and rem_r <= 45))
+			if fresh_cov and (tgt.kind == "lane" and (raw_ovk >= ovk_lim or rem_r <= rem_cap or lane_dying) or camp_lethal_sr or ((not is_late_sr) and pair_sr_ok and (raw_ovk >= 1.12 or rem_r <= 180))) then
 				if tgt.kind == "lane" then
 					local dt_sr = H.dota_time(now)
 					local cb_sr = H.lane_wave_bucket(me, tgt.lane, tgt.pos, dt_sr)

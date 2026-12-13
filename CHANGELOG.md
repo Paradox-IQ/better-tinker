@@ -2,6 +2,18 @@
 
 Русский | English - [README](README.md) | [Гайд (RU)](FEATURES.md) | [Feature Guide (EN)](FEATURES_EN.md) | [Direct Download](https://github.com/Paradox-IQ/better-tinker/releases/latest/download/tinker_pro.lua)
 
+## v1.0.6
+
+### Русский
+- Усилен запас урона Маршей в лейте и на двойных кемпах (минимум 2 Марша на живую пару и перекрестные направления каста), чтобы эншенты и кемпы не выживали при отводе во время ТП
+- Умный выбор крипа для Keen Conveyance: не телепортируется на одиночного дальника под фокусом без милишников впереди и предпочитает свежую вторую пачку позади
+- Фильтр ТП на линию: не тратит Keen Conveyance на умирающую пачку из 2 крипов
+
+### English
+- Increased late-game and double-camp March overkill margin (minimum 2 Marches on live pairs with cross-hatch cast angles) so Ancients and camps do not survive when chasing during TP
+- Smarter Keen Conveyance creep anchor selection: avoids exposed lone ranged creeps without melee shields and prefers the fresh approaching wave right behind
+- Tightened lane wave TP filter so Tinker does not waste Keen Conveyance on 2 dying lane creeps
+
 ## v1.0.5
 
 ### Русский
