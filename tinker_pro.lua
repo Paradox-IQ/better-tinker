@@ -1460,21 +1460,34 @@ local K = {
 	SCRIPT_TITLE = "Tinker Pro",
 	DB_KEY = "tinker_pro",
 	FINGERPRINT_KEY = "tnk_group_main",
-	VERSION = "v1.0.6",
+	VERSION = "v1.0.7",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Усилен запас урона Маршей в лейте и на двойных кемпах (минимум 2 Марша на живую пару и перекрестные направления каста), чтобы эншенты и кемпы не выживали при отводе во время ТП",
-			"Умный выбор крипа для Keen Conveyance: не телепортируется на одиночного дальника под фокусом без милишников впереди и предпочитает свежую вторую пачку позади",
-			"Фильтр ТП на линию: не тратит Keen Conveyance на умирающую пачку из 2 крипов",
+			"Починен Лазер в режиме 1: Авто (и в Локе/Осаде/Конструкторе): снят запрет на каст Лазера с Шардом, Лазер в Локе дается до Warp Grenade, уточнена базовая дальность 600 и добавлена защита анимации каста 0.4с с учетом разворота и пинга",
+			"Починен ТП на союзных крипов и перебежки в автофарме: Keen Conveyance 2+ ур. и тревел-Блинк теперь работают при врагах в тумане с проверкой риска, поправлена оценка времени ТП на крипов и убраны лишние пробежки пешком к далеким и умирающим пачкам",
+			"Улучшено расположение карточек автообновления между скриптами серии Better, чтобы окна обновлений выстраивались аккуратно друг под другом без наложения",
 		},
 		en = {
-			"Increased late-game and double-camp March overkill margin (minimum 2 Marches on live pairs with cross-hatch cast angles) so Ancients and camps do not survive when chasing during TP",
-			"Smarter Keen Conveyance creep anchor selection: avoids exposed lone ranged creeps without melee shields and prefers the fresh approaching wave right behind",
-			"Tightened lane wave TP filter so Tinker does not waste Keen Conveyance on 2 dying lane creeps",
+			"Fixed Laser in 1: Auto (and Lock/Siege/Constructor): removed the Shard restriction in Lock, cast Laser before Warp Grenade knockback, fixed base cast range to 600, and added turn/ping-aware 0.4s cast-point protection",
+			"Fixed allied lane-creep Keen Conveyance TPs and pathing in Auto-Farm: lvl 2+ creep TP and lane travel Blink now work cleanly when enemies are in fog with risk checks, fixed creep TP ETA math, and stopped long on-foot walks or ping-ponging to dying waves",
+			"Improved shared update card stacking across Better scripts so multiple update windows stack neatly without overlapping",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.0.7",
+			ru = {
+				"Починен Лазер в режиме 1: Авто (и в Локе/Осаде/Конструкторе): снят запрет на каст Лазера с Шардом, Лазер в Локе дается до Warp Grenade, уточнена базовая дальность 600 и добавлена защита анимации каста 0.4с с учетом разворота и пинга",
+				"Починен ТП на союзных крипов и перебежки в автофарме: Keen Conveyance 2+ ур. и тревел-Блинк теперь работают при врагах в тумане с проверкой риска, поправлена оценка времени ТП на крипов и убраны лишние пробежки пешком к далеким и умирающим пачкам",
+				"Улучшено расположение карточек автообновления между скриптами серии Better, чтобы окна обновлений выстраивались аккуратно друг под другом без наложения",
+			},
+			en = {
+				"Fixed Laser in 1: Auto (and Lock/Siege/Constructor): removed the Shard restriction in Lock, cast Laser before Warp Grenade knockback, fixed base cast range to 600, and added turn/ping-aware 0.4s cast-point protection",
+				"Fixed allied lane-creep Keen Conveyance TPs and pathing in Auto-Farm: lvl 2+ creep TP and lane travel Blink now work cleanly when enemies are in fog with risk checks, fixed creep TP ETA math, and stopped long on-foot walks or ping-ponging to dying waves",
+				"Improved shared update card stacking across Better scripts so multiple update windows stack neatly without overlapping",
+			},
+		},
 		{
 			ver = "v1.0.6",
 			ru = {
@@ -7774,12 +7787,26 @@ end
 
 function H.get_neutral_item(me)
 	if not me then return nil, nil end
-	local it = NPC.GetItemByIndex(me, 16)
-	if it then
-		local nm = Ability.GetName(it)
-		if nm and nm ~= "" then
-			return it, nm
+	local slots = { 16, 17 }
+	for i = 1, #slots do
+		local it = NPC.GetItemByIndex(me, slots[i])
+		if it then
+			local nm = Ability.GetName(it)
+			if nm and nm ~= "" and nm ~= "item_tpscroll" then
+				return it, nm
+			end
 		end
+	end
+	if K.AUTO_NEUTRAL_ITEMS then
+		for nm in pairs(K.AUTO_NEUTRAL_ITEMS) do
+			local it = NPC.GetItem(me, nm, true)
+			if it then return it, nm end
+		end
+	end
+	local cmb_n = { "item_rippers_lash", "item_crippling_crossbow", "item_psychic_headband", "item_jidi_pollen_bag", "item_havoc_hammer", "item_ex_machina" }
+	for i = 1, #cmb_n do
+		local it = NPC.GetItem(me, cmb_n[i], true)
+		if it then return it, cmb_n[i] end
 	end
 	return nil, nil
 end
@@ -7792,6 +7819,7 @@ end
 
 function H.tick_neutrals(me, now)
 	if H.is_disabled_self(me) then return end
+	if state.combat and state.combat.laser_pending then return end
 	local f = state.farm
 	if (now - (f.last_neut_at or -999)) < 0.35 then return end
 	local it, nm = H.get_neutral_item(me)
@@ -8519,12 +8547,15 @@ function H.select_keen_anchor(me, dest_pos, now, allow_rearm)
 	local ms = math.max(280, NPC.GetMoveSpeed(me) or 310)
 	local d_walk = H.path_dist(me_pos, dest_pos)
 	local blink = H.find_blink(me)
-	local blink_save = (blink and Ability.IsReady(blink)) and 2.2 or 0
-	local walk_eta = math.max(0, d_walk / ms - blink_save)
+	local blink_up = (ui.blink_travel and ui.blink_travel:Get()) and blink and Ability.IsReady(blink)
+	local hold_dark_tp = ui.blink_hold_dark and ui.blink_hold_dark:Get() and state.threat.map_state == "DARK"
+	local blink_walk_save = (blink_up and not hold_dark_tp and d_walk > 550) and math.min(2.2, (d_walk - 400) / ms) or 0
+	local walk_eta = math.max(0, d_walk / ms - blink_walk_save)
 	local bad = state.farm.keen_bad_anchors or {}
 
 	local best_pos = nil
 	local best_eta = walk_eta - 1.2
+	local best_score = best_eta
 	local best_key = nil
 	local best_ent = nil
 	local best_tw_d_land = 999999
@@ -8562,9 +8593,11 @@ function H.select_keen_anchor(me, dest_pos, now, allow_rearm)
 					end
 					if H.dist2d(me_pos, land) > 950 and H.eval_risk_at(land, now) < 75 then
 						if (d_tw_dest + 850) < d_walk then
-							local eta = rearm_extra + 3.0 + d_tw_dest / ms
-							if eta < best_eta then
+							local tw_blk = (blink_up and not hold_dark_tp and d_tw_dest > 550) and math.min(2.2, (d_tw_dest - 400) / ms) or 0
+							local eta = rearm_extra + 3.0 + math.max(0, d_tw_dest / ms - tw_blk)
+							if eta < best_eta and eta < best_score then
 								best_eta = eta
+								best_score = eta
 								best_pos = land
 								best_key = key
 								best_ent = tw.ent
@@ -8585,9 +8618,11 @@ function H.select_keen_anchor(me, dest_pos, now, allow_rearm)
 			if land and H.dist2d(me_pos, land) > 950 and H.eval_risk_at(land, now) < 75 then
 				local d_land = H.path_dist(land, dest_pos)
 				if (d_land + 850) < d_walk then
-					local eta = rearm_extra + 4.0 + d_land / ms
-					if eta < best_eta then
+					local op_blk = (blink_up and not hold_dark_tp and d_land > 550) and math.min(2.2, (d_land - 400) / ms) or 0
+					local eta = rearm_extra + 4.0 + math.max(0, d_land / ms - op_blk)
+					if eta < best_eta and eta < best_score then
 						best_eta = eta
+						best_score = eta
 						best_pos = land
 						best_key = key
 						best_ent = op.ent
@@ -8597,13 +8632,18 @@ function H.select_keen_anchor(me, dest_pos, now, allow_rearm)
 		end
 	end
 
-	if klvl >= 2 and state.threat.map_state == "FREE" then
+	if klvl >= 2 then
 		local my_team = Entity.GetTeamNum(me)
+		local caut_tp = ui.caution_level and ui.caution_level:Get() or 1
+		local mst_tp = state.threat.map_state or "FREE"
+		local sign_tp = (my_team == Enum.TeamNum.TEAM_RADIANT) and 1 or -1
+		local max_cr_risk = (mst_tp == "FREE" or caut_tp == 0) and 65 or ((mst_tp == "CAUTIOUS") and 45 or 30)
 		local fpos_c = H.get_fountains(me)
 		local creeps = NPCs.InRadius(dest_pos, 2200, my_team, Enum.TeamType.TEAM_FRIEND, false, true) or {}
-		local tw_pen = (best_tw_d_land <= 1600) and 2.5 or 0
+		local tw_pen = (best_tw_d_land <= 1600 and best_pos ~= nil) and 2.2 or 0
 		local back_c = nil
 		local melee_c = nil
+		local melee_cbt = nil
 		for i = 1, #creeps do
 			local cr = creeps[i]
 			local key = cr and ("cr_" .. tostring(Entity.GetIndex(cr))) or ""
@@ -8615,12 +8655,16 @@ function H.select_keen_anchor(me, dest_pos, now, allow_rearm)
 				local is_sg = H.is_siege_creep(cr)
 				local is_rng = (not is_sg) and (((NPC.IsRanged and NPC.IsRanged(cr)) == true) or (cnm:find("ranged", 1, true) ~= nil))
 				local is_back = is_sg or is_rng
-				local hp_ok = is_sg and (hp_f >= 0.55 and hp_c >= 480) or (is_rng and (hp_f >= 0.65 and hp_c >= 210) or (hp_f >= 0.85 and hp_c >= 380))
+				local hp_ok = is_sg and (hp_f >= 0.55 and hp_c >= 480) or (is_rng and (hp_f >= 0.65 and hp_c >= 200) or (hp_f >= 0.72 and hp_c >= 360))
 				if hp_ok then
 					local cpos = Entity.GetAbsOrigin(cr)
 					local land = cpos and H.resolve_keen_landing(cpos, dest_pos) or nil
 					local mid_river = land and ((math.min(land.z or 128, cpos.z or 128) < 70) and math.abs(land.x - land.y) < 2200) or false
-					if land and not mid_river and H.dist2d(me_pos, land) > 950 and H.eval_risk_at(land, now) < 65 then
+					local land_diag = land and ((land.x + land.y) * sign_tp) or 9999
+					local side_ok = (mst_tp == "FREE" or caut_tp == 0)
+						or (mst_tp == "CAUTIOUS" and (land_diag <= 600 or H.eval_risk_at(land, now) < 28))
+						or (mst_tp == "DARK" and land_diag <= 350)
+					if land and side_ok and not mid_river and H.dist2d(me_pos, land) > 950 and H.eval_risk_at(land, now) < max_cr_risk then
 						local near_etw = false
 						for ti = 1, #towers do
 							local etw = towers[ti]
@@ -8630,6 +8674,7 @@ function H.select_keen_anchor(me, dest_pos, now, allow_rearm)
 							end
 						end
 						local under_fire = false
+						local is_cbt_melee = false
 						local combat_pen = 0
 						if not near_etw then
 							local en_c = NPCs.InRadius(cpos, 640, my_team, Enum.TeamType.TEAM_ENEMY, false, true) or {}
@@ -8655,26 +8700,41 @@ function H.select_keen_anchor(me, dest_pos, now, allow_rearm)
 										end
 									end
 								end
-								if (not is_back) or (is_rng and ally_front == 0) or (en_cnt >= 2 and hp_f < 0.92) then
-									under_fire = true
+								if is_back then
+									if (is_rng and ally_front == 0) or (en_cnt >= 2 and hp_f < 0.78) then
+										under_fire = true
+									else
+										combat_pen = 1.8
+									end
 								else
-									combat_pen = 2.2
+									if hp_f < 0.72 or hp_c < 360 or en_cnt >= 5 then
+										under_fire = true
+									else
+										is_cbt_melee = true
+										combat_pen = 2.4
+									end
 								end
 							end
 						end
 						if not near_etw and not under_fire then
 							local d_land = H.path_dist(land, dest_pos)
 							if (d_land + 850) < d_walk then
+								local cr_blk = (blink_up and not hold_dark_tp and d_land > 550) and math.min(2.2, (d_land - 400) / ms) or 0
+								local real_eta = rearm_extra + 3.0 + math.max(0, d_land / ms - cr_blk)
 								local sg_bonus = is_sg and -0.6 or 0
 								local home_bias = (fpos_c and cpos) and ((H.dist2d(cpos, fpos_c) - H.dist2d(dest_pos, fpos_c)) * (is_back and 0.0004 or 0.0014)) or 0
-								local eta = rearm_extra + 3.0 + d_land / ms + tw_pen + sg_bonus + home_bias + combat_pen
+								local rank_sc = real_eta + tw_pen + sg_bonus + home_bias + combat_pen
 								if is_back then
-									if not back_c or eta < back_c.eta then
-										back_c = { eta = eta, pos = land, key = key, ent = cr }
+									if not back_c or rank_sc < back_c.rank then
+										back_c = { eta = real_eta, rank = rank_sc, pos = land, key = key, ent = cr }
+									end
+								elseif not is_cbt_melee then
+									if not melee_c or rank_sc < melee_c.rank then
+										melee_c = { eta = real_eta, rank = rank_sc, pos = land, key = key, ent = cr }
 									end
 								else
-									if not melee_c or eta < melee_c.eta then
-										melee_c = { eta = eta, pos = land, key = key, ent = cr }
+									if not melee_cbt or rank_sc < melee_cbt.rank then
+										melee_cbt = { eta = real_eta, rank = rank_sc, pos = land, key = key, ent = cr }
 									end
 								end
 							end
@@ -8683,9 +8743,12 @@ function H.select_keen_anchor(me, dest_pos, now, allow_rearm)
 				end
 			end
 		end
-		local chosen_cr = back_c or melee_c
-		if chosen_cr and chosen_cr.eta < best_eta then
+		local chosen_cr = back_c or melee_c or melee_cbt
+		local cr_beats_walk = chosen_cr and (chosen_cr.eta < (walk_eta - 1.2))
+		local cr_beats_prev = chosen_cr and ((best_pos == nil) or (chosen_cr.rank < best_score))
+		if cr_beats_walk and cr_beats_prev then
 			best_eta = chosen_cr.eta
+			best_score = chosen_cr.rank
 			best_pos = chosen_cr.pos
 			best_key = chosen_cr.key
 			best_ent = chosen_cr.ent
@@ -9754,9 +9817,11 @@ function H.pick_best_target(me, now)
 				end
 			end
 			local min_hp_tp = (al_clash_n >= 3) and 1350 or 1050
-			local enough_creeps = (not use_tp)
+			local max_lane_walk = near_ally_tw and 3100 or (blink and 2650 or 2150)
+			local walk_dist_ok = use_tp or (d <= max_lane_walk)
+			local enough_creeps = walk_dist_ok and ((not use_tp)
 				or (res.alive_count >= 4 and healthy_c >= 3 and (res.total_hp or 0) >= min_hp_tp)
-				or (near_ally_tw and res.alive_count >= 3 and healthy_c >= 3 and (res.total_hp or 0) >= 900)
+				or (near_ally_tw and res.alive_count >= 3 and healthy_c >= 3 and (res.total_hp or 0) >= 900))
 			local mana_req = H.calc_clear_mana(me, m_req, use_tp)
 			local one_m_mana = H.calc_clear_mana(me, 1, use_tp)
 			local partial_lane_ok = (not use_tp) and d <= 1950 and (eff_avail >= (one_m_mana + 15))
@@ -10192,8 +10257,11 @@ function H.is_target_valid(me, tgt, now)
 			if live_n >= 2 and live_hp >= 320 then
 				return true
 			end
+			if f.fsm ~= "FARM" and live_n == 0 then
+				return false
+			end
 		end
-		return H.dist2d(me_pos, tgt.stand_pos) <= 950
+		return (f.fsm == "FARM") and (H.dist2d(me_pos, tgt.stand_pos) <= 950)
 	elseif tgt.kind == "stack" then
 		local hp_pct = (Entity.GetHealth(me) or 0) / math.max(1, Entity.GetMaxHealth(me) or 1) * 100
 		if hp_pct < 30 then return false end
@@ -12111,28 +12179,41 @@ function H.tick_autofarm(me, now)
 		local k_cost = (keen and Ability.GetLevel(keen) >= 1) and (Ability.GetManaCost(keen) or 75) or 0
 
 		local real_m_tr = mana + (b_charges or 0) * 70
-		if tgt.kind ~= "lane" and (not ui.farm_mode or ui.farm_mode:Get() ~= 1) and real_m_tr >= (H.calc_clear_mana(me, 1, false) + 15) and not H.in_fountain(me) then
+		if tgt.kind ~= "lane" and d_stand > 650 and now >= (f.lane_hijack_cd or 0) and (not ui.farm_mode or ui.farm_mode:Get() ~= 1) and real_m_tr >= (H.calc_clear_mana(me, 1, false) + 15) and not H.in_fountain(me) then
 			local fpos_i = H.get_fountains(me)
 			local caut_i = ui.caution_level and ui.caution_level:Get() or 1
 			local max_r_i = (caut_i == 0) and 105 or ((caut_i == 2) and 40 or 70)
 			local near_w = H.collect_lane_waves(me, now)
 			for wi = 1, #near_w do
 				local w = near_w[wi]
-				if H.dist2d(me_pos, w.pos) <= 1850 and w.stand_pos and H.dist2d(me_pos, w.stand_pos) <= 1350 then
-					H.set_farm_target({
-						kind = "lane",
-						id = w.id,
-						lane = w.lane,
-						pos = w.pos,
-						stand_pos = w.stand_pos,
-						keen_pos = nil,
-						use_tp = false,
-						marches_needed = 2,
-						gps = 999,
-						label = "2W",
-					}, now)
-					f.next_order_at = now + 0.08
-					return
+				if H.dist2d(me_pos, w.pos) <= 1750 and w.stand_pos and H.dist2d(me_pos, w.stand_pos) <= 1200 then
+					local w_hp, w_cnt = 0, 0
+					if w.creeps then
+						for ci = 1, #w.creeps do
+							local cu = w.creeps[ci]
+							if cu and Entity.IsAlive(cu) then
+								w_cnt = w_cnt + 1
+								w_hp = w_hp + (Entity.GetHealth(cu) or 0)
+							end
+						end
+					end
+					if w_cnt >= 3 and w_hp >= 750 then
+						f.lane_hijack_cd = now + 4.0
+						H.set_farm_target({
+							kind = "lane",
+							id = w.id,
+							lane = w.lane,
+							pos = w.pos,
+							stand_pos = w.stand_pos,
+							keen_pos = nil,
+							use_tp = false,
+							marches_needed = 2,
+							gps = 999,
+							label = "2W",
+						}, now)
+						f.next_order_at = now + 0.08
+						return
+					end
 				end
 			end
 			if ui.precast_wave and ui.precast_wave:Get() and H.dota_time(now) >= 30 then
@@ -12166,7 +12247,8 @@ function H.tick_autofarm(me, now)
 			end
 		end
 
-		local allow_rearm_tp = (d_stand > 1850) and not (tgt.kind == "lane" and (now - (f.tp_started_at or -999)) < 7.5 and d_stand <= 2250)
+		local tp_rearm_min = (tgt.kind == "lane" and tgt.use_tp) and 1450 or 1850
+		local allow_rearm_tp = (d_stand > tp_rearm_min) and not (tgt.kind == "lane" and (now - (f.tp_started_at or -999)) < 7.5 and d_stand <= 2250)
 		local anchor, tp_eta, anchor_key, need_rearm, anchor_ent = H.select_keen_anchor(me, tgt.stand_pos, now, allow_rearm_tp)
 		if anchor then
 			local m_plan = math.max(1, tgt.marches_needed or 1)
@@ -12254,7 +12336,8 @@ function H.tick_autofarm(me, now)
 		local own_safe_b = (tgt.kind ~= "lane") and ((me_pos.x + me_pos.y) * my_sign_b < 200) and (H.eval_risk_at(me_pos, now) < 20)
 		local hold_dark = ui.blink_hold_dark and ui.blink_hold_dark:Get() and state.threat.map_state == "DARK" and not own_safe_b
 		local late_lane_d = (H.get_farm_phase(me) == "LATE") and 450 or 780
-		local blink_ok_dist = (tgt.kind ~= "lane") and (d_stand >= 380) or (d_stand >= late_lane_d and state.threat.map_state == "FREE")
+		local lane_blk_safe = (state.threat.map_state == "FREE") or (state.threat.map_state == "CAUTIOUS" and H.eval_risk_at(me_pos, now) < 35 and H.eval_risk_at(tgt.stand_pos, now) < 35)
+		local blink_ok_dist = (tgt.kind ~= "lane") and (d_stand >= 380) or (d_stand >= late_lane_d and lane_blk_safe)
 		if ui.blink_travel and ui.blink_travel:Get() and blink and H.can_cast(blink, me) and now >= (f.mobility_lock_until or 0) and blink_ok_dist and (not hold_dark or d_stand >= 900) then
 			local sec_b = H.dota_time(now) % 60
 			local guard_box = (sec_b >= 52.0 or sec_b <= 0.8)
@@ -15099,34 +15182,109 @@ end
 
 function H.upd_stack_clear()
 	local reg = _G and _G.__better_upd_cards
-	if type(reg) == "table" then
+	if type(reg) == "table" and reg[K.DB_KEY] ~= nil then
 		reg[K.DB_KEY] = nil
+	end
+	local u = state.upd
+	local has_db = (type(db) == "userdata" or type(db) == "table")
+	if has_db and (not u or u._stack_db_at ~= 0) then
+		if db["__better_uc_" .. K.DB_KEY] ~= nil then
+			db["__better_uc_" .. K.DB_KEY] = nil
+		end
+	end
+	if u then
+		u._stack_db_at = 0
+		u._stack_db_h = 0
+		u._stack_op_ep = 0
 	end
 end
 
-function H.upd_stack_pos(w, h, scr, clk, opened_at)
-	if not _G then
-		return math.max(12, math.floor(scr.x - w - 20)), 64
-	end
-	if type(_G.__better_upd_cards) ~= "table" then
-		_G.__better_upd_cards = {}
-	end
-	local reg = _G.__better_upd_cards
-	reg[K.DB_KEY] = { id = K.DB_KEY, w = w, h = h, opened_at = opened_at or clk, ts = clk }
-	local list = {}
-	for k, v in pairs(reg) do
-		if type(v) == "table" and (clk - (v.ts or 0)) <= 0.45 then
-			list[#list + 1] = v
-		else
-			reg[k] = nil
+function H.upd_stack_collect(clk)
+	local out = {}
+	local seen = {}
+	local now_ep = os.time()
+	local has_db = (type(db) == "userdata" or type(db) == "table")
+	if has_db then
+		local ids = { "invoker_pro", "tinker_pro", "arc_pro", "chen_pro", "meepo_pro", "techies_pro", "rubick_pro", K.DB_KEY }
+		local idx_s = db["__better_uc_ids"]
+		if type(idx_s) == "string" and idx_s ~= "" then
+			for tok in idx_s:gmatch("[^,]+") do
+				if tok ~= "" then
+					ids[#ids + 1] = tok
+				end
+			end
+		end
+		for i = 1, #ids do
+			local id = ids[i]
+			if not seen[id] then
+				local raw = db["__better_uc_" .. id]
+				if type(raw) == "string" and raw ~= "" then
+					local hs, os_s, ts_s = raw:match("^(%d+)|([%d%.]+)|(%d+)$")
+					local h_v, op_v, ts_v = tonumber(hs), tonumber(os_s), tonumber(ts_s)
+					if h_v and op_v and ts_v and math.abs(now_ep - ts_v) <= 3 then
+						seen[id] = true
+						out[#out + 1] = { id = id, h = h_v, opened_at = op_v }
+					elseif ts_v and math.abs(now_ep - ts_v) > 8 then
+						db["__better_uc_" .. id] = nil
+					end
+				end
+			end
 		end
 	end
-	table.sort(list, function(a, b)
+	local reg = _G and _G.__better_upd_cards
+	if type(reg) == "table" then
+		for k, v in pairs(reg) do
+			if type(v) == "table" and (clk - (v.ts or 0)) <= 0.45 then
+				if not seen[v.id] then
+					seen[v.id] = true
+					out[#out + 1] = { id = v.id, h = v.h or 260, opened_at = v.opened_at or 0 }
+				end
+			else
+				reg[k] = nil
+			end
+		end
+	end
+	table.sort(out, function(a, b)
 		if a.opened_at ~= b.opened_at then
 			return (a.opened_at or 0) < (b.opened_at or 0)
 		end
 		return tostring(a.id) < tostring(b.id)
 	end)
+	return out
+end
+
+function H.upd_stack_pos(w, h, scr, clk, opened_at)
+	local op_ep = state.upd and state.upd._stack_op_ep
+	if not op_ep or op_ep <= 0 then
+		op_ep = os.time()
+		if state.upd then state.upd._stack_op_ep = op_ep end
+	end
+	if _G then
+		if type(_G.__better_upd_cards) ~= "table" then
+			_G.__better_upd_cards = {}
+		end
+		_G.__better_upd_cards[K.DB_KEY] = { id = K.DB_KEY, w = w, h = h, opened_at = op_ep, ts = clk }
+	end
+	local has_db = (type(db) == "userdata" or type(db) == "table")
+	if has_db and state.upd then
+		local h_i = math.floor(h)
+		if (clk - (state.upd._stack_db_at or 0)) >= 0.45 or state.upd._stack_db_h ~= h_i then
+			if (state.upd._stack_db_at or 0) == 0 then
+				local idx_s = db["__better_uc_ids"]
+				local cur_i = (type(idx_s) == "string") and idx_s or ""
+				if not ("," .. cur_i .. ","):find("," .. K.DB_KEY .. ",", 1, true) then
+					db["__better_uc_ids"] = (cur_i == "") and K.DB_KEY or (cur_i .. "," .. K.DB_KEY)
+				end
+			end
+			state.upd._stack_db_at = clk
+			state.upd._stack_db_h = h_i
+			db["__better_uc_" .. K.DB_KEY] = string.format("%d|%d|%d", h_i, math.floor(op_ep), os.time())
+		end
+	end
+	local list = H.upd_stack_collect(clk)
+	if #list == 0 then
+		return math.max(12, math.floor(scr.x - w - 20)), 64
+	end
 	local col = 0
 	local y_cur = 64
 	for i = 1, #list do
@@ -15150,21 +15308,9 @@ function H.upd_stack_pos(w, h, scr, clk, opened_at)
 end
 
 function H.upd_is_top_card(clk)
-	local reg = _G and _G.__better_upd_cards
-	if type(reg) ~= "table" then return true end
-	local me_rec = reg[K.DB_KEY]
-	if not me_rec then return true end
-	local top_id, top_t = me_rec.id, me_rec.opened_at or 0
-	for _, v in pairs(reg) do
-		if type(v) == "table" and (clk - (v.ts or 0)) <= 0.45 then
-			local vt = v.opened_at or 0
-			if vt > top_t or (vt == top_t and tostring(v.id) > tostring(top_id)) then
-				top_t = vt
-				top_id = v.id
-			end
-		end
-	end
-	return top_id == K.DB_KEY
+	local list = H.upd_stack_collect(clk)
+	if #list == 0 then return true end
+	return list[#list].id == K.DB_KEY
 end
 
 function H.upd_draw_card()
@@ -15426,7 +15572,7 @@ function H.upd_on_key(data)
 		end
 		return false
 	end
-	if data.event == Enum.EKeyEvent.EKeyEvent_KEY_DOWN and (u.max_scroll or 0) > 0 and (inside or not Heroes.GetLocal()) then
+	if data.event == Enum.EKeyEvent.EKeyEvent_KEY_DOWN and (u.max_scroll or 0) > 0 and (inside or (not Heroes.GetLocal() and H.upd_is_top_card(os.clock()))) then
 		if data.key == Enum.ButtonCode.KEY_UP or data.key == Enum.ButtonCode.KEY_DOWN
 			or data.key == Enum.ButtonCode.KEY_PAGEUP or data.key == Enum.ButtonCode.KEY_PAGEDOWN
 		then
@@ -15488,6 +15634,7 @@ function H.upd_on_key(data)
 						end
 					elseif b.id == "reload" then
 						if Engine and type(Engine.ReloadScriptSystem) == "function" then
+							H.upd_stack_clear()
 							Engine.ReloadScriptSystem()
 						end
 					end
@@ -15980,6 +16127,35 @@ function H.combat_is_busy(me, now)
 	if H.is_disabled_self(me) then return true end
 	if state.escape and state.escape.active then return true end
 	if now < (state.combat.starforge_until or 0) then return true end
+	local lp = state.combat.laser_pending
+	if lp then
+		if now < lp.started_at - 0.1 or now >= lp.until_at or not lp.ent or not Entity.IsAbility(lp.ent) or (lp.tgt and (not Entity.IsAlive(lp.tgt) or Entity.IsDormant(lp.tgt))) then
+			state.combat.laser_pending = nil
+		else
+			local cur_lcd = Ability.GetCooldown(lp.ent) or 0
+			if cur_lcd > (lp.cd_before or 0) + 0.05 then
+				state.combat.laser_pending = nil
+				state.combat.next_order_at = math.min(state.combat.next_order_at or now, now + 0.04)
+				state.combat.next_move_at = math.min(state.combat.next_move_at or now, now + 0.04)
+			elseif Ability.IsInAbilityPhase(lp.ent) then
+				lp.saw_phase = true
+				lp.phase_end_at = 0
+				return true
+			elseif lp.saw_phase then
+				if (lp.phase_end_at or 0) <= 0 then
+					lp.phase_end_at = now
+				end
+				if (now - lp.phase_end_at) < 0.06 then
+					return true
+				end
+				state.combat.laser_pending = nil
+			elseif (now - lp.started_at) < (lp.cp_wait or 0.56) then
+				return true
+			else
+				state.combat.laser_pending = nil
+			end
+		end
+	end
 	local sf = NPC.GetItem(me, "item_starforge", true) or NPC.GetItem(me, "item_meteor_hammer", true)
 	if sf and (Ability.IsChannelling(sf) or Ability.IsInAbilityPhase(sf)) then
 		return true
@@ -16330,7 +16506,11 @@ function H.combat_pop_linken(me, target, chk, dist, now)
 			if try_pop(it, 900, true) then return true end
 		elseif choice == "tnk_lnk_laser" then
 			local ab = NPC.GetAbility(me, "tinker_laser")
-			if try_pop(ab, 650, false) then return true end
+			local cd_bl = ab and (Ability.GetCooldown(ab) or 0) or 0
+			if try_pop(ab, 600, false) then
+				H.mark_laser_pending(me, ab, target, cd_bl, dist, H.combat_cast_range(me, ab, 600), now)
+				return true
+			end
 		elseif choice == "tnk_lnk_dagon" and not (resp_lotus and chk.lotus) then
 			local dg = H.combat_find_dagon(me)
 			if try_pop(dg, 700, true) then return true end
@@ -16809,7 +16989,7 @@ function H.combat_hit_and_run(me, target, chk, style, dist, now, req_range)
 	local laser = NPC.GetAbility(me, "tinker_laser")
 	local warp = NPC.GetAbility(me, "tinker_warp_grenade")
 	local turrets = NPC.GetAbility(me, "tinker_deploy_turrets")
-	local l_rng = H.combat_cast_range(me, laser, 650)
+	local l_rng = H.combat_cast_range(me, laser, 600)
 	local w_rng = H.combat_cast_range(me, warp, 700)
 	local t_rng = H.combat_cast_range(me, turrets, K.TURRET_CAST_BASE)
 	local keep_pct = (ui.combat_keep_dist and ui.combat_keep_dist:Get()) or 68
@@ -17166,6 +17346,58 @@ function H.combat_cast_force_away(me, target, chk, away_from_pos, now)
 	return false
 end
 
+function H.mark_laser_pending(me, laser, target, cd_b, dist, l_rng, now)
+	if not laser then return end
+	local cp_l = (Ability.GetCastPoint and Ability.GetCastPoint(laser, true)) or 0.40
+	if type(cp_l) ~= "number" or cp_l < 0.15 or cp_l > 0.70 then cp_l = 0.40 end
+	local turn_est = 0
+	if me and target and NPC.FindRotationAngle then
+		local tp = Entity.GetAbsOrigin(target)
+		if tp then
+			local ang = NPC.FindRotationAngle(me, tp) or 0
+			if type(ang) == "number" and ang > 0.15 then
+				turn_est = math.min(0.24, (ang / 3.14) * 0.22)
+			end
+		end
+	end
+	local walk_est = (dist and l_rng and dist > l_rng) and math.min(0.10, (dist - l_rng) / 280) or 0
+	local total_cp = cp_l + turn_est + walk_est
+	state.combat.laser_pending = {
+		ent = laser,
+		tgt = target,
+		cd_before = cd_b or 0,
+		started_at = now,
+		saw_phase = false,
+		phase_end_at = 0,
+		cp_wait = total_cp + 0.14,
+		until_at = now + total_cp + 0.34,
+	}
+	state.combat.last_cast_at = now
+	state.combat.next_order_at = math.max(state.combat.next_order_at or 0, now + math.min(0.55, total_cp * 0.90))
+	state.combat.next_move_at = math.max(state.combat.next_move_at or 0, now + math.min(0.68, total_cp + 0.10))
+end
+
+function H.combat_cast_laser(me, target, chk, dist, now)
+	if not me or not target or not chk or not chk.valid then return false end
+	local laser = NPC.GetAbility(me, "tinker_laser")
+	if not laser or not H.can_cast(laser, me) then return false end
+	local l_rng = H.combat_cast_range(me, laser, 600)
+	if dist > l_rng + 20 then return false end
+	local resp_lotus = ui.combat_respect_lotus and ui.combat_respect_lotus:Get()
+	local resp_bm = ui.combat_respect_bm and ui.combat_respect_bm:Get()
+	local my_hp_pct = (Entity.GetHealth(me) or 1) / math.max(1, Entity.GetMaxHealth(me) or 1)
+	local bm_block = resp_bm and chk.bm and my_hp_pct < 0.55
+	if chk.linken or bm_block or (resp_lotus and chk.lotus and chk.hp > 380) then
+		return false
+	end
+	local cd_b = Ability.GetCooldown(laser) or 0
+	if H.cast_target(me, laser, target, true, "tnk_cmb") then
+		H.mark_laser_pending(me, laser, target, cd_b, dist, l_rng, now)
+		return true
+	end
+	return false
+end
+
 function H.combat_cast_burst(me, target, chk, dist, now, dyn_opts)
 	local me_pos = Entity.GetAbsOrigin(me)
 	if not me_pos then return false end
@@ -17173,7 +17405,7 @@ function H.combat_cast_burst(me, target, chk, dist, now, dyn_opts)
 	local march = NPC.GetAbility(me, "tinker_march_of_the_machines")
 	local turrets = NPC.GetAbility(me, "tinker_deploy_turrets")
 	local warp = NPC.GetAbility(me, "tinker_warp_grenade")
-	local l_rng = H.combat_cast_range(me, laser, 650)
+	local l_rng = H.combat_cast_range(me, laser, 600)
 	local w_rng = H.combat_cast_range(me, warp, 700)
 	local safe_d = (ui.combat_blink_safe_dist and ui.combat_blink_safe_dist:Get()) or 520
 	local resp_bkb = ui.combat_respect_bkb and ui.combat_respect_bkb:Get()
@@ -17236,14 +17468,8 @@ function H.combat_cast_burst(me, target, chk, dist, now, dyn_opts)
 		return true
 	end
 
-	if laser and H.can_cast(laser, me) and dist <= l_rng + 20 and not chk.linken and not bm_block then
-		if not (resp_lotus and chk.lotus and chk.hp > 380) then
-			if H.cast_target(me, laser, target, true, "tnk_cmb") then
-				state.combat.last_cast_at = now
-				state.combat.next_order_at = now + 0.14
-				return true
-			end
-		end
+	if H.combat_cast_laser(me, target, chk, dist, now) then
+		return true
 	end
 
 	local wait_eb = (state.combat.eblade_tgt == target) and (now < (state.combat.eblade_flight_until or 0)) and (not chk.ethereal)
@@ -17354,7 +17580,7 @@ function H.combat_cast_lock(me, target, chk, dist, now)
 	local turrets = NPC.GetAbility(me, "tinker_deploy_turrets")
 	local warp = NPC.GetAbility(me, "tinker_warp_grenade")
 	local w_rng = H.combat_cast_range(me, warp, 700)
-	local l_rng = H.combat_cast_range(me, laser, 650)
+	local l_rng = H.combat_cast_range(me, laser, 600)
 	local t_rng = H.combat_cast_range(me, turrets, K.TURRET_CAST_BASE)
 	local resp_bkb = ui.combat_respect_bkb and ui.combat_respect_bkb:Get()
 	local resp_lotus = ui.combat_respect_lotus and ui.combat_respect_lotus:Get()
@@ -17404,6 +17630,10 @@ function H.combat_cast_lock(me, target, chk, dist, now)
 		if H.combat_cast_turret_pull(me, target, chk, now) then
 			return true
 		end
+	end
+
+	if (chk.controlled or dist >= 320) and dist <= l_rng + 10 and H.combat_cast_laser(me, target, chk, dist, now) then
+		return true
 	end
 
 	if warp_ready then
@@ -17459,17 +17689,8 @@ function H.combat_cast_lock(me, target, chk, dist, now)
 		end
 	end
 
-	local l_lvl = laser and H.clamp(Ability.GetLevel(laser) or 0, 0, 4) or 0
-	local l_dmg = (l_lvl > 0) and (({ 80, 160, 240, 320 })[l_lvl] * (1 + H.get_spell_amp(me))) or 360
-	local laser_lethal = chk.hp <= (l_dmg * 1.15 + 30)
-	if (not has_warp or laser_lethal) and laser and H.can_cast(laser, me) and dist <= l_rng + 20 and not chk.linken and not bm_block then
-		if not (resp_lotus and chk.lotus and chk.hp > 380) then
-			if H.cast_target(me, laser, target, true, "tnk_cmb") then
-				state.combat.last_cast_at = now
-				state.combat.next_order_at = now + 0.14
-				return true
-			end
-		end
+	if H.combat_cast_laser(me, target, chk, dist, now) then
+		return true
 	end
 
 	if wait_eb_fly and use_it and ui.cmb_use_items:Get("tnk_ci_dagon") and not chk.unkillable and not chk.linken and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) and not bm_block then
@@ -17482,6 +17703,9 @@ function H.combat_cast_lock(me, target, chk, dist, now)
 	local pend_l = nil
 	if has_warp and H.can_cast(warp, me) and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) and dist > w_rng + 20 then
 		pend_l = math.min(pend_l or w_rng, w_rng)
+	end
+	if laser and H.can_cast(laser, me) and not bm_block and not (resp_lotus and chk.lotus and chk.hp > 380) and dist > l_rng + 20 then
+		pend_l = math.min(pend_l or l_rng, l_rng)
 	end
 	if turrets and H.can_cast(turrets, me) and dist > (t_rng + 480) then
 		pend_l = math.min(pend_l or t_rng, t_rng)
@@ -17504,10 +17728,11 @@ function H.combat_cast_lock(me, target, chk, dist, now)
 		return true
 	end
 
-	local need_rearm = (not turrets_ready)
+	local laser_ready_in_r = laser and H.can_cast(laser, me) and dist <= l_rng + 20 and not chk.linken and not bm_block and not (resp_lotus and chk.lotus and chk.hp > 380)
+	local need_rearm = (not turrets_ready) and (not laser_ready_in_r)
 		and ((has_warp and (Ability.GetCooldown(warp) or 0) > 0.35)
 			or (turrets and Ability.GetLevel(turrets) > 0 and (Ability.GetCooldown(turrets) or 0) > 0.35)
-			or (not has_warp and laser and Ability.GetLevel(laser) > 0 and (Ability.GetCooldown(laser) or 0) > 0.35))
+			or (laser and Ability.GetLevel(laser) > 0 and (Ability.GetCooldown(laser) or 0) > 0.35))
 	if need_rearm and H.combat_try_rearm(me, now, true) then
 		return true
 	end
@@ -17782,9 +18007,14 @@ function H.combat_cast_siege(me, target, chk, dist, now)
 		end
 	end
 
+	if target and chk and chk.valid and H.combat_cast_laser(me, target, chk, dist, now) then
+		return true
+	end
+
 	local m_cd = march and Ability.GetLevel(march) > 0 and (Ability.GetCooldown(march) or 0) > 0.35
 	local t_cd = turrets and Ability.GetLevel(turrets) > 0 and (Ability.GetCooldown(turrets) or 0) > 0.35
-	if (m_cd or t_cd) and H.combat_try_rearm(me, now, true) then
+	local l_cd = target and chk and chk.valid and (NPC.GetAbility(me, "tinker_laser") and (Ability.GetCooldown(NPC.GetAbility(me, "tinker_laser")) or 0) > 0.35)
+	if (m_cd or t_cd or l_cd) and H.combat_try_rearm(me, now, true) then
 		return true
 	end
 
@@ -18177,7 +18407,7 @@ function H.combat_action_status(me, target, chk, dist, act_id, now, next_req_r)
 		end
 		return "skip", 0
 	elseif act_id == "laser" then
-		return chk_tgt(NPC.GetAbility(me, "tinker_laser"), 650, false, true, true)
+		return chk_tgt(NPC.GetAbility(me, "tinker_laser"), 600, false, chk.hp > 380, true)
 	elseif act_id == "warp" then
 		return chk_tgt(NPC.GetAbility(me, "tinker_warp_grenade"), 700, true, true, false)
 	elseif act_id == "march" then
@@ -18330,7 +18560,7 @@ function H.combat_exec_action(me, target, chk, dist, act_id, now, req_r)
 		end
 		return false
 	elseif act_id == "laser" then
-		return try_t(NPC.GetAbility(me, "tinker_laser"), 650, false, true, true, 0.14)
+		return H.combat_cast_laser(me, target, chk, dist, now)
 	elseif act_id == "warp" then
 		return try_t(NPC.GetAbility(me, "tinker_warp_grenade"), 700, true, true, false, 0.12)
 	elseif act_id == "march" then
@@ -18436,7 +18666,7 @@ function H.tick_auto_blind(me, now)
 	if not laser or not H.can_cast(laser, me) then return false end
 	local me_pos = Entity.GetAbsOrigin(me)
 	if not me_pos then return false end
-	local l_rng = H.combat_cast_range(me, laser, 650)
+	local l_rng = H.combat_cast_range(me, laser, 600)
 	local my_team = Entity.GetTeamNum(me)
 	local resp_lotus = ui.combat_respect_lotus and ui.combat_respect_lotus:Get()
 	local prot_self = ui.blind_self and ui.blind_self:Get()
@@ -18471,10 +18701,10 @@ function H.tick_auto_blind(me, now)
 							end
 						end
 					end
+					local cd_bl = Ability.GetCooldown(laser) or 0
 					if trig and H.cast_target(me, laser, eh, true, "tnk_bld") then
 						state.combat.last_blind_at = now
-						state.combat.last_cast_at = now
-						state.combat.next_order_at = math.max(state.combat.next_order_at or 0, now + 0.14)
+						H.mark_laser_pending(me, laser, eh, cd_bl, d_me, l_rng, now)
 						return true
 					end
 				end
@@ -20151,6 +20381,7 @@ function H.tick_combat(me, now)
 	if not (ui.combat_enable and ui.combat_enable:Get()) then
 		c.active = false
 		c.target = nil
+		c.laser_pending = nil
 		return false
 	end
 	if ui.combat_slot then
@@ -20170,6 +20401,7 @@ function H.tick_combat(me, now)
 	if not key_held then
 		c.active = false
 		c.target = nil
+		c.laser_pending = nil
 		c.custom_step = 1
 		c.status_text = ""
 		return false
@@ -20341,6 +20573,7 @@ function script.OnUpdate()
 		f.hazard_zones = {}
 		f._hz_idx = {}
 		state.rearm_pending = nil
+		state.combat.laser_pending = nil
 		state.threat.danger_now = false
 		state.threat.escape_until = 0
 		state.escape.active = false
