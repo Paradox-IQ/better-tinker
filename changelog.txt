@@ -1,9 +1,17 @@
-[v1.0.3]
+[v1.0.4]
 ru:
-- Обновлен интерфейс, визуалы и карта фарма: вкладка Автофарм вынесена отдельно перед Конфигами, боевые и нейтральные предметы переведены на сетки иконок с перетаскиванием приоритета, исправлено размытие тем и работа бейджей ВКЛ/ВЫКЛ прямо в инвентаре
-- Ускорен выход из стака на :58-:00: убрана лишняя задержка после спавна, добавлен мгновенный переход на ближнюю пачку крипов или ранний Rearm на позиции отвода
-- Оптимизирован фарм линий и добавлен проактивный ТП на волну (TP WAVE): Тинкер не тратит лишних Маршей на стыке пачек, захватывает дальнего крипа на линии и заранее прилетает под столкновение волн
+- Авто-восстановление биндов Комбо, Эскейпа, Фарма, Карты и Доджа после переноса вкладок в v1.0.3 + индикатор НЕТ БИНДА на панели слотов, если клавиша комбо не назначена
+- Переключатель Включить в Автофарме больше не отключает Комбо и Автододж Турелями: боевой движок, панель слотов и бейджи инвентаря работают независимо
+- Исправлена панель слотов и бейджи: убрано перекрытие ручки с Status HUD, добавлен захват KEY_UP и Alt+Клик по слотам, кастомные слоты К1-К3 не сбрасываются на слот 1
+- Добавлен Eul / Wind Waker в список боевых предметов и бейджей инвентаря, а также локализованы подсказки иконок MultiSelect
+- Убран режим Кайт (слот 4) - в боевой панели остались 4 основных стиля (Авто, Прокаст, Лок, Осада) и 3 кастомных слота К1-К3 (5-7) с авто-миграцией сохраненных цепочек
+- Исправлен баг в Прокасте (слот 2): Кадуцей и Форс больше не кидаются на себя лицом к врагу под Starforge/Meteor Hammer
+- Добавлены Ethereal Blade и Dagon (с учетом полета Этериала и тумблеров предметов) в режим Лок (слот 3)
 en:
-- UI, visuals, and Farm Map overhaul: moved Auto Farm into its own tab before Configs, upgraded combat/neutral items to draggable icon grids, restored theme blur sync, and fixed inventory ON/OFF badges for MultiSelect item lists
-- Faster stack-pull release at :58-:00: removed the post-spawn idle delay and added instant transition to nearby lane waves or proactive Rearm at the pull spot
-- Smarter lane wave clearing and proactive TP WAVE: capped redundant Marches across consecutive waves, improved backline ranged creep aiming, and added timed Keen Conveyance TPs for incoming lane waves
+- Auto-restored Combo, Escape, Farm, Map, and Dodger keybinds after the v1.0.3 tab move plus a NO KEY indicator on the Combat Bar when unbound
+- Decoupled Auto Farm -> Enable from Combat and Turret Dodger so turning off Auto-Farm no longer disables Combo, Combat Bar, or Inventory Badges
+- Fixed Combat Bar grip overlap with Status HUD, added KEY_UP swallow and Alt+Click slot toggling, and stopped custom slots C1-C3 from resetting to slot 1
+- Added Eul / Wind Waker to combat items and inventory badges, and localized MultiSelect item tooltips
+- Removed Kite mode (slot 4) - Combat Bar now features 4 core styles (Auto, Burst, Lock, Siege) plus 3 custom slots C1-C3 (5-7) with automatic migration of saved sequences
+- Fixed Burst mode (slot 2): Caduceus and Force Staff no longer self-cast toward enemies during Starforge/Meteor Hammer combos
+- Added Ethereal Blade and Dagon (with EBlade flight sync and item toggles) to Perma-Lock mode (slot 3)

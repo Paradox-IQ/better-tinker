@@ -312,7 +312,7 @@ local localization = qLocalization.new({
 	en = {
 		tnk_group_farm = "Auto Farm",
 		tnk_enable = "Enable",
-		tnk_enable_tip = "Master switch for Tinker Pro.",
+		tnk_enable_tip = "Master switch for Auto Farm, Smart Escape, Bottle/Neutral auto-use, and Farm HUD.",
 		tnk_gear_extra = "Extra",
 		tnk_debug = "Debug log",
 		tnk_debug_tip = "Records farm decisions, March math, stuns, and GPM stats to debug.log and memory buffer.",
@@ -654,36 +654,33 @@ local localization = qLocalization.new({
 		tnk_combat_key_tip = "Hold to execute the active Combat Slot rotation on the best target. Auto-Farm automatically yields while held.",
 		tnk_bind_combat_name = "Tinker Pro: Combat",
 		tnk_combat_slot = "Active Combat Slot",
-		tnk_combat_slot_tip = "Choose from 5 tactical styles (including Adaptive Dynamic Auto) or 3 custom constructor slots. Switchable on-the-fly on the Slot Bar HUD.",
+		tnk_combat_slot_tip = "Choose from 4 tactical styles (including Adaptive Dynamic Auto) or 3 custom constructor slots. Switchable on-the-fly on the Slot Bar HUD.",
 		tnk_slot_1 = "1: Auto",
 		tnk_slot_2 = "2: Burst / Starforge",
 		tnk_slot_3 = "3: Perma-Lock",
-		tnk_slot_4 = "4: Orbital Kite",
-		tnk_slot_5 = "5: Siege",
-		tnk_slot_6 = "6: Custom 1",
-		tnk_slot_7 = "7: Custom 2",
-		tnk_slot_8 = "8: Custom 3",
+		tnk_slot_4 = "4: Siege",
+		tnk_slot_5 = "5: Custom 1",
+		tnk_slot_6 = "6: Custom 2",
+		tnk_slot_7 = "7: Custom 3",
 		tnk_slot_1_short = "AUTO",
 		tnk_slot_2_short = "BURST",
 		tnk_slot_3_short = "LOCK",
-		tnk_slot_4_short = "KITE",
-		tnk_slot_5_short = "SIEGE",
-		tnk_slot_6_short = "C1",
-		tnk_slot_7_short = "C2",
-		tnk_slot_8_short = "C3",
-		tnk_slot_1_desc = "Adaptive Dynamic Brain. Tracks enemy escapes/BKB CDs, allied CC/stuns, your items/Shard/Aghs, and danger zones (Chrono/Black Hole) to switch between Burst, Lock, Orbital Kite, and Siege.",
+		tnk_slot_4_short = "SIEGE",
+		tnk_slot_5_short = "C1",
+		tnk_slot_6_short = "C2",
+		tnk_slot_7_short = "C3",
+		tnk_slot_1_desc = "Adaptive Dynamic Brain. Tracks enemy escapes/BKB CDs, allied CC/stuns, your items/Shard/Aghs, and danger zones (Chrono/Black Hole) to switch between Burst, Lock, and Siege.",
 		tnk_slot_2_desc = "7.42 Solo Burst (Hex, predicted Starforge/Meteor Hammer on moving Hex or allied CC/Eul, EBlade->Dagon, Pure Laser, Rearm). Blinks only with clear line of sight and outside danger zones.",
-		tnk_slot_3_desc = "Perma-Lock (Warp Flare + Deploy Turrets + Rearm). Drops Turrets BEHIND enemy (+115u knock-in) and chains Warp Flare + Rearm nonstop, saving Laser only for lethal finish.",
-		tnk_slot_4_desc = "Orbital Crazy Kite (Blink, Caduceus/Force, Turrets orbit jump, Wind Waker/Eul, Laser, Warp). Weaves nonstop left-right dashes AROUND the target inside Laser range while avoiding 2nd enemies and AoE ults.",
-		tnk_slot_5_desc = "Backline Siege & Aghs Heal (March + Artillery Turrets). Stays safely back (700-1450u), aims 24-angle March through max enemies & wounded Aghs allies AND drops max-range Turrets + Rearm (+Glimmer).",
-		tnk_slot_6_desc = "Custom Combo Slot 1. Build exact icon sequence in the Constructor.",
-		tnk_slot_7_desc = "Custom Combo Slot 2. Build exact icon sequence in the Constructor.",
-		tnk_slot_8_desc = "Custom Combo Slot 3. Build exact icon sequence in the Constructor.",
+		tnk_slot_3_desc = "Perma-Lock (Warp Flare + Deploy Turrets + EBlade->Dagon + Rearm). Drops Turrets BEHIND enemy (+115u knock-in) and chains Warp Flare + Rearm nonstop, saving Laser only for lethal finish.",
+		tnk_slot_4_desc = "Backline Siege & Aghs Heal (March + Artillery Turrets). Stays safely back (700-1450u), aims 24-angle March through max enemies & wounded Aghs allies AND drops max-range Turrets + Rearm (+Glimmer).",
+		tnk_slot_5_desc = "Custom Combo Slot 1. Build exact icon sequence in the Constructor.",
+		tnk_slot_6_desc = "Custom Combo Slot 2. Build exact icon sequence in the Constructor.",
+		tnk_slot_7_desc = "Custom Combo Slot 3. Build exact icon sequence in the Constructor.",
 		tnk_combat_slot_next = "Next Combat Slot",
-		tnk_combat_slot_next_tip = "Press to cycle forward through Combat Slots 1-8.",
+		tnk_combat_slot_next_tip = "Press to cycle forward through Combat Slots 1-7.",
 		tnk_bind_slot_next = "Tinker Pro: Next Slot",
 		tnk_combat_slot_prev = "Previous Combat Slot",
-		tnk_combat_slot_prev_tip = "Press to cycle backward through Combat Slots 1-8.",
+		tnk_combat_slot_prev_tip = "Press to cycle backward through Combat Slots 1-7.",
 		tnk_bind_slot_prev = "Tinker Pro: Prev Slot",
 		tnk_combat_target_mode = "Target Priority",
 		tnk_combat_target_mode_tip = "How Combat picks your main target within acquisition radius.",
@@ -710,7 +707,7 @@ local localization = qLocalization.new({
 		tnk_combat_blink_safe_dist = "Blink Safe Distance",
 		tnk_combat_blink_safe_dist_tip = "Minimum standoff distance from target when Smart Blink repositions Tinker.",
 		tnk_combat_blink_trees = "Prefer Tree / Fog Cover",
-		tnk_combat_blink_trees_tip = "In Siege mode only, prefers safe spots near trees with fog cover. Burst/Lock/Kite always require clear line of sight.",
+		tnk_combat_blink_trees_tip = "In Siege mode only, prefers safe spots near trees with fog cover. Burst and Lock always require clear line of sight.",
 		tnk_combat_art_ratio = "Siege Turret Reach",
 		tnk_combat_art_ratio_tip = "How deeply the enemy must be inside Deploy Turrets missile search radius (650-800u) when casting at max range (lower = stricter hit, higher = max ~1450u edge poke).",
 		tnk_combat_march_policy = "Combat March Policy",
@@ -720,7 +717,7 @@ local localization = qLocalization.new({
 		tnk_cmarch_rearm2 = "Rearm Lv2+ or Controlled",
 		tnk_cmarch_off = "Disable March in Combo",
 		tnk_combat_bar_show = "Combat Slot Bar HUD",
-		tnk_combat_bar_show_tip = "Compact draggable HUD bar showing Slots 1-8 with 1-click switch and tooltips.",
+		tnk_combat_bar_show_tip = "Compact draggable HUD bar showing Slots 1-7 with 1-click switch and tooltips.",
 		tnk_gear_cbar = "Slot Bar Settings",
 		tnk_combat_bar_wheel = "Mouse Wheel Switch",
 		tnk_combat_bar_wheel_tip = "Scroll mouse wheel while hovering the Combat Slot Bar to switch modes quickly.",
@@ -731,8 +728,10 @@ local localization = qLocalization.new({
 		tnk_cbar_cards = "Icon Cards",
 		tnk_cbar_pill = "Compact Pill",
 		tnk_cbar_mini = "Minimalist",
+		tnk_cbar_nobind = "NO KEY",
+		tnk_cbar_nobind_tip = "Combo key is not bound! Set Combo Key in Main Settings.",
 		tnk_combat_show_custom = "Show Custom Slots on Bar",
-		tnk_combat_show_custom_tip = "Shows Custom Constructor Slots 6-8 on the Slot Bar. Disable to keep only the 5 main styles.",
+		tnk_combat_show_custom_tip = "Shows Custom Constructor Slots 5-7 on the Slot Bar. Disable to keep only the 4 main styles.",
 		tnk_inv_item_badges = "Inventory ON/OFF Badges",
 		tnk_inv_item_badges_tip = "Draws clickable ON/OFF badges directly over your 6 inventory slots (bottom-right) to quickly toggle items in Combat.",
 		tnk_gear_inv_badges = "Inventory Badges Options",
@@ -777,6 +776,7 @@ local localization = qLocalization.new({
 		tnk_ci_atos = "Rod of Atos / Gleipnir",
 		tnk_ci_nullifier = "Nullifier",
 		tnk_ci_force = "Force Staff / Hurricane Pike",
+		tnk_ci_eul = "Eul / Wind Waker",
 		tnk_ci_bkb = "Auto BKB",
 		tnk_ci_sustain = "Sustain Saves",
 		tnk_ci_neutrals = "Offensive Neutrals",
@@ -865,7 +865,7 @@ local localization = qLocalization.new({
 	ru = {
 		tnk_group_farm = "Автофарм",
 		tnk_enable = "Включить",
-		tnk_enable_tip = "Главный переключатель скрипта Tinker Pro.",
+		tnk_enable_tip = "Главный переключатель Автофарма, Смарт-Эскейпа, авто-Ботла/нейтралок и HUD фарма.",
 		tnk_gear_extra = "Дополнительно",
 		tnk_debug = "Лог отладки",
 		tnk_debug_tip = "Пишет решения фарма, расчет жуков, станы и статистику GPM в debug.log и буфер памяти.",
@@ -1207,36 +1207,33 @@ local localization = qLocalization.new({
 		tnk_combat_key_tip = "Удерживайте для атаки лучшей цели по выбранному стилю/слоту. Автофарм автоматически уступает управление.",
 		tnk_bind_combat_name = "Tinker Pro: Комбо",
 		tnk_combat_slot = "Активный слот комбо",
-		tnk_combat_slot_tip = "5 тактических стилей (включая умный Динамик) + 3 кастомных слота конструктора. Переключаются прямо на панели слотов в игре.",
+		tnk_combat_slot_tip = "4 тактических стиля (включая умный Динамик) + 3 кастомных слота конструктора. Переключаются прямо на панели слотов в игре.",
 		tnk_slot_1 = "1: Авто",
 		tnk_slot_2 = "2: Прокаст / Starforge",
 		tnk_slot_3 = "3: Лок",
-		tnk_slot_4 = "4: Кайт",
-		tnk_slot_5 = "5: Осада",
-		tnk_slot_6 = "6: Кастом 1",
-		tnk_slot_7 = "7: Кастом 2",
-		tnk_slot_8 = "8: Кастом 3",
+		tnk_slot_4 = "4: Осада",
+		tnk_slot_5 = "5: Кастом 1",
+		tnk_slot_6 = "6: Кастом 2",
+		tnk_slot_7 = "7: Кастом 3",
 		tnk_slot_1_short = "АВТО",
 		tnk_slot_2_short = "ПРОКАСТ",
 		tnk_slot_3_short = "ЛОК",
-		tnk_slot_4_short = "КАЙТ",
-		tnk_slot_5_short = "ОСАДА",
-		tnk_slot_6_short = "К1",
-		tnk_slot_7_short = "К2",
-		tnk_slot_8_short = "К3",
-		tnk_slot_1_desc = "Умный динамический мозг. Оценивает КД эскейпов/БКБ цели, контроль тимы, твои шмотки/Шард/Аганим и опасные зоны (Хроно/БХ): сам переключает Прокаст, Лок, Орбита-Кайт и Осаду.",
+		tnk_slot_4_short = "ОСАДА",
+		tnk_slot_5_short = "К1",
+		tnk_slot_6_short = "К2",
+		tnk_slot_7_short = "К3",
+		tnk_slot_1_desc = "Умный динамический мозг. Оценивает КД эскейпов/БКБ цели, контроль тимы, твои шмотки/Шард/Аганим и опасные зоны (Хроно/БХ): сам переключает Прокаст, Лок и Осаду.",
 		tnk_slot_2_desc = "Соло-прокаст 7.42 (Хекс, предикт Starforge / Meteor Hammer по бегущей свинке или под стан тимы/Еул, Етерил->Дагон, Лазер, Rearm). Блинкается только с чистым виженом вне опасных AoE.",
-		tnk_slot_3_desc = "Перма-лок (Шард + Турели + Rearm). Ставит Турели ЗА СПИНУ врага (+115u откидывание назад) и крутит Шард + Турели + Rearm без остановки. Лазер только на добивание.",
-		tnk_slot_4_desc = "Бешеный орбитальный кайт (Блинк, Кадуцей/Форс, прыжки Турелями, Wind Waker/Еул, Лазер, Шард). Мансит влево-вправо ВОКРУГ цели, не теряя рендж Лазера и избегая вторых врагов и AoE-ультов.",
-		tnk_slot_5_desc = "Дальняя осада и Аганим-хил (Марши + Артиллерия Турелями). Держит 700-1450u, целит Марши по 24 углам через макс. союзников/врагов И спамит дальние Турели (до 1500u) + Rearm (+Glimmer).",
-		tnk_slot_6_desc = "Кастомный слот 1. Соберите точную иконочную цепочку в Конструкторе.",
-		tnk_slot_7_desc = "Кастомный слот 2. Соберите точную иконочную цепочку в Конструкторе.",
-		tnk_slot_8_desc = "Кастомный слот 3. Соберите точную иконочную цепочку в Конструкторе.",
+		tnk_slot_3_desc = "Перма-лок (Шард + Турели + Етерил->Дагон + Rearm). Ставит Турели ЗА СПИНУ врага (+115u откидывание назад) и крутит Шард + Турели + Rearm без остановки. Лазер только на добивание.",
+		tnk_slot_4_desc = "Дальняя осада и Аганим-хил (Марши + Артиллерия Турелями). Держит 700-1450u, целит Марши по 24 углам через макс. союзников/врагов И спамит дальние Турели (до 1500u) + Rearm (+Glimmer).",
+		tnk_slot_5_desc = "Кастомный слот 1. Соберите точную иконочную цепочку в Конструкторе.",
+		tnk_slot_6_desc = "Кастомный слот 2. Соберите точную иконочную цепочку в Конструкторе.",
+		tnk_slot_7_desc = "Кастомный слот 3. Соберите точную иконочную цепочку в Конструкторе.",
 		tnk_combat_slot_next = "Следующий слот комбо",
-		tnk_combat_slot_next_tip = "Нажмите для переключения вперед по слотам комбо 1-8.",
+		tnk_combat_slot_next_tip = "Нажмите для переключения вперед по слотам комбо 1-7.",
 		tnk_bind_slot_next = "Tinker Pro: След. слот",
 		tnk_combat_slot_prev = "Предыдущий слот комбо",
-		tnk_combat_slot_prev_tip = "Нажмите для переключения назад по слотам комбо 1-8.",
+		tnk_combat_slot_prev_tip = "Нажмите для переключения назад по слотам комбо 1-7.",
 		tnk_bind_slot_prev = "Tinker Pro: Пред. слот",
 		tnk_combat_target_mode = "Приоритет цели",
 		tnk_combat_target_mode_tip = "Как боевой движок выбирает главную цель в радиусе захвата.",
@@ -1263,7 +1260,7 @@ local localization = qLocalization.new({
 		tnk_combat_blink_safe_dist = "Безопасная дистанция Блинка",
 		tnk_combat_blink_safe_dist_tip = "Минимальная дистанция, которую Умный Блинк старается держать от вражеской цели.",
 		tnk_combat_blink_trees = "Предпочитать кусты / туман",
-		tnk_combat_blink_trees_tip = "Только в режиме Осады выбирает сейв-точки у деревьев. Прокаст, Лок и Кайт всегда требуют чистый вижен без деревьев на линии.",
+		tnk_combat_blink_trees_tip = "Только в режиме Осады выбирает сейв-точки у деревьев. Прокаст и Лок всегда требуют чистый вижен без деревьев на линии.",
 		tnk_combat_art_ratio = "Дальность ракет Осады",
 		tnk_combat_art_ratio_tip = "Насколько глубоко враг должен попадать в радиус поиска ракет Турелей (650-800u) с макс. каста (меньше = надежнее, больше = макс. ~1450u по краю).",
 		tnk_combat_march_policy = "Политика Маршей в бою",
@@ -1273,7 +1270,7 @@ local localization = qLocalization.new({
 		tnk_cmarch_rearm2 = "Rearm 2+ или цель в контроле",
 		tnk_cmarch_off = "Не кидать Марши в комбо",
 		tnk_combat_bar_show = "Панель слотов комбо",
-		tnk_combat_bar_show_tip = "Компактная перетаскиваемая панель слотов 1-8: переключение кликом или колесиком и подсказки при наведении.",
+		tnk_combat_bar_show_tip = "Компактная перетаскиваемая панель слотов 1-7: переключение кликом или колесиком и подсказки при наведении.",
 		tnk_gear_cbar = "Настройки панели слотов",
 		tnk_combat_bar_wheel = "Переключать колесиком мыши",
 		tnk_combat_bar_wheel_tip = "Прокрутка колесика над панелью слотов быстро переключает стили боя.",
@@ -1284,8 +1281,10 @@ local localization = qLocalization.new({
 		tnk_cbar_cards = "Карточки с иконками",
 		tnk_cbar_pill = "Компактная капсула",
 		tnk_cbar_mini = "Минимализм",
+		tnk_cbar_nobind = "НЕТ БИНДА",
+		tnk_cbar_nobind_tip = "Клавиша комбо не назначена! Назначьте Клавишу комбо в Основные настройки.",
 		tnk_combat_show_custom = "Показать слоты Конструктора",
-		tnk_combat_show_custom_tip = "Показывает кастомные слоты 6-8 на панели. Выключите, чтобы оставить только 5 основных стилей.",
+		tnk_combat_show_custom_tip = "Показывает кастомные слоты 5-7 на панели. Выключите, чтобы оставить только 4 основных стиля.",
 		tnk_inv_item_badges = "Переключатель шмоток в инвентаре",
 		tnk_inv_item_badges_tip = "Рисует кликабельные бейджи ВКЛ/ВЫКЛ прямо на 6 слотах инвентаря справа снизу для быстрого включения/выключения предметов в комбо.",
 		tnk_gear_inv_badges = "Настройки бейджей инвентаря",
@@ -1330,6 +1329,7 @@ local localization = qLocalization.new({
 		tnk_ci_atos = "Rod of Atos / Gleipnir",
 		tnk_ci_nullifier = "Nullifier",
 		tnk_ci_force = "Force Staff / Hurricane Pike",
+		tnk_ci_eul = "Eul / Wind Waker",
 		tnk_ci_bkb = "Авто БКБ",
 		tnk_ci_sustain = "Сейв-сустейн",
 		tnk_ci_neutrals = "Боевые нейтралки",
@@ -1456,21 +1456,50 @@ local K = {
 	SCRIPT_TITLE = "Tinker Pro",
 	DB_KEY = "tinker_pro",
 	FINGERPRINT_KEY = "tnk_group_main",
-	VERSION = "v1.0.3",
+	VERSION = "v1.0.4",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Обновлен интерфейс, визуалы и карта фарма: вкладка Автофарм вынесена отдельно перед Конфигами, боевые и нейтральные предметы переведены на сетки иконок с перетаскиванием приоритета, исправлено размытие тем и работа бейджей ВКЛ/ВЫКЛ прямо в инвентаре",
-			"Ускорен выход из стака на :58-:00: убрана лишняя задержка после спавна, добавлен мгновенный переход на ближнюю пачку крипов или ранний Rearm на позиции отвода",
-			"Оптимизирован фарм линий и добавлен проактивный ТП на волну (TP WAVE): Тинкер не тратит лишних Маршей на стыке пачек, захватывает дальнего крипа на линии и заранее прилетает под столкновение волн",
+			"Авто-восстановление биндов Комбо, Эскейпа, Фарма, Карты и Доджа после переноса вкладок в v1.0.3 + индикатор НЕТ БИНДА на панели слотов, если клавиша комбо не назначена",
+			"Переключатель Включить в Автофарме больше не отключает Комбо и Автододж Турелями: боевой движок, панель слотов и бейджи инвентаря работают независимо",
+			"Исправлена панель слотов и бейджи: убрано перекрытие ручки с Status HUD, добавлен захват KEY_UP и Alt+Клик по слотам, кастомные слоты К1-К3 не сбрасываются на слот 1",
+			"Добавлен Eul / Wind Waker в список боевых предметов и бейджей инвентаря, а также локализованы подсказки иконок MultiSelect",
+			"Убран режим Кайт (слот 4) - в боевой панели остались 4 основных стиля (Авто, Прокаст, Лок, Осада) и 3 кастомных слота К1-К3 (5-7) с авто-миграцией сохраненных цепочек",
+			"Исправлен баг в Прокасте (слот 2): Кадуцей и Форс больше не кидаются на себя лицом к врагу под Starforge/Meteor Hammer",
+			"Добавлены Ethereal Blade и Dagon (с учетом полета Этериала и тумблеров предметов) в режим Лок (слот 3)",
 		},
 		en = {
-			"UI, visuals, and Farm Map overhaul: moved Auto Farm into its own tab before Configs, upgraded combat/neutral items to draggable icon grids, restored theme blur sync, and fixed inventory ON/OFF badges for MultiSelect item lists",
-			"Faster stack-pull release at :58-:00: removed the post-spawn idle delay and added instant transition to nearby lane waves or proactive Rearm at the pull spot",
-			"Smarter lane wave clearing and proactive TP WAVE: capped redundant Marches across consecutive waves, improved backline ranged creep aiming, and added timed Keen Conveyance TPs for incoming lane waves",
+			"Auto-restored Combo, Escape, Farm, Map, and Dodger keybinds after the v1.0.3 tab move plus a NO KEY indicator on the Combat Bar when unbound",
+			"Decoupled Auto Farm -> Enable from Combat and Turret Dodger so turning off Auto-Farm no longer disables Combo, Combat Bar, or Inventory Badges",
+			"Fixed Combat Bar grip overlap with Status HUD, added KEY_UP swallow and Alt+Click slot toggling, and stopped custom slots C1-C3 from resetting to slot 1",
+			"Added Eul / Wind Waker to combat items and inventory badges, and localized MultiSelect item tooltips",
+			"Removed Kite mode (slot 4) - Combat Bar now features 4 core styles (Auto, Burst, Lock, Siege) plus 3 custom slots C1-C3 (5-7) with automatic migration of saved sequences",
+			"Fixed Burst mode (slot 2): Caduceus and Force Staff no longer self-cast toward enemies during Starforge/Meteor Hammer combos",
+			"Added Ethereal Blade and Dagon (with EBlade flight sync and item toggles) to Perma-Lock mode (slot 3)",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.0.4",
+			ru = {
+				"Авто-восстановление биндов Комбо, Эскейпа, Фарма, Карты и Доджа после переноса вкладок в v1.0.3 + индикатор НЕТ БИНДА на панели слотов, если клавиша комбо не назначена",
+				"Переключатель Включить в Автофарме больше не отключает Комбо и Автододж Турелями: боевой движок, панель слотов и бейджи инвентаря работают независимо",
+				"Исправлена панель слотов и бейджи: убрано перекрытие ручки с Status HUD, добавлен захват KEY_UP и Alt+Клик по слотам, кастомные слоты К1-К3 не сбрасываются на слот 1",
+				"Добавлен Eul / Wind Waker в список боевых предметов и бейджей инвентаря, а также локализованы подсказки иконок MultiSelect",
+				"Убран режим Кайт (слот 4) - в боевой панели остались 4 основных стиля (Авто, Прокаст, Лок, Осада) и 3 кастомных слота К1-К3 (5-7) с авто-миграцией сохраненных цепочек",
+				"Исправлен баг в Прокасте (слот 2): Кадуцей и Форс больше не кидаются на себя лицом к врагу под Starforge/Meteor Hammer",
+				"Добавлены Ethereal Blade и Dagon (с учетом полета Этериала и тумблеров предметов) в режим Лок (слот 3)",
+			},
+			en = {
+				"Auto-restored Combo, Escape, Farm, Map, and Dodger keybinds after the v1.0.3 tab move plus a NO KEY indicator on the Combat Bar when unbound",
+				"Decoupled Auto Farm -> Enable from Combat and Turret Dodger so turning off Auto-Farm no longer disables Combo, Combat Bar, or Inventory Badges",
+				"Fixed Combat Bar grip overlap with Status HUD, added KEY_UP swallow and Alt+Click slot toggling, and stopped custom slots C1-C3 from resetting to slot 1",
+				"Added Eul / Wind Waker to combat items and inventory badges, and localized MultiSelect item tooltips",
+				"Removed Kite mode (slot 4) - Combat Bar now features 4 core styles (Auto, Burst, Lock, Siege) plus 3 custom slots C1-C3 (5-7) with automatic migration of saved sequences",
+				"Fixed Burst mode (slot 2): Caduceus and Force Staff no longer self-cast toward enemies during Starforge/Meteor Hammer combos",
+				"Added Ethereal Blade and Dagon (with EBlade flight sync and item toggles) to Perma-Lock mode (slot 3)",
+			},
+		},
 		{
 			ver = "v1.0.3",
 			ru = {
@@ -1548,11 +1577,10 @@ local K = {
 		{ id = 1, kind = "dynamic", key = "tnk_slot_1", short = "tnk_slot_1_short", desc = "tnk_slot_1_desc", icon = "panorama/images/spellicons/tinker_rearm_png.vtex_c" },
 		{ id = 2, kind = "burst", key = "tnk_slot_2", short = "tnk_slot_2_short", desc = "tnk_slot_2_desc", icon = "panorama/images/items/starforge_png.vtex_c" },
 		{ id = 3, kind = "lock", key = "tnk_slot_3", short = "tnk_slot_3_short", desc = "tnk_slot_3_desc", icon = "panorama/images/spellicons/tinker_warp_grenade_png.vtex_c" },
-		{ id = 4, kind = "kite", key = "tnk_slot_4", short = "tnk_slot_4_short", desc = "tnk_slot_4_desc", icon = "panorama/images/items/caduceus_png.vtex_c" },
-		{ id = 5, kind = "siege", key = "tnk_slot_5", short = "tnk_slot_5_short", desc = "tnk_slot_5_desc", icon = "panorama/images/spellicons/tinker_march_of_the_machines_png.vtex_c" },
+		{ id = 4, kind = "siege", key = "tnk_slot_4", short = "tnk_slot_4_short", desc = "tnk_slot_4_desc", icon = "panorama/images/spellicons/tinker_march_of_the_machines_png.vtex_c" },
+		{ id = 5, kind = "custom", key = "tnk_slot_5", short = "tnk_slot_5_short", desc = "tnk_slot_5_desc", icon = "panorama/images/spellicons/tinker_laser_png.vtex_c" },
 		{ id = 6, kind = "custom", key = "tnk_slot_6", short = "tnk_slot_6_short", desc = "tnk_slot_6_desc", icon = "panorama/images/spellicons/tinker_laser_png.vtex_c" },
 		{ id = 7, kind = "custom", key = "tnk_slot_7", short = "tnk_slot_7_short", desc = "tnk_slot_7_desc", icon = "panorama/images/spellicons/tinker_laser_png.vtex_c" },
-		{ id = 8, kind = "custom", key = "tnk_slot_8", short = "tnk_slot_8_short", desc = "tnk_slot_8_desc", icon = "panorama/images/spellicons/tinker_laser_png.vtex_c" },
 	},
 	ESCAPE_SPELLS = {
 		antimage_blink = true,
@@ -1624,6 +1652,8 @@ local K = {
 		item_caduceus = { w = "cmb_use_items", item = "tnk_ci_caduceus" },
 		item_force_staff = { w = "cmb_use_items", item = "tnk_ci_force" },
 		item_hurricane_pike = { w = "cmb_use_items", item = "tnk_ci_force" },
+		item_cyclone = { w = "cmb_use_items", item = "tnk_ci_eul" },
+		item_wind_waker = { w = "cmb_use_items", item = "tnk_ci_eul" },
 		item_shivas_guard = { w = "cmb_use_items", item = "tnk_ci_shiva" },
 		item_orchid = { w = "cmb_use_items", item = "tnk_ci_orchid" },
 		item_bloodthorn = { w = "cmb_use_items", item = "tnk_ci_orchid" },
@@ -1640,10 +1670,12 @@ local K = {
 		item_swift_blink = { w = "combat_blink_mode", blink = true },
 		item_overwhelming_blink = { w = "combat_blink_mode", blink = true },
 	},
+	COMBAT_LINKEN_KEYS = { "tnk_lnk_force", "tnk_lnk_atos", "tnk_lnk_eul", "tnk_lnk_nullifier", "tnk_lnk_warp", "tnk_lnk_eblade", "tnk_lnk_orchid", "tnk_lnk_laser", "tnk_lnk_dagon", "tnk_lnk_hex" },
+	COMBAT_ITEM_KEYS = { "tnk_ci_bkb", "tnk_ci_sustain", "tnk_ci_hex", "tnk_ci_orchid", "tnk_ci_atos", "tnk_ci_nullifier", "tnk_ci_eblade", "tnk_ci_dagon", "tnk_ci_shiva", "tnk_ci_caduceus", "tnk_ci_force", "tnk_ci_eul", "tnk_ci_neutrals", "tnk_ci_starforge" },
 	CUSTOM_DEFAULTS = {
-		[6] = { actions = { "hex", "starforge", "eblade", "dagon", "laser", "rearm" }, opt_blink = true, opt_linken = true, opt_hitrun = true, opt_rearm = true },
-		[7] = { actions = { "warp", "turret_pull", "rearm", "glimmer" }, opt_blink = false, opt_linken = true, opt_hitrun = true, opt_rearm = true },
-		[8] = { actions = { "laser", "warp", "turret_push", "rearm", "glimmer" }, opt_blink = false, opt_linken = true, opt_hitrun = true, opt_rearm = true },
+		[5] = { actions = { "hex", "starforge", "eblade", "dagon", "laser", "rearm" }, opt_blink = true, opt_linken = true, opt_hitrun = true, opt_rearm = true },
+		[6] = { actions = { "warp", "turret_pull", "rearm", "glimmer" }, opt_blink = false, opt_linken = true, opt_hitrun = true, opt_rearm = true },
+		[7] = { actions = { "laser", "warp", "turret_push", "rearm", "glimmer" }, opt_blink = false, opt_linken = true, opt_hitrun = true, opt_rearm = true },
 	},
 	DANGER_MOD_ZONES = {
 		modifier_faceless_void_chronosphere = 460,
@@ -2896,7 +2928,7 @@ do
 	ui.combat_key:Properties(L("tnk_bind_combat_name"))
 	ui.combat_slot = g_cmb_main:Combo("tnk_combat_slot", {
 		"tnk_slot_1", "tnk_slot_2", "tnk_slot_3", "tnk_slot_4",
-		"tnk_slot_5", "tnk_slot_6", "tnk_slot_7", "tnk_slot_8",
+		"tnk_slot_5", "tnk_slot_6", "tnk_slot_7",
 	}, 0)
 	ui.combat_slot:Icon("\u{f0e7}")
 	ui.combat_slot:ToolTip("tnk_combat_slot_tip")
@@ -2993,6 +3025,7 @@ do
 		{ "tnk_ci_shiva", "panorama/images/items/shivas_guard_png.vtex_c", true },
 		{ "tnk_ci_caduceus", "panorama/images/items/caduceus_png.vtex_c", true },
 		{ "tnk_ci_force", "panorama/images/items/force_staff_png.vtex_c", true },
+		{ "tnk_ci_eul", "panorama/images/items/wind_waker_png.vtex_c", true },
 		{ "tnk_ci_neutrals", "panorama/images/items/rippers_lash_png.vtex_c", true },
 		{ "tnk_ci_starforge", "panorama/images/items/starforge_png.vtex_c", true },
 	}, false)
@@ -3343,13 +3376,12 @@ local state = {
 		starforge_until = 0,
 		last_toast_at = -999,
 		monkey_side = 1,
-		last_orbit_at = -999,
 		danger_zones = {},
 		danger_zones_at = -999,
 		art_last_pos = nil,
 		custom_slots = {},
 		custom_loaded = false,
-		builder_slot = 6,
+		builder_slot = 5,
 		custom_step = 1,
 		custom_step_at = 0,
 		status_text = "",
@@ -3392,7 +3424,7 @@ local function refresh_disabled()
 	local esc_on = on and ui.smart_escape:Get()
 	local blk_on = on and ui.blink_travel:Get()
 	local pm_on = on and ui.pause_manual:Get()
-	local ddg_on = on and ui.dodge_enable:Get()
+	local ddg_on = ui.dodge_enable:Get()
 	local ddg_m = ddg_on and ui.dodge_melee:Get()
 
 	local pw_on = on and ui.precast_wave:Get()
@@ -3403,14 +3435,14 @@ local function refresh_disabled()
 	local gpm_on = on and ui.hud_gpm:Get()
 	local aa_on = fin_on and ui.fin_aa:Get()
 
-	ui.debug:Disabled(not on)
-	ui.debug_dump:Disabled(not on)
+	ui.debug:Disabled(false)
+	ui.debug_dump:Disabled(false)
 	ui.pause_manual:Disabled(not on)
 	ui.manual_pause_sec:Disabled(not pm_on)
 	ui.respect_allies:Disabled(not on)
 	ui.ally_lane_policy:Disabled(not on)
 	ui.ally_lane_radius:Disabled(not alp_on)
-	ui.umbrella_synergy:Disabled(not on)
+	ui.umbrella_synergy:Disabled(false)
 	ui.farm_key:Disabled(not on)
 	ui.farm_mode:Disabled(not on)
 	ui.farm_preset:Disabled(not on)
@@ -3486,7 +3518,7 @@ local function refresh_disabled()
 	ui.vis_escape_line:Disabled(not wv_on)
 	ui.ui_style:Disabled(not on)
 	ui.hud_toasts:Disabled(not on)
-	ui.dodge_enable:Disabled(not on)
+	ui.dodge_enable:Disabled(false)
 	ui.dodge_panel_key:Disabled(not ddg_on)
 	ui.dodge_panel_open:Disabled(not ddg_on)
 	ui.dodge_invis_safe:Disabled(not ddg_on)
@@ -3499,7 +3531,7 @@ local function refresh_disabled()
 	ui.dodge_melee:Disabled(not ddg_on)
 	ui.dodge_melee_min:Disabled(not ddg_m)
 
-	local cmb_on = on and ui.combat_enable:Get()
+	local cmb_on = ui.combat_enable:Get()
 	local hr_on = cmb_on and ui.combat_hitrun:Get()
 	local cblk_on = cmb_on and (ui.combat_blink_mode:Get() ~= 2)
 	local cbar_on = cmb_on and ui.combat_bar_show:Get()
@@ -3507,7 +3539,7 @@ local function refresh_disabled()
 	local bld_on = cmb_on and ui.blind_enable:Get()
 	local bld_al = bld_on and ui.blind_allies:Get()
 
-	ui.combat_enable:Disabled(not on)
+	ui.combat_enable:Disabled(false)
 	ui.combat_key:Disabled(not cmb_on)
 	ui.combat_slot:Disabled(not cmb_on)
 	ui.combat_slot_next:Disabled(not cmb_on)
@@ -3717,12 +3749,15 @@ function H.dump_debug_log()
 			lv, hp, mhp, mn, mmn,
 			f.gpm or 0, f.disp_lh or 0, f.cs_min or 0, f.xpm or 0, f.disp_stacks or 0, f.disp_gold or 0, f.disp_sec or 0)
 	end
-	hdr[#hdr + 1] = string.format("Combat: On=%s | Active=%s | Slot=%d (%s) | BlinkMode=%d | Dodge=%s | Escape=%s",
+	hdr[#hdr + 1] = string.format("Combat: On=%s | Key=%d | Active=%s | Slot=%d (%s) | ItemsOn=%d | BlinkMode=%d | FarmOn=%s | Dodge=%s | Escape=%s",
 		tostring(ui.combat_enable and ui.combat_enable:Get() or false),
+		ui.combat_key and ui.combat_key:Get() or 0,
 		tostring(state.combat and state.combat.active or false),
 		state.combat and state.combat.slot or 1,
 		tostring(state.combat and state.combat.resolved_style or "idle"),
+		#(ui.cmb_use_items and (ui.cmb_use_items:ListEnabled() or {}) or {}),
 		ui.combat_blink_mode and ui.combat_blink_mode:Get() or 0,
+		tostring(ui.enable and ui.enable:Get() or false),
 		tostring(ui.dodge_enable and ui.dodge_enable:Get() or false),
 		tostring(ui.smart_escape and ui.smart_escape:Get() or false))
 	hdr[#hdr + 1] = "Buffered lines: " .. tostring(#buf)
@@ -4085,8 +4120,8 @@ end
 function H.sync_hero_binds(me)
 	local is_hero = me ~= nil and NPC.GetUnitName(me) == K.HERO_NAME
 	local on = ui.enable:Get()
-	local ddg_on = on and (ui.dodge_enable and ui.dodge_enable:Get() == true)
-	local cmb_on = on and (ui.combat_enable and ui.combat_enable:Get() == true)
+	local ddg_on = (ui.dodge_enable and ui.dodge_enable:Get() == true)
+	local cmb_on = (ui.combat_enable and ui.combat_enable:Get() == true)
 	local show_island = is_hero and on
 	local show_ddg = is_hero and ddg_on
 	local show_cmb = is_hero and cmb_on
@@ -4125,6 +4160,23 @@ function H.sync_hero_binds(me)
 			end
 		end
 	end
+end
+
+function H.refresh_multiselect_tooltips()
+	local lang = localization.GetLanguage()
+	if state.ms_tip_lang == lang then return end
+	state.ms_tip_lang = lang
+	local function apply_tips(w, keys)
+		if not w or type(w.UpdateToolTips) ~= "function" or type(keys) ~= "table" then return end
+		local tips = {}
+		for i = 1, #keys do
+			local k = keys[i]
+			tips[k] = L(k)
+		end
+		w:UpdateToolTips(tips)
+	end
+	apply_tips(ui.combat_linken_pop, K.COMBAT_LINKEN_KEYS)
+	apply_tips(ui.cmb_use_items, K.COMBAT_ITEM_KEYS)
 end
 
 function H.reset_gpm_session(now)
@@ -4381,6 +4433,16 @@ function H.reset_match_state()
 	th.escape_reason = ""
 	th.closest_enemy = nil
 	th.closest_dist = 99999
+	if state.combat then
+		local cb = state.combat
+		cb.active = false
+		cb.target = nil
+		cb.next_order_at = 0
+		cb.next_move_at = 0
+		cb.eblade_flight_until = 0
+		cb.eblade_tgt = nil
+		cb.starforge_until = 0
+	end
 	R.tsz_cache = {}
 	R.tsz_count = 0
 	H.sync_hero_binds(nil)
@@ -15931,7 +15993,7 @@ end
 
 function H.combat_pop_linken(me, target, chk, dist, now)
 	if not chk or not chk.linken then return false end
-	local items = ui.combat_linken_pop:ListEnabled()
+	local items = ui.combat_linken_pop:ListEnabled() or {}
 	if #items == 0 then return false end
 	if state.combat.last_linken_tgt == target and (now - (state.combat.last_linken_at or -999)) < 0.22 then
 		return true
@@ -16020,7 +16082,7 @@ function H.combat_find_safe_blink_pos(me, target, style, now)
 	local w_rng = H.combat_cast_range(me, NPC.GetAbility(me, "tinker_warp_grenade"), 700)
 	local safe_d = (ui.combat_blink_safe_dist and ui.combat_blink_safe_dist:Get()) or 520
 	local pref_trees = (ui.combat_blink_trees and ui.combat_blink_trees:Get()) == true
-	local need_los = (style == "burst" or style == "lock" or style == "kite")
+	local need_los = (style == "burst" or style == "lock")
 	local ideal_d = math.max(safe_d, math.min(l_rng - 45, safe_d + 110))
 	if style == "burst" and ui.cmb_use_items:Get("tnk_ci_starforge") then
 		local sf = NPC.GetItem(me, "item_starforge", true) or NPC.GetItem(me, "item_meteor_hammer", true)
@@ -16030,8 +16092,6 @@ function H.combat_find_safe_blink_pos(me, target, style, now)
 		end
 	elseif style == "siege" then
 		ideal_d = math.max(880, math.min(1150, K.TURRET_CAST_BASE + H.get_cast_range_bonus(me) + 260))
-	elseif style == "kite" then
-		ideal_d = math.max(math.min(safe_d, l_rng - 90), math.min(l_rng - 45, 580))
 	elseif style == "lock" then
 		ideal_d = math.max(math.min(safe_d, 480), math.min(t_rng - 75, w_rng - 50))
 	end
@@ -16051,10 +16111,6 @@ function H.combat_find_safe_blink_pos(me, target, style, now)
 	local best_p, best_sc = nil, -1e18
 	local base_ang = math.atan(me_pos.y - t_pos.y, me_pos.x - t_pos.x)
 	local offsets = { 0, 0.35, -0.35, 0.72, -0.72, 1.15, -1.15, 1.60, -1.60 }
-	if style == "kite" then
-		local sd = state.combat.monkey_side or 1
-		offsets = { 0.85 * sd, 1.30 * sd, 0.45 * sd, -0.85 * sd, -1.30 * sd, -0.45 * sd, 0 }
-	end
 	for i = 1, #offsets do
 		local a = base_ang + offsets[i]
 		local cx = t_pos.x + math.cos(a) * ideal_d
@@ -16069,7 +16125,7 @@ function H.combat_find_safe_blink_pos(me, target, style, now)
 			local cand = H.vec_ground(cx, cy, me_pos.z)
 			if H.is_traversable_clean(cand) and not H.pos_in_danger_zone(cand, zones, 85) then
 				local dt = H.dist2d(cand, t_pos)
-				local min_ok = (style == "kite") and math.min(410, safe_d * 0.78) or (safe_d * 0.76)
+				local min_ok = safe_d * 0.76
 				if dt >= min_ok then
 					local sc = 0
 					sc = sc - math.abs(dt - ideal_d) * 1.15
@@ -16115,7 +16171,7 @@ end
 
 function H.combat_cast_sustain_items(me, style, now, choice)
 	if not choice then
-		for _, option in ipairs(ui.cmb_use_items:ListEnabled()) do
+		for _, option in ipairs(ui.cmb_use_items:ListEnabled() or {}) do
 			if (option == "tnk_ci_bkb" or option == "tnk_ci_sustain") and H.combat_cast_sustain_items(me, style, now, option) then return true end
 		end
 		return false
@@ -16179,7 +16235,7 @@ function H.combat_cast_sustain_items(me, style, now, choice)
 end
 
 function H.combat_cast_items(me, target, chk, style, dist, now)
-	local items = ui.cmb_use_items:ListEnabled()
+	local items = ui.cmb_use_items:ListEnabled() or {}
 	if #items == 0 then return false end
 	if not target or not chk or not chk.valid then return false end
 
@@ -16269,42 +16325,40 @@ function H.combat_cast_items(me, target, chk, style, dist, now)
 			local cad = NPC.GetItem(me, "item_caduceus", true)
 			if cad and H.can_cast(cad, me) then
 				local my_pos = Entity.GetAbsOrigin(me)
-				local safe_d = (ui.combat_blink_safe_dist and ui.combat_blink_safe_dist:Get()) or 520
-				if style ~= "kite" and dist < math.min(430, safe_d * 0.82) then
-					if H.cast_target(me, cad, me, true, "tnk_cmb") then
-						state.combat.last_cast_at = now
-						state.combat.next_order_at = now + 0.10
-						return true
-					end
-				elseif style == "siege" or style == "kite" then
-					local al_h = Heroes.InRadius(my_pos, H.combat_cast_range(me, cad, 600), Entity.GetTeamNum(me), Enum.TeamType.TEAM_FRIEND) or {}
-					for i = 1, #al_h do
-						local ah = al_h[i]
-						if ah and ah ~= me and Entity.IsAlive(ah) then
-							local ahp = (Entity.GetHealth(ah) or 1) / math.max(1, Entity.GetMaxHealth(ah) or 1)
-							if ahp < 0.55 and H.cast_target(me, cad, ah, true, "tnk_cmb") then
-								state.combat.last_cast_at = now
-								state.combat.next_order_at = now + 0.10
-								return true
+				local sf_it = ui.cmb_use_items:Get("tnk_ci_starforge")
+					and (NPC.GetItem(me, "item_starforge", true) or NPC.GetItem(me, "item_meteor_hammer", true)) or nil
+				local sf_pend = sf_it and H.can_cast(sf_it, me) and dist <= H.combat_cast_range(me, sf_it, 600) + 25
+				if style == "siege" then
+					if my_pos and my_hp_pct >= 0.70 and dist >= 460 then
+						local al_h = Heroes.InRadius(my_pos, H.combat_cast_range(me, cad, 600), Entity.GetTeamNum(me), Enum.TeamType.TEAM_FRIEND) or {}
+						for i = 1, #al_h do
+							local ah = al_h[i]
+							if ah and ah ~= me and Entity.IsAlive(ah) then
+								local ahp = (Entity.GetHealth(ah) or 1) / math.max(1, Entity.GetMaxHealth(ah) or 1)
+								if ahp < 0.55 and H.cast_target(me, cad, ah, true, "tnk_cmb") then
+									state.combat.last_cast_at = now
+									state.combat.next_order_at = now + 0.10
+									return true
+								end
 							end
 						end
 					end
-				end
-			end
-		elseif choice == "tnk_ci_force" and dist < 400 and style ~= "siege" and style ~= "kite" then
-			local fs = H.combat_get_item(me, { "item_hurricane_pike", "item_force_staff" })
-			if fs and H.can_cast(fs, me) then
-				local is_pike = (Ability.GetName(fs) == "item_hurricane_pike")
-				if is_pike and not chk.linken and not (resp_bkb and chk.bkb) then
-					if H.cast_target(me, fs, target, true, "tnk_cmb") then
-						state.combat.last_cast_at = now
-						state.combat.next_order_at = now + 0.10
+				elseif not chk.controlled and not chk.hexed and not sf_pend and (dist < 285 or (my_hp_pct < 0.50 and dist < 350)) then
+					if H.combat_cast_force_away(me, target, chk, chk.pos, now) then
 						return true
 					end
-				elseif H.cast_target(me, fs, me, true, "tnk_cmb") then
-					state.combat.last_cast_at = now
-					state.combat.next_order_at = now + 0.10
-					return true
+				end
+			end
+		elseif choice == "tnk_ci_force" and style ~= "siege" then
+			local fs = H.combat_get_item(me, { "item_hurricane_pike", "item_force_staff" })
+			if fs and H.can_cast(fs, me) then
+				local sf_it = ui.cmb_use_items:Get("tnk_ci_starforge")
+					and (NPC.GetItem(me, "item_starforge", true) or NPC.GetItem(me, "item_meteor_hammer", true)) or nil
+				local sf_pend = sf_it and H.can_cast(sf_it, me) and dist <= H.combat_cast_range(me, sf_it, 600) + 25
+				if not chk.controlled and not chk.hexed and not sf_pend and (dist < 285 or (my_hp_pct < 0.50 and dist < 350)) then
+					if H.combat_cast_force_away(me, target, chk, chk.pos, now) then
+						return true
+					end
 				end
 			end
 		elseif choice == "tnk_ci_neutrals" then
@@ -16397,22 +16451,10 @@ function H.combat_hit_and_run(me, target, chk, style, dist, now)
 	local w_rng = H.combat_cast_range(me, warp, 700)
 	local t_rng = H.combat_cast_range(me, turrets, K.TURRET_CAST_BASE)
 	local keep_pct = (ui.combat_keep_dist and ui.combat_keep_dist:Get()) or 68
-	local ref_r = (style == "burst" or style == "kite" or style == "lock") and math.max(atk_r, l_rng * 0.92) or atk_r
+	local ref_r = (style == "burst" or style == "lock") and math.max(atk_r, l_rng * 0.92) or atk_r
 	local eff_keep = math.max(240, math.min(ref_r - 20, ref_r * (keep_pct / 100)))
 	if style == "siege" then
 		eff_keep = math.max(720, math.min(1050, K.TURRET_CAST_BASE + H.get_cast_range_bonus(me) + 140))
-	end
-
-	if style == "kite" then
-		local sd = state.combat.monkey_side or 1
-		local orb_min = math.min(450, l_rng - 120)
-		local orb_max = math.max(orb_min + 60, l_rng - 40)
-		local orb_goal = H.combat_find_orbit_pos(me, target, chk, orb_min, orb_max, 240, 260, sd, now, zones)
-		if orb_goal and H.dist2d(me_pos, orb_goal) > 45 then
-			H.move_to(me, orb_goal, true, "tnk_cmb")
-			state.combat.next_move_at = now + 0.12
-			return true
-		end
 	end
 
 	if dist < eff_keep - 25 or H.pos_in_danger_zone(me_pos, zones, 45) then
@@ -16550,7 +16592,7 @@ function H.combat_starforge_timing(sf)
 end
 
 function H.combat_try_starforge_precast(me, now)
-	if #ui.cmb_use_items:ListEnabled() == 0 then return nil end
+	if #(ui.cmb_use_items:ListEnabled() or {}) == 0 then return nil end
 	if not (ui.cmb_use_items:Get("tnk_ci_starforge")) then return nil end
 	local sf = NPC.GetItem(me, "item_starforge", true) or NPC.GetItem(me, "item_meteor_hammer", true)
 	if not sf or not H.can_cast(sf, me) then return nil end
@@ -16589,7 +16631,7 @@ function H.combat_try_starforge_precast(me, now)
 end
 
 function H.combat_cast_starforge(me, target, chk, dist, now)
-	if #ui.cmb_use_items:ListEnabled() == 0 then return false end
+	if #(ui.cmb_use_items:ListEnabled() or {}) == 0 then return false end
 	if not (ui.cmb_use_items:Get("tnk_ci_starforge")) then return false end
 	if not target or not chk or not chk.valid then return false end
 	local sf = NPC.GetItem(me, "item_starforge", true) or NPC.GetItem(me, "item_meteor_hammer", true)
@@ -16679,7 +16721,7 @@ function H.combat_cast_turret_pull(me, target, chk, now)
 end
 
 function H.combat_cast_force_away(me, target, chk, away_from_pos, now)
-	if #ui.cmb_use_items:ListEnabled() == 0 then return false end
+	if #(ui.cmb_use_items:ListEnabled() or {}) == 0 then return false end
 	local me_pos = Entity.GetAbsOrigin(me)
 	if not me_pos or not away_from_pos then return false end
 	local cad = (ui.cmb_use_items:Get("tnk_ci_caduceus")) and NPC.GetItem(me, "item_caduceus", true) or nil
@@ -16876,6 +16918,10 @@ function H.combat_cast_lock(me, target, chk, dist, now)
 	local t_rng = H.combat_cast_range(me, turrets, K.TURRET_CAST_BASE)
 	local resp_bkb = ui.combat_respect_bkb and ui.combat_respect_bkb:Get()
 	local resp_lotus = ui.combat_respect_lotus and ui.combat_respect_lotus:Get()
+	local resp_bm = ui.combat_respect_bm and ui.combat_respect_bm:Get()
+	local my_hp_pct = (Entity.GetHealth(me) or 1) / math.max(1, Entity.GetMaxHealth(me) or 1)
+	local bm_block = resp_bm and chk.bm and my_hp_pct < 0.55
+	local use_it = #(ui.cmb_use_items:ListEnabled() or {}) > 0
 
 	if dist > math.min(w_rng, t_rng) + 75 or dist < 240 then
 		local bpos = H.combat_find_safe_blink_pos(me, target, "lock", now)
@@ -16889,11 +16935,15 @@ function H.combat_cast_lock(me, target, chk, dist, now)
 		end
 	end
 
+	if H.combat_cast_sustain_items(me, "lock", now) then
+		return true
+	end
+
 	if chk.linken and H.combat_pop_linken(me, target, chk, dist, now) then
 		return true
 	end
 
-	if ui.cmb_use_items:Get("tnk_ci_hex") and not chk.hexed and not chk.linken then
+	if use_it and ui.cmb_use_items:Get("tnk_ci_hex") and not chk.hexed and not chk.linken then
 		local hex = NPC.GetItem(me, "item_sheepstick", true)
 		if hex and H.can_cast(hex, me) and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) then
 			if dist <= H.combat_cast_range(me, hex, 800) + 15 and H.cast_target(me, hex, target, true, "tnk_cmb") then
@@ -16928,7 +16978,37 @@ function H.combat_cast_lock(me, target, chk, dist, now)
 		end
 	end
 
-	if ui.cmb_use_items:Get("tnk_ci_shiva") and dist <= 860 then
+	if use_it and ui.cmb_use_items:Get("tnk_ci_eblade") and not chk.ethereal and not chk.linken and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) and not bm_block then
+		local eb = NPC.GetItem(me, "item_ethereal_blade", true)
+		if eb and H.can_cast(eb, me) and dist <= H.combat_cast_range(me, eb, 800) + 15 then
+			if H.cast_target(me, eb, target, true, "tnk_cmb") then
+				local fl_t = H.clamp(dist / 1275, 0.12, 0.65) + 0.09
+				state.combat.eblade_flight_until = now + fl_t
+				state.combat.eblade_tgt = target
+				state.combat.last_cast_at = now
+				state.combat.next_order_at = now + 0.08
+				return true
+			end
+		end
+	end
+
+	local wait_eb_fly = (state.combat.eblade_tgt == target) and (now < (state.combat.eblade_flight_until or 0)) and (not chk.ethereal)
+	if use_it and ui.cmb_use_items:Get("tnk_ci_dagon") and not chk.unkillable and not chk.linken and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) and not bm_block then
+		local eb_it = (ui.cmb_use_items:Get("tnk_ci_eblade")) and NPC.GetItem(me, "item_ethereal_blade", true) or nil
+		local wait_eb_cast = eb_it and H.can_cast(eb_it, me) and not chk.ethereal and dist <= H.combat_cast_range(me, eb_it, 800) + 15
+		if not wait_eb_cast and not wait_eb_fly then
+			local dg = H.combat_find_dagon(me)
+			if dg and H.can_cast(dg, me) and dist <= H.combat_cast_range(me, dg, 700) + 15 then
+				if H.cast_target(me, dg, target, true, "tnk_cmb") then
+					state.combat.last_cast_at = now
+					state.combat.next_order_at = now + 0.08
+					return true
+				end
+			end
+		end
+	end
+
+	if use_it and ui.cmb_use_items:Get("tnk_ci_shiva") and dist <= 860 then
 		local shiva = NPC.GetItem(me, "item_shivas_guard", true)
 		if shiva and H.can_cast(shiva, me) and H.cast_no_target(me, shiva, true, "tnk_cmb") then
 			state.combat.last_cast_at = now
@@ -16940,7 +17020,7 @@ function H.combat_cast_lock(me, target, chk, dist, now)
 	local l_lvl = laser and H.clamp(Ability.GetLevel(laser) or 0, 0, 4) or 0
 	local l_dmg = (l_lvl > 0) and (({ 80, 160, 240, 320 })[l_lvl] * (1 + H.get_spell_amp(me))) or 360
 	local laser_lethal = chk.hp <= (l_dmg * 1.15 + 30)
-	if (not has_warp or laser_lethal) and laser and H.can_cast(laser, me) and dist <= l_rng + 20 and not chk.linken then
+	if (not has_warp or laser_lethal) and laser and H.can_cast(laser, me) and dist <= l_rng + 20 and not chk.linken and not bm_block then
 		if not (resp_lotus and chk.lotus and chk.hp > 380) then
 			if H.cast_target(me, laser, target, true, "tnk_cmb") then
 				state.combat.last_cast_at = now
@@ -16950,9 +17030,17 @@ function H.combat_cast_lock(me, target, chk, dist, now)
 		end
 	end
 
+	if wait_eb_fly and use_it and ui.cmb_use_items:Get("tnk_ci_dagon") and not chk.unkillable and not chk.linken and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) and not bm_block then
+		local dg_w = H.combat_find_dagon(me)
+		if dg_w and H.can_cast(dg_w, me) and dist <= H.combat_cast_range(me, dg_w, 700) + 20 then
+			return true
+		end
+	end
+
 	local need_rearm = (not turrets_ready)
 		and ((has_warp and (Ability.GetCooldown(warp) or 0) > 0.35)
-			or (turrets and Ability.GetLevel(turrets) > 0 and (Ability.GetCooldown(turrets) or 0) > 0.35))
+			or (turrets and Ability.GetLevel(turrets) > 0 and (Ability.GetCooldown(turrets) or 0) > 0.35)
+			or (not has_warp and laser and Ability.GetLevel(laser) > 0 and (Ability.GetCooldown(laser) or 0) > 0.35))
 	if need_rearm and H.combat_try_rearm(me, now, true) then
 		return true
 	end
@@ -17102,323 +17190,6 @@ function H.combat_aim_heal_march(me, target, chk, now)
 	return false
 end
 
-function H.combat_find_orbit_pos(me, target, chk, min_d, max_d, exact_jump, max_jump, side, now, zones)
-	local me_pos = Entity.GetAbsOrigin(me)
-	if not me_pos or not chk or not chk.pos then return nil end
-	local my_team = Entity.GetTeamNum(me)
-	local t_pos = chk.pos
-	local all_en = Heroes.InRadius(t_pos, 1650, my_team, Enum.TeamType.TEAM_ENEMY) or {}
-	local other_pts = {}
-	for i = 1, #all_en do
-		local eh = all_en[i]
-		if eh and eh ~= target and Entity.IsAlive(eh) and not (NPC.IsIllusion and NPC.IsIllusion(eh)) then
-			local ep = Entity.GetAbsOrigin(eh)
-			if ep then other_pts[#other_pts + 1] = ep end
-		end
-	end
-	local towers = state.farm.towers_cache or {}
-	local fpos = H.get_fountains(me) or Vector(-7456, -6938, 393)
-	local sd = (side and side ~= 0) and side or 1
-	local ring_d = H.clamp((min_d + max_d) * 0.52, min_d, max_d)
-	local to_tx, to_ty = H.norm2d(t_pos.x - me_pos.x, t_pos.y - me_pos.y)
-	local tang_x = -to_ty * sd
-	local tang_y = to_tx * sd
-
-	local best_p, best_sc, best_dir_x, best_dir_y = nil, -1e18, 0, 0
-	if exact_jump and exact_jump > 0 then
-		for k = 0, 15 do
-			local a = (k / 16) * (math.pi * 2)
-			local dx, dy = math.cos(a), math.sin(a)
-			local land = H.vec_ground(me_pos.x + dx * exact_jump, me_pos.y + dy * exact_jump, me_pos.z)
-			if H.is_traversable_clean(land) and not H.pos_in_danger_zone(land, zones, 85) then
-				local dt = H.dist2d(land, t_pos)
-				if dt >= (min_d - 45) and dt <= (max_d + 70) then
-					local sc = 220 - math.abs(dt - ring_d) * 1.25
-					local dot_tang = dx * tang_x + dy * tang_y
-					sc = sc + dot_tang * 140
-					if dt < min_d then sc = sc - (min_d - dt) * 4.5 end
-					if dt > max_d then sc = sc - (dt - max_d) * 3.0 end
-					if not H.has_clear_sight(land, t_pos) then sc = sc - 2200 end
-					for oi = 1, #other_pts do
-						local do_e = H.dist2d(land, other_pts[oi])
-						if do_e < 580 then sc = sc - (580 - do_e) * 5.0 end
-					end
-					for ti = 1, #towers do
-						local tw = towers[ti]
-						if tw and not tw.is_ally and H.dist2d(land, tw.pos) < 920 then sc = sc - 620 end
-					end
-					sc = sc - (H.eval_risk_at(land, now, true) or 0) * 85 - H.dist2d(land, fpos) * 0.015
-					if sc > best_sc then
-						best_sc = sc
-						best_p = land
-						best_dir_x, best_dir_y = dx, dy
-					end
-				end
-			end
-		end
-	else
-		local base_ang = math.atan(me_pos.y - t_pos.y, me_pos.x - t_pos.x)
-		local offsets = { 0.95 * sd, 1.35 * sd, 0.58 * sd, 1.75 * sd, -0.95 * sd, -1.35 * sd, -0.58 * sd, 0.25 * sd, -0.25 * sd }
-		local lim = max_jump or 1150
-		for i = 1, #offsets do
-			local a = base_ang + offsets[i]
-			local cx = t_pos.x + math.cos(a) * ring_d
-			local cy = t_pos.y + math.sin(a) * ring_d
-			local d_me = H.dist2d_xy(me_pos.x, me_pos.y, cx, cy)
-			if d_me >= 240 then
-				if d_me > lim then
-					local nx, ny = H.norm2d(cx - me_pos.x, cy - me_pos.y)
-					cx = me_pos.x + nx * lim
-					cy = me_pos.y + ny * lim
-				end
-				local cand = H.vec_ground(cx, cy, me_pos.z)
-				if H.is_traversable_clean(cand) and not H.pos_in_danger_zone(cand, zones, 85) then
-					local dt = H.dist2d(cand, t_pos)
-					if dt >= (min_d - 30) and dt <= (max_d + 40) then
-						local sc = 240 - math.abs(dt - ring_d) * 1.20
-						if offsets[i] * sd > 0 then sc = sc + 115 end
-						if not H.has_clear_sight(cand, t_pos) then sc = sc - 2500 end
-						for oi = 1, #other_pts do
-							local do_e = H.dist2d(cand, other_pts[oi])
-							if do_e < 580 then sc = sc - (580 - do_e) * 5.0 end
-						end
-						for ti = 1, #towers do
-							local tw = towers[ti]
-							if tw and not tw.is_ally and H.dist2d(cand, tw.pos) < 920 then sc = sc - 620 end
-						end
-						sc = sc - (H.eval_risk_at(cand, now, true) or 0) * 90 - H.dist2d(cand, fpos) * 0.015
-						if sc > best_sc then
-							best_sc = sc
-							best_p = cand
-							best_dir_x, best_dir_y = H.norm2d(cand.x - me_pos.x, cand.y - me_pos.y)
-						end
-					end
-				end
-			end
-		end
-	end
-	if not best_p or best_sc < -1200 then
-		return nil, 0, 0
-	end
-	return best_p, best_dir_x, best_dir_y
-end
-
-function H.combat_cast_orbital_turret(me, target, chk, min_d, max_d, now, zones)
-	if now < (state.farm.mobility_lock_until or 0) then return false end
-	local tmode = ui.cmb_turret_mode and ui.cmb_turret_mode:Get() or 0
-	if tmode == 2 then return false end
-	local turrets = NPC.GetAbility(me, "tinker_deploy_turrets")
-	if not turrets or not H.can_cast(turrets, me) then return false end
-	local me_pos = Entity.GetAbsOrigin(me)
-	if not me_pos then return false end
-	local jump_d = H.get_turret_jump_dist(me)
-	local sd = state.combat.monkey_side or 1
-	local land, jx, jy = H.combat_find_orbit_pos(me, target, chk, min_d, max_d, jump_d, jump_d, sd, now, zones)
-	if not land then return false end
-	local cast_p = H.vec_ground(me_pos.x - jx * K.TURRET_DODGE_OFFSET, me_pos.y - jy * K.TURRET_DODGE_OFFSET, me_pos.z)
-	if H.cast_pos(me, turrets, cast_p, true, "tnk_cmb") then
-		state.farm.cast_lock_until = math.max(state.farm.cast_lock_until or 0, now + 0.54)
-		state.farm.mobility_lock_until = math.max(state.farm.mobility_lock_until or 0, now + 0.56)
-		state.combat.last_cast_at = now
-		state.combat.last_orbit_at = now
-		state.combat.next_order_at = now + 0.18
-		state.combat.next_move_at = now + 0.54
-		state.combat.monkey_side = -sd
-		return true
-	end
-	return false
-end
-
-function H.combat_cast_orbital_force(me, target, chk, min_d, max_d, now, zones)
-	if #ui.cmb_use_items:ListEnabled() == 0 then return false end
-	local me_pos = Entity.GetAbsOrigin(me)
-	if not me_pos then return false end
-	local cad = (ui.cmb_use_items:Get("tnk_ci_caduceus")) and NPC.GetItem(me, "item_caduceus", true) or nil
-	local fs = (ui.cmb_use_items:Get("tnk_ci_force")) and H.combat_get_item(me, { "item_hurricane_pike", "item_force_staff" }) or nil
-	local pick = (cad and H.can_cast(cad, me)) and cad or ((fs and H.can_cast(fs, me)) and fs or nil)
-	if not pick then return false end
-	local sd = state.combat.monkey_side or 1
-	local land, fx, fy = H.combat_find_orbit_pos(me, target, chk, min_d, max_d + 110, 600, 600, sd, now, zones)
-	if not land then return false end
-	local fwd = Entity.GetRotation(me):GetForward()
-	local dot_f = fwd.x * fx + fwd.y * fy
-	if dot_f > 0.72 then
-		if H.cast_target(me, pick, me, true, "tnk_cmb") then
-			state.combat.last_cast_at = now
-			state.combat.last_orbit_at = now
-			state.combat.next_order_at = now + 0.10
-			state.combat.monkey_side = -sd
-			return true
-		end
-	else
-		local turn_p = H.vec_ground(me_pos.x + fx * 200, me_pos.y + fy * 200, me_pos.z)
-		H.move_to(me, turn_p, true, "tnk_cmb")
-		state.combat.next_order_at = now + 0.08
-		state.combat.next_move_at = now + 0.08
-		return true
-	end
-	return false
-end
-
-function H.combat_cast_kite(me, target, chk, dist, now)
-	local me_pos = Entity.GetAbsOrigin(me)
-	if not me_pos then return false end
-	local laser = NPC.GetAbility(me, "tinker_laser")
-	local warp = NPC.GetAbility(me, "tinker_warp_grenade")
-	local l_rng = H.combat_cast_range(me, laser, 650)
-	local w_rng = H.combat_cast_range(me, warp, 700)
-	local orb_min = math.min(430, math.max(350, l_rng - 200))
-	local orb_max = math.max(orb_min + 90, l_rng - 25)
-	local zones = H.combat_danger_zones(me, now)
-	local resp_bkb = ui.combat_respect_bkb and ui.combat_respect_bkb:Get()
-	local resp_lotus = ui.combat_respect_lotus and ui.combat_respect_lotus:Get()
-	local resp_bm = ui.combat_respect_bm and ui.combat_respect_bm:Get()
-	local my_hp_pct = (Entity.GetHealth(me) or 1) / math.max(1, Entity.GetMaxHealth(me) or 1)
-	local bm_block = resp_bm and chk.bm and my_hp_pct < 0.55
-	local my_team = Entity.GetTeamNum(me)
-
-	local near_en = Heroes.InRadius(me_pos, 520, my_team, Enum.TeamType.TEAM_ENEMY) or {}
-	local close_diver, close_diver_d = nil, 99999
-	local second_diver, second_diver_d = nil, 99999
-	for i = 1, #near_en do
-		local eh = near_en[i]
-		if eh and Entity.IsAlive(eh) and not (NPC.IsIllusion and NPC.IsIllusion(eh)) and not H.is_enemy_neutralized(eh) then
-			local ep = Entity.GetAbsOrigin(eh)
-			if ep then
-				local de = H.dist2d(me_pos, ep)
-				if de < close_diver_d then close_diver_d = de; close_diver = eh end
-				if eh ~= target and de < second_diver_d then second_diver_d = de; second_diver = eh end
-			end
-		end
-	end
-
-	local in_dz = H.pos_in_danger_zone(me_pos, zones, 40)
-	local urgent_peel = in_dz or (close_diver_d < 380) or (dist < orb_min - 40)
-	if urgent_peel then
-		local bmode = ui.combat_blink_mode and ui.combat_blink_mode:Get() or 0
-		local blk = (bmode ~= 2) and H.find_blink(me) or nil
-		if blk and H.can_cast(blk, me) then
-			local b_rng = math.min(1180, math.max(960, H.combat_cast_range(me, blk, 1200) - 25))
-			local ob = H.combat_find_orbit_pos(me, target, chk, orb_min, orb_max, nil, b_rng, state.combat.monkey_side or 1, now, zones)
-			if ob and H.cast_pos(me, blk, ob, true, "tnk_cmb") then
-				state.combat.monkey_side = -(state.combat.monkey_side or 1)
-				state.combat.last_cast_at = now
-				state.combat.last_orbit_at = now
-				state.combat.next_order_at = now + 0.08
-				return true
-			end
-		end
-		if H.combat_cast_orbital_turret(me, target, chk, orb_min, orb_max, now, zones) then
-			return true
-		end
-		if H.combat_cast_orbital_force(me, target, chk, orb_min, orb_max, now, zones) then
-			return true
-		end
-		if #ui.cmb_use_items:ListEnabled() > 0 then
-			local ww = NPC.GetItem(me, "item_wind_waker", true)
-			if ww and H.can_cast(ww, me) and (in_dz or (close_diver_d < 340 and my_hp_pct < 0.65) or my_hp_pct < 0.42) then
-				if H.cast_target(me, ww, me, true, "tnk_cmb") then
-					state.combat.last_cast_at = now
-					state.combat.last_orbit_at = now
-					state.combat.next_order_at = now + 0.10
-					return true
-				end
-			end
-			local eul = NPC.GetItem(me, "item_cyclone", true)
-			if eul and H.can_cast(eul, me) then
-				local peel_e = (second_diver and second_diver_d <= 520) and second_diver or ((close_diver_d < 320 and my_hp_pct < 0.50) and close_diver or nil)
-				if peel_e then
-					local pchk = H.combat_target_checks(me, peel_e, now)
-					if pchk.valid and not pchk.linken and not (resp_bkb and pchk.bkb) and not (resp_lotus and pchk.lotus) then
-						if H.cast_target(me, eul, peel_e, true, "tnk_cmb") then
-							state.combat.last_cast_at = now
-							state.combat.next_order_at = now + 0.10
-							return true
-						end
-					end
-				end
-			end
-		end
-		if warp and H.can_cast(warp, me) and dist <= w_rng + 15 and not chk.linken and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) then
-			if H.cast_target(me, warp, target, true, "tnk_cmb") then
-				state.combat.last_cast_at = now
-				state.combat.next_order_at = now + 0.12
-				return true
-			end
-		end
-	end
-
-	if dist > l_rng + 80 then
-		local bmode = ui.combat_blink_mode and ui.combat_blink_mode:Get() or 0
-		local blk = (bmode ~= 2) and H.find_blink(me) or nil
-		if blk and H.can_cast(blk, me) then
-			local b_rng = math.min(1180, math.max(960, H.combat_cast_range(me, blk, 1200) - 25))
-			local ob = H.combat_find_orbit_pos(me, target, chk, orb_min, orb_max, nil, b_rng, state.combat.monkey_side or 1, now, zones)
-			if ob and H.cast_pos(me, blk, ob, true, "tnk_cmb") then
-				state.combat.monkey_side = -(state.combat.monkey_side or 1)
-				state.combat.last_cast_at = now
-				state.combat.last_orbit_at = now
-				state.combat.next_order_at = now + 0.08
-				return true
-			end
-		end
-	end
-
-	if chk.linken and H.combat_pop_linken(me, target, chk, dist, now) then
-		return true
-	end
-
-	if H.combat_cast_items(me, target, chk, "kite", dist, now) then
-		return true
-	end
-
-	if laser and H.can_cast(laser, me) and dist <= l_rng + 20 and not chk.linken and not bm_block then
-		if not (resp_lotus and chk.lotus and chk.hp > 380) then
-			if H.cast_target(me, laser, target, true, "tnk_cmb") then
-				state.combat.last_cast_at = now
-				state.combat.next_order_at = now + 0.14
-				return true
-			end
-		end
-	end
-
-	if warp and H.can_cast(warp, me) and dist <= w_rng + 20 and not chk.linken and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) then
-		if H.cast_target(me, warp, target, true, "tnk_cmb") then
-			state.combat.last_cast_at = now
-			state.combat.next_order_at = now + 0.12
-			return true
-		end
-	end
-
-	if (now - (state.combat.last_orbit_at or -999)) >= 0.45 and dist <= l_rng + 160 then
-		if H.combat_cast_orbital_turret(me, target, chk, orb_min, orb_max, now, zones) then
-			return true
-		end
-		if H.combat_cast_orbital_force(me, target, chk, orb_min, orb_max, now, zones) then
-			return true
-		end
-		local bmode = ui.combat_blink_mode and ui.combat_blink_mode:Get() or 0
-		local blk = (bmode ~= 2) and H.find_blink(me) or nil
-		if blk and H.can_cast(blk, me) then
-			local b_rng = math.min(1180, math.max(960, H.combat_cast_range(me, blk, 1200) - 25))
-			local ob = H.combat_find_orbit_pos(me, target, chk, orb_min, orb_max, nil, b_rng, state.combat.monkey_side or 1, now, zones)
-			if ob and H.cast_pos(me, blk, ob, true, "tnk_cmb") then
-				state.combat.monkey_side = -(state.combat.monkey_side or 1)
-				state.combat.last_cast_at = now
-				state.combat.last_orbit_at = now
-				state.combat.next_order_at = now + 0.08
-				return true
-			end
-		end
-	end
-
-	if H.combat_try_rearm(me, now, false) then
-		return true
-	end
-
-	return H.combat_hit_and_run(me, target, chk, "kite", dist, now)
-end
-
 function H.combat_cast_siege(me, target, chk, dist, now)
 	local me_pos = Entity.GetAbsOrigin(me)
 	if not me_pos then return false end
@@ -17471,7 +17242,7 @@ function H.combat_cast_siege(me, target, chk, dist, now)
 		return true
 	end
 
-	if #ui.cmb_use_items:ListEnabled() > 0 then
+	if #(ui.cmb_use_items:ListEnabled() or {}) > 0 then
 		if ui.cmb_use_items:Get("tnk_ci_shiva") then
 			local shiva = NPC.GetItem(me, "item_shivas_guard", true)
 			if shiva and H.can_cast(shiva, me) then
@@ -17585,7 +17356,7 @@ function H.combat_eval_dynamic(me, target, chk, dist, now)
 		end
 	end
 
-	local use_it = #ui.cmb_use_items:ListEnabled() > 0
+	local use_it = #(ui.cmb_use_items:ListEnabled() or {}) > 0
 	local hex = (use_it and ui.cmb_use_items:Get("tnk_ci_hex")) and NPC.GetItem(me, "item_sheepstick", true) or nil
 	local orc = (use_it and ui.cmb_use_items:Get("tnk_ci_orchid")) and H.combat_get_item(me, { "item_bloodthorn", "item_orchid" }) or nil
 	local sf = (use_it and ui.cmb_use_items:Get("tnk_ci_starforge")) and (NPC.GetItem(me, "item_starforge", true) or NPC.GetItem(me, "item_meteor_hammer", true)) or nil
@@ -17698,19 +17469,19 @@ function H.combat_cast_dynamic(me, target, chk, dist, now)
 		end
 	end
 
-	if ev.closest_diver and ev.closest_diver_d < 430 and not (ev.closest_diver == target and chk.controlled and ev.en_mid_near <= 1) then
-		c.dyn_sub = "kite"
-		c.resolved_style = "kite"
+	if ev.closest_diver and ev.closest_diver_d < 400 and (ev.en_mid_near >= 2 or not ev.my_burst_ready) and not (ev.closest_diver == target and chk.controlled and ev.en_mid_near <= 1) then
+		c.dyn_sub = "siege"
+		c.resolved_style = "siege"
 		c.status_text = L("tnk_slot_1_short") .. ": " .. L("tnk_slot_4_short")
-		switch_log("kite")
-		return H.combat_cast_kite(me, target, chk, dist, now)
+		switch_log("siege_peel")
+		return H.combat_cast_siege(me, target, chk, dist, now)
 	end
 
 	if ev.tgt_escape_ready and not ev.my_instant_lock then
 		if dist > 820 and dist <= ev.max_art_reach then
 			c.dyn_sub = "siege"
 			c.resolved_style = "siege"
-			c.status_text = L("tnk_slot_1_short") .. ": " .. L("tnk_slot_5_short")
+			c.status_text = L("tnk_slot_1_short") .. ": " .. L("tnk_slot_4_short")
 			switch_log("siege")
 			return H.combat_cast_siege(me, target, chk, dist, now)
 		end
@@ -17724,7 +17495,7 @@ function H.combat_cast_dynamic(me, target, chk, dist, now)
 	if dist > 820 and ((not ev.blink_ready) or ev.en_near_tgt >= 2) and dist <= ev.max_art_reach then
 		c.dyn_sub = "siege"
 		c.resolved_style = "siege"
-		c.status_text = L("tnk_slot_1_short") .. ": " .. L("tnk_slot_5_short")
+		c.status_text = L("tnk_slot_1_short") .. ": " .. L("tnk_slot_4_short")
 		switch_log("siege")
 		return H.combat_cast_siege(me, target, chk, dist, now)
 	end
@@ -17732,7 +17503,7 @@ function H.combat_cast_dynamic(me, target, chk, dist, now)
 	if (ev.my_has_aghs and ev.wounded_allies >= 2 and ev.en_in_march >= 1) or (ev.en_in_march >= 3 and not ev.my_burst_ready and ev.en_mid_near >= 2) then
 		c.dyn_sub = "siege"
 		c.resolved_style = "siege"
-		c.status_text = L("tnk_slot_1_short") .. ": " .. L("tnk_slot_5_short")
+		c.status_text = L("tnk_slot_1_short") .. ": " .. L("tnk_slot_4_short")
 		switch_log("siege_tf")
 		return H.combat_cast_siege(me, target, chk, dist, now)
 	end
@@ -17771,7 +17542,7 @@ function H.combat_act_by_code(code)
 end
 
 function H.combat_copy_default_slot(slot_id)
-	local def = K.CUSTOM_DEFAULTS[slot_id] or K.CUSTOM_DEFAULTS[6]
+	local def = K.CUSTOM_DEFAULTS[slot_id] or K.CUSTOM_DEFAULTS[5]
 	local acts = {}
 	for i = 1, #def.actions do
 		acts[i] = def.actions[i]
@@ -17787,7 +17558,7 @@ end
 
 function H.combat_encode_custom()
 	local parts = {}
-	for sid = 6, 8 do
+	for sid = 5, 7 do
 		local sl = state.combat.custom_slots[sid] or H.combat_copy_default_slot(sid)
 		local codes = {}
 		for i = 1, #(sl.actions or {}) do
@@ -17807,7 +17578,7 @@ function H.combat_decode_custom(raw)
 		local sid_s, fl_s, seq = seg:match("^(%d+):(%d+):(.*)$")
 		local sid = tonumber(sid_s)
 		local fl = tonumber(fl_s)
-		if sid and sid >= 6 and sid <= 8 and fl then
+		if sid and sid >= 5 and sid <= 8 and fl then
 			local acts = {}
 			for i = 1, math.min(#seq, 16) do
 				local a = H.combat_act_by_code(seq:sub(i, i))
@@ -17822,8 +17593,15 @@ function H.combat_decode_custom(raw)
 			}
 		end
 	end
+	if parsed[5] == nil and (parsed[6] ~= nil or parsed[7] ~= nil or parsed[8] ~= nil) then
+		parsed = {
+			[5] = parsed[6],
+			[6] = parsed[7],
+			[7] = parsed[8],
+		}
+	end
 	local any = false
-	for sid = 6, 8 do
+	for sid = 5, 7 do
 		if parsed[sid] then
 			state.combat.custom_slots[sid] = parsed[sid]
 			any = true
@@ -17839,7 +17617,7 @@ function H.combat_load_custom_slots()
 	state.combat.custom_loaded = true
 	local raw = tostring(H.upd_kv_get("custom_slots_v3", "") or "")
 	if not H.combat_decode_custom(raw) then
-		for sid = 6, 8 do
+		for sid = 5, 7 do
 			state.combat.custom_slots[sid] = H.combat_copy_default_slot(sid)
 		end
 	end
@@ -17851,7 +17629,7 @@ end
 
 function H.combat_get_custom_slot(slot_id)
 	H.combat_load_custom_slots()
-	local sid = H.clamp(math.floor(tonumber(slot_id) or 6), 6, 8)
+	local sid = H.clamp(math.floor(tonumber(slot_id) or 5), 5, 7)
 	if not state.combat.custom_slots[sid] then
 		state.combat.custom_slots[sid] = H.combat_copy_default_slot(sid)
 	end
@@ -17859,7 +17637,7 @@ function H.combat_get_custom_slot(slot_id)
 end
 
 function H.combat_reset_custom_slot(slot_id)
-	local sid = H.clamp(math.floor(tonumber(slot_id) or 6), 6, 8)
+	local sid = H.clamp(math.floor(tonumber(slot_id) or 5), 5, 7)
 	state.combat.custom_slots[sid] = H.combat_copy_default_slot(sid)
 	H.combat_save_custom_slots()
 end
@@ -18098,7 +17876,10 @@ function H.combat_action_icon_path(a, me)
 end
 
 function H.combat_max_visible_slots()
-	return (ui.combat_show_custom and ui.combat_show_custom:Get()) and #K.COMBAT_SLOTS or 5
+	if (ui.combat_show_custom and ui.combat_show_custom:Get()) or (state.combat.slot and state.combat.slot >= 5) then
+		return #K.COMBAT_SLOTS
+	end
+	return 4
 end
 
 function H.draw_combat_world(me, now)
@@ -18135,18 +17916,21 @@ end
 function H.combat_bar_tip(slot, anchor, y, h, theme, scr)
 	local tip = R.combat_tip
 	local want = slot and ui.combat_bar_tips:Get()
-	local fade = H.hud_motion("combat_tip", want and tip and tip.slot == slot, 0.15)
+	local no_bind = (ui.combat_key and ui.combat_key:Get() == Enum.ButtonCode.KEY_NONE) or false
+	local fade = H.hud_motion("combat_tip", want and tip and tip.slot == slot and tip.no_bind == no_bind, 0.15)
 	if fade == 0 then
 		R.combat_tip = nil
 		if not want then return end
 		local item = K.COMBAT_SLOTS[slot]
 		local width = math.min(304, scr.x - 16)
 		local lines = H.upd_wrap_lines(R.font_n, 11, L(item.desc), width - 24)
-		tip = { slot = slot, anchor = anchor, title = L(item.key), icon = item.icon, w = width, lines = lines }
+		local warn_lines = no_bind and H.upd_wrap_lines(R.font_b, 11, L("tnk_cbar_nobind_tip"), width - 24) or nil
+		tip = { slot = slot, anchor = anchor, no_bind = no_bind, title = L(item.key), icon = item.icon, w = width, lines = lines, warn_lines = warn_lines }
 		R.combat_tip = tip
 		fade = H.hud_motion("combat_tip", true, 0.15)
 	end
-	local height = 37 + #tip.lines * 15
+	local warn_h = (tip.warn_lines and #tip.warn_lines > 0) and (#tip.warn_lines * 15 + 6) or 0
+	local height = 37 + #tip.lines * 15 + warn_h
 	local tx = math.floor(H.clamp(tip.anchor - tip.w * 0.5, 8, math.max(8, scr.x - tip.w - 8)))
 	local below = y + h + height <= scr.y - 8 or y < scr.y * 0.5
 	local edge = below and y + h or y
@@ -18162,6 +17946,12 @@ function H.combat_bar_tip(slot, anchor, y, h, theme, scr)
 	H.panel_fill(tx + 12, ty + 29, tip.w - 24, 1, H.panel_alpha(theme.primary_widgets_text, 0.25), 0)
 	for i, line in ipairs(tip.lines) do
 		Render.Text(R.font_n, 11, line, Vec2(tx + 12, ty + 33 + (i - 1) * 15), theme.primary_widgets_text)
+	end
+	if tip.warn_lines and #tip.warn_lines > 0 then
+		local wy0 = ty + 33 + #tip.lines * 15 + 4
+		for i, wline in ipairs(tip.warn_lines) do
+			Render.Text(R.font_b, 11, wline, Vec2(tx + 12, wy0 + (i - 1) * 15), Color(245, 92, 84, 255))
+		end
 	end
 	Render.ResetGlobalAlpha()
 	Render.PopClip()
@@ -18181,7 +17971,7 @@ function H.draw_combat_bar(now)
 	local scr = Render.ScreenSize()
 	local c = state.combat
 	local n_slots = H.combat_max_visible_slots()
-	if c.slot > n_slots then
+	if c.slot < 1 or c.slot > #K.COMBAT_SLOTS then
 		H.combat_set_slot(1, false, now)
 	end
 	local layout = (ui.combat_bar_style and ui.combat_bar_style:Get()) or 0
@@ -18224,10 +18014,12 @@ function H.draw_combat_bar(now)
 	state.hud.combat_btns = {}
 	state.hud.combat_hover_slot = nil
 	local dragging = state.hud.drag_target == "combat"
-	local grip_hover = usable and Input.IsCursorInRect(x, y - 18, w, 21)
+	local sr = state.hud.status_rect
+	local over_status = sr and Input.IsCursorInRect(sr.x, sr.y, sr.w, sr.h)
+	local grip_hover = usable and (not over_status) and Input.IsCursorInRect(x, y - 16, w, 17)
 	local grip = H.hud_motion("combat_grip", dragging or grip_hover, 0.15)
-	local shown = math.floor(18 * grip + 0.5)
-	state.hud.combat_grip = shown > 0 and { x = x, y = y - shown, w = w, h = shown + 3 } or nil
+	local shown = math.floor(16 * grip + 0.5)
+	state.hud.combat_grip = shown > 0 and { x = x, y = y - shown, w = w, h = shown } or nil
 
 	H.panel_frame(x, y - shown, w, h + shown, th, th.main_background, rad_outer, 0.94, false, false)
 	if shown > 0 then
@@ -18297,11 +18089,27 @@ function H.draw_combat_bar(now)
 			state.hud.combat_btns[#state.hud.combat_btns + 1] = { id = "toggle_builder", x = cx, y = by, w = extend - gap, h = btn_h }
 		end
 	end
+	if ui.combat_key and ui.combat_key:Get() == Enum.ButtonCode.KEY_NONE and not state.hud.combat_hover_slot then
+		local nb_lbl = L("tnk_cbar_nobind")
+		local nb_sz = H.text_size(R.font_b, 9, nb_lbl)
+		local nb_w = math.max(66, math.ceil(nb_sz.x) + 16)
+		local nb_x = x + math.floor((w - nb_w) * 0.5)
+		local nb_y = y + h + 3
+		H.panel_fill(nb_x, nb_y, nb_w, 16, Color(42, 16, 18, 232), 8)
+		Render.Rect(Vec2(nb_x, nb_y), Vec2(nb_x + nb_w, nb_y + 16), Color(245, 92, 84, 215), 8, Enum.DrawFlags.RoundCornersAll, 1.0)
+		Render.Text(R.font_b, 9, nb_lbl, Vec2(nb_x + math.floor((nb_w - nb_sz.x) * 0.5), nb_y + 3), Color(255, 130, 122, 255))
+	end
 	H.combat_bar_tip(state.hud.combat_hover_slot, hover_x, y, h, th, scr)
 end
 
 function H.combat_bar_on_key(data)
 	if not state.is_hero_active or not data then return true end
+	if data.key == Enum.ButtonCode.KEY_MOUSE1 and data.event == Enum.EKeyEvent.EKeyEvent_KEY_UP then
+		if R.combat_bar_swallow_up then
+			R.combat_bar_swallow_up = false
+			return false
+		end
+	end
 	if not (ui.combat_enable and ui.combat_enable:Get()) then return true end
 	if not (ui.combat_bar_show and ui.combat_bar_show:Get()) then return true end
 	if Input.IsInputCaptured() then return true end
@@ -18313,7 +18121,7 @@ function H.combat_bar_on_key(data)
 	local mx, my = Input.GetCursorPos()
 	local grip = state.hud.combat_grip
 	if grip and data.key == Enum.ButtonCode.KEY_MOUSE1 and data.event == Enum.EKeyEvent.EKeyEvent_KEY_DOWN
-		and Input.IsCursorInRect(grip.x, grip.y, grip.w, grip.h) and H.can_drag_hud() then
+		and my < rect.y and Input.IsCursorInRect(grip.x, grip.y, grip.w, grip.h) and H.can_drag_hud() then
 		state.hud.drag_target = "combat"
 		state.hud.drag_ox, state.hud.drag_oy = mx - rect.x, my - rect.y
 		return false
@@ -18345,12 +18153,15 @@ function H.combat_bar_on_key(data)
 			if mx >= b.x and mx <= b.x + b.w and my >= b.y and my <= b.y + b.h then
 				if b.slot then
 					H.combat_set_slot(b.slot, false, GameRules.GetGameTime())
-					if b.slot >= 6 then
+					if b.slot >= 5 then
 						state.combat.builder_slot = b.slot
 					end
+					H.log_dbg("COMBAT SLOT -> " .. tostring(b.slot))
+					R.combat_bar_swallow_up = true
 					return false
 				elseif b.id == "toggle_builder" and ui.combat_builder_open then
 					ui.combat_builder_open:Set(not ui.combat_builder_open:Get())
+					R.combat_bar_swallow_up = true
 					return false
 				end
 			end
@@ -18529,7 +18340,7 @@ function H.draw_combo_builder_content(opacity, interactive)
 	H.panel_fill(x, y, w, header_h, th.left_tabs_background, 8)
 
 	local mx, my = Input.GetCursorPos()
-	local bsid = H.clamp(state.combat.builder_slot or 6, 6, 8)
+	local bsid = H.clamp(state.combat.builder_slot or 5, 5, 7)
 	state.combat.builder_slot = bsid
 	local sl = H.combat_get_custom_slot(bsid)
 	local hover_lbl = nil
@@ -18544,7 +18355,7 @@ function H.draw_combo_builder_content(opacity, interactive)
 	local cy = y + header_h + 8
 	local tab_w = math.floor((w - pad * 2 - 12) / 3)
 	for idx = 1, 3 do
-		local sid = 5 + idx
+		local sid = 4 + idx
 		local tx = x + pad + (idx - 1) * (tab_w + 6)
 		local is_s = (bsid == sid)
 		local fade = H.hud_motion("builder_tab_" .. sid, is_s, 0.16)
@@ -18665,7 +18476,7 @@ function H.combo_builder_on_key(data)
 		return true
 	end
 	if is_lmb then R.builder_lmb = true end
-	local bsid = H.clamp(state.combat.builder_slot or 6, 6, 8)
+	local bsid = H.clamp(state.combat.builder_slot or 5, 5, 7)
 	local sl = H.combat_get_custom_slot(bsid)
 	local btns = state.hud.builder_btns or {}
 	for i = 1, #btns do
@@ -18796,6 +18607,7 @@ function H.draw_inventory_badges(me, scr, now)
 	local bw_fixed = math.max(30, math.floor(math.max(H.text_size(R.font_b, fsz, on_lbl).x, H.text_size(R.font_b, fsz, off_lbl).x) + 10))
 	local ctrl_req = ui.inv_ctrl_toggle and ui.inv_ctrl_toggle:Get()
 	local ctrl_down = ctrl_req and H.ctrl_held()
+	local alt_down = (not ctrl_req) and (Input.IsKeyDown(Enum.ButtonCode.KEY_LALT, true) or Input.IsKeyDown(Enum.ButtonCode.KEY_RALT, true))
 	local mx, my = Input.GetCursorPos()
 	for slot = 0, 5 do
 		local b = R.inv_rects[slot]
@@ -18811,7 +18623,8 @@ function H.draw_inventory_badges(me, scr, now)
 			local bh = math.max(15, math.floor(tsz.y + 4))
 			local bx = math.floor(b.x + b.w - bw - 1)
 			local by = math.floor(b.y + 1)
-			local hx, hy, hw, hh = ctrl_req and b.x or (bx - 4), ctrl_req and b.y or (by - 3), ctrl_req and b.w or (bw + 8), ctrl_req and b.h or (bh + 6)
+			local full_slot = ctrl_req or alt_down
+			local hx, hy, hw, hh = full_slot and b.x or (bx - 4), full_slot and b.y or (by - 3), full_slot and b.w or (bw + 8), full_slot and b.h or (bh + 6)
 			local hov = (not ctrl_req or ctrl_down) and (mx >= hx and mx <= hx + hw and my >= hy and my <= hy + hh)
 			H.panel_fill(bx, by, bw, bh, H.panel_alpha(th.main_background, 0.92), 3)
 			if is_on then
@@ -18840,6 +18653,7 @@ function H.inv_badges_on_key(data)
 	end
 	if data.event ~= Enum.EKeyEvent.EKeyEvent_KEY_DOWN then return true end
 	if Input.IsInputCaptured() then return true end
+	if Menu and type(Menu.Opened) == "function" and Menu.Opened() then return true end
 	local hits = R.inv_hits or {}
 	if #hits == 0 then return true end
 	local mx, my = Input.GetCursorPos()
@@ -18860,6 +18674,27 @@ function H.inv_badges_on_key(data)
 					elseif h.info.item then
 						new_on = not (w:Get(h.info.item) == true)
 						w:Set(h.info.item, new_on)
+						if (w:Get(h.info.item) == true) ~= new_on and type(w.Set) == "function" and type(w.ListEnabled) == "function" then
+							local cur_list = w:ListEnabled() or {}
+							local next_list = {}
+							local inserted = false
+							for li = 1, #cur_list do
+								local id_l = cur_list[li]
+								if id_l == h.info.item then
+									if new_on then
+										next_list[#next_list + 1] = id_l
+										inserted = true
+									end
+								else
+									next_list[#next_list + 1] = id_l
+								end
+							end
+							if new_on and not inserted then
+								next_list[#next_list + 1] = h.info.item
+							end
+							w:Set(next_list)
+							new_on = (w:Get(h.info.item) == true)
+						end
 					else
 						new_on = not (w:Get() == true)
 						w:Set(new_on)
@@ -18871,6 +18706,7 @@ function H.inv_badges_on_key(data)
 					R.inv_badge_cache_at = -999
 					R.inv_last_at = clk
 					R.inv_last_w = wkey
+					H.log_dbg("INV BADGE " .. tostring(wkey) .. " -> " .. tostring(new_on))
 				end
 			end
 			R.inv_swallow_up = true
@@ -19016,6 +18852,7 @@ function H.cfg_schema()
 		{ k = "cia", w = "cmb_use_items", item = "tnk_ci_atos", master = "cui", t = "b", def = true },
 		{ k = "cin", w = "cmb_use_items", item = "tnk_ci_nullifier", master = "cui", t = "b", def = true },
 		{ k = "cif", w = "cmb_use_items", item = "tnk_ci_force", master = "cui", t = "b", def = true },
+		{ k = "cieu", w = "cmb_use_items", item = "tnk_ci_eul", master = "cui", t = "b", def = true },
 		{ k = "cib", w = "cmb_use_items", item = "tnk_ci_bkb", master = "cui", t = "b", def = false },
 		{ k = "ciu", w = "cmb_use_items", item = "tnk_ci_sustain", master = "cui", t = "b", def = true },
 		{ k = "cix", w = "cmb_use_items", item = "tnk_ci_neutrals", master = "cui", t = "b", def = true },
@@ -19095,7 +18932,7 @@ function H.cfg_ensure_std()
 			snap[sch[i].k] = sch[i].def
 		end
 		local parts = {}
-		for sid = 6, 8 do
+		for sid = 5, 7 do
 			local sl = H.combat_copy_default_slot(sid)
 			local codes = {}
 			for i = 1, #sl.actions do
@@ -19392,7 +19229,7 @@ function H.cfg_bind_callbacks()
 	if ui.cfg_reset_std then
 		ui.cfg_reset_std:SetCallback(function()
 			H.cfg_load_store()
-			for sid = 6, 8 do
+			for sid = 5, 7 do
 				state.combat.custom_slots[sid] = H.combat_copy_default_slot(sid)
 			end
 			H.combat_save_custom_slots()
@@ -19452,6 +19289,241 @@ end
 
 H.cfg_bind_callbacks()
 
+function H.parse_gui_json_subkeys(raw, tab_name)
+	local out = {}
+	if type(raw) ~= "string" or raw == "" or type(tab_name) ~= "string" then
+		return out
+	end
+	local head_s = '"Heroes/Hero List/' .. K.TAB_NAME .. '/' .. tab_name .. '/'
+	local prefix = head_s .. 'tnk_'
+	local base_off = #head_s
+	local pos = 1
+	local raw_len = #raw
+	while true do
+		local s, e = raw:find(prefix, pos, true)
+		if not s then break end
+		local q_end = raw:find('"', s + 1, true)
+		if not q_end then break end
+		local colon = raw:find(":", q_end + 1, true)
+		local ok_colon = colon and (colon == q_end + 1 or raw:sub(q_end + 1, colon - 1):match("^%s*$") ~= nil)
+		if ok_colon then
+			local subpath = raw:sub(s + base_off, q_end - 1)
+			local vpos = raw:find("%S", colon + 1)
+			if vpos and vpos <= raw_len then
+				local ch = raw:sub(vpos, vpos)
+				if ch == "{" then
+					local b_end = raw:find("}", vpos + 1, true)
+					if b_end then
+						local blk = raw:sub(vpos + 1, b_end - 1)
+						local tbl = {}
+						for k_s, b_s in blk:gmatch('"([^"]+)"%s*:%s*(%a+)') do
+							if b_s == "true" or b_s == "false" then
+								tbl[k_s] = (b_s == "true")
+							end
+						end
+						out[subpath] = { kind = "obj", val = tbl }
+						pos = b_end + 1
+					else
+						pos = e + 1
+					end
+				elseif ch == "[" then
+					local a_end = raw:find("]", vpos + 1, true)
+					if a_end then
+						local blk = raw:sub(vpos + 1, a_end - 1)
+						local arr = {}
+						for ns in blk:gmatch("%-?%d+%.?%d*") do
+							arr[#arr + 1] = tonumber(ns)
+						end
+						out[subpath] = { kind = "arr", val = arr }
+						pos = a_end + 1
+					else
+						pos = e + 1
+					end
+				elseif ch == '"' then
+					local i = vpos + 1
+					local esc = false
+					local str_end = nil
+					while i <= raw_len do
+						local c = raw:sub(i, i)
+						if esc then
+							esc = false
+						elseif c == "\\" then
+							esc = true
+						elseif c == '"' then
+							str_end = i
+							break
+						end
+						i = i + 1
+					end
+					if str_end then
+						out[subpath] = { kind = "str", val = raw:sub(vpos + 1, str_end - 1) }
+						pos = str_end + 1
+					else
+						pos = e + 1
+					end
+				elseif raw:sub(vpos, vpos + 3) == "true" then
+					out[subpath] = { kind = "bool", val = true }
+					pos = vpos + 4
+				elseif raw:sub(vpos, vpos + 4) == "false" then
+					out[subpath] = { kind = "bool", val = false }
+					pos = vpos + 5
+				else
+					local n_end = raw:find("[^%-%d%.eE%+]", vpos)
+					local num_s = raw:sub(vpos, n_end and (n_end - 1) or raw_len)
+					local nv = tonumber(num_s)
+					if nv then
+						out[subpath] = { kind = "num", val = nv }
+						pos = vpos + #num_s
+					else
+						pos = e + 1
+					end
+				end
+			else
+				pos = e + 1
+			end
+		else
+			pos = e + 1
+		end
+	end
+	return out
+end
+
+function H.migrate_legacy_tab_settings()
+	if state.legacy_mig_done then return end
+	state.legacy_mig_done = true
+	if not io or type(io.open) ~= "function" then return end
+	local _, cdir = H.upd_scripts_dir()
+	local raw = nil
+	local cands = {}
+	if cdir and cdir ~= "" and cdir ~= "." then
+		cands[#cands + 1] = cdir .. "/gui.json"
+	end
+	cands[#cands + 1] = "gui.json"
+	for i = 1, #cands do
+		local f = io.open(cands[i], "rb")
+		if f then
+			raw = f:read("*a")
+			f:close()
+			if type(raw) == "string" and raw ~= "" then break end
+			raw = nil
+		end
+	end
+	if type(raw) ~= "string" or raw == "" then return end
+
+	local cmb_maps = {
+		H.parse_gui_json_subkeys(raw, "Боевая логика"),
+		H.parse_gui_json_subkeys(raw, "Combat"),
+		H.parse_gui_json_subkeys(raw, "tnk_tab_combat"),
+	}
+	local cur_farm_tab = L("tnk_tab_farm")
+	local farm_maps = {
+		H.parse_gui_json_subkeys(raw, "Main Settings"),
+	}
+	if cur_farm_tab ~= "Auto Farm" then
+		farm_maps[#farm_maps + 1] = H.parse_gui_json_subkeys(raw, "Auto Farm")
+	end
+	if cur_farm_tab ~= "Автофарм" then
+		farm_maps[#farm_maps + 1] = H.parse_gui_json_subkeys(raw, "Автофарм")
+	end
+	local cur_dodge_tab = L("tnk_tab_dodge")
+	local dodge_maps = {}
+	local dodge_cands = { "Turret Dodger", "tnk_tab_dodge", "Додж турелями" }
+	for i = 1, #dodge_cands do
+		if dodge_cands[i] ~= cur_dodge_tab then
+			dodge_maps[#dodge_maps + 1] = H.parse_gui_json_subkeys(raw, dodge_cands[i])
+		end
+	end
+
+	local changed = 0
+	local function set_bind_safe(w, arr)
+		if not w or type(arr) ~= "table" or (arr[1] or 0) <= 0 then return false end
+		local k1 = math.floor(arr[1])
+		local k2 = (arr[2] and arr[2] > 0) and math.floor(arr[2]) or Enum.ButtonCode.KEY_NONE
+		w:Set(k1, k2)
+		return true
+	end
+	local function find_bind(maps, subpath)
+		for i = 1, #maps do
+			local ov = maps[i][subpath]
+			if ov and ov.kind == "arr" and type(ov.val) == "table" and (ov.val[1] or 0) > 0 then
+				return ov.val
+			end
+		end
+		return nil
+	end
+
+	if ui.combat_key and ui.combat_key:Get(0) == Enum.ButtonCode.KEY_NONE then
+		if set_bind_safe(ui.combat_key, find_bind(cmb_maps, "tnk_group_combat/tnk_combat_key")) then
+			changed = changed + 1
+		end
+	end
+	if ui.combat_slot_next and ui.combat_slot_next:Get(0) == Enum.ButtonCode.KEY_NONE then
+		if set_bind_safe(ui.combat_slot_next, find_bind(cmb_maps, "tnk_group_combat/tnk_combat_slot_next")) then
+			changed = changed + 1
+		end
+	end
+	if ui.combat_slot_prev and ui.combat_slot_prev:Get(0) == Enum.ButtonCode.KEY_NONE then
+		if set_bind_safe(ui.combat_slot_prev, find_bind(cmb_maps, "tnk_group_combat/tnk_combat_slot_prev")) then
+			changed = changed + 1
+		end
+	end
+	if ui.escape_key and ui.escape_key:Get(0) == Enum.ButtonCode.KEY_NONE then
+		if set_bind_safe(ui.escape_key, find_bind(farm_maps, "tnk_group_safety/tnk_escape_key")) then
+			changed = changed + 1
+		end
+	end
+	if ui.map_key and ui.map_key:Get(0) == Enum.ButtonCode.KEY_NONE then
+		if set_bind_safe(ui.map_key, find_bind(farm_maps, "tnk_group_visuals/tnk_map_key")) then
+			changed = changed + 1
+		end
+	end
+	if ui.dodge_panel_key and ui.dodge_panel_key:Get(0) == Enum.ButtonCode.KEY_NONE then
+		if set_bind_safe(ui.dodge_panel_key, find_bind(dodge_maps, "tnk_group_dodge/tnk_dodge_panel_key")) then
+			changed = changed + 1
+		end
+	end
+	if ui.farm_key and ui.farm_key:Get(0) == Enum.ButtonCode.KEY_6 then
+		local fb = find_bind(farm_maps, "tnk_group_main/tnk_farm_key")
+		if fb and (fb[1] ~= Enum.ButtonCode.KEY_6 or (fb[2] or 0) > 0) then
+			if set_bind_safe(ui.farm_key, fb) then
+				changed = changed + 1
+			end
+		end
+	end
+
+	if H.upd_kv_get("mig_v104_tabs", "") ~= "1" then
+		local num_specs = {
+			{ "tnk_group_main/tnk_dmg_margin", ui.dmg_margin, 20, -20, 60 },
+			{ "tnk_group_safety/tnk_enemy_mem_sec", ui.enemy_mem_sec, 28, 10, 45 },
+			{ "tnk_group_main/tnk_precast_max_wait", ui.precast_max_wait, 9, 3, 12 },
+			{ "tnk_group_safety/tnk_danger_radius", ui.danger_radius, 1450, 900, 2400 },
+		}
+		for i = 1, #num_specs do
+			local sp = num_specs[i]
+			local subpath, w, def, lo, hi = sp[1], sp[2], sp[3], sp[4], sp[5]
+			if w and math.abs((w:Get() or def) - def) < 0.001 then
+				for mi = 1, #farm_maps do
+					local ov = farm_maps[mi][subpath]
+					if ov and ov.kind == "num" and math.abs(ov.val - def) >= 0.001 then
+						w:Set(math.floor(H.clamp(ov.val, lo, hi) + 0.5))
+						changed = changed + 1
+						break
+					end
+				end
+			end
+		end
+		H.upd_kv_set("mig_v104_tabs", "1")
+	end
+
+	if changed > 0 then
+		refresh_disabled()
+		state.binds_hero_sig = nil
+		if Log and type(Log.Write) == "function" then
+			Log.Write("[Tinker Pro] Restored " .. tostring(changed) .. " legacy binds/settings")
+		end
+	end
+end
+
 function H.tick_combat(me, now)
 	local c = state.combat
 	if not (ui.combat_enable and ui.combat_enable:Get()) then
@@ -19461,6 +19533,10 @@ function H.tick_combat(me, now)
 	end
 	if ui.combat_slot then
 		local uis = (ui.combat_slot:Get() or 0) + 1
+		if uis > #K.COMBAT_SLOTS then
+			uis = #K.COMBAT_SLOTS
+			ui.combat_slot:Set(uis - 1)
+		end
 		if uis >= 1 and uis <= #K.COMBAT_SLOTS and uis ~= c.slot then
 			c.slot = uis
 		end
@@ -19535,8 +19611,6 @@ function H.tick_combat(me, now)
 		H.combat_cast_dynamic(me, target, chk, dist, now)
 	elseif style == "lock" then
 		H.combat_cast_lock(me, target, chk, dist, now)
-	elseif style == "kite" then
-		H.combat_cast_kite(me, target, chk, dist, now)
 	elseif style == "siege" then
 		H.combat_cast_siege(me, target, chk, dist, now)
 	elseif style == "custom" then
@@ -19550,7 +19624,10 @@ end
 function script.OnUpdate()
 	local me = Heroes.GetLocal()
 	H.sync_hero_binds(me)
-	if not ui.enable:Get() or not me or NPC.GetUnitName(me) ~= K.HERO_NAME then
+	local farm_on = (ui.enable and ui.enable:Get() == true)
+	local cmb_on = (ui.combat_enable and ui.combat_enable:Get() == true)
+	local ddg_on = (ui.dodge_enable and ui.dodge_enable:Get() == true)
+	if (not farm_on and not cmb_on and not ddg_on) or not me or NPC.GetUnitName(me) ~= K.HERO_NAME then
 		state.is_hero_active = false
 		return
 	end
@@ -19653,29 +19730,33 @@ function script.OnUpdate()
 
 	local captured = Input.IsInputCaptured()
 	if not captured then
-		if ui.farm_key and ui.farm_key:Get() ~= Enum.ButtonCode.KEY_NONE then
-			local bt = ui.farm_key:IsToggled()
-			if bt ~= state.farm_active then
-				state.farm_active = bt
-				state.farm.retreating_home = false
-				if state.farm_active then
-					state.farm.manual_pause_until = 0
-					state.farm.next_decide_at = 0
-					state.farm.next_order_at = 0
-					state.farm.target = nil
-					if not state.farm.sess_init then
-						H.reset_gpm_session(now)
+		if farm_on then
+			if ui.farm_key and ui.farm_key:Get() ~= Enum.ButtonCode.KEY_NONE then
+				local bt = ui.farm_key:IsToggled()
+				if bt ~= state.farm_active then
+					state.farm_active = bt
+					state.farm.retreating_home = false
+					if state.farm_active then
+						state.farm.manual_pause_until = 0
+						state.farm.next_decide_at = 0
+						state.farm.next_order_at = 0
+						state.farm.target = nil
+						if not state.farm.sess_init then
+							H.reset_gpm_session(now)
+						end
 					end
 				end
 			end
+			if ui.map_key and ui.map_key:IsPressed() and ui.hud_map then
+				ui.hud_map:Set(not ui.hud_map:Get())
+			end
+		else
+			state.farm_active = false
 		end
-		if ui.map_key and ui.map_key:IsPressed() and ui.hud_map then
-			ui.hud_map:Set(not ui.hud_map:Get())
-		end
-		if ui.dodge_panel_key and ui.dodge_panel_key:IsPressed() and ui.dodge_panel_open then
+		if ddg_on and ui.dodge_panel_key and ui.dodge_panel_key:IsPressed() and ui.dodge_panel_open then
 			ui.dodge_panel_open:Set(not ui.dodge_panel_open:Get())
 		end
-		if ui.combat_enable and ui.combat_enable:Get() then
+		if cmb_on then
 			local max_s = H.combat_max_visible_slots()
 			if ui.combat_slot_next and ui.combat_slot_next:IsPressed() then
 				local nxt = (state.combat.slot % max_s) + 1
@@ -19689,23 +19770,39 @@ function script.OnUpdate()
 
 	if new_sim_tick then
 		H.tick_background(me, now)
-		H.tick_turret_dodge(me, now)
+		if ddg_on then
+			H.tick_turret_dodge(me, now)
+		end
 	end
 
-	if H.tick_smart_escape(me, now) then
-		state.farm.status_text = L("tnk_st_escape") .. " (" .. tostring(state.threat.escape_reason) .. ")"
-		return
+	if farm_on then
+		if H.tick_smart_escape(me, now) then
+			state.farm.status_text = L("tnk_st_escape") .. " (" .. tostring(state.threat.escape_reason) .. ")"
+			return
+		end
+		H.tick_bottle(me, now)
+		H.tick_neutrals(me, now)
+	else
+		state.farm_active = false
+		state.escape.active = false
+		state.escape.manual = false
 	end
-
-	H.tick_bottle(me, now)
-	H.tick_neutrals(me, now)
-	if H.tick_combat(me, now) then
-		return
+	if cmb_on then
+		if H.tick_combat(me, now) then
+			return
+		end
+		if H.tick_auto_blind(me, now) then
+			return
+		end
+	else
+		state.combat.active = false
+		state.combat.target = nil
 	end
-	if H.tick_auto_blind(me, now) then
-		return
+	if farm_on then
+		H.tick_autofarm(me, now)
+	elseif state.farm.target ~= nil then
+		H.set_farm_target(nil, now)
 	end
-	H.tick_autofarm(me, now)
 end
 
 function script.OnDraw()
@@ -19718,6 +19815,8 @@ function script.OnDraw()
 	R.hud_dt = H.clamp(GlobalVars.GetAbsFrameTime(), 0, 0.05)
 	if ui.hide_under_menu and ui.hide_under_menu:Get() and Menu and type(Menu.Opened) == "function" and Menu.Opened() then
 		state.hud.drag_target = nil
+		R.inv_hits = {}
+		state.hud.combat_btns = {}
 		return
 	end
 	if R.builder_lmb and not Input.IsKeyDown(Enum.ButtonCode.KEY_MOUSE1, true) then H.finish_builder_drag() end
@@ -19750,14 +19849,29 @@ function script.OnDraw()
 		end
 	end
 	local scr = Render.ScreenSize()
-	H.draw_world_visuals(me, now)
+	local farm_on = (ui.enable and ui.enable:Get() == true)
+	if farm_on then
+		H.draw_world_visuals(me, now)
+	end
 	H.draw_combat_world(me, now)
-	H.draw_status_hud()
-	H.draw_gpm_card()
+	if farm_on then
+		H.draw_status_hud()
+		H.draw_gpm_card()
+	else
+		state.hud.status_rect = nil
+		state.hud.status_btns = {}
+		state.hud.gpm_rect = nil
+		state.hud.gpm_btns = {}
+	end
 	H.draw_combat_bar(now)
 	H.draw_combo_builder(now)
 	H.draw_inventory_badges(me, scr, now)
-	H.draw_farm_map(now)
+	if farm_on then
+		H.draw_farm_map(now)
+	else
+		state.hud.map_rect, state.hud.hover_camp, state.hud.hover_pair = nil, nil, nil
+		state.hud.map_btns = {}
+	end
 	H.draw_dodge_panel(now)
 	H.draw_toasts(scr, now)
 end
@@ -19769,6 +19883,10 @@ end
 function script.OnUpdateEx()
 	H.sync_hero_binds((Heroes and Heroes.GetLocal) and Heroes.GetLocal() or nil)
 	H.cfg_load_store()
+	if not state.legacy_mig_done then
+		H.migrate_legacy_tab_settings()
+	end
+	H.refresh_multiselect_tooltips()
 	H.upd_tick()
 end
 
@@ -20023,6 +20141,8 @@ end
 
 function script.OnScriptsLoaded()
 	H.upd_dedup_on_load()
+	H.migrate_legacy_tab_settings()
+	H.refresh_multiselect_tooltips()
 	H.upd_refresh_ui()
 	H.sync_hero_binds((Heroes and Heroes.GetLocal) and Heroes.GetLocal() or nil)
 end

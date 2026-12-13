@@ -15,26 +15,24 @@
 
 ---
 
-## 2. Combat Engine (5 Core Styles + Custom Constructor Slots 6-8)
+## 2. Combat Engine (4 Core Styles + Custom Constructor Slots 5-7)
 
-Switch styles on the fly from the draggable Combat Slot Bar (click, mouse wheel, or hotkeys). All 5 core styles adapt to your items, talents, Aghanim's Shard, and Aghanim's Scepter.
+Switch styles on the fly from the draggable Combat Slot Bar (click, mouse wheel, or hotkeys). All 4 core styles adapt to your items, talents, Aghanim's Shard, and Aghanim's Scepter.
 
 1. **`1: AUTO` (Adaptive Dynamic Brain):** reads the live fight every tick and switches automatically:
-   - Enemy diving close (`< 430u`) -> switches to **`KITE`**.
-   - Long range without safe Blink, 3+ enemy clusters, or wounded Aghs allies -> switches to **`SIEGE`**.
+   - Long range without safe Blink, close diver pressure, 3+ enemy clusters, or wounded Aghs allies -> switches to **`SIEGE`**.
    - Target has an escape spell ready without instant Hex/Orchid -> safe poke without suicidal Blink.
    - Isolated target with Shard and no BKB -> **`LOCK`**.
    - Standard pickoff -> **`BURST`** (guards `Starforge` channeling against nearby interrupts).
 2. **`2: BURST` (Burst / Starforge):** full rotation `Blink (clear sight)` -> `Auto Linken Breaker` -> `Hex` -> `Starforge / Meteor Hammer` (with moving Hex-pig velocity prediction) -> `EBlade` -> `Dagon` -> `Laser` -> `Rearm (+Glimmer)`.
    - **Allied CC Synergy:** when the target is already under an allied stun, root, Chrono, or Black Hole (`>= 1.05s`), Tinker casts `Starforge` immediately without wasting his own Hex first, saving Hex to chain-lock afterward.
    - **Eul / Astral / Disruption Pre-Cast:** automatically starts channeling `Starforge` onto airborne/banished enemies so it lands on the exact drop frame.
-3. **`3: LOCK` (Perma-Lock Shard + Turrets):** chain-controls and drags targets with `Warp Flare` + `Deploy Turrets` + `Hex` + `Rearm`.
-4. **`4: KITE` (Orbital Juke):** dances left and right around the target inside `Laser` / `Warp Flare` range, chaining `Blink`, `Deploy Turrets` orbital self-jumps (`400u`), `Force Staff / Hurricane Pike / Caduceus` orbital strafes (`600u`), and `Wind Waker / Eul` (self-float steering or peeling a 2nd diver). Every jump scores landing spots to stay clear of 2nd enemy heroes, enemy towers, vision-blocking trees, and AoE danger zones.
-5. **`5: SIEGE` (March + Artillery / Heal):** holds the backline (`700-1450u`), disengages if approached (`< 600u`), aims `March of the Machines` via a 24-angle directional sweep through maximum enemies and wounded Aghs allies, drops max-range `Deploy Turrets` (`1150-1450u` missile reach), weaves `Shiva` / `Caduceus` ally heal, and cycles `Rearm (+Glimmer)` nonstop. Works blind toward cursor even with no visible target.
-6. **`6-8: Combo Constructor (C1 / C2 / C3)`:** visual icon builder for custom sequences (up to 16 steps) with per-slot Blink, Linken, Hit & Run, and Rearm loop toggles.
+3. **`3: LOCK` (Perma-Lock Shard + Turrets):** chain-controls and drags targets with `Warp Flare` + `Deploy Turrets` + `Hex` + `EBlade -> Dagon` + `Rearm`.
+4. **`4: SIEGE` (March + Artillery / Heal):** holds the backline (`700-1450u`), disengages if approached (`< 600u`), aims `March of the Machines` via a 24-angle directional sweep through maximum enemies and wounded Aghs allies, drops max-range `Deploy Turrets` (`1150-1450u` missile reach), weaves `Shiva` / `Caduceus` ally heal, and cycles `Rearm (+Glimmer)` nonstop. Works blind toward cursor even with no visible target.
+5. **`5-7: Combo Constructor (C1 / C2 / C3)`:** visual icon builder for custom sequences (up to 16 steps) with per-slot Blink, Linken, Hit & Run, and Rearm loop toggles.
 
 ### Combat Safety & Anti-Fail Protections
-- **Clear-Sight Combat Blink:** in `BURST`, `LOCK`, and `KITE`, checks line of sight for trees and highground cliffs so Blink never drops vision behind a tree.
+- **Clear-Sight Combat Blink:** in `BURST` and `LOCK`, checks line of sight for trees and highground cliffs so Blink never drops vision behind a tree.
 - **Enemy AoE Danger-Zone Avoidance:** never Blinks, Force-pushes, Turret-jumps, or walks into enemy `Chronosphere`, `Black Hole`, `Static Storm`, `Kinetic Field`, `Arena of Blood`, `Macropyre`, `Upheaval`, `Pit of Malice`, `Bramble Maze`, `Dream Coil`, `Freezing Field`, `Mystic Flare`, `Smoke Screen`, or `Phoenix` Supernova egg.
 - **Auto Linken Breaker & Draggable Item Priority:** pops Linken's Sphere using only valid unit-targeted items/spells, while combat items, Linken breakers, and all 27 active neutral items are configured via draggable MultiSelect icon grids.
 - **BKB / Lotus Orb / Blade Mail Awareness** + **Auto-Blind Laser** against enemy physical cores.
