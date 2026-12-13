@@ -10890,7 +10890,7 @@ function H.try_prewave_lane(me, tgt, me_pos, now)
 			elseif (f.casts_done or 0) >= 1 or has_fresh_pw or inc_pw >= 180 then
 				f.prewave_want = 1
 			else
-				f.prewave_want = (pw_eta <= 4.3) and 2 or 1
+				f.prewave_want = 2
 			end
 		end
 		local want_pw = f.prewave_want or 1
@@ -12603,7 +12603,8 @@ function H.tick_autofarm(me, now)
 			local cb = H.get_cast_range_bonus(me)
 			if far_p and far_d > (1040 + cb) and d_stand <= 380 then
 				local step_d = H.clamp(far_d - (980 + cb), 55, 260)
-				local step_p = H.vec_ground(me_pos:Extend2D(Vector(aim_tx, aim_ty, me_pos.z), step_d))
+				local sx_p, sy_p = H.norm2d(aim_tx - me_pos.x, aim_ty - me_pos.y)
+				local step_p = H.vec_ground(me_pos.x + sx_p * step_d, me_pos.y + sy_p * step_d, me_pos.z)
 				if H.is_traversable_clean(step_p) and H.eval_risk_at(step_p, now) < 62 then
 					H.move_to_smart(me, step_p, now)
 					f.next_order_at = now + 0.16

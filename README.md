@@ -4,7 +4,7 @@ Better Tinker (Патч 7.42) для Umbrella (Dota 2): умный автофа�
 
 Better Tinker (Patch 7.42) for Umbrella Dota 2: smart Auto-Farm, 5 Combat styles + Combo Constructor, Orbital Kite, Siege (March + Turrets), predicted Starforge, Smart Escape, Turret Auto-Dodger, and built-in auto-updater.
 
-Latest Version: **v1.0.3** (`792619` bytes, SHA-256 `FDD90EA340B1`)
+Latest Version: **v1.0.3** (`792667` bytes, SHA-256 `0AD10BBBD2DC`)
 
 ## Download / Скачать
 
