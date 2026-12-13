@@ -1427,19 +1427,34 @@ local K = {
 	SCRIPT_TITLE = "Tinker Pro",
 	DB_KEY = "tinker_pro",
 	FINGERPRINT_KEY = "tnk_group_main",
-	VERSION = "v1.0.1",
+	VERSION = "v1.0.2",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Убраны лишние иконки у вкладок меню (Додж турелями и Боевая логика) - теперь все 4 вкладки в едином чистом стиле",
-			"Добавлен общий стек карточек автообновления (_G.__better_upd_cards): при одновременном апдейте нескольких скриптов линейки Better карточки выстраиваются столбиком друг под другом без наложения и закрываются по одной",
+			"Исправлен баг, из-за которого после ТП с фонтана на мид/лайн Тинкер сначала нажимал лишний Rearm вместо мгновенного каста March (3-секундная остаточная аура фонтана ошибочно считалась нахождением на базе)",
+			"Также в первые 3 секунды после ТП с базы теперь корректно работают Автододжер Турелями, Смарт-Эскейп и абуз Bottle",
+			"Убран лишний Rearm -> TP сразу после телепортации, когда до пачки крипов осталось пару шагов пешком",
 		},
 		en = {
-			"Removed extra icons from menu tabs (Turret Dodger and Combat) so all 4 top tabs match Umbrella's clean style",
-			"Added shared auto-updater card stack (_G.__better_upd_cards): simultaneous update cards from multiple Better scripts now stack vertically without overlapping and close one by one",
+			"Fixed a bug where Tinker cast an unnecessary Rearm instead of instant March right after teleporting from Fountain to mid/lane (lingering 3s Fountain aura buff was falsely treated as still being in Fountain)",
+			"Turret Auto-Dodger, Smart Escape, and Bottle linger logic now work immediately in the first 3 seconds after leaving Fountain",
+			"Prevented redundant Rearm -> TP right after arriving when the wave is already within short walking distance",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.0.2",
+			ru = {
+				"Исправлен баг, из-за которого после ТП с фонтана на мид/лайн Тинкер сначала нажимал лишний Rearm вместо мгновенного каста March (3-секундная остаточная аура фонтана ошибочно считалась нахождением на базе)",
+				"Также в первые 3 секунды после ТП с базы теперь корректно работают Автододжер Турелями, Смарт-Эскейп и абуз Bottle",
+				"Убран лишний Rearm -> TP сразу после телепортации, когда до пачки крипов осталось пару шагов пешком",
+			},
+			en = {
+				"Fixed a bug where Tinker cast an unnecessary Rearm instead of instant March right after teleporting from Fountain to mid/lane (lingering 3s Fountain aura buff was falsely treated as still being in Fountain)",
+				"Turret Auto-Dodger, Smart Escape, and Bottle linger logic now work immediately in the first 3 seconds after leaving Fountain",
+				"Prevented redundant Rearm -> TP right after arriving when the wave is already within short walking distance",
+			},
+		},
 		{
 			ver = "v1.0.1",
 			ru = {
@@ -4702,12 +4717,19 @@ end
 
 function H.in_fountain(me)
 	if not me then return false end
-	if NPC.HasModifier(me, "modifier_fountain_aura_buff") or NPC.HasModifier(me, "modifier_fountain_invulnerability") then
-		return true
-	end
 	local fpos = H.get_fountains(me)
-	if not fpos then return false end
-	return H.dist2d(Entity.GetAbsOrigin(me), fpos) < 880
+	local p = Entity.GetAbsOrigin(me)
+	if fpos and p then
+		local df = H.dist2d(p, fpos)
+		if df > 1350 then
+			return false
+		end
+		if df < 880 then
+			return true
+		end
+		return NPC.HasModifier(me, "modifier_fountain_aura_buff") or NPC.HasModifier(me, "modifier_fountain_invulnerability")
+	end
+	return NPC.HasModifier(me, "modifier_fountain_invulnerability")
 end
 
 function H.camp_id_from_pos(pos)
@@ -11573,7 +11595,8 @@ function H.tick_autofarm(me, now)
 			end
 		end
 
-		local anchor, tp_eta, anchor_key, need_rearm, anchor_ent = H.select_keen_anchor(me, tgt.stand_pos, now, true)
+		local allow_rearm_tp = (d_stand > 1850) and not (tgt.kind == "lane" and (now - (f.tp_started_at or -999)) < 7.5 and d_stand <= 2250)
+		local anchor, tp_eta, anchor_key, need_rearm, anchor_ent = H.select_keen_anchor(me, tgt.stand_pos, now, allow_rearm_tp)
 		if anchor then
 			local m_plan = math.max(1, tgt.marches_needed or 1)
 			local mana_req = H.calc_clear_mana(me, m_plan, true)

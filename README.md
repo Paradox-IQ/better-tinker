@@ -4,7 +4,7 @@ Better Tinker (Патч 7.42) для Umbrella (Dota 2): умный автофа�
 
 Better Tinker (Patch 7.42) for Umbrella Dota 2: smart Auto-Farm, 5 Combat styles + Combo Constructor, Orbital Kite, Siege (March + Turrets), predicted Starforge, Smart Escape, Turret Auto-Dodger, and built-in auto-updater.
 
-Latest Version: **v1.0.1** (`771677` bytes, SHA-256 `FD0EDAD76F6E`)
+Latest Version: **v1.0.2** (`773563` bytes, SHA-256 `A5B7E3471EF2`)
 
 ## Download / Скачать
 
@@ -15,12 +15,14 @@ Latest Version: **v1.0.1** (`771677` bytes, SHA-256 `FD0EDAD76F6E`)
 
 ---
 
-## What's New in v1.0.1 / Что нового в v1.0.1
+## What's New in v1.0.2 / Что нового в v1.0.2
 
 ### Русский
-- Убраны лишние иконки у вкладок меню (Додж турелями и Боевая логика) - теперь все 4 вкладки в едином чистом стиле
-- Добавлен общий стек карточек автообновления (_G.__better_upd_cards): при одновременном апдейте нескольких скриптов линейки Better карточки выстраиваются столбиком друг под другом без наложения и закрываются по одной
+- Исправлен баг, из-за которого после ТП с фонтана на мид/лайн Тинкер сначала нажимал лишний Rearm вместо мгновенного каста March (3-секундная остаточная аура фонтана ошибочно считалась нахождением на базе)
+- Также в первые 3 секунды после ТП с базы теперь корректно работают Автододжер Турелями, Смарт-Эскейп и абуз Bottle
+- Убран лишний Rearm -> TP сразу после телепортации, когда до пачки крипов осталось пару шагов пешком
 
 ### English
-- Removed extra icons from menu tabs (Turret Dodger and Combat) so all 4 top tabs match Umbrella's clean style
-- Added shared auto-updater card stack (_G.__better_upd_cards): simultaneous update cards from multiple Better scripts now stack vertically without overlapping and close one by one
+- Fixed a bug where Tinker cast an unnecessary Rearm instead of instant March right after teleporting from Fountain to mid/lane (lingering 3s Fountain aura buff was falsely treated as still being in Fountain)
+- Turret Auto-Dodger, Smart Escape, and Bottle linger logic now work immediately in the first 3 seconds after leaving Fountain
+- Prevented redundant Rearm -> TP right after arriving when the wave is already within short walking distance
