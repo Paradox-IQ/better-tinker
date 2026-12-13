@@ -7,8 +7,8 @@
 ## 1. Smart Auto-Farm (Jungle + Lanes + Stacking)
 
 - **Patch 7.42 Pattern Engine:** farms single camps, double spots, and the ancient triangle using exact `March of the Machines` damage simulation (accounting for creep HP regen, magic resistance, auras, and bulky ancients/centaurs/owls).
-- **Auto-Stacking:** pulls and stacks the triangle and double spots on exact minute timings with directional March casts and safe step-out so spawns are never blocked. Includes max stack count and stop-level controls.
-- **Incoming Wave Precast:** predicts approaching lane waves and pre-casts March ahead of arrival without wasted right-clicks or dead travel time.
+- **Auto-Stacking:** pulls and stacks the triangle and double spots on exact minute timings with directional March casts and safe step-out so spawns are never blocked. Starting at `:58-:00`, Tinker transitions directly toward nearby lane waves or channels `Rearm` at the pull spot without idle waiting. Includes max stack count and stop-level controls.
+- **Incoming Wave Precast & TP WAVE:** predicts approaching lane waves, times `Keen Conveyance` teleports for incoming wave clashes (`TP WAVE`), avoids overspending Marches across consecutive waves, and aims toward the backline ranged creep.
 - **Smart Fountain & Channel Items:** casts `Bottle` during `Rearm` / `Keen Conveyance` channeling (including fountain buff abuse), leaves fountain early using adaptive regen projection, and automatically utilizes helpful neutral items.
 - **Tower Defense & Wisdom Runes:** teleports to defend allied towers under heavy creep pressure and picks up nearby Wisdom Runes.
 - **Interactive Route Map & Real Farm Tracker (HUD):** toggle individual camps and lanes directly on the minimap HUD and track real GPM, XPM, CS/min, and stack count in a draggable widget.
@@ -36,7 +36,7 @@ Switch styles on the fly from the draggable Combat Slot Bar (click, mouse wheel,
 ### Combat Safety & Anti-Fail Protections
 - **Clear-Sight Combat Blink:** in `BURST`, `LOCK`, and `KITE`, checks line of sight for trees and highground cliffs so Blink never drops vision behind a tree.
 - **Enemy AoE Danger-Zone Avoidance:** never Blinks, Force-pushes, Turret-jumps, or walks into enemy `Chronosphere`, `Black Hole`, `Static Storm`, `Kinetic Field`, `Arena of Blood`, `Macropyre`, `Upheaval`, `Pit of Malice`, `Bramble Maze`, `Dream Coil`, `Freezing Field`, `Mystic Flare`, `Smoke Screen`, or `Phoenix` Supernova egg.
-- **Auto Linken Breaker:** pops Linken's Sphere using only valid unit-targeted items/spells in customizable priority order.
+- **Auto Linken Breaker & Draggable Item Priority:** pops Linken's Sphere using only valid unit-targeted items/spells, while combat items, Linken breakers, and all 27 active neutral items are configured via draggable MultiSelect icon grids.
 - **BKB / Lotus Orb / Blade Mail Awareness** + **Auto-Blind Laser** against enemy physical cores.
 - **Clickable Inventory ON/OFF Badges:** rendered over your 6 bottom-right inventory slots for instant 1-click item toggling in Combat.
 - **Non-Hero Bind Isolation:** hotkeys and HUD bars automatically disable when playing any hero other than Tinker.
@@ -52,7 +52,7 @@ Switch styles on the fly from the draggable Combat Slot Bar (click, mouse wheel,
 
 ## 4. HUD, Config Sharing & Auto-Updater
 
-- **Live Theme & 4 HUD Styles:** syncs with `Menu.Style`, hides cleanly under the menu, and supports mouse dragging (`Ctrl+Drag` option).
+- **Live Theme, Blur Sync & Compact HUD:** syncs with `Menu.Style` theme colors and blur factor, hides cleanly under the menu, and supports mouse dragging (`Ctrl+Drag` option). Features a dedicated **Auto Farm** tab and Umbrella-style compact controls.
 - **Config Manager:** save, load, rename, and share configs using compact CRC16-verified codes.
 - **Built-in Auto-Updater:** checks 4 mirrors (GitHub + jsDelivr). Defaults to **Ask me** mode (top-right What's New card with scrollable version history and Update / Skip controls).
 
