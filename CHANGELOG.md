@@ -2,6 +2,18 @@
 
 Русский | English - [README](README.md) | [Гайд (RU)](FEATURES.md) | [Feature Guide (EN)](FEATURES_EN.md) | [Direct Download](https://github.com/Paradox-IQ/better-tinker/releases/latest/download/tinker_pro.lua)
 
+## v1.0.8
+
+### Русский
+- Починен критический баг расчета урона в тройке и на двойных кемпах: Тинкер больше не улетает на ТП после 1 Марша с полной маной и не оставляет недобитых эншентов, добавлен запас урона для жирных эншентов и запрещен ранний сброс Реарма в лесу
+- Починен перекрестный каст Маршей на двойных кемпах (включая 7+21): убраны дублирующиеся углы в одном направлении, выбор точки стояния теперь требует перпендикулярную пару углов (влево + вверх под 90 градусов)
+- Улучшено разбиение кемпов на пары (оптимальный подбор максимума пар вместо жадного) и авто-переключение соло-цели в пару при респавне соседа, чтобы скрипт не фармил кемп в соло рядом с живым парным кемпом
+
+### English
+- Fixed critical double-camp and Triangle damage calculation bug: Tinker no longer TPs out after 1 March with full mana or leaves tanky Ancients alive, added extra damage buffer for Ancients and disabled early Rearm skip on neutral camps
+- Fixed cross-hatch March angles on double camps (including 7+21): removed near-duplicate angles and required genuinely non-parallel perpendicular cast directions (e.g. left + up at 90 degrees) when picking stand spots
+- Upgraded double-camp pairing to maximum-cardinality matching plus automatic solo-to-pair upgrade on respawn so Tinker never farms a camp solo when its pair partner is alive nearby
+
 ## v1.0.7
 
 ### Русский

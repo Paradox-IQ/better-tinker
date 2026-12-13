@@ -1460,21 +1460,34 @@ local K = {
 	SCRIPT_TITLE = "Tinker Pro",
 	DB_KEY = "tinker_pro",
 	FINGERPRINT_KEY = "tnk_group_main",
-	VERSION = "v1.0.7",
+	VERSION = "v1.0.8",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Починен Лазер в режиме 1: Авто (и в Локе/Осаде/Конструкторе): снят запрет на каст Лазера с Шардом, Лазер в Локе дается до Warp Grenade, уточнена базовая дальность 600 и добавлена защита анимации каста 0.4с с учетом разворота и пинга",
-			"Починен ТП на союзных крипов и перебежки в автофарме: Keen Conveyance 2+ ур. и тревел-Блинк теперь работают при врагах в тумане с проверкой риска, поправлена оценка времени ТП на крипов и убраны лишние пробежки пешком к далеким и умирающим пачкам",
-			"Улучшено расположение карточек автообновления между скриптами серии Better, чтобы окна обновлений выстраивались аккуратно друг под другом без наложения",
+			"Починен критический баг расчета урона в тройке и на двойных кемпах: Тинкер больше не улетает на ТП после 1 Марша с полной маной и не оставляет недобитых эншентов, добавлен запас урона для жирных эншентов и запрещен ранний сброс Реарма в лесу",
+			"Починен перекрестный каст Маршей на двойных кемпах (включая 7+21): убраны дублирующиеся углы в одном направлении, выбор точки стояния теперь требует перпендикулярную пару углов (влево + вверх под 90 градусов)",
+			"Улучшено разбиение кемпов на пары (оптимальный подбор максимума пар вместо жадного) и авто-переключение соло-цели в пару при респавне соседа, чтобы скрипт не фармил кемп в соло рядом с живым парным кемпом",
 		},
 		en = {
-			"Fixed Laser in 1: Auto (and Lock/Siege/Constructor): removed the Shard restriction in Lock, cast Laser before Warp Grenade knockback, fixed base cast range to 600, and added turn/ping-aware 0.4s cast-point protection",
-			"Fixed allied lane-creep Keen Conveyance TPs and pathing in Auto-Farm: lvl 2+ creep TP and lane travel Blink now work cleanly when enemies are in fog with risk checks, fixed creep TP ETA math, and stopped long on-foot walks or ping-ponging to dying waves",
-			"Improved shared update card stacking across Better scripts so multiple update windows stack neatly without overlapping",
+			"Fixed critical double-camp and Triangle damage calculation bug: Tinker no longer TPs out after 1 March with full mana or leaves tanky Ancients alive, added extra damage buffer for Ancients and disabled early Rearm skip on neutral camps",
+			"Fixed cross-hatch March angles on double camps (including 7+21): removed near-duplicate angles and required genuinely non-parallel perpendicular cast directions (e.g. left + up at 90 degrees) when picking stand spots",
+			"Upgraded double-camp pairing to maximum-cardinality matching plus automatic solo-to-pair upgrade on respawn so Tinker never farms a camp solo when its pair partner is alive nearby",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.0.8",
+			ru = {
+				"Починен критический баг расчета урона в тройке и на двойных кемпах: Тинкер больше не улетает на ТП после 1 Марша с полной маной и не оставляет недобитых эншентов, добавлен запас урона для жирных эншентов и запрещен ранний сброс Реарма в лесу",
+				"Починен перекрестный каст Маршей на двойных кемпах (включая 7+21): убраны дублирующиеся углы в одном направлении, выбор точки стояния теперь требует перпендикулярную пару углов (влево + вверх под 90 градусов)",
+				"Улучшено разбиение кемпов на пары (оптимальный подбор максимума пар вместо жадного) и авто-переключение соло-цели в пару при респавне соседа, чтобы скрипт не фармил кемп в соло рядом с живым парным кемпом",
+			},
+			en = {
+				"Fixed critical double-camp and Triangle damage calculation bug: Tinker no longer TPs out after 1 March with full mana or leaves tanky Ancients alive, added extra damage buffer for Ancients and disabled early Rearm skip on neutral camps",
+				"Fixed cross-hatch March angles on double camps (including 7+21): removed near-duplicate angles and required genuinely non-parallel perpendicular cast directions (e.g. left + up at 90 degrees) when picking stand spots",
+				"Upgraded double-camp pairing to maximum-cardinality matching plus automatic solo-to-pair upgrade on respawn so Tinker never farms a camp solo when its pair partner is alive nearby",
+			},
+		},
 		{
 			ver = "v1.0.7",
 			ru = {
@@ -5237,7 +5250,6 @@ function H.build_double_pairs()
 	local f = state.farm
 	local camps = f.camps
 	local pairs_out = {}
-	local used = {}
 	local cands = {}
 	for i = 1, #camps do
 		for j = i + 1, #camps do
@@ -5246,13 +5258,13 @@ function H.build_double_pairs()
 			if d <= K.PAIR_MAX_DIST and c1.team == c2.team then
 				local has_anc = (c1.tier == 3 or c2.tier == 3) and 1 or 0
 				local has_lg = (c1.tier == 2 or c2.tier == 2) and 1 or 0
-				cands[#cands + 1] = { c1 = c1, c2 = c2, d = d, pri = has_anc * 1000 + has_lg * 200 - d * 0.25 }
+				cands[#cands + 1] = { c1 = c1, c2 = c2, d = d, has_anc = has_anc, has_lg = has_lg, pri = has_anc * 1000 + has_lg * 200 - d * 0.25 }
 			end
 		end
 	end
 	table.sort(cands, function(a, b) return a.pri > b.pri end)
 	local inv_sq2 = 0.70710678
-	local rings = { 0, 65, 130, 195, 260, 330, 410 }
+	local rings = { 0, 65, 130, 195, 260, 330, 410, 490 }
 	local rings_anc = { 0, 100, 200, 300, 400, 500, 600, 700, 780, 860 }
 	local ang_count = 24
 	local fpos_rad = Vector(-7456, -6938, 393)
@@ -5266,29 +5278,25 @@ function H.build_double_pairs()
 			if sp then watch_towers[#watch_towers + 1] = sp end
 		end
 	end
+	local built_by_team = {}
 	for ci = 1, #cands do
 		local c1, c2 = cands[ci].c1, cands[ci].c2
-		if not used[c1.id] and not used[c2.id] then
+		if true then
 			local mx = (c1.pos.x + c2.pos.x) * 0.5
 			local my = (c1.pos.y + c2.pos.y) * 0.5
 			local mz = (c1.pos.z + c2.pos.z) * 0.5
 			local dx_c, dy_c = H.norm2d(c2.pos.x - c1.pos.x, c2.pos.y - c1.pos.y)
 			local px_c, py_c = -dy_c, dx_c
-			local c24, s24 = 0.9135, 0.4067
-			local c42, s42 = 0.7431, 0.6691
+			local c22, s22 = 0.9272, 0.3746
 			local base_diag = {
-				{ dx_c * c24 + px_c * s24, dy_c * c24 + py_c * s24, 1, 1, true },
-				{ dx_c * c24 - px_c * s24, dy_c * c24 - py_c * s24, 1, -1, true },
-				{ -dx_c * c24 + px_c * s24, -dy_c * c24 + py_c * s24, -1, 1, true },
-				{ -dx_c * c24 - px_c * s24, -dy_c * c24 - py_c * s24, -1, -1, true },
-				{ dx_c * c42 + px_c * s42, dy_c * c42 + py_c * s42, 1, 1, false },
-				{ dx_c * c42 - px_c * s42, dy_c * c42 - py_c * s42, 1, -1, false },
-				{ -dx_c * c42 + px_c * s42, -dy_c * c42 + py_c * s42, -1, 1, false },
-				{ -dx_c * c42 - px_c * s42, -dy_c * c42 - py_c * s42, -1, -1, false },
 				{ dx_c * inv_sq2 + px_c * inv_sq2, dy_c * inv_sq2 + py_c * inv_sq2, 1, 1, false },
 				{ dx_c * inv_sq2 - px_c * inv_sq2, dy_c * inv_sq2 - py_c * inv_sq2, 1, -1, false },
 				{ -dx_c * inv_sq2 + px_c * inv_sq2, -dy_c * inv_sq2 + py_c * inv_sq2, -1, 1, false },
 				{ -dx_c * inv_sq2 - px_c * inv_sq2, -dy_c * inv_sq2 - py_c * inv_sq2, -1, -1, false },
+				{ dx_c * c22 + px_c * s22, dy_c * c22 + py_c * s22, 1, 1, true },
+				{ dx_c * c22 - px_c * s22, dy_c * c22 - py_c * s22, 1, -1, true },
+				{ -dx_c * c22 + px_c * s22, -dy_c * c22 + py_c * s22, -1, 1, true },
+				{ -dx_c * c22 - px_c * s22, -dy_c * c22 - py_c * s22, -1, -1, true },
 			}
 			local anc_pos = (c1.tier == 3 and c1.pos) or (c2.tier == 3 and c2.pos) or nil
 			local home_fp_p = ((mx + my) < 0) and fpos_rad or fpos_dir
@@ -5303,7 +5311,7 @@ function H.build_double_pairs()
 			for pass = 1, 2 do
 				if best_stand and (not anc_pos or safe_stand) then break end
 				local box_pad = (pass == 1) and 85 or 45
-				local disc_m = (pass == 1) and (anc_pos and 135 or 175) or (anc_pos and 90 or 105)
+				local disc_m = (pass == 1) and (anc_pos and 135 or 165) or (anc_pos and 85 or 95)
 				local req_open = (pass == 1)
 				for ri = 1, #use_rings do
 					local rad = use_rings[ri]
@@ -5316,31 +5324,66 @@ function H.build_double_pairs()
 						local ok_nav = req_open and H.is_open_stand(cand) or H.is_traversable_clean(cand)
 						if ok_nav and not H.is_inside_any_camp_box(cand, box_pad) then
 							local valid_dirs = {}
-							local worst_all = 0
-							local sym_pen = 0
-							local acute_cnt = 0
 							for di = 1, #base_diag do
 								local dvec = base_diag[di]
 								local proj = (mx - cand.x) * dvec[1] + (my - cand.y) * dvec[2]
-								local off = H.clamp(proj, 35, 285)
+								local off = H.clamp(proj, 35, 290)
 								local cast_p = Vector(cand.x + dvec[1] * off, cand.y + dvec[2] * off, cand.z)
 								local w1 = H.march_cheb_dist(c1.pos, cast_p, dvec[1], dvec[2])
 								local w2 = H.march_cheb_dist(c2.pos, cast_p, dvec[1], dvec[2])
 								local wmax = (w1 > w2) and w1 or w2
 								if wmax <= (K.MARCH_HALF - disc_m) then
-									valid_dirs[#valid_dirs + 1] = { x = dvec[1], y = dvec[2], off = off, wmax = wmax, fwd = dvec[3], cr = dvec[4], acute = dvec[5] }
-									if wmax > worst_all then worst_all = wmax end
-									sym_pen = sym_pen + math.abs(w1 - w2)
-									if dvec[5] then acute_cnt = acute_cnt + 1 end
+									valid_dirs[#valid_dirs + 1] = { x = dvec[1], y = dvec[2], off = off, w1 = w1, w2 = w2, wmax = wmax, fwd = dvec[3], cr = dvec[4], acute = dvec[5] }
 								end
 							end
-							if #valid_dirs >= 2 then
-								local avg_asym = sym_pen / #valid_dirs
+							local best_cr_sc = -999999
+							local has_cross = false
+							local cross_worst = 9999
+							local best_single_w = 9999
+							local distinct_cnt = 0
+							local kept_u = {}
+							for vi = 1, #valid_dirs do
+								local dv = valid_dirs[vi]
+								if dv.wmax < best_single_w then best_single_w = dv.wmax end
+								local dup_u = false
+								for ki = 1, #kept_u do
+									if (dv.x * kept_u[ki].x + dv.y * kept_u[ki].y) > 0.72 then
+										dup_u = true
+										break
+									end
+								end
+								if not dup_u then
+									kept_u[#kept_u + 1] = dv
+									distinct_cnt = distinct_cnt + 1
+								end
+							end
+							for vi = 1, #valid_dirs do
+								local d1v = valid_dirs[vi]
+								for vj = vi + 1, #valid_dirs do
+									local d2v = valid_dirs[vj]
+									local dot = d1v.x * d2v.x + d1v.y * d2v.y
+									if dot <= 0.50 then
+										local pw = (d1v.wmax > d2v.wmax) and d1v.wmax or d2v.wmax
+										local cb = (math.abs(dot) <= 0.28) and 520 or ((dot >= -0.50) and 280 or 160)
+										local asym_p = math.abs(d1v.w1 - d1v.w2) + math.abs(d2v.w1 - d2v.w2)
+										local psc = cb + (K.MARCH_HALF - pw) * 1.45 - asym_p * (anc_pos and 0.20 or 0.45)
+										if psc > best_cr_sc then
+											best_cr_sc = psc
+											has_cross = true
+											cross_worst = pw
+										end
+									end
+								end
+							end
+							local cand_ok = has_cross or (pass == 2 and #valid_dirs >= 1)
+							if cand_ok then
 								local d1_c = H.dist2d(cand, c1.pos)
 								local d2_c = H.dist2d(cand, c2.pos)
-								local asym_w = anc_pos and 0.35 or 1.15
-								local dist_bal = anc_pos and 0 or (math.abs(d1_c - d2_c) * 0.45)
-								local base_sc = (K.MARCH_HALF - worst_all) + math.min(#valid_dirs, 4) * 40 + acute_cnt * 28 - avg_asym * asym_w - dist_bal
+								local dist_bal = anc_pos and 0 or (math.abs(d1_c - d2_c) * 0.42)
+								local base_sc = has_cross
+									and (best_cr_sc + 950 + math.min(distinct_cnt, 4) * 35 - dist_bal)
+									or ((K.MARCH_HALF - best_single_w) - dist_bal)
+								local worst_eff = has_cross and cross_worst or best_single_w
 								if d1_c < 330 or d2_c < 330 then
 									base_sc = base_sc - 180
 								end
@@ -5358,7 +5401,7 @@ function H.build_double_pairs()
 										best_score = sc
 										best_stand = cand
 										best_dirs = valid_dirs
-										best_worst = worst_all
+										best_worst = worst_eff
 									end
 								end
 								if anc_pos and (not safe_stand or pass == 1) then
@@ -5379,48 +5422,101 @@ function H.build_double_pairs()
 					end
 				end
 			end
-			if best_stand and best_dirs and #best_dirs >= 2 then
-				used[c1.id] = true
-				used[c2.id] = true
+			if best_stand and best_dirs and #best_dirs >= 1 then
 				local team = (c1.team == c2.team) and c1.team or ((mx + my < 0) and Enum.TeamNum.TEAM_RADIANT or Enum.TeamNum.TEAM_DIRE)
 				local home_fp = (team == Enum.TeamNum.TEAM_RADIANT) and fpos_rad or fpos_dir
 				local is_tri_pair = (c1.tier == 3 or c2.tier == 3)
 				local pair_dist = H.dist2d(c1.pos, c2.pos)
 				local function order_pair_dirs(st_p, d_list)
-					if not d_list or #d_list < 2 then return d_list end
+					if not d_list or #d_list == 0 then return d_list end
 					local function dir_rank(dv)
 						local wm = dv.wmax or 700
-						local ac_b = (dv.acute and wm <= 705) and 220 or 0
-						return (K.MARCH_HALF - wm) + ac_b
+						local asym = (dv.w1 and dv.w2) and math.abs(dv.w1 - dv.w2) * 0.25 or 0
+						local ac_b = (dv.acute and wm <= 650) and 40 or 0
+						return (K.MARCH_HALF - wm) - asym + ac_b
 					end
-					local b_fwd, b_fwd_sc = nil, -999999
-					for di = 1, #d_list do
-						local dv = d_list[di]
-						if (dv.fwd or 1) > 0 then
-							local sc = dir_rank(dv)
-							if sc > b_fwd_sc then b_fwd_sc = sc; b_fwd = dv end
+					local sorted_d = {}
+					for di = 1, #d_list do sorted_d[di] = d_list[di] end
+					table.sort(sorted_d, function(a, b) return dir_rank(a) > dir_rank(b) end)
+					local uniq = {}
+					for di = 1, #sorted_d do
+						local dv = sorted_d[di]
+						local dup = false
+						for ui_d = 1, #uniq do
+							if (dv.x * uniq[ui_d].x + dv.y * uniq[ui_d].y) > 0.72 then
+								dup = true
+								break
+							end
+						end
+						if not dup then
+							uniq[#uniq + 1] = dv
 						end
 					end
-					if not b_fwd then b_fwd = d_list[1] end
-					local b_rev, b_rev_sc = nil, -999999
-					for di = 1, #d_list do
-						local dv = d_list[di]
-						if dv ~= b_fwd then
-							local dot = dv.x * b_fwd.x + dv.y * b_fwd.y
-							local ang_b = (dot > 0.85) and -600 or ((math.abs(dot) <= 0.65) and 360 or 240)
-							local opp_f = ((dv.fwd or 1) ~= (b_fwd.fwd or 1)) and 200 or 0
-							local opp_c = ((dv.cr or 1) ~= (b_fwd.cr or 1)) and 120 or 0
-							local sc = dir_rank(dv) + ang_b + opp_f + opp_c
-							if sc > b_rev_sc then b_rev_sc = sc; b_rev = dv end
+					if #uniq < 2 and st_p then
+						local d0 = uniq[1]
+						local perp_cands = {
+							{ -d0.y, d0.x },
+							{ d0.y, -d0.x },
+							{ -d0.x, -d0.y },
+						}
+						local best_fb, best_fb_w = nil, 9999
+						for pi = 1, #perp_cands do
+							local vx, vy = perp_cands[pi][1], perp_cands[pi][2]
+							local prj = (mx - st_p.x) * vx + (my - st_p.y) * vy
+							local of = H.clamp(prj, 35, 290)
+							local cp = Vector(st_p.x + vx * of, st_p.y + vy * of, st_p.z)
+							local w1 = H.march_cheb_dist(c1.pos, cp, vx, vy)
+							local w2 = H.march_cheb_dist(c2.pos, cp, vx, vy)
+							local wm = (w1 > w2) and w1 or w2
+							if wm <= (K.MARCH_HALF - 50) and wm < best_fb_w then
+								best_fb_w = wm
+								best_fb = { x = vx, y = vy, off = of, w1 = w1, w2 = w2, wmax = wm, fwd = -d0.fwd, cr = -d0.cr, acute = false }
+							end
+						end
+						if best_fb then
+							uniq[#uniq + 1] = best_fb
 						end
 					end
-					local out_d = { b_fwd }
-					if b_rev then out_d[#out_d + 1] = b_rev end
-					for di = 1, #d_list do
-						local dv = d_list[di]
-						if dv ~= b_fwd and dv ~= b_rev then
-							out_d[#out_d + 1] = dv
+					if #uniq < 2 then return uniq end
+					local b1, b2, best_p = uniq[1], uniq[2], -999999
+					for i = 1, #uniq do
+						for j = i + 1, #uniq do
+							local a, b = uniq[i], uniq[j]
+							local dot = a.x * b.x + a.y * b.y
+							local cb = (math.abs(dot) <= 0.28) and 600 or ((dot <= 0.50) and ((dot >= -0.50) and 320 or 220) or -900)
+							local psc = dir_rank(a) + dir_rank(b) + cb
+							if psc > best_p then
+								best_p = psc
+								if dir_rank(a) >= dir_rank(b) then
+									b1, b2 = a, b
+								else
+									b1, b2 = b, a
+								end
+							end
 						end
+					end
+					local out_d = { b1, b2 }
+					local used_o = { [b1] = true, [b2] = true }
+					while #out_d < 4 do
+						local prev = out_d[#out_d]
+						local nxt_d, nxt_sc = nil, -999999
+						for di = 1, #uniq do
+							local dv = uniq[di]
+							if not used_o[dv] then
+								local dot = dv.x * prev.x + dv.y * prev.y
+								if dot <= 0.55 then
+									local cb = (math.abs(dot) <= 0.28) and 400 or 150
+									local sc = dir_rank(dv) + cb
+									if sc > nxt_sc then
+										nxt_sc = sc
+										nxt_d = dv
+									end
+								end
+							end
+						end
+						if not nxt_d then break end
+						used_o[nxt_d] = true
+						out_d[#out_d + 1] = nxt_d
 					end
 					return out_d
 				end
@@ -5674,7 +5770,14 @@ function H.build_double_pairs()
 					local use_off = (w_p <= (K.MARCH_HALF - 55)) and push_off or best_dvec.off
 					stack_dir = { x = best_dvec.x, y = best_dvec.y, off = use_off }
 				end
-				pairs_out[#pairs_out + 1] = {
+				local has_cross_p = (#best_dirs >= 2 and (best_dirs[1].x * best_dirs[2].x + best_dirs[1].y * best_dirs[2].y) <= 0.50) and 1 or 0
+				local edge_w = 100000
+					+ (cands[ci].has_anc * 20000)
+					+ (has_cross_p * 2500)
+					+ (cands[ci].has_lg * 400)
+					- (cands[ci].d * 0.5)
+					- (best_worst * 0.3)
+				local rec_p = {
 					id = "pair_" .. c1.id .. "_" .. c2.id,
 					c1 = c1,
 					c2 = c2,
@@ -5690,11 +5793,63 @@ function H.build_double_pairs()
 					stack_dir = stack_dir,
 					team = team,
 					margin = math.floor(K.MARCH_HALF - best_worst),
+					_match_w = edge_w,
 				}
+				if not built_by_team[team] then built_by_team[team] = {} end
+				built_by_team[team][#built_by_team[team] + 1] = rec_p
 			end
 		end
 	end
+	local camp_to_pair = {}
+	for _, edges in pairs(built_by_team) do
+		table.sort(edges, function(a, b) return (a._match_w or 0) > (b._match_w or 0) end)
+		local n_e = #edges
+		local suf_ub = {}
+		local acc_ub = 0
+		for i = n_e, 1, -1 do
+			acc_ub = acc_ub + math.max(0, edges[i]._match_w or 0)
+			suf_ub[i] = acc_ub
+		end
+		local best_m_sc = -1e18
+		local best_sel = {}
+		local cur_sel = {}
+		local used_m = {}
+		local steps_m = 0
+		local function dfs_match(idx, cur_sc)
+			steps_m = steps_m + 1
+			if steps_m > 4000 then return end
+			if idx > n_e then
+				if cur_sc > best_m_sc then
+					best_m_sc = cur_sc
+					best_sel = {}
+					for k = 1, #cur_sel do best_sel[k] = cur_sel[k] end
+				end
+				return
+			end
+			if (cur_sc + (suf_ub[idx] or 0)) <= best_m_sc then return end
+			local e = edges[idx]
+			local id1, id2 = e.c1.id, e.c2.id
+			if not used_m[id1] and not used_m[id2] then
+				used_m[id1] = true
+				used_m[id2] = true
+				cur_sel[#cur_sel + 1] = e
+				dfs_match(idx + 1, cur_sc + (e._match_w or 0))
+				cur_sel[#cur_sel] = nil
+				used_m[id1] = nil
+				used_m[id2] = nil
+			end
+			dfs_match(idx + 1, cur_sc)
+		end
+		dfs_match(1, 0)
+		for i = 1, #best_sel do
+			local p_ok = best_sel[i]
+			pairs_out[#pairs_out + 1] = p_ok
+			camp_to_pair[p_ok.c1.id] = p_ok
+			camp_to_pair[p_ok.c2.id] = p_ok
+		end
+	end
 	f.pairs = pairs_out
+	f.camp_to_pair = camp_to_pair
 end
 
 function H.init_camps(me)
@@ -5957,8 +6112,15 @@ function H.incoming_march_dmg_at(pt, now, hit_frac)
 				rem_frac = H.clamp((t_last - age) / math.max(0.5, m.dur), 0, 1)
 			end
 			if rem_frac > 0 then
-				local cheb = H.march_cheb_dist(pt, m.pos, m.fx, m.fy)
-				local edge_f = (cheb > 560) and H.clamp(1.0 - (cheb - 560) / 1450.0, 0.76, 1.0) or 1.0
+				local rx_m = pt.x - m.pos.x
+				local ry_m = pt.y - m.pos.y
+				local along_m = math.abs(rx_m * m.fx + ry_m * m.fy)
+				local perp_m = math.abs(-rx_m * m.fy + ry_m * m.fx)
+				local cheb = (along_m > perp_m) and along_m or perp_m
+				local edge_f = (cheb > 520) and H.clamp(1.0 - (cheb - 520) / 860.0, 0.54, 1.0) or 1.0
+				if perp_m > 580 then
+					edge_f = edge_f * H.clamp(1.0 - (perp_m - 580) / 1100.0, 0.72, 1.0)
+				end
 				local total_raw = m.per_robot * (m.dur * K.MARCH_RATE) * hit_frac * (1 + m.amp)
 				total = total + total_raw * rem_frac * edge_f
 			end
@@ -6274,9 +6436,12 @@ function H.analyze_creeps_clear(me, creeps, now, kind)
 				if type(mult) ~= "number" or mult < 0.05 then mult = 0.75 end
 				local ehp = hp / mult
 				local uname = NPC.GetUnitName(c)
+				local max_hp_u = Entity.GetMaxHealth(c) or hp
 				if uname == "npc_dota_neutral_mud_golem" then
 					ehp = ehp + K.MUD_SPLIT_EHP
-				elseif uname and (uname:find("centaur_khan", 1, true) ~= nil or uname:find("enraged_wildkin", 1, true) ~= nil or uname:find("granite_golem", 1, true) ~= nil or uname:find("radigull", 1, true) ~= nil) then
+				elseif max_hp_u >= 1100 or (uname and (uname:find("granite_golem", 1, true) ~= nil or uname:find("black_dragon", 1, true) ~= nil or uname:find("thunder_lizard", 1, true) ~= nil or uname:find("frostbitten", 1, true) ~= nil or uname:find("ice_shaman", 1, true) ~= nil or uname:find("prowler", 1, true) ~= nil)) then
+					ehp = ehp + 220
+				elseif uname and (uname:find("centaur_khan", 1, true) ~= nil or uname:find("enraged_wildkin", 1, true) ~= nil or uname:find("radigull", 1, true) ~= nil) then
 					ehp = ehp + 160
 				end
 				local gmin = NPC.GetGoldBountyMin and NPC.GetGoldBountyMin(c) or 20
@@ -6297,9 +6462,28 @@ function H.analyze_creeps_clear(me, creeps, now, kind)
 	local inc_solo = H.incoming_march_dmg_at(top.pos, now, K.MARCH_SOLO_HIT_FRAC)
 	local eff_inc_cluster = inc_cluster / margin
 	local eff_inc_solo = inc_solo / margin
-
 	local rem_top = math.max(0, top.ehp - eff_inc_cluster)
 	local overkill_ratio = eff_inc_cluster / math.max(1, top.ehp)
+	if #units >= 2 then
+		for ui_c = 2, #units do
+			local u_c = units[ui_c]
+			local ic_u = H.incoming_march_dmg_at(u_c.pos, now, K.MARCH_CLUSTER_HIT_FRAC)
+			local is_u = H.incoming_march_dmg_at(u_c.pos, now, K.MARCH_SOLO_HIT_FRAC)
+			local eic_u = ic_u / margin
+			local rem_u = math.max(0, u_c.ehp - eic_u)
+			local ovk_u = eic_u / math.max(1, u_c.ehp)
+			if rem_u > rem_top + 15 or (rem_top <= 0 and rem_u <= 0 and ovk_u < overkill_ratio - 0.04) then
+				second_ehp = top.ehp
+				top = u_c
+				inc_cluster = ic_u
+				inc_solo = is_u
+				eff_inc_cluster = eic_u
+				eff_inc_solo = is_u / margin
+				rem_top = rem_u
+				overkill_ratio = ovk_u
+			end
+		end
+	end
 	local marches_needed = 0
 	if eff_cluster > 1 and eff_solo > 1 then
 		if top.ehp > second_ehp + 120 then
@@ -9625,7 +9809,7 @@ function H.pick_best_target(me, now)
 				if is_tri_pair then
 					pair_covered[c1.id] = true
 					pair_covered[c2.id] = true
-				elseif (c1.tier >= 1 or c2.tier >= 1) and not cl1_r and not cl2_r then
+				elseif (not cl1_r and not cl2_r) or (dt >= 52 and sec >= 52.5) then
 					pair_covered[c1.id] = true
 					pair_covered[c2.id] = true
 				end
@@ -10182,6 +10366,13 @@ function H.is_target_valid(me, tgt, now)
 		local c = tgt.camp
 		if f.camp_disabled[c.id] then return false end
 		if f.fsm ~= "FARM" and H.eval_risk_at(tgt.stand_pos, now) > (max_r_c + 15) then return false end
+		local p_own = f.camp_to_pair and f.camp_to_pair[c.id] or nil
+		if f.fsm ~= "FARM" and p_own and not f.camp_disabled[p_own.c1.id] and not f.camp_disabled[p_own.c2.id] then
+			local other = (p_own.c1.id == c.id) and p_own.c2 or p_own.c1
+			if other and not H.is_camp_cleared(other, now) and H.can_clear_ancient_safely(me, p_own.c1, now) and H.can_clear_ancient_safely(me, p_own.c2, now) then
+				return false
+			end
+		end
 		local sec = H.dota_time(now) % 60
 		local waited_ok = (f.waited_respawn_at and (now - f.waited_respawn_at) <= 2.5 and (sec >= 53.0 or sec <= 1.8))
 		if (tgt.pre_respawn or waited_ok) and (sec >= 53.0 or sec <= 1.8) then return true end
@@ -11167,8 +11358,8 @@ function H.analyze_pair_creeps(me, tgt, me_pos, now)
 	local total_needed = math.max(r1_m, r2_m, pair_fog_needed)
 
 	local pair_overkill = 9.0
-	if r1 and r1_m == 0 then pair_overkill = math.min(pair_overkill, r1.overkill_ratio or 0) end
-	if r2 and r2_m == 0 then pair_overkill = math.min(pair_overkill, r2.overkill_ratio or 0) end
+	if r1 then pair_overkill = math.min(pair_overkill, r1.overkill_ratio or 0) end
+	if r2 then pair_overkill = math.min(pair_overkill, r2.overkill_ratio or 0) end
 	if not r1 and not r2 then pair_overkill = 0 end
 
 	local fin = nil
@@ -11586,26 +11777,29 @@ function H.tick_autofarm(me, now)
 		local done_camp = (t_cur.kind == "camp") and ((f.casts_done or 0) >= math.max(1, f.committed_q or 1))
 		local cov = H.pair_is_covered(t_cur, now)
 		if cov and (done_pair or done_camp) then
-			local l_chk, r_fog_el = nil, 0
+			local l_chk, r_chk, r_fog_el = nil, nil, 0
 			if t_cur.kind == "pair" then
-				local lc_el, _, pf_el = H.analyze_pair_creeps(me, t_cur, me_pos, now)
+				local lc_el, r_el, pf_el = H.analyze_pair_creeps(me, t_cur, me_pos, now)
 				l_chk = lc_el
+				r_chk = (#lc_el > 0) and r_el or nil
 				r_fog_el = pf_el or 0
 			else
 				l_chk = H.get_camp_live_creeps(t_cur.camp)
+				r_chk = (#l_chk > 0) and H.analyze_creeps_clear(me, l_chk, now, t_cur.kind) or nil
 			end
-			local r_chk = (#l_chk > 0) and H.analyze_creeps_clear(me, l_chk, now, t_cur.kind) or nil
 			local aa_ok_el = H.is_aa_allowed(me, r_chk and r_chk.alive_count == 1 and (r_chk.top_hp or 999) <= 300)
 			local fat_alive_el = aa_ok_el and H.has_fat_alive(l_chk) or false
-			local is_hard_el = (t_cur.kind == "pair" and t_cur.pair and (t_cur.pair.c1.tier == 3 or t_cur.pair.c2.tier == 3))
+			local is_anc_el = (t_cur.kind == "pair" and t_cur.pair and (t_cur.pair.c1.tier == 3 or t_cur.pair.c2.tier == 3))
 				or (t_cur.kind == "camp" and t_cur.camp and t_cur.camp.tier == 3)
-				or (r_chk and r_chk.top_unit and H.is_fat_neutral(r_chk.top_unit))
+			local is_hard_el = is_anc_el or (r_chk and r_chk.top_unit and H.is_fat_neutral(r_chk.top_unit))
 			local is_late_el = (H.get_farm_phase(me) == "LATE")
-			local need_ovk = is_late_el and (is_hard_el and 1.55 or 1.38) or ((not aa_ok_el) and (is_hard_el and 1.50 or 1.32) or ((r_chk and r_chk.alive_count == 1) and 1.75 or ((r_chk and (r_chk.top_hp or 0) > 160) and 1.55 or 1.35)))
+			local need_ovk = is_anc_el and 1.65 or (is_late_el and (is_hard_el and 1.55 or 1.38) or ((not aa_ok_el) and (is_hard_el and 1.50 or 1.32) or ((r_chk and r_chk.alive_count == 1) and 1.75 or ((r_chk and (r_chk.top_hp or 0) > 160) and 1.55 or 1.35))))
 			local pair_min_ok = true
 			if t_cur.kind == "pair" and t_cur.pair and (f.pair_casts_done or 0) < 2 then
-				if (not H.is_camp_cleared(t_cur.pair.c1, now)) and (not H.is_camp_cleared(t_cur.pair.c2, now)) then
-					if (not r_chk) or (r_chk.overkill_ratio or 0) < 1.75 then
+				if is_anc_el then
+					pair_min_ok = false
+				elseif (not H.is_camp_cleared(t_cur.pair.c1, now)) and (not H.is_camp_cleared(t_cur.pair.c2, now)) then
+					if (not r_chk) or (r_chk.overkill_ratio or 0) < 1.85 then
 						pair_min_ok = false
 					end
 				end
@@ -12768,14 +12962,16 @@ function H.tick_autofarm(me, now)
 			local fat_alive_sl = aa_ok_sl and H.has_fat_alive(live_creeps) or false
 			local lone_surv = (tgt.kind ~= "lane" and (res.alive_count or 0) == 1)
 			local fat_rem = (tgt.kind ~= "lane" and (res.top_hp or 0) > 160)
-			local is_hard_sl = (tgt.kind == "pair" and tgt.pair and (tgt.pair.c1.tier == 3 or tgt.pair.c2.tier == 3))
+			local is_anc_sl = (tgt.kind == "pair" and tgt.pair and (tgt.pair.c1.tier == 3 or tgt.pair.c2.tier == 3))
 				or (tgt.kind == "camp" and tgt.camp and tgt.camp.tier == 3)
-				or (res.top_unit and H.is_fat_neutral(res.top_unit))
+			local is_hard_sl = is_anc_sl or (res.top_unit and H.is_fat_neutral(res.top_unit))
 			local is_late_sl = (H.get_farm_phase(me) == "LATE")
-			local safe_ovk_req = is_late_sl and (is_hard_sl and 1.55 or 1.38) or ((not aa_ok_sl) and (is_hard_sl and 1.50 or 1.32) or (lone_surv and 1.75 or (fat_rem and 1.55 or 1.35)))
+			local safe_ovk_req = is_anc_sl and 1.65 or (is_late_sl and (is_hard_sl and 1.55 or 1.38) or ((not aa_ok_sl) and (is_hard_sl and 1.50 or 1.32) or (lone_surv and 1.75 or (fat_rem and 1.55 or 1.35))))
 			local pair_min_sl = true
 			if tgt.kind == "pair" and tgt.pair and (f.pair_casts_done or 0) < 2 then
-				if (not H.is_camp_cleared(tgt.pair.c1, now)) and (not H.is_camp_cleared(tgt.pair.c2, now)) and (res.overkill_ratio or 0) < 1.75 then
+				if is_anc_sl then
+					pair_min_sl = false
+				elseif (not H.is_camp_cleared(tgt.pair.c1, now)) and (not H.is_camp_cleared(tgt.pair.c2, now)) and (res.overkill_ratio or 0) < 1.85 then
 					pair_min_sl = false
 				end
 			end
@@ -13049,71 +13245,27 @@ function H.tick_autofarm(me, now)
 	end
 
 	if res.marches_needed > 0 and march and not Ability.IsReady(march) and rearm and Ability.GetLevel(rearm) >= 1 then
-		if (f.casts_done or 0) >= 1 and pair_fog_needed == 0 and res.marches_needed == 1 then
-			local fresh_cov = false
-			if tgt.kind == "pair" and tgt.pair then
-				fresh_cov = H.has_fresh_march_at(tgt.pair.c1.pos, now, 5.0) or H.has_fresh_march_at(tgt.pair.c2.pos, now, 5.0)
-			elseif tgt.pos then
-				fresh_cov = H.has_fresh_march_at(tgt.pos, now, 5.0)
-			end
+		if tgt.kind == "lane" and (f.casts_done or 0) >= 1 and pair_fog_needed == 0 and res.marches_needed == 1 then
+			local fresh_cov = tgt.pos and H.has_fresh_march_at(tgt.pos, now, 5.0) or false
 			local margin_r = math.max(0.5, 1.0 + ((ui.dmg_margin and ui.dmg_margin:Get() or 20) / 100.0))
 			local raw_ovk = (res.overkill_ratio or 0) * margin_r
 			local rem_r = res.top_rem_hp or (res.top_unit and Entity.GetHealth(res.top_unit)) or 999
-			local ovk_lim = (tgt.kind == "lane" and (f.casts_done or 0) >= 2) and 0.78 or 0.85
-			local rem_cap = (tgt.kind == "lane") and (((f.casts_done or 0) >= 2) and 275 or 180) or 320
-			local lane_dying = (tgt.kind == "lane" and ((f.casts_done or 0) >= 2 or (res.top_hp or 999) <= 230))
-			local is_late_sr = (H.get_farm_phase(me) == "LATE")
-			local is_hard_sr = (tgt.kind == "pair" and tgt.pair and (tgt.pair.c1.tier == 3 or tgt.pair.c2.tier == 3))
-				or (tgt.kind == "camp" and tgt.camp and tgt.camp.tier == 3)
-				or (res.top_unit and H.is_fat_neutral(res.top_unit))
-			local pair_sr_ok = true
-			if tgt.kind == "pair" and tgt.pair and (f.pair_casts_done or 0) < 2 then
-				if (not H.is_camp_cleared(tgt.pair.c1, now)) and (not H.is_camp_cleared(tgt.pair.c2, now)) and raw_ovk < 1.75 then
-					pair_sr_ok = false
-				end
-			end
-			local camp_ovk_thr = is_hard_sr and 1.52 or 1.35
-			local camp_lethal_sr = (tgt.kind ~= "lane") and pair_sr_ok and (raw_ovk >= camp_ovk_thr or (raw_ovk >= 1.22 and rem_r <= 45))
-			if fresh_cov and (tgt.kind == "lane" and (raw_ovk >= ovk_lim or rem_r <= rem_cap or lane_dying) or camp_lethal_sr or ((not is_late_sr) and pair_sr_ok and (raw_ovk >= 1.12 or rem_r <= 180))) then
-				if tgt.kind == "lane" then
-					local dt_sr = H.dota_time(now)
-					local cb_sr = H.lane_wave_bucket(me, tgt.lane, tgt.pos, dt_sr)
-					if cb_sr >= 0 and f.last_lane_bucket then f.last_lane_bucket[tgt.lane] = cb_sr end
-					if H.try_prewave_lane(me, tgt, me_pos, now) then
-						return
-					end
-					f.lane_suppress[tgt.lane] = now + 2.5
-					f.last_cleared_kind = "lane"
-					f.last_cleared_lane = tgt.lane or 0
-					f.last_cleared_at = now
-					H.set_farm_target(nil, now)
-					f.next_decide_at = 0
+			local ovk_lim = ((f.casts_done or 0) >= 2) and 0.78 or 0.85
+			local rem_cap = ((f.casts_done or 0) >= 2) and 275 or 180
+			local lane_dying = ((f.casts_done or 0) >= 2) or ((res.top_hp or 999) <= 230)
+			if fresh_cov and (raw_ovk >= ovk_lim or rem_r <= rem_cap or lane_dying) then
+				local dt_sr = H.dota_time(now)
+				local cb_sr = H.lane_wave_bucket(me, tgt.lane, tgt.pos, dt_sr)
+				if cb_sr >= 0 and f.last_lane_bucket then f.last_lane_bucket[tgt.lane] = cb_sr end
+				if H.try_prewave_lane(me, tgt, me_pos, now) then
 					return
 				end
-				if camp_lethal_sr or not H.is_aa_allowed(me) then
-					f.finishing_aa = false
-					f.aa_target = nil
-					f.aa_last_pos = nil
-					if tgt.kind == "camp" then
-						H.mark_camp_cleared(tgt.camp.id, now, 12.5)
-					elseif tgt.kind == "pair" then
-						H.mark_camp_cleared(tgt.pair.c1.id, now, 12.5)
-						H.mark_camp_cleared(tgt.pair.c2.id, now, 12.5)
-					end
-					f.last_cleared_kind = tgt.kind
-					f.last_cleared_lane = 0
-					f.last_cleared_at = now
-					H.set_farm_target(nil, now)
-					f.next_decide_at = 0
-					return
-				end
-				if H.is_aa_allowed(me) and hp_frac >= 0.36 and res.top_unit and Entity.IsAlive(res.top_unit) then
-					if H.try_camp_aa(me, me_pos, tgt, res.top_unit, live_creeps, now, hp_frac, true) then
-						return
-					end
-				end
-				f.farm_last_action_at = now
-				f.target_badge = "WAIT"
+				f.lane_suppress[tgt.lane] = now + 2.5
+				f.last_cleared_kind = "lane"
+				f.last_cleared_lane = tgt.lane or 0
+				f.last_cleared_at = now
+				H.set_farm_target(nil, now)
+				f.next_decide_at = 0
 				return
 			end
 		end
