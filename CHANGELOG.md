@@ -2,6 +2,16 @@
 
 Русский | English - [README](README.md) | [Гайд (RU)](FEATURES.md) | [Feature Guide (EN)](FEATURES_EN.md) | [Direct Download](https://github.com/Paradox-IQ/better-tinker/releases/latest/download/tinker_pro.lua)
 
+## v1.0.13
+
+### Русский
+- Починен честный релоад автоапдейтера: в режиме Спрашивать и при ручной установке через карточку скрипты больше не перезагружаются сами через 1.2с, а ждут нажатия кнопки Перезагрузить
+- Кнопка Позже и закрытие карточки теперь отменяют отложенную перезагрузку, а в режиме Авто добавлена межскриптовая защита: авторелоад в главном меню ждет окончания загрузки других скриптов Better *
+
+### English
+- Fixed honest auto-updater reload behavior: in Ask mode or after manual Update click, scripts no longer auto-reload after 1.2s and wait until you explicitly click Reload
+- Clicking Later or closing the card now cancels any pending auto-reload, and Auto mode now coordinates across Better * scripts so main-menu reload waits if another script is still downloading
+
 ## v1.0.12
 
 ### Русский

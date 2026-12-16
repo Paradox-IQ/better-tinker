@@ -517,7 +517,7 @@ local localization = qLocalization.new({
 		tnk_st_escape = "ESCAPE",
 		tnk_group_update = "Auto Update",
 		tnk_upd_mode = "Mode",
-		tnk_upd_mode_tip = "Ask: shows a compact card with changelog and choice. Auto: installs silently in main menu. Off: manual check only.",
+		tnk_upd_mode_tip = "Ask: shows update card and waits until you click Reload (never auto-reloads). Auto: installs silently and reloads only in main menu. Off: manual check only.",
 		tnk_upd_m_ask = "Ask me",
 		tnk_upd_m_auto = "Auto",
 		tnk_upd_m_off = "Off",
@@ -550,6 +550,7 @@ local localization = qLocalization.new({
 		tnk_upd_btn_reload = "Reload now",
 		tnk_upd_btn_ok = "Got it",
 		tnk_upd_toast_ready = "[Tinker Pro] Updated to %s! Reloading...",
+		tnk_upd_toast_ready_manual = "[Tinker Pro] Updated to %s! Click Reload to apply.",
 		tnk_upd_toast_avail = "[Tinker Pro] New version %s is available",
 		tnk_upd_toast_latest = "[Tinker Pro] Already on the latest version (%s)",
 		tnk_upd_toast_dedup = "[Tinker Pro] Removed %d duplicate copy(ies), kept %s. If they return, clean C:\\Umbrella\\scripts",
@@ -1129,7 +1130,7 @@ local localization = qLocalization.new({
 		tnk_st_escape = "ЭСКЕЙП",
 		tnk_group_update = "Автообновление",
 		tnk_upd_mode = "Режим",
-		tnk_upd_mode_tip = "Спрашивать: показывает компактную карточку с изменениями и выбором. Авто: ставит сам в главном меню. Выкл: только вручную.",
+		tnk_upd_mode_tip = "Спрашивать: показывает карточку и ждет нажатия Перезагрузить (сам не перезагружает). Авто: ставит тихо и перезагружает только в главном меню. Выкл: только вручную.",
 		tnk_upd_m_ask = "Спрашивать",
 		tnk_upd_m_auto = "Авто",
 		tnk_upd_m_off = "Выкл",
@@ -1162,6 +1163,7 @@ local localization = qLocalization.new({
 		tnk_upd_btn_reload = "Перезагрузить",
 		tnk_upd_btn_ok = "Понятно",
 		tnk_upd_toast_ready = "[Tinker Pro] Обновлен до %s! Перезагрузка...",
+		tnk_upd_toast_ready_manual = "[Tinker Pro] Обновлен до %s! Нажмите Перезагрузить.",
 		tnk_upd_toast_avail = "[Tinker Pro] Доступна новая версия %s",
 		tnk_upd_toast_latest = "[Tinker Pro] У вас уже последняя версия (%s)",
 		tnk_upd_toast_dedup = "[Tinker Pro] Удалены дубликаты скрипта (%d шт.), оставлен %s. Если вернутся, очистите C:\\Umbrella\\scripts",
@@ -1574,23 +1576,30 @@ local K = {
 	SCRIPT_TITLE = "Tinker Pro",
 	DB_KEY = "tinker_pro",
 	FINGERPRINT_KEY = "tnk_group_main",
-	VERSION = "v1.0.12",
+	VERSION = "v1.0.13",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Починен ложный побег и срыв ТП от глобальных способностей (ульта Зевса, Global Silence, Wrath of Nature, Rocket Flare, Thirst, Track, Amplify): глобальные партиклы, звуки и временный обзор больше не принимаются за врага/инвизника рядом и не сбивают Keen Teleport",
-			"Устранены суицидальные прыжки и ТП на опасные линии: запрещены блинки и ТП за реку на темной карте и вблизи вражеских вышек, починен обход опции Беречь Blink в темноте на дальней дистанции, добавлена строгая проверка безопасности в перехвате волны",
-			"Переработан точный расчет маны в Автофарме: единая формула с учетом активного тика Bottle, реального лимита глотков за время каста (60 маны/2.7с), Mana Draught и Arcane Ring; убран слив последней маны в Rearm без запаса на ТП домой",
-			"Добавлено умное опциональное добивание нейтралов Лазером (в шестеренке Умное добивание, с настраиваемым мин. уровнем, по умолчанию с 12 ур.): добивает одиночных жирных крипов только когда Лазер убивает, экономит Rearm+March и сохраняет ману на ТП",
+			"Починен честный релоад автоапдейтера: в режиме Спрашивать и при ручной установке через карточку скрипты больше не перезагружаются сами через 1.2с, а ждут нажатия кнопки Перезагрузить",
+			"Кнопка Позже и закрытие карточки теперь отменяют отложенную перезагрузку, а в режиме Авто добавлена межскриптовая защита: авторелоад в главном меню ждет окончания загрузки других скриптов Better *",
 		},
 		en = {
-			"Fixed false panic-escapes and TP cancels from global abilities (Zeus Thundergod's Wrath, Global Silence, Wrath of Nature, Rocket Flare, Thirst, Track, Amplify): global particles, sounds, and temporary reveals no longer spoof a nearby fog/invis enemy or abort Keen Teleport",
-			"Eliminated suicidal lane jumps and TPs: blocked cross-river blinks and creep TPs on dark/cautious maps and near enemy towers, fixed dark-map Blink hold bypass at long distance, and gated lane wave hijack with full safety checks",
-			"Reworked Auto-Farm mana math into one accurate source of truth: accounts for active Bottle buff, realistic sip rate (60 mana/2.7s), Mana Draught and Arcane Ring; fixed spending final mana on Rearm without leaving Keen TP reserve",
-			"Added optional smart Laser neutral finisher (in Smart Finishers gear with configurable min hero level, default lvl 12): finishes lone tanky survivors only when Laser kills them, saves a full Rearm+March, and preserves home TP mana",
+			"Fixed honest auto-updater reload behavior: in Ask mode or after manual Update click, scripts no longer auto-reload after 1.2s and wait until you explicitly click Reload",
+			"Clicking Later or closing the card now cancels any pending auto-reload, and Auto mode now coordinates across Better * scripts so main-menu reload waits if another script is still downloading",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.0.13",
+			ru = {
+				"Починен честный релоад автоапдейтера: в режиме Спрашивать и при ручной установке через карточку скрипты больше не перезагружаются сами через 1.2с, а ждут нажатия кнопки Перезагрузить",
+				"Кнопка Позже и закрытие карточки теперь отменяют отложенную перезагрузку, а в режиме Авто добавлена межскриптовая защита: авторелоад в главном меню ждет окончания загрузки других скриптов Better *",
+			},
+			en = {
+				"Fixed honest auto-updater reload behavior: in Ask mode or after manual Update click, scripts no longer auto-reload after 1.2s and wait until you explicitly click Reload",
+				"Clicking Later or closing the card now cancels any pending auto-reload, and Auto mode now coordinates across Better * scripts so main-menu reload waits if another script is still downloading",
+			},
+		},
 		{
 			ver = "v1.0.12",
 			ru = {
@@ -16869,6 +16878,54 @@ function H.upd_get_layout(text_w)
 	return c
 end
 
+function H.upd_dl_mark(active)
+	local has_db = (type(db) == "userdata" or type(db) == "table")
+	if not has_db then return end
+	local k = "__better_dl_" .. K.DB_KEY
+	if active then
+		local now_ep = (os and type(os.time) == "function") and os.time() or math.floor(os.clock())
+		db[k] = tostring(now_ep)
+		local idx_s = db["__better_uc_ids"]
+		if type(idx_s) ~= "string" or idx_s == "" then
+			db["__better_uc_ids"] = K.DB_KEY
+		elseif not (("," .. idx_s .. ","):find("," .. K.DB_KEY .. ",", 1, true)) then
+			db["__better_uc_ids"] = idx_s .. "," .. K.DB_KEY
+		end
+	elseif db[k] ~= nil then
+		db[k] = nil
+	end
+end
+
+function H.upd_any_other_downloading()
+	local has_db = (type(db) == "userdata" or type(db) == "table")
+	if not has_db then return false end
+	local now_ep = (os and type(os.time) == "function") and os.time() or math.floor(os.clock())
+	local ids = { "invoker_pro", "tinker_pro", "arc_pro", "chen_pro", "meepo_pro", "techies_pro", "rubick_pro" }
+	local idx_s = db["__better_uc_ids"]
+	if type(idx_s) == "string" and idx_s ~= "" then
+		for tok in idx_s:gmatch("[^,]+") do
+			if tok ~= "" then
+				ids[#ids + 1] = tok
+			end
+		end
+	end
+	local seen = {}
+	for i = 1, #ids do
+		local id = ids[i]
+		if id ~= K.DB_KEY and not seen[id] then
+			seen[id] = true
+			local raw = db["__better_dl_" .. id]
+			local ts = tonumber(raw)
+			if ts and math.abs(now_ep - ts) <= 15 then
+				return true
+			elseif ts and math.abs(now_ep - ts) > 30 then
+				db["__better_dl_" .. id] = nil
+			end
+		end
+	end
+	return false
+end
+
 function H.upd_install(target_ver, manual)
 	local u = state.upd
 	if u.st == "downloading" and (os.clock() - (u.busy_since or 0)) <= 125 then
@@ -16879,6 +16936,8 @@ function H.upd_install(target_ver, manual)
 	u.st = "downloading"
 	u.busy_since = os.clock()
 	u.latest = target_ver
+	u._dl_hb_at = u.busy_since
+	H.upd_dl_mark(true)
 	H.upd_refresh_ui()
 	local urls = {}
 	for _, m in ipairs(K.UPD_MIRRORS) do
@@ -16890,6 +16949,7 @@ function H.upd_install(target_ver, manual)
 		if u.req_id ~= my_id then
 			return
 		end
+		H.upd_dl_mark(false)
 		if not ok then
 			u.st = "err"
 			u.err = tostring(body or "dl")
@@ -16935,14 +16995,17 @@ function H.upd_install(target_ver, manual)
 		u.st = "ready"
 		u.pending_reload = true
 		local in_game_now = Engine and type(Engine.IsInGame) == "function" and Engine.IsInGame()
-		u.force_reload = (manual and not in_game_now) and true or false
-		u.reload_at = os.clock() + 1.2
+		local cur_mode = ui.upd_mode and ui.upd_mode:Get() or 0
+		local auto_reload = (not manual) and (cur_mode == 1)
+		u.force_reload = false
+		u.reload_at = auto_reload and (os.clock() + 1.5) or nil
 		if u.card_open then
 			u.card_mode = "ready"
 		end
 		H.upd_refresh_ui()
 		if Render and type(Render.CenteredNotification) == "function" then
-			Render.CenteredNotification(string.format(L("tnk_upd_toast_ready"), target_ver), 5.0)
+			local toast_key = (auto_reload and not in_game_now) and "tnk_upd_toast_ready" or "tnk_upd_toast_ready_manual"
+			Render.CenteredNotification(string.format(L(toast_key), target_ver), 5.0)
 		end
 	end, function()
 		return u.req_id ~= my_id
@@ -17105,9 +17168,21 @@ function H.upd_tick()
 		end
 		return
 	end
+	if u.st == "downloading" and (clk - (u._dl_hb_at or 0)) >= 1.5 then
+		u._dl_hb_at = clk
+		H.upd_dl_mark(true)
+	end
 	if u.pending_reload and u.reload_at and clk >= u.reload_at then
-		if (not in_game) or u.force_reload then
+		if cur_mode_ui ~= 1 then
 			u.reload_at = nil
+		elseif not in_game then
+			if H.upd_any_other_downloading() then
+				u.reload_at = clk + 1.0
+				return
+			end
+			u.reload_at = nil
+			H.upd_dl_mark(false)
+			H.upd_stack_clear()
 			if Engine and type(Engine.ReloadScriptSystem) == "function" then
 				Engine.ReloadScriptSystem()
 			end
@@ -17595,12 +17670,16 @@ function H.upd_on_key(data)
 				local b = u.btns[i]
 				if mx >= b.x and mx <= b.x + b.w and my >= b.y and my <= b.y + b.h then
 					if b.id == "close" or b.id == "later" or b.id == "ok" then
+						u.reload_at = nil
+						u.force_reload = false
 						u.card_open = false
 						H.upd_stack_clear()
 					elseif b.id == "skip" then
 						if u.latest then
 							H.upd_kv_set("upd_skip_ver", u.latest)
 						end
+						u.reload_at = nil
+						u.force_reload = false
 						u.card_open = false
 						H.upd_stack_clear()
 					elseif b.id == "update" then
@@ -17608,6 +17687,8 @@ function H.upd_on_key(data)
 							H.upd_install(u.latest, true)
 						end
 					elseif b.id == "reload" then
+						u.reload_at = nil
+						H.upd_dl_mark(false)
 						if Engine and type(Engine.ReloadScriptSystem) == "function" then
 							H.upd_stack_clear()
 							Engine.ReloadScriptSystem()
@@ -17640,6 +17721,9 @@ if ui.upd_changelog then
 end
 if ui.upd_reload then
 	ui.upd_reload:SetCallback(function()
+		state.upd.reload_at = nil
+		H.upd_dl_mark(false)
+		H.upd_stack_clear()
 		if Engine and type(Engine.ReloadScriptSystem) == "function" then
 			Engine.ReloadScriptSystem()
 		end
