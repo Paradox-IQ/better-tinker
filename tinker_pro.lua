@@ -884,6 +884,8 @@ local localization = qLocalization.new({
 		tnk_queue_next = "NEXT",
 		tnk_farm_strict_lock = "Lock Auto-Farm Input",
 		tnk_farm_strict_lock_tip = "Locks out accidental mouse clicks and external scripts while Auto-Farm is active until you manually toggle Auto-Farm off (Escape still works).",
+		tnk_farm_stop_on_fight = "Stop Auto-Farm on Fight / TP",
+		tnk_farm_stop_on_fight_tip = "Automatically turns off Auto-Farm (and its toggle bind) when you hold Combo, manually cast Keen Teleport / TP Scroll, or manually cast a spell/item on an enemy hero.",
 		tnk_march_spam_key = "March Spam Key",
 		tnk_march_spam_key_tip = "Hold to continuously spam March of the Machines toward your cursor + Rearm (great for blind wave push or defense without a target).",
 		tnk_bind_mspam_name = "Tinker Pro: March Spam",
@@ -1497,6 +1499,8 @@ local localization = qLocalization.new({
 		tnk_queue_next = "ДАЛЕЕ",
 		tnk_farm_strict_lock = "Защита автофарма (блок кликов)",
 		tnk_farm_strict_lock_tip = "Полностью блокирует случайные клики и сторонние скрипты пока активен Автофарм, пока вы сами его не выключите (Эскейп продолжает работать).",
+		tnk_farm_stop_on_fight = "Выключать автофарм при бое / ТП",
+		tnk_farm_stop_on_fight_tip = "Автоматически отключает Автофарм (и сбрасывает тоггл кнопки), когда вы зажимаете Комбо, вручную жмете Keen Teleport / свиток ТП или даете скилл/предмет по вражескому герою.",
 		tnk_march_spam_key = "Клавиша спама Маршей",
 		tnk_march_spam_key_tip = "Удерживайте для непрерывного спама March of the Machines в сторону курсора + Rearm (для отпуша линий и дефа хайграунда без цели).",
 		tnk_bind_mspam_name = "Tinker Pro: Спам Маршей",
@@ -1576,19 +1580,26 @@ local K = {
 	SCRIPT_TITLE = "Tinker Pro",
 	DB_KEY = "tinker_pro",
 	FINGERPRINT_KEY = "tnk_group_main",
-	VERSION = "v1.0.13",
+	VERSION = "v1.0.14",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Починен честный релоад автоапдейтера: в режиме Спрашивать и при ручной установке через карточку скрипты больше не перезагружаются сами через 1.2с, а ждут нажатия кнопки Перезагрузить",
-			"Кнопка Позже и закрытие карточки теперь отменяют отложенную перезагрузку, а в режиме Авто добавлена межскриптовая защита: авторелоад в главном меню ждет окончания загрузки других скриптов Better *",
+			"Добавлен опциональный тумблер Выключать автофарм при бое / ТП: при зажатии кнопки Комбо, ручном Keen Teleport / свитке ТП или ручном касте по вражескому герою Автофарм сразу отключается (вместе с тогглом), не мешая драке после прилета",
 		},
 		en = {
-			"Fixed honest auto-updater reload behavior: in Ask mode or after manual Update click, scripts no longer auto-reload after 1.2s and wait until you explicitly click Reload",
-			"Clicking Later or closing the card now cancels any pending auto-reload, and Auto mode now coordinates across Better * scripts so main-menu reload waits if another script is still downloading",
+			"Added optional toggle Stop Auto-Farm on Fight / TP: automatically disables Auto-Farm (and resets its toggle bind) when holding Combo, manually casting Keen Teleport / TP Scroll, or manually casting a spell/item on an enemy hero so farm never hijacks teamfights",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.0.14",
+			ru = {
+				"Добавлен опциональный тумблер Выключать автофарм при бое / ТП: при зажатии кнопки Комбо, ручном Keen Teleport / свитке ТП или ручном касте по вражескому герою Автофарм сразу отключается (вместе с тогглом), не мешая драке после прилета",
+			},
+			en = {
+				"Added optional toggle Stop Auto-Farm on Fight / TP: automatically disables Auto-Farm (and resets its toggle bind) when holding Combo, manually casting Keen Teleport / TP Scroll, or manually casting a spell/item on an enemy hero so farm never hijacks teamfights",
+			},
+		},
 		{
 			ver = "v1.0.13",
 			ru = {
@@ -2963,6 +2974,9 @@ do
 	ui.farm_strict_lock = g_farm:Switch("tnk_farm_strict_lock", false, "\u{f023}")
 	ui.farm_strict_lock:ToolTip("tnk_farm_strict_lock_tip")
 
+	ui.farm_stop_on_fight = g_farm:Switch("tnk_farm_stop_on_fight", true, "\u{f04d}")
+	ui.farm_stop_on_fight:ToolTip("tnk_farm_stop_on_fight_tip")
+
 	ui.farm_mode = g_farm:Combo("tnk_farm_mode", { "tnk_mode_smart", "tnk_mode_jungle", "tnk_mode_lanes" }, 0)
 	ui.farm_mode:Icon("\u{f05b}")
 	ui.farm_mode:ToolTip("tnk_farm_mode_tip")
@@ -3820,6 +3834,7 @@ local function refresh_disabled()
 	ui.umbrella_synergy:Disabled(false)
 	ui.farm_key:Disabled(not on)
 	ui.farm_strict_lock:Disabled(not on)
+	ui.farm_stop_on_fight:Disabled(not on)
 	ui.farm_mode:Disabled(not on)
 	ui.farm_preset:Disabled(not on)
 	ui.side_lanes_auto:Disabled(not on)
@@ -13091,6 +13106,26 @@ function H.try_march_before_home_tp(me, me_pos, now)
 	return false
 end
 
+function H.disable_autofarm(now)
+	if not state.farm_active then return false end
+	local f = state.farm
+	state.farm_active = false
+	f.retreating_home = false
+	f.manual_pause_until = 0
+	f.tp_auto_active = false
+	f.tp_is_home = false
+	f.tp_dest_pos = nil
+	f.tp_dest_key = nil
+	f.fsm = "IDLE"
+	f.status_text = L("tnk_pill_off")
+	f.target_badge = ""
+	H.set_farm_target(nil, now or GameRules.GetGameTime())
+	if ui.farm_key and type(ui.farm_key.SetToggled) == "function" then
+		ui.farm_key:SetToggled(false)
+	end
+	return true
+end
+
 function H.tick_autofarm(me, now)
 	local f = state.farm
 	if not state.farm_active then
@@ -22318,6 +22353,7 @@ function H.cfg_schema()
 		{ k = "bla", w = "blind_allies", t = "b", def = true },
 		{ k = "blh", w = "blind_ally_hp", t = "i", def = 65 },
 		{ k = "fsl", w = "farm_strict_lock", t = "b", def = false },
+		{ k = "fsf", w = "farm_stop_on_fight", t = "b", def = true },
 		{ k = "afr", w = "antifail_rearm", t = "b", def = true },
 		{ k = "aft", w = "antifail_tp", t = "b", def = true },
 		{ k = "afq", w = "antifail_queue", t = "b", def = true },
@@ -24005,6 +24041,13 @@ function script.OnUpdate()
 		else
 			state.farm_active = false
 		end
+		if state.farm_active and cmb_on and (not captured)
+			and ui.farm_stop_on_fight and ui.farm_stop_on_fight:Get()
+			and ui.combat_key and ui.combat_key:Get() ~= Enum.ButtonCode.KEY_NONE
+			and ui.combat_key:IsDown()
+		then
+			H.disable_autofarm(now)
+		end
 		if ddg_on and ui.dodge_panel_key and ui.dodge_panel_key:IsPressed() and ui.dodge_panel_open then
 			ui.dodge_panel_open:Set(not ui.dodge_panel_open:Get())
 		end
@@ -24273,6 +24316,18 @@ function script.OnPrepareUnitOrders(data)
 	if state.assist and state.assist.active and (not is_ext_script_ord) and (is_cast_ord or is_move_ord) then
 		state.assist.active = false
 		state.assist.pair = nil
+	end
+
+	local strict_lock_ord = (ui.farm_strict_lock and ui.farm_strict_lock:Get() == true)
+	if state.farm_active and (not strict_lock_ord) and is_manual_in and is_cast_ord
+		and ui.farm_stop_on_fight and ui.farm_stop_on_fight:Get()
+	then
+		local ab_sf = data.ability and Ability.GetName(data.ability) or ""
+		local is_manual_tp = (ab_sf == "tinker_keen_teleport" or ab_sf == "item_tpscroll")
+		local is_enemy_cast = (data.target ~= nil and data.target ~= me and Entity.IsHero(data.target) and not Entity.IsSameTeam(me, data.target) and Entity.IsAlive(data.target))
+		if is_manual_tp or is_enemy_cast then
+			H.disable_autofarm(now)
+		end
 	end
 
 	local af_kind = H.get_antifail_chan_kind(me, now)

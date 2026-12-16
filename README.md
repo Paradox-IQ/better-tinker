@@ -4,7 +4,7 @@ Better Tinker (Патч 7.42) для Umbrella (Dota 2): умный автофа�
 
 Better Tinker (Patch 7.42) for Umbrella Dota 2: smart Auto-Farm, 4 Combat styles + Combo Constructor, Siege (March + Turrets), predicted Starforge, Smart Escape, Turret Auto-Dodger, and built-in auto-updater.
 
-Latest Version: **v1.0.13** (`998676` bytes, SHA-256 `DAEA88B17CFC`)
+Latest Version: **v1.0.14** (`1001388` bytes, SHA-256 `7F25F2246BA0`)
 
 ## Download / Скачать
 
@@ -15,12 +15,10 @@ Latest Version: **v1.0.13** (`998676` bytes, SHA-256 `DAEA88B17CFC`)
 
 ---
 
-## What's New in v1.0.13 / Что нового в v1.0.13
+## What's New in v1.0.14 / Что нового в v1.0.14
 
 ### Русский
-- Починен честный релоад автоапдейтера: в режиме Спрашивать и при ручной установке через карточку скрипты больше не перезагружаются сами через 1.2с, а ждут нажатия кнопки Перезагрузить
-- Кнопка Позже и закрытие карточки теперь отменяют отложенную перезагрузку, а в режиме Авто добавлена межскриптовая защита: авторелоад в главном меню ждет окончания загрузки других скриптов Better *
+- Добавлен опциональный тумблер Выключать автофарм при бое / ТП: при зажатии кнопки Комбо, ручном Keen Teleport / свитке ТП или ручном касте по вражескому герою Автофарм сразу отключается (вместе с тогглом), не мешая драке после прилета
 
 ### English
-- Fixed honest auto-updater reload behavior: in Ask mode or after manual Update click, scripts no longer auto-reload after 1.2s and wait until you explicitly click Reload
-- Clicking Later or closing the card now cancels any pending auto-reload, and Auto mode now coordinates across Better * scripts so main-menu reload waits if another script is still downloading
+- Added optional toggle Stop Auto-Farm on Fight / TP: automatically disables Auto-Farm (and resets its toggle bind) when holding Combo, manually casting Keen Teleport / TP Scroll, or manually casting a spell/item on an enemy hero so farm never hijacks teamfights

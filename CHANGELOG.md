@@ -2,6 +2,14 @@
 
 Русский | English - [README](README.md) | [Гайд (RU)](FEATURES.md) | [Feature Guide (EN)](FEATURES_EN.md) | [Direct Download](https://github.com/Paradox-IQ/better-tinker/releases/latest/download/tinker_pro.lua)
 
+## v1.0.14
+
+### Русский
+- Добавлен опциональный тумблер Выключать автофарм при бое / ТП: при зажатии кнопки Комбо, ручном Keen Teleport / свитке ТП или ручном касте по вражескому герою Автофарм сразу отключается (вместе с тогглом), не мешая драке после прилета
+
+### English
+- Added optional toggle Stop Auto-Farm on Fight / TP: automatically disables Auto-Farm (and resets its toggle bind) when holding Combo, manually casting Keen Teleport / TP Scroll, or manually casting a spell/item on an enemy hero so farm never hijacks teamfights
+
 ## v1.0.13
 
 ### Русский
