@@ -343,9 +343,13 @@ local localization = qLocalization.new({
 		tnk_umbrella_synergy = "Umbrella Module Synergy",
 		tnk_umbrella_synergy_tip = "Yields for 0.3s to built-in Kill Stealer or Auto-Dodger orders instead of triggering manual pause.",
 		tnk_use_finishers = "Smart Finishers",
-		tnk_use_finishers_tip = "Finishes lone fat survivors (like Black Dragons) with Shiva or right-clicks instead of extra March+Rearm.",
+		tnk_use_finishers_tip = "Finishes lone fat neutral survivors (like Granite Golems or Black Dragons) with Shiva, Laser, or right-clicks instead of extra March+Rearm.",
 		tnk_gear_finishers = "Finisher Options",
 		tnk_fin_shiva = "Use Shiva Blast",
+		tnk_fin_laser = "Finish Neutrals with Laser",
+		tnk_fin_laser_tip = "Uses Laser on lone surviving tanky neutrals (from mid/late game) only when Laser kills them and saves a full Rearm+March while keeping TP mana.",
+		tnk_fin_laser_min_lvl = "Laser Finisher Min Level",
+		tnk_fin_laser_min_lvl_tip = "Never uses Laser to finish neutrals below this hero level so early-game mana is preserved.",
 		tnk_fin_aa = "Finish with Right-Click",
 		tnk_auto_bottle = "Smart Bottle",
 		tnk_auto_bottle_tip = "Uses Bottle efficiently for HP/mana outside combat and sips during Rearm/TP without cancelling.",
@@ -951,9 +955,13 @@ local localization = qLocalization.new({
 		tnk_umbrella_synergy = "Синергия с модулями Umbrella",
 		tnk_umbrella_synergy_tip = "Уступает 0.3 с встроенным Kill Stealer и Auto-Dodger, не уводя автофарм в ручную паузу.",
 		tnk_use_finishers = "Умное добивание",
-		tnk_use_finishers_tip = "Добивает одиночных жирных крипов (например, Черного дракона) Шивой или тычкой вместо лишнего Rearm.",
+		tnk_use_finishers_tip = "Добивает одиночных жирных нейтралов (например, Гранитного голема или Черного дракона) Шивой, Лазером или тычкой вместо лишнего Rearm+March.",
 		tnk_gear_finishers = "Способы добивания",
 		tnk_fin_shiva = "Использовать Shiva Blast",
+		tnk_fin_laser = "Добивать нейтралов Лазером",
+		tnk_fin_laser_tip = "Добивает выжившего жирного нейтрала Лазером (с мид/лейт гейма), только когда Лазер реально убивает крипа, экономит Rearm+March и оставляет ману на ТП домой.",
+		tnk_fin_laser_min_lvl = "Лазер на добив с уровня",
+		tnk_fin_laser_min_lvl_tip = "Не тратит Лазер на добивание нейтралов ниже этого уровня героя, чтобы не проседать по мане в начале игры.",
 		tnk_fin_aa = "Добивать автоатакой",
 		tnk_auto_bottle = "Умный Bottle",
 		tnk_auto_bottle_tip = "Пьет Bottle вне боя и прямо во время Rearm/TP без отмены каста.",
@@ -1566,21 +1574,38 @@ local K = {
 	SCRIPT_TITLE = "Tinker Pro",
 	DB_KEY = "tinker_pro",
 	FINGERPRINT_KEY = "tnk_group_main",
-	VERSION = "v1.0.11",
+	VERSION = "v1.0.12",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Починен баг ручного отступления (Smart Escape): скрипт больше не сбивает собственный ультимейт Rearm на следующем тике после его запуска для отката турелей и блинка",
-			"Умный анти-оверконтроль Шарда (Warp Grenade), Хекса и Атоса в 1: Авто, 2: Прокаст и 3: Лок: не тратит 0.2с на Шард поверх долгого стана/Хроно/Блэкхола/Хекса (выше ДПС), но автоматически продлевает контроль стык-в-стык за ~0.5с до окончания (Хекс за 0.35с, только поверх жесткого стана)",
-			"Усилен Автододж Турелями через внутренний LinearProjectilesManager Umbrella: теперь ловит и уклоняется от партикловых снарядов вроде Bushwhack (Hoodwink), Blast Off (Techies) и Celestial Hammer (Dawnbreaker)",
+			"Починен ложный побег и срыв ТП от глобальных способностей (ульта Зевса, Global Silence, Wrath of Nature, Rocket Flare, Thirst, Track, Amplify): глобальные партиклы, звуки и временный обзор больше не принимаются за врага/инвизника рядом и не сбивают Keen Teleport",
+			"Устранены суицидальные прыжки и ТП на опасные линии: запрещены блинки и ТП за реку на темной карте и вблизи вражеских вышек, починен обход опции Беречь Blink в темноте на дальней дистанции, добавлена строгая проверка безопасности в перехвате волны",
+			"Переработан точный расчет маны в Автофарме: единая формула с учетом активного тика Bottle, реального лимита глотков за время каста (60 маны/2.7с), Mana Draught и Arcane Ring; убран слив последней маны в Rearm без запаса на ТП домой",
+			"Добавлено умное опциональное добивание нейтралов Лазером (в шестеренке Умное добивание, с настраиваемым мин. уровнем, по умолчанию с 12 ур.): добивает одиночных жирных крипов только когда Лазер убивает, экономит Rearm+March и сохраняет ману на ТП",
 		},
 		en = {
-			"Fixed manual Smart Escape bug: no longer self-aborts its own Rearm on the next tick after starting Rearm to refresh Turrets and Blink",
-			"Smart chain-CC anti-overcontrol for Shard (Warp Grenade), Hex, and Atos across 1: Auto, 2: Burst, and 3: Lock: skips wasting 0.2s cast point on Warp over long stuns/Chrono/Black Hole/Hex for higher DPS, then seamlessly chains it right before CC expires (~0.5s window; Hex at 0.35s over hard stuns only)",
-			"Upgraded Turret Auto-Dodger with Umbrella's internal LinearProjectilesManager to catch particle-based projectiles like Hoodwink Bushwhack, Techies Blast Off, and Dawnbreaker Celestial Hammer",
+			"Fixed false panic-escapes and TP cancels from global abilities (Zeus Thundergod's Wrath, Global Silence, Wrath of Nature, Rocket Flare, Thirst, Track, Amplify): global particles, sounds, and temporary reveals no longer spoof a nearby fog/invis enemy or abort Keen Teleport",
+			"Eliminated suicidal lane jumps and TPs: blocked cross-river blinks and creep TPs on dark/cautious maps and near enemy towers, fixed dark-map Blink hold bypass at long distance, and gated lane wave hijack with full safety checks",
+			"Reworked Auto-Farm mana math into one accurate source of truth: accounts for active Bottle buff, realistic sip rate (60 mana/2.7s), Mana Draught and Arcane Ring; fixed spending final mana on Rearm without leaving Keen TP reserve",
+			"Added optional smart Laser neutral finisher (in Smart Finishers gear with configurable min hero level, default lvl 12): finishes lone tanky survivors only when Laser kills them, saves a full Rearm+March, and preserves home TP mana",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.0.12",
+			ru = {
+				"Починен ложный побег и срыв ТП от глобальных способностей (ульта Зевса, Global Silence, Wrath of Nature, Rocket Flare, Thirst, Track, Amplify): глобальные партиклы, звуки и временный обзор больше не принимаются за врага/инвизника рядом и не сбивают Keen Teleport",
+				"Устранены суицидальные прыжки и ТП на опасные линии: запрещены блинки и ТП за реку на темной карте и вблизи вражеских вышек, починен обход опции Беречь Blink в темноте на дальней дистанции, добавлена строгая проверка безопасности в перехвате волны",
+				"Переработан точный расчет маны в Автофарме: единая формула с учетом активного тика Bottle, реального лимита глотков за время каста (60 маны/2.7с), Mana Draught и Arcane Ring; убран слив последней маны в Rearm без запаса на ТП домой",
+				"Добавлено умное опциональное добивание нейтралов Лазером (в шестеренке Умное добивание, с настраиваемым мин. уровнем, по умолчанию с 12 ур.): добивает одиночных жирных крипов только когда Лазер убивает, экономит Rearm+March и сохраняет ману на ТП",
+			},
+			en = {
+				"Fixed false panic-escapes and TP cancels from global abilities (Zeus Thundergod's Wrath, Global Silence, Wrath of Nature, Rocket Flare, Thirst, Track, Amplify): global particles, sounds, and temporary reveals no longer spoof a nearby fog/invis enemy or abort Keen Teleport",
+				"Eliminated suicidal lane jumps and TPs: blocked cross-river blinks and creep TPs on dark/cautious maps and near enemy towers, fixed dark-map Blink hold bypass at long distance, and gated lane wave hijack with full safety checks",
+				"Reworked Auto-Farm mana math into one accurate source of truth: accounts for active Bottle buff, realistic sip rate (60 mana/2.7s), Mana Draught and Arcane Ring; fixed spending final mana on Rearm without leaving Keen TP reserve",
+				"Added optional smart Laser neutral finisher (in Smart Finishers gear with configurable min hero level, default lvl 12): finishes lone tanky survivors only when Laser kills them, saves a full Rearm+March, and preserves home TP mana",
+			},
+		},
 		{
 			ver = "v1.0.11",
 			ru = {
@@ -2991,6 +3016,11 @@ do
 	ui.use_finishers:ToolTip("tnk_use_finishers_tip")
 	local g_fin = ui.use_finishers:Gear("tnk_gear_finishers")
 	ui.fin_shiva = g_fin:Switch("tnk_fin_shiva", true, "\u{f2dc}")
+	ui.fin_laser = g_fin:Switch("tnk_fin_laser", true, "\u{f0e7}")
+	ui.fin_laser:ToolTip("tnk_fin_laser_tip")
+	ui.fin_laser_min_lvl = g_fin:Slider("tnk_fin_laser_min_lvl", 7, 30, 12, "%d lvl")
+	ui.fin_laser_min_lvl:Icon("\u{f0e7}")
+	ui.fin_laser_min_lvl:ToolTip("tnk_fin_laser_min_lvl_tip")
 	ui.fin_aa = g_fin:Switch("tnk_fin_aa", true, "\u{f05b}")
 	ui.fin_aa_max_hits = g_fin:Slider("tnk_fin_aa_max_hits", 1, 6, 3, "%d")
 	ui.fin_aa_max_hits:Icon("\u{f05b}")
@@ -3625,6 +3655,8 @@ local state = {
 		invis_casts = {},
 		missing_invis_count = 0,
 		invis_alert_until = 0,
+		global_reveal_until = 0,
+		global_dmg_until = 0,
 		vbe_prev_vis = false,
 		vbe_last_clear_pos = nil,
 		vbe_last_clear_at = 0,
@@ -3767,6 +3799,7 @@ local function refresh_disabled()
 	local fa_on = on and ui.farm_assist:Get()
 	local gpm_on = on and ui.hud_gpm:Get()
 	local aa_on = fin_on and ui.fin_aa:Get()
+	local ls_on = fin_on and ui.fin_laser:Get()
 
 	ui.debug:Disabled(false)
 	ui.debug_dump:Disabled(false)
@@ -3800,6 +3833,8 @@ local function refresh_disabled()
 	ui.tower_defend_mult:Disabled(not td_on)
 	ui.use_finishers:Disabled(not on)
 	ui.fin_shiva:Disabled(not fin_on)
+	ui.fin_laser:Disabled(not fin_on)
+	ui.fin_laser_min_lvl:Disabled(not ls_on)
 	ui.fin_aa:Disabled(not fin_on)
 	ui.fin_aa_max_hits:Disabled(not aa_on)
 	ui.fin_aa_max_lvl:Disabled(not aa_on)
@@ -3935,6 +3970,7 @@ end
 
 ui.enable:SetCallback(refresh_disabled, true)
 ui.use_finishers:SetCallback(refresh_disabled)
+ui.fin_laser:SetCallback(refresh_disabled)
 ui.fin_aa:SetCallback(refresh_disabled)
 ui.precast_wave:SetCallback(refresh_disabled)
 ui.tower_defend:SetCallback(refresh_disabled)
@@ -4814,6 +4850,8 @@ function H.reset_match_state()
 	th.closest_dist = 99999
 	th.missing_invis_count = 0
 	th.invis_alert_until = 0
+	th.global_reveal_until = 0
+	th.global_dmg_until = 0
 	th.vbe_prev_vis = false
 	th.vbe_last_clear_pos = nil
 	th.vbe_last_clear_at = -999
@@ -6925,33 +6963,78 @@ function H.analyze_creeps_clear(me, creeps, now, kind)
 		if ui.fin_shiva:Get() and shiva and H.can_cast(shiva, me) and #units >= 2 and me_pos and H.dist2d(me_pos, top.pos) <= 780 then
 			finisher = "shiva"
 			fin_target = top.unit
-		elseif top_rem_hp > 0 and (#units == 1 or second_ehp <= inc_cluster) and me_pos and H.is_aa_allowed(me, #units == 1 and top.hp <= 300) then
+		else
 			local rearm = NPC.GetAbility(me, "tinker_rearm")
 			local keen = NPC.GetAbility(me, "tinker_keen_teleport")
 			local m_cost = march and (Ability.GetManaCost(march) or 120) or 120
 			local r_cost = (rearm and Ability.GetLevel(rearm) >= 1) and (Ability.GetManaCost(rearm) or 100) or 100
 			local k_cost = (keen and Ability.GetLevel(keen) >= 1) and (Ability.GetManaCost(keen) or 75) or 0
+			local keen_r_f = keen and Ability.GetLevel(keen) >= 1 and Ability.IsReady(keen) or false
+			local home_res_f = (keen and Ability.GetLevel(keen) >= 1) and (keen_r_f and k_cost or (k_cost + r_cost)) or 0
 			local avail_m = H.get_avail_mana(me, 2.5)
 			local m_ready = march and Ability.IsReady(march) or false
 			local can_more_march = (m_ready and avail_m >= (m_cost + k_cost)) or (avail_m >= (r_cost + m_cost + k_cost))
-			local aa_dmg = ((NPC.GetTrueDamage(me) or 45) + (NPC.GetTrueMaximumDamage(me) or 55)) * 0.5
-			local phys_m = (top.unit and NPC.GetArmorDamageMultiplier and NPC.GetArmorDamageMultiplier(top.unit)) or 0.78
-			if type(phys_m) ~= "number" or phys_m < 0.15 or phys_m > 1.2 then phys_m = 0.78 end
-			local aa_phys = aa_dmg * phys_m
-			local aa_cap_ui = (ui.fin_aa_max_hits and ui.fin_aa_max_hits:Get()) or 3
-			local aa_mult = can_more_march and math.min(2.5, aa_cap_ui) or 5.5
-			local single_ok = (not can_more_march) or (#units == 1)
-			local aa_ready_gate = (not can_more_march) or (inc_cluster > 1 and top_rem_hp <= aa_phys * 2.5) or (top_rem_hp <= aa_phys * 2.0)
-			if kind ~= "lane" and single_ok and hp_pct >= 0.42 and top_rem_hp <= aa_phys * aa_mult and aa_ready_gate then
-				finisher = "aa"
-				fin_target = top.unit
-				marches_needed = 0
+			if top_rem_hp > 0 and (#units == 1 or second_ehp <= inc_cluster) and me_pos and H.is_aa_allowed(me, #units == 1 and top.hp <= 300) then
+				local aa_dmg = ((NPC.GetTrueDamage(me) or 45) + (NPC.GetTrueMaximumDamage(me) or 55)) * 0.5
+				local phys_m = (top.unit and NPC.GetArmorDamageMultiplier and NPC.GetArmorDamageMultiplier(top.unit)) or 0.78
+				if type(phys_m) ~= "number" or phys_m < 0.15 or phys_m > 1.2 then phys_m = 0.78 end
+				local aa_phys = aa_dmg * phys_m
+				local aa_cap_ui = (ui.fin_aa_max_hits and ui.fin_aa_max_hits:Get()) or 3
+				local aa_mult = can_more_march and math.min(2.5, aa_cap_ui) or 5.5
+				local single_ok = (not can_more_march) or (#units == 1)
+				local aa_ready_gate = (not can_more_march) or (inc_cluster > 1 and top_rem_hp <= aa_phys * 2.5) or (top_rem_hp <= aa_phys * 2.0)
+				if kind ~= "lane" and single_ok and hp_pct >= 0.42 and top_rem_hp <= aa_phys * aa_mult and aa_ready_gate then
+					finisher = "aa"
+					fin_target = top.unit
+					marches_needed = 0
+				end
+			end
+			if not finisher and kind ~= "lane" and ui.fin_laser and ui.fin_laser:Get() and marches_needed >= 1 and top_rem_hp > 0 and me_pos and (state.farm.casts_done or 0) >= 1 then
+				local hero_lvl_l = (NPC.GetCurrentLevel and NPC.GetCurrentLevel(me)) or 1
+				local min_lvl_l = (ui.fin_laser_min_lvl and ui.fin_laser_min_lvl:Get()) or 12
+				local laser = NPC.GetAbility(me, "tinker_laser")
+				local l_lvl = laser and Ability.GetLevel(laser) or 0
+				if hero_lvl_l >= min_lvl_l and l_lvl >= 3 and H.can_cast(laser, me) then
+					local l_cost = Ability.GetManaCost(laser) or (85 + l_lvl * 10)
+					local next_m_cost = m_ready and m_cost or (r_cost + m_cost)
+					local cur_mana_l = NPC.GetMana(me) or 0
+					local l_base = Ability.GetLevelSpecialValueFor(laser, "laser_damage", l_lvl)
+					if type(l_base) ~= "number" or l_base <= 0 then l_base = l_lvl * 75 end
+					local l_dmg = l_base * (1 + amp)
+					local l_splash = Ability.GetLevelSpecialValueFor(laser, "radius_explosion", l_lvl) or 0
+					local laser_clears_all = false
+					if top_rem_hp <= l_dmg * 1.05 then
+						if #units == 1 or second_ehp <= eff_inc_cluster then
+							laser_clears_all = true
+						elseif type(l_splash) == "number" and l_splash >= 250 then
+							laser_clears_all = true
+							for ui_l = 1, #units do
+								local u_l = units[ui_l]
+								if u_l.unit ~= top.unit then
+									local ic_ul = H.incoming_march_dmg_at(u_l.pos, now, K.MARCH_CLUSTER_HIT_FRAC) / margin
+									local rem_ul = math.max(0, u_l.ehp - ic_ul) * u_l.mult
+									if rem_ul > 15 and (H.dist2d(top.pos, u_l.pos) > (l_splash - 20) or rem_ul > l_dmg * 1.05) then
+										laser_clears_all = false
+										break
+									end
+								end
+							end
+						end
+					end
+					local l_rng = 600 + H.get_cast_range_bonus(me)
+					if laser_clears_all and l_cost < next_m_cost and cur_mana_l >= (l_cost + home_res_f) and H.dist2d(me_pos, top.pos) <= (l_rng + 220) then
+						finisher = "laser"
+						fin_target = top.unit
+						marches_needed = 0
+					end
+				end
 			end
 		end
 	end
 
 	local lbl = tostring(marches_needed) .. "W"
 	if finisher == "shiva" then lbl = lbl .. "+Sh"
+	elseif finisher == "laser" then lbl = "LSR"
 	elseif finisher == "aa" then lbl = "AA"
 	end
 
@@ -7150,6 +7233,104 @@ function H.update_towers(me, now)
 	return out
 end
 
+function H.is_global_fx_name(low)
+	if not low or low == "" then return false end
+	return low:find("thundergods_wrath", 1, true) ~= nil
+		or low:find("godswrath", 1, true) ~= nil
+		or low:find("zuus_cloud", 1, true) ~= nil
+		or low:find("global_silence", 1, true) ~= nil
+		or low:find("wrath_of_nature", 1, true) ~= nil
+		or low:find("rocket_flare", 1, true) ~= nil
+		or low:find("sun_strike", 1, true) ~= nil
+		or low:find("ice_blast", 1, true) ~= nil
+		or low:find("spectre_haunt", 1, true) ~= nil
+		or low:find("haunt_", 1, true) ~= nil
+		or low:find("bloodseeker_thirst", 1, true) ~= nil
+		or low:find("bounty_hunter_track", 1, true) ~= nil
+		or low:find("slardar_amp", 1, true) ~= nil
+		or low:find("amplify_damage", 1, true) ~= nil
+		or low:find("assassinate", 1, true) ~= nil
+		or low:find("solar_guardian", 1, true) ~= nil
+		or low:find("hand_of_god", 1, true) ~= nil
+		or low:find("moonlight_shadow", 1, true) ~= nil
+		or low:find("guardian_angel", 1, true) ~= nil
+		or low:find("stampede", 1, true) ~= nil
+		or low:find("battle_trance", 1, true) ~= nil
+		or low:find("overgrowth", 1, true) ~= nil
+		or low:find("dark_rift", 1, true) ~= nil
+		or low:find("earth_splitter", 1, true) ~= nil
+		or low:find("ghostship", 1, true) ~= nil
+		or low:find("charge_of_darkness", 1, true) ~= nil
+		or low:find("dust_of_appearance", 1, true) ~= nil
+		or low:find("dustofappearance", 1, true) ~= nil
+		or low:find("truesight", 1, true) ~= nil
+		or low:find(".target", 1, true) ~= nil
+		or low:find("_target", 1, true) ~= nil
+		or low:find("_impact", 1, true) ~= nil
+end
+
+function H.get_global_reveal_durations(low)
+	if not low or low == "" then return 0, 0 end
+	if low:find("thundergods_wrath", 1, true) or low:find("godswrath", 1, true) then
+		return 4.2, 3.2
+	elseif low:find("zuus_cloud", 1, true) then
+		return 4.2, 2.0
+	elseif low:find("rocket_flare", 1, true) then
+		return 6.5, 0
+	elseif low:find("global_silence", 1, true) then
+		return 5.0, 0
+	elseif low:find("wrath_of_nature", 1, true) then
+		return 2.5, 3.2
+	elseif low:find("ice_blast", 1, true) then
+		return 4.0, 2.5
+	elseif low:find("spectre_haunt", 1, true) or low:find("haunt_", 1, true) then
+		return 3.5, 0
+	elseif low:find("bloodseeker_thirst", 1, true)
+		or low:find("bounty_hunter_track", 1, true)
+		or low:find("amplify_damage", 1, true)
+		or low:find("slardar_amp", 1, true)
+		or low:find("dustofappearance", 1, true)
+		or low:find("dust_of_appearance", 1, true)
+	then
+		return 4.0, 0
+	end
+	return 0, 0
+end
+
+function H.has_global_reveal(me, now)
+	if not me then return false end
+	local th = state.threat
+	local t_now = now or GameRules.GetGameTime() or 0
+	if t_now < (th.global_reveal_until or 0) then
+		return true
+	end
+	if NPC.HasModifier(me, "modifier_bounty_hunter_track")
+		or NPC.HasModifier(me, "modifier_slardar_amplify_damage")
+		or NPC.HasModifier(me, "modifier_spirit_breaker_charge_of_darkness_vision")
+		or NPC.HasModifier(me, "modifier_item_dustofappearance")
+		or NPC.HasModifier(me, "modifier_bloodseeker_thirst_vision")
+		or NPC.HasModifier(me, "modifier_zuus_thundergods_wrath_vision")
+		or NPC.HasModifier(me, "modifier_zuus_thundergods_wrath")
+		or NPC.HasModifier(me, "modifier_rattletrap_rocket_flare_vision")
+		or NPC.HasModifier(me, "modifier_silencer_global_silence")
+		or NPC.HasModifier(me, "modifier_ancient_apparition_ice_blast")
+		or NPC.HasModifier(me, "modifier_sniper_assassinate")
+		or NPC.HasModifier(me, "modifier_spectre_spectral_dagger_path")
+		or NPC.HasModifier(me, "modifier_treant_eyes_in_the_forest")
+	then
+		return true
+	end
+	local hp_f = (Entity.GetHealth(me) or 0) / math.max(1, Entity.GetMaxHealth(me) or 1)
+	if hp_f <= 0.27 and th.enemies then
+		for _, rec in pairs(th.enemies) do
+			if rec and rec.alive and rec.uname == "npc_dota_hero_bloodseeker" then
+				return true
+			end
+		end
+	end
+	return false
+end
+
 function H.record_fog_enemy_pos(me, hero_ent, pos, now)
 	if not me or not hero_ent or not pos then return false end
 	if not Entity.IsHero(hero_ent) or hero_ent == me or Entity.IsSameTeam(me, hero_ent) then return false end
@@ -7157,6 +7338,14 @@ function H.record_fog_enemy_pos(me, hero_ent, pos, now)
 	if NPC.IsIllusion(hero_ent) or NPC.IsMeepoClone(hero_ent) then return false end
 	local px, py = pos.x or 0, pos.y or 0
 	if math.abs(px) < 1 and math.abs(py) < 1 then return false end
+	local mp_rf = Entity.GetAbsOrigin(me)
+	local t_chk = now or GameRules.GetGameTime() or 0
+	if mp_rf and H.dist2d_xy(mp_rf.x, mp_rf.y, px, py) < 42 then
+		local un_rf = NPC.GetUnitName(hero_ent)
+		if t_chk < (state.threat.global_reveal_until or 0) or (not K.INVIS_HEROES[un_rf]) then
+			return false
+		end
+	end
 	local pz = pos.z or 128
 	local idx = Entity.GetIndex(hero_ent)
 	local th = state.threat
@@ -7753,7 +7942,8 @@ function H.eval_risk_at(pos, now, ignore_hg_relief)
 		local my_team = Entity.GetTeamNum(me)
 		local sign = (my_team == Enum.TeamNum.TEAM_RADIANT) and 1 or -1
 		local diag = (pos.x + pos.y) * sign
-		local enemy_half = (diag > 900)
+		local enemy_half = (diag > 500)
+		local river_edge = (diag > 200) and (not enemy_half)
 		local f_st = state.farm
 		local p_ln = 2
 		if (pos.y - pos.x) > 2800 then p_ln = 1
@@ -7762,19 +7952,25 @@ function H.eval_risk_at(pos, now, ignore_hg_relief)
 		local ln_t2_up = (f_st.ally_t2_lane and f_st.ally_t2_lane[p_ln] ~= false)
 		if enemy_half then
 			if th.map_state == "DARK" then
-				risk = risk + 65 * mult
+				risk = risk + 82 * mult
 			elseif th.map_state == "CAUTIOUS" then
-				risk = risk + 28 * mult
+				risk = risk + 36 * mult
 			end
 			if (th.total_alive or 0) > 0 then
 				local a_t1 = f_st.ally_t1_count or 3
 				if (a_t1 <= 1 or (not ln_t1_up and not ln_t2_up)) and th.map_state ~= "FREE" then
-					risk = risk + ((a_t1 == 0 or not ln_t2_up) and 48 or 30) * mult + (has_blk and 0 or 25)
+					risk = risk + ((a_t1 == 0 or not ln_t2_up) and 52 or 34) * mult + (has_blk and 0 or 28)
 				elseif not ln_t1_up and th.map_state ~= "FREE" then
-					risk = risk + 22 * mult
-				elseif diag > 2000 and not has_blk and (f_st.enemy_t1_count or 3) < 3 then
-					risk = risk + 28 * mult
+					risk = risk + 26 * mult
+				elseif diag > 1600 and not has_blk and (f_st.enemy_t1_count or 3) < 3 then
+					risk = risk + 30 * mult
 				end
+			end
+		elseif river_edge and (th.total_alive or 0) > 0 then
+			if th.map_state == "DARK" then
+				risk = risk + (has_blk and 36 or 52) * mult
+			elseif th.map_state == "CAUTIOUS" and not has_blk then
+				risk = risk + 22 * mult
 			end
 		elseif (th.total_alive or 0) > 0 and th.map_state ~= "FREE" then
 			local fpos_r = f_st.fountain_pos
@@ -8020,7 +8216,7 @@ function H.eval_invis_vbe_threat(me, me_pos, now)
 		if fog_pos then
 			return true, fog_pos, fog_reason
 		end
-		if invis_active then
+		if invis_active and not H.has_global_reveal(me, now) then
 			local allies = NPCs.InRadius(me_pos, 950, my_team, Enum.TeamType.TEAM_FRIEND, true, true) or {}
 			local creep_vbe_cnt = 0
 			local creep_vbe_pos = nil
@@ -8067,16 +8263,7 @@ function H.eval_invis_vbe_threat(me, me_pos, now)
 		return true, fog_pos, fog_reason
 	end
 
-	local explained = false
-	if NPC.HasModifier(me, "modifier_bounty_hunter_track")
-		or NPC.HasModifier(me, "modifier_slardar_amplify_damage")
-		or NPC.HasModifier(me, "modifier_spirit_breaker_charge_of_darkness_vision")
-		or NPC.HasModifier(me, "modifier_item_dustofappearance")
-		or NPC.HasModifier(me, "modifier_bloodseeker_thirst_vision")
-		or NPC.HasModifier(me, "modifier_zuus_thundergods_wrath_vision")
-	then
-		explained = true
-	end
+	local explained = H.has_global_reveal(me, now)
 
 	local near_ally_tw = false
 	if not explained then
@@ -8207,7 +8394,7 @@ function H.tick_smart_escape(me, now)
 	end
 	if hp_drop >= 0.10 then
 		local is_hero_dmg = (closest_enemy ~= nil)
-		if not is_hero_dmg and (th.total_alive or 0) > 0 then
+		if not is_hero_dmg and (th.total_alive or 0) > 0 and now >= (th.global_dmg_until or 0) then
 			local near_n = NPCs.InRadius(me_pos, 800, Enum.TeamNum.TEAM_NEUTRAL, Enum.TeamType.TEAM_BOTH, false, true) or {}
 			local has_n = false
 			for i = 1, #near_n do
@@ -8264,7 +8451,7 @@ function H.tick_smart_escape(me, now)
 	end
 
 	local vis_dark_danger = false
-	if auto_on and ui.esc_vis_warn:Get() and th.map_state == "DARK" and NPC.IsVisibleToEnemies(me) then
+	if auto_on and ui.esc_vis_warn:Get() and th.map_state == "DARK" and NPC.IsVisibleToEnemies(me) and not H.has_global_reveal(me, now) then
 		local near_tower = false
 		local towers = H.update_towers(me, now)
 		for i = 1, #towers do
@@ -8455,7 +8642,9 @@ function H.tick_smart_escape(me, now)
 
 	local keen = NPC.GetAbility(me, "tinker_keen_teleport")
 	if NPC.HasModifier(me, "modifier_teleporting") or (keen and (Ability.IsChannelling(keen) or Ability.IsInAbilityPhase(keen))) then
-		local keep_tp = (not manual) and (not incoming_spell) and (not invis_danger) and (not zone_danger) and closest_dist > 700
+		local real_invis_tp = invis_danger and not H.has_global_reveal(me, now)
+		local home_tp_dist = f.tp_is_home and 620 or 700
+		local keep_tp = (not manual) and (not incoming_spell) and (not real_invis_tp) and (not zone_danger) and closest_dist > home_tp_dist
 		if keep_tp then
 			esc.phase = "TP"
 			esc.status_text = "KEEN TP"
@@ -9315,13 +9504,45 @@ function H.mana_reserve_for_home(me)
 	return k_cost
 end
 
-function H.get_avail_mana(me, extra_sec)
+function H.get_avail_mana(me, extra_sec, plan_mode)
 	if not me then return 0, 0 end
+	local now_m = GameRules.GetGameTime() or 0
 	local mana = NPC.GetMana(me) or 0
+	local max_mana = math.max(1, NPC.GetMaxMana(me) or 1)
+	local sec_w = math.max(0, extra_sec or 0)
 	local bottle = NPC.GetItem(me, "item_bottle", true)
 	local charges = bottle and Item.GetCurrentCharges(bottle) or 0
-	local regen_gain = (extra_sec and extra_sec > 0) and ((NPC.GetManaRegen(me) or 2.5) * extra_sec) or 0
-	return mana + charges * 60 + regen_gain, charges
+	local active_b_mana = 0
+	local active_b_rem = 0
+	local bmod = NPC.GetModifier(me, "modifier_bottle_regeneration")
+	if bmod then
+		active_b_rem = H.clamp((Modifier.GetDieTime(bmod) or 0) - now_m, 0, 2.7)
+		active_b_mana = (math.min(active_b_rem, math.max(sec_w, 1.5)) / 2.7) * 60
+	end
+	local bottle_gain = 0
+	local auto_bot = (ui.auto_bottle and ui.auto_bottle:Get() == true)
+	local recent_hdmg = (now_m - (state.farm.last_hero_dmg_at or -999)) < 2.2
+	if auto_bot and charges > 0 and not recent_hdmg then
+		if plan_mode then
+			local plan_sips = math.min(charges, math.max(1, math.floor((math.max(sec_w, 6.0)) / 2.6)))
+			bottle_gain = plan_sips * 60
+		else
+			local rem_win = math.max(0, sec_w - active_b_rem)
+			bottle_gain = math.min(charges * 60, (rem_win / 2.7) * 60)
+		end
+	end
+	local neut_gain = 0
+	local nit, nnm = H.get_neutral_item(me)
+	if nit and nnm and H.auto_neutral_selected(nnm) and Ability.CanBeExecuted(nit) == -1 then
+		if nnm == "item_arcane_ring" then
+			neut_gain = 75
+		elseif nnm == "item_mana_draught" then
+			local md_tot = 90 + max_mana * 0.03
+			neut_gain = plan_mode and md_tot or (md_tot * math.min(1.0, math.max(sec_w, 1.5) / 6.0))
+		end
+	end
+	local regen_gain = (sec_w > 0) and ((NPC.GetManaRegen(me) or 2.5) * sec_w) or 0
+	return mana + active_b_mana + bottle_gain + neut_gain + regen_gain, charges
 end
 
 function H.get_fountain_leave_mana(me)
@@ -9371,8 +9592,12 @@ function H.calc_clear_mana(me, m_req, need_tp_first)
 	local march = NPC.GetAbility(me, "tinker_march_of_the_machines")
 	local rearm = NPC.GetAbility(me, "tinker_rearm")
 	local keen = NPC.GetAbility(me, "tinker_keen_teleport")
-	local m_cost = march and (Ability.GetManaCost(march) or 120) or 120
-	local r_cost = (rearm and Ability.GetLevel(rearm) >= 1) and (Ability.GetManaCost(rearm) or 150) or 150
+	local mlvl_cm = march and Ability.GetLevel(march) or 1
+	local rlvl_cm0 = rearm and Ability.GetLevel(rearm) or 1
+	local m_def = ({ 100, 120, 140, 160 })[mlvl_cm] or 140
+	local r_def = ({ 100, 150, 200 })[rlvl_cm0] or 150
+	local m_cost = march and (Ability.GetManaCost(march) or m_def) or m_def
+	local r_cost = (rlvl_cm0 >= 1) and (Ability.GetManaCost(rearm) or r_def) or r_def
 	local k_cost = (keen and Ability.GetLevel(keen) >= 1) and (Ability.GetManaCost(keen) or 75) or 0
 	local keen_ready = keen and Ability.GetLevel(keen) >= 1 and Ability.IsReady(keen) or false
 	local march_ready = march and Ability.GetLevel(march) >= 1 and Ability.IsReady(march) or false
@@ -9503,10 +9728,26 @@ function H.needs_fountain(me, now)
 
 	if state.farm.fsm == "FARM" and state.farm.target then
 		local tgt_nf = state.farm.target
+		local fpos_nf = H.get_fountains(me)
+		local mp_nf0 = Entity.GetAbsOrigin(me)
+		local near_base_nf = (fpos_nf and mp_nf0 and H.dist2d(mp_nf0, fpos_nf) <= 2500) or false
 		if tgt_nf.kind ~= "lane" and (state.farm.casts_done or 0) >= 1 and hp_frac >= 0.40 then
-			local finish_m = march_ready and m_cost or (r_cost + m_cost)
-			if avail_m >= finish_m then
+			local rlvl_nf = (rearm and Ability.GetLevel(rearm)) or 1
+			local rch_nf = (rlvl_nf == 3) and 1.25 or ((rlvl_nf == 2) and 2.0 or 2.75)
+			local fin_av = H.get_avail_mana(me, march_ready and 2.0 or (rch_nf + 1.5))
+			local tp_keep = near_base_nf and 0 or k_cost
+			local finish_m = march_ready and (m_cost + tp_keep) or (r_cost + m_cost + tp_keep)
+			if fin_av >= finish_m then
 				return false
+			end
+			if ui.use_finishers and ui.use_finishers:Get() and ui.fin_laser and ui.fin_laser:Get() then
+				local l_nf = NPC.GetAbility(me, "tinker_laser")
+				local ll_nf = l_nf and Ability.GetLevel(l_nf) or 0
+				local hl_nf = (NPC.GetCurrentLevel and NPC.GetCurrentLevel(me)) or 1
+				local ml_nf = (ui.fin_laser_min_lvl and ui.fin_laser_min_lvl:Get()) or 12
+				if hl_nf >= ml_nf and ll_nf >= 3 and H.can_cast(l_nf, me) and mana >= ((Ability.GetManaCost(l_nf) or 125) + home_res) then
+					return false
+				end
 			end
 			if hp_frac >= 0.42 and H.pair_is_covered(tgt_nf, now) then
 				return false
@@ -9547,7 +9788,7 @@ function H.needs_fountain(me, now)
 		local min_next = march_ready and (m_cost + home_res) or (r_cost + m_cost + k_cost)
 		if avail_m < min_next then return true end
 	else
-		local real_m = mana + (charges or 0) * 70
+		local real_m = H.get_avail_mana(me, 3.0)
 		if hp_frac >= 0.36 and march_ready and avail_m >= (m_cost + home_res) then
 			local mp_nf = Entity.GetAbsOrigin(me)
 			if mp_nf then
@@ -9646,15 +9887,15 @@ function H.is_tp_dest_safe(me, pos, now, is_fountain_tp)
 		if rec.alive and rec.has_pos then
 			local d = H.dist2d_xy(pos.x, pos.y, rec.x, rec.y)
 			local dt = rec.visible and 0 or (now - (rec.last_seen or -999))
-			if dt >= 0 and dt <= 12.0 then
+			if dt >= 0 and dt <= 16.0 then
 				local jump_r = math.max(safe_r, rec.eff_reach or 1000) + ((rec.has_blink or rec.is_ganker) and 380 or 180)
-				if (rec.visible or dt <= 5.0) and d < math.min(2250, jump_r) then
+				if (rec.visible or dt <= 6.5) and d < math.min(2250, jump_r) then
 					return false, "enemy_near"
 				end
-				if d <= 2400 then
+				if d <= 2400 and (rec.visible or dt <= 12.0) then
 					near_cluster = near_cluster + 1
 				end
-				if (rec.visible or dt <= 6.0) and d <= 1650 then
+				if (rec.visible or dt <= 8.0 or ((rec.has_blink or rec.is_ganker) and dt <= 13.0)) and d <= 1650 then
 					very_near = very_near + 1
 				end
 			end
@@ -9667,6 +9908,7 @@ function H.is_tp_dest_safe(me, pos, now, is_fountain_tp)
 		return false, "enemy_close"
 	end
 	local my_team = Entity.GetTeamNum(me)
+	local global_dmg_now = now < (th.global_dmg_until or 0)
 	local allies = Heroes.InRadius(pos, 1850, my_team, Enum.TeamType.TEAM_FRIEND, true, true) or {}
 	for i = 1, #allies do
 		local ah = allies[i]
@@ -9676,8 +9918,31 @@ function H.is_tp_dest_safe(me, pos, now, is_fountain_tp)
 			local ah_hp = Entity.GetHealth(ah) or 0
 			local ah_max = math.max(1, Entity.GetMaxHealth(ah) or 1)
 			local ah_hp_f = ah_hp / ah_max
-			if (rec_dmg >= 140) or ((rec_dmg >= 80 or (now - hurt_t) <= 2.5 or ah_hp_f < 0.55) and (near_cluster >= 1 or th.map_state ~= "FREE")) then
-				return false, "ally_fight"
+			if not (global_dmg_now and near_cluster == 0) then
+				if (rec_dmg >= 140) or ((rec_dmg >= 80 or (now - hurt_t) <= 2.5 or ah_hp_f < 0.55) and (near_cluster >= 1 or th.map_state ~= "FREE")) then
+					return false, "ally_fight"
+				end
+			end
+		end
+	end
+	if caut >= 1 and (th.total_alive or 0) > 0 and th.map_state ~= "FREE" then
+		local sign_s = (my_team == Enum.TeamNum.TEAM_RADIANT) and 1 or -1
+		local diag_s = (pos.x + pos.y) * sign_s
+		if diag_s > 350 then
+			local near_al_tw = false
+			local tws_s = H.update_towers(me, now)
+			for ti = 1, #tws_s do
+				if tws_s[ti].is_ally and tws_s[ti].pos and H.dist2d(pos, tws_s[ti].pos) < 1550 then
+					near_al_tw = true
+					break
+				end
+			end
+			if not near_al_tw then
+				if th.map_state == "DARK" then
+					return false, "dark_enemy_half"
+				elseif caut >= 2 or (not H.find_blink(me)) then
+					return false, "cautious_deep"
+				end
 			end
 		end
 	end
@@ -9873,9 +10138,19 @@ function H.select_keen_anchor(me, dest_pos, now, allow_rearm)
 					local land = cpos and H.resolve_keen_landing(cpos, dest_pos) or nil
 					local mid_river = land and ((math.min(land.z or 128, cpos.z or 128) < 70) and math.abs(land.x - land.y) < 2200) or false
 					local land_diag = land and ((land.x + land.y) * sign_tp) or 9999
-					local side_ok = (mst_tp == "FREE" or caut_tp == 0)
-						or (mst_tp == "CAUTIOUS" and (land_diag <= 600 or H.eval_risk_at(land, now) < 28))
-						or (mst_tp == "DARK" and land_diag <= 350)
+					local near_al_tw_tp = false
+					if land then
+						for ti = 1, #towers do
+							if towers[ti].is_ally and towers[ti].pos and H.dist2d(land, towers[ti].pos) < 1450 then
+								near_al_tw_tp = true
+								break
+							end
+						end
+					end
+					local has_blk_tp = (blink ~= nil)
+					local side_ok = (mst_tp == "FREE" or caut_tp == 0 or near_al_tw_tp)
+						or (mst_tp == "CAUTIOUS" and ((has_blk_tp and caut_tp == 1 and land_diag <= 200 and H.eval_risk_at(land, now) < 25) or (land_diag <= -150)))
+						or (mst_tp == "DARK" and land_diag <= -350 and H.eval_risk_at(land, now) < 22)
 					if land and side_ok and not mid_river and H.dist2d(me_pos, land) > 950 and H.eval_risk_at(land, now) < max_cr_risk and H.is_tp_dest_safe(me, land, now, false) then
 						local near_etw = false
 						for ti = 1, #towers do
@@ -10331,6 +10606,60 @@ function H.ally_lane_blocked(me, wave_pos)
 	return false
 end
 
+function H.is_lane_wave_safe(me, wp, stand, towers, now)
+	if not me or not wp then return false end
+	local tws = towers or H.update_towers(me, now)
+	local near_al_tw = false
+	for ti = 1, #tws do
+		local tw = tws[ti]
+		if tw and tw.pos then
+			if not tw.is_ally then
+				if H.dist2d_xy(wp.x, wp.y, tw.pos.x, tw.pos.y) < 1050 then
+					return false
+				end
+				if stand and H.dist2d_xy(stand.x, stand.y, tw.pos.x, tw.pos.y) < 1150 then
+					return false
+				end
+			elseif H.dist2d_xy(wp.x, wp.y, tw.pos.x, tw.pos.y) < 1650 then
+				near_al_tw = true
+			end
+		end
+	end
+	local en_tf = 0
+	for _, rec in pairs(state.threat.enemies) do
+		if rec.alive and rec.has_pos then
+			local dt_w = rec.visible and 0 or (now - (rec.last_seen or -999))
+			if dt_w >= 0 and dt_w <= 12.0 and H.dist2d_xy(wp.x, wp.y, rec.x, rec.y) <= 2200 then
+				en_tf = en_tf + 1
+				if en_tf >= 2 then return false end
+			end
+		end
+	end
+	local caut = ui.caution_level and ui.caution_level:Get() or 1
+	local th = state.threat
+	local chk_p = stand or wp
+	if caut >= 1 and (th.total_alive or 0) > 0 and not near_al_tw then
+		local sign = (Entity.GetTeamNum(me) == Enum.TeamNum.TEAM_RADIANT) and 1 or -1
+		local diag = (chk_p.x + chk_p.y) * sign
+		local has_blk = (H.find_blink(me) ~= nil)
+		if diag > 350 then
+			if th.map_state == "DARK" then
+				return false
+			elseif th.map_state == "CAUTIOUS" then
+				if (not has_blk) or caut >= 2 or diag > 1300 then
+					return false
+				end
+			end
+		elseif diag > -100 and th.map_state == "DARK" and (not has_blk or caut >= 2) then
+			return false
+		end
+		if not H.is_tp_dest_safe(me, chk_p, now, false) then
+			return false
+		end
+	end
+	return true
+end
+
 function H.collect_lane_waves(me, now)
 	local f = state.farm
 	local out = {}
@@ -10345,38 +10674,12 @@ function H.collect_lane_waves(me, now)
 	local lgm = _G and _G["LaneGroupsManager"]
 	local seen_lanes = {}
 
-	local function wave_near_enemy_tower(wp)
-		if not wp then return true end
-		for ti = 1, #towers do
-			local tw = towers[ti]
-			if not tw.is_ally and H.dist2d_xy(wp.x, wp.y, tw.pos.x, tw.pos.y) < 700 then
-				return true
-			end
-		end
-		return false
-	end
-
-	local function wave_in_teamfight(wp)
-		if not wp then return false end
-		local en_tf = 0
-		for _, rec in pairs(state.threat.enemies) do
-			if rec.alive and rec.has_pos then
-				local dt_w = rec.visible and 0 or (now - (rec.last_seen or -999))
-				if dt_w >= 0 and dt_w <= 10.0 and H.dist2d_xy(wp.x, wp.y, rec.x, rec.y) <= 2200 then
-					en_tf = en_tf + 1
-					if en_tf >= 2 then return true end
-				end
-			end
-		end
-		return false
-	end
-
 	if type(lgm) == "table" and type(lgm.visible_enemy) == "table" then
 		for i = 1, #lgm.visible_enemy do
 			local grp = lgm.visible_enemy[i]
 			if grp and grp.position_ and grp.lane and grp.creeps_refs and #grp.creeps_refs >= 3 then
 				local ln = grp.lane
-				if not f.lane_disabled[ln] and now >= (f.lane_suppress[ln] or 0) and not wave_near_enemy_tower(grp.position_) and not wave_in_teamfight(grp.position_) and not H.is_side_lane_locked(ln, grp.position_, towers, now, #grp.creeps_refs) and not H.ally_lane_blocked(me, grp.position_) then
+				if not f.lane_disabled[ln] and now >= (f.lane_suppress[ln] or 0) and not H.is_side_lane_locked(ln, grp.position_, towers, now, #grp.creeps_refs) and not H.ally_lane_blocked(me, grp.position_) then
 					local live = {}
 					for ci = 1, #grp.creeps_refs do
 						local cu = grp.creeps_refs[ci]
@@ -10384,7 +10687,7 @@ function H.collect_lane_waves(me, now)
 					end
 					if #live >= 3 then
 						local stand = H.find_stealth_lane_stand(me, grp.position_, fpos, max_risk, now, live)
-						if stand then
+						if stand and H.is_lane_wave_safe(me, grp.position_, stand, towers, now) then
 							local risk = H.eval_risk_at(stand, now)
 							if risk <= max_risk then
 								local gold = (grp.get_gold_bounty_cache and grp.get_gold_bounty_cache.value) or (#live * 42)
@@ -10488,9 +10791,9 @@ function H.collect_lane_waves(me, now)
 				end
 				if #live >= 3 then
 					local cp = Vector(sx / #live, sy / #live, sz / #live)
-					if not wave_near_enemy_tower(cp) and not wave_in_teamfight(cp) and not H.is_side_lane_locked(ln, cp, towers, now, #live) and not H.ally_lane_blocked(me, cp) then
+					if not H.is_side_lane_locked(ln, cp, towers, now, #live) and not H.ally_lane_blocked(me, cp) then
 						local stand = H.find_stealth_lane_stand(me, cp, fpos, max_risk, now, live)
-						if stand then
+						if stand and H.is_lane_wave_safe(me, cp, stand, towers, now) then
 							local risk = H.eval_risk_at(stand, now)
 							if risk <= max_risk then
 								seen_lanes[ln] = true
@@ -10718,9 +11021,10 @@ function H.pick_best_target(me, now)
 	local min_mn = H.get_fountain_leave_mana(me)
 	local in_fnt = H.in_fountain(me)
 	local is_full_mana = (mana_pct >= (min_mn - 6)) or in_fnt
-	local avail_m = H.get_avail_mana(me, 0.4)
+	local avail_m = H.get_avail_mana(me, 8.0, true)
 	local has_bottle = NPC.GetItem(me, "item_bottle", true) ~= nil
-	local eff_avail = in_fnt and math.max(avail_m, max_mana + (has_bottle and 210 or 0)) or avail_m
+	local bot_fnt_m = (has_bottle and ui.auto_bottle and ui.auto_bottle:Get()) and 180 or 0
+	local eff_avail = in_fnt and math.max(avail_m, max_mana + bot_fnt_m) or avail_m
 	local my_team = f.my_team or Entity.GetTeamNum(me)
 	local mode = ui.farm_mode and ui.farm_mode:Get() or 0
 	local caut = ui.caution_level and ui.caution_level:Get() or 1
@@ -11148,7 +11452,8 @@ function H.pick_best_target(me, now)
 					end
 				end
 				local chain_m = H.eval_chain_bonus(me, w.stand_pos, "lane", w.id, eff_avail - (mana_req - home_res), now, max_risk)
-				local gps = (w.gold * lane_bonus * full_mult * near_lane_mult * late_min_mult * tempo_mult * chain_m / clear_t) - eff_w_risk * 0.22
+				local risk_damp = (eff_w_risk >= 22) and math.max(0.52, 1.0 - (eff_w_risk - 20) * 0.014) or 1.0
+				local gps = (w.gold * lane_bonus * full_mult * near_lane_mult * late_min_mult * tempo_mult * chain_m * risk_damp / clear_t) - eff_w_risk * 0.65
 				if gps > best_gps then
 					best_gps = gps
 					best = {
@@ -11504,14 +11809,8 @@ function H.is_target_valid(me, tgt, now)
 	elseif tgt.kind == "lane" then
 		if f.lane_disabled[tgt.lane] or now < (f.lane_suppress[tgt.lane] or 0) then return false end
 		if tgt.stand_pos and H.eval_risk_at(tgt.stand_pos, now) > max_r_l then return false end
-		if tgt.pos then
-			local towers = H.update_towers(me, now)
-			for ti = 1, #towers do
-				local tw = towers[ti]
-				if not tw.is_ally and H.dist2d_xy(tgt.pos.x, tgt.pos.y, tw.pos.x, tw.pos.y) < 700 then
-					return false
-				end
-			end
+		if tgt.pos and not H.is_lane_wave_safe(me, tgt.pos, tgt.stand_pos, H.update_towers(me, now), now) then
+			return false
 		end
 		local me_pos = Entity.GetAbsOrigin(me)
 		if f.fsm ~= "FARM" and not NPC.HasModifier(me, "modifier_teleporting") and not tgt.use_tp and tgt.stand_pos and me_pos and H.dist2d(me_pos, tgt.stand_pos) >= 600 then
@@ -12045,6 +12344,9 @@ function H.try_turret_travel_jump(me, me_pos, tgt, d_stand, avail_m, now)
 	local jump_d = H.get_turret_jump_dist(me)
 	local land_400 = me_pos:Extend2D(tgt.stand_pos, jump_d)
 	if tgt and tgt.kind == "lane" then
+		if ((land_400.x + land_400.y) * my_sign_t) > 250 or not H.is_tp_dest_safe(me, land_400, now, false) then
+			return false
+		end
 		local blink = H.find_blink(me)
 		local has_ready_blink = blink and Ability.IsReady(blink) or false
 		if not blink or not has_ready_blink then
@@ -13043,6 +13345,11 @@ function H.tick_autofarm(me, now)
 			local r_cost_f = (rearm and Ability.GetLevel(rearm) >= 1) and (Ability.GetManaCost(rearm) or 100) or 100
 			local keen_ok_f = Ability.IsReady(keen)
 			local tp_miss_f = keen_ok_f and math.max(0, k_cost_f - mana) or math.max(0, (r_cost_f + k_cost_f) - mana)
+			local rlvl_f = (rearm and Ability.GetLevel(rearm)) or 1
+			local rch_f = (rlvl_f == 3) and 1.25 or ((rlvl_f == 2) and 2.0 or 2.75)
+			local m_reg_f = math.max(2.0, NPC.GetManaRegen(me) or 4.0)
+			local wait_tp_t = (tp_miss_f / m_reg_f) + (keen_ok_f and 3.0 or (rch_f + 3.0))
+			local walk_home_t = H.dist2d(me_pos, fpos) / math.max(280, NPC.GetMoveSpeed(me) or 310)
 			if H.can_cast(keen, me) then
 				if H.cast_pos(me, keen, fpos) then
 					f.tp_started_at = now
@@ -13055,23 +13362,19 @@ function H.tick_autofarm(me, now)
 					f.farm_last_action_at = now
 					return
 				end
-			elseif not keen_ok_f and rearm and Ability.GetLevel(rearm) >= 1 then
-				if H.can_cast(rearm, me) then
+			elseif not keen_ok_f and rearm and Ability.GetLevel(rearm) >= 1 and walk_home_t > (wait_tp_t + 0.6) then
+				local av_rearm_f = H.get_avail_mana(me, rch_f + 1.0)
+				if H.can_cast(rearm, me) and av_rearm_f >= (r_cost_f + k_cost_f) then
 					if H.start_rearm_cast(me, rearm, now, "tnk_farm") then
 						f.cast_lock_until = now + 0.30
 						f.next_order_at = now + 0.42
 						f.farm_last_action_at = now
 						return
 					end
-				elseif Ability.GetCooldown(rearm) > 0 and Ability.GetCooldown(rearm) <= 5.5 then
+				elseif Ability.GetCooldown(rearm) > 0 and Ability.GetCooldown(rearm) <= 5.5 and av_rearm_f >= (r_cost_f + k_cost_f) then
 					return
 				end
 			end
-			local rlvl_f = (rearm and Ability.GetLevel(rearm)) or 1
-			local rch_f = (rlvl_f == 3) and 1.25 or ((rlvl_f == 2) and 2.0 or 2.75)
-			local m_reg_f = math.max(2.0, NPC.GetManaRegen(me) or 4.0)
-			local wait_tp_t = (tp_miss_f / m_reg_f) + (keen_ok_f and 3.0 or (rch_f + 3.0))
-			local walk_home_t = H.dist2d(me_pos, fpos) / math.max(280, NPC.GetMoveSpeed(me) or 310)
 			if tp_miss_f > 0 and wait_tp_t < walk_home_t then
 				f.target_badge = "WALK->TP"
 				H.move_to(me, fpos)
@@ -13116,7 +13419,7 @@ function H.tick_autofarm(me, now)
 			local mc_iw = m_iw and (Ability.GetManaCost(m_iw) or 120) or 120
 			local rc_iw = (rearm and Ability.GetLevel(rearm) >= 1) and (Ability.GetManaCost(rearm) or 100) or 100
 			local req_iw = (m_iw and Ability.IsReady(m_iw) and mc_iw or (mc_iw + rc_iw)) + H.mana_reserve_for_home(me)
-			if (mana + (b_charges or 0) * 70) >= req_iw and H.eval_risk_at(me_pos, now) < 55 then
+			if H.get_avail_mana(me, 3.0) >= req_iw and H.eval_risk_at(me_pos, now) < 55 then
 				local cur_ln_w = 2
 				if (me_pos.y - me_pos.x) > 2800 then cur_ln_w = 1
 				elseif (me_pos.x - me_pos.y) > 2800 then cur_ln_w = 3 end
@@ -13398,13 +13701,17 @@ function H.tick_autofarm(me, now)
 									f.target_badge = "TP STACK"
 									return
 								end
-							elseif need_rearm and rearm and avail_m >= (r_cost_s + k_cost_s) and H.can_cast(rearm, me) then
-								if H.step_safe_for_tp(me, now) then return end
-								if H.start_rearm_cast(me, rearm, now, "tnk_farm") then
-									f.cast_lock_until = now + 0.30
-									f.next_order_at = now + 0.42
-									f.target_badge = "Rearm->TP"
-									return
+							elseif need_rearm and rearm and H.can_cast(rearm, me) then
+								local rlvl_sr = Ability.GetLevel(rearm) or 1
+								local rch_sr = (rlvl_sr == 3) and 1.25 or ((rlvl_sr == 2) and 2.0 or 2.75)
+								if H.get_avail_mana(me, rch_sr + 0.8) >= (r_cost_s + k_cost_s) then
+									if H.step_safe_for_tp(me, now) then return end
+									if H.start_rearm_cast(me, rearm, now, "tnk_farm") then
+										f.cast_lock_until = now + 0.30
+										f.next_order_at = now + 0.42
+										f.target_badge = "Rearm->TP"
+										return
+									end
 								end
 							end
 						end
@@ -13600,15 +13907,16 @@ function H.tick_autofarm(me, now)
 		local r_cost = (rearm and Ability.GetLevel(rearm) >= 1) and (Ability.GetManaCost(rearm) or 100) or 100
 		local k_cost = (keen and Ability.GetLevel(keen) >= 1) and (Ability.GetManaCost(keen) or 75) or 0
 
-		local real_m_tr = mana + (b_charges or 0) * 70
+		local real_m_tr = H.get_avail_mana(me, 8.0, true)
 		if tgt.kind ~= "lane" and d_stand > 650 and now >= (f.lane_hijack_cd or 0) and (not ui.farm_mode or ui.farm_mode:Get() ~= 1) and real_m_tr >= (H.calc_clear_mana(me, 1, false) + 15) and not H.in_fountain(me) then
 			local fpos_i = H.get_fountains(me)
 			local caut_i = ui.caution_level and ui.caution_level:Get() or 1
-			local max_r_i = (caut_i == 0) and 105 or ((caut_i == 2) and 40 or 70)
+			local max_r_i = (caut_i == 0) and 65 or ((caut_i == 2) and 24 or 40)
+			local tws_i0 = H.update_towers(me, now)
 			local near_w = H.collect_lane_waves(me, now)
 			for wi = 1, #near_w do
 				local w = near_w[wi]
-				if H.dist2d(me_pos, w.pos) <= 1750 and w.stand_pos and H.dist2d(me_pos, w.stand_pos) <= 1200 then
+				if H.dist2d(me_pos, w.pos) <= 1750 and w.stand_pos and H.dist2d(me_pos, w.stand_pos) <= 1200 and (w.risk or 999) <= max_r_i and H.is_lane_wave_safe(me, w.pos, w.stand_pos, tws_i0, now) and H.is_tp_dest_safe(me, w.stand_pos, now, false) then
 					local w_hp, w_cnt = 0, 0
 					if w.creeps then
 						for ci = 1, #w.creeps do
@@ -13648,7 +13956,7 @@ function H.tick_autofarm(me, now)
 					local max_w_i = (ui.precast_max_wait and ui.precast_max_wait:Get()) or 9.0
 					if m_ep and m_clash and m_eta <= math.min(6.5, max_w_i) and H.dist2d(me_pos, m_clash) <= 2100 and not H.has_active_march_at(m_clash, now) then
 						local stand_i = H.find_stealth_lane_stand(me, m_clash, fpos_i, max_r_i, now, nil)
-						if stand_i and H.dist2d(me_pos, stand_i) <= 1200 and H.eval_risk_at(stand_i, now) <= max_r_i then
+						if stand_i and H.dist2d(me_pos, stand_i) <= 1200 and H.eval_risk_at(stand_i, now) <= max_r_i and H.is_lane_wave_safe(me, m_clash, stand_i, tws_i, now) then
 							H.set_farm_target({
 								kind = "lane",
 								id = "lane_" .. tostring(cur_ln),
@@ -13734,33 +14042,41 @@ function H.tick_autofarm(me, now)
 					f.target_badge = "TP"
 					return
 				end
-			elseif need_rearm and rearm and avail_m >= (r_cost + k_cost) then
-				if H.can_cast(rearm, me) then
-					if H.step_safe_for_tp(me, now) then return end
-					if H.start_rearm_cast(me, rearm, now, "tnk_farm") then
-						f.cast_lock_until = now + 0.30
-						f.next_order_at = now + 0.42
+			elseif need_rearm and rearm then
+				local rlvl_tr = Ability.GetLevel(rearm) or 1
+				local rch_tr = (rlvl_tr == 3) and 1.25 or ((rlvl_tr == 2) and 2.0 or 2.75)
+				if H.get_avail_mana(me, rch_tr + 0.8) >= (r_cost + k_cost) then
+					if H.can_cast(rearm, me) then
+						if H.step_safe_for_tp(me, now) then return end
+						if H.start_rearm_cast(me, rearm, now, "tnk_farm") then
+							f.cast_lock_until = now + 0.30
+							f.next_order_at = now + 0.42
+							f.farm_last_action_at = now
+							f.target_badge = "Rearm->TP"
+							return
+						end
+					elseif rlvl_tr >= 1 and Ability.GetCooldown(rearm) > 0 and Ability.GetCooldown(rearm) <= 5.5 then
+						H.step_safe_for_tp(me, now)
 						f.farm_last_action_at = now
-						f.target_badge = "Rearm->TP"
+						f.target_badge = "CD->TP"
 						return
 					end
-				elseif Ability.GetLevel(rearm) >= 1 and Ability.GetCooldown(rearm) > 0 and Ability.GetCooldown(rearm) <= 5.5 then
-					H.step_safe_for_tp(me, now)
-					f.farm_last_action_at = now
-					f.target_badge = "CD->TP"
-					return
 				end
 			end
 		end
 
 		local blink = H.find_blink(me)
+		local caut_b = ui.caution_level and ui.caution_level:Get() or 1
 		local my_sign_b = (Entity.GetTeamNum(me) == Enum.TeamNum.TEAM_RADIANT) and 1 or -1
 		local own_safe_b = (tgt.kind ~= "lane") and ((me_pos.x + me_pos.y) * my_sign_b < 200) and (H.eval_risk_at(me_pos, now) < 20)
 		local hold_dark = ui.blink_hold_dark and ui.blink_hold_dark:Get() and state.threat.map_state == "DARK" and not own_safe_b
 		local late_lane_d = (H.get_farm_phase(me) == "LATE") and 450 or 780
-		local lane_blk_safe = (state.threat.map_state == "FREE") or (state.threat.map_state == "CAUTIOUS" and H.eval_risk_at(me_pos, now) < 35 and H.eval_risk_at(tgt.stand_pos, now) < 35)
+		local lane_blk_max_r = (caut_b == 2) and 18 or ((caut_b == 0) and 48 or 28)
+		local lane_blk_safe = (state.threat.map_state == "FREE") or (state.threat.map_state == "CAUTIOUS" and caut_b <= 1 and H.eval_risk_at(me_pos, now) < lane_blk_max_r and H.eval_risk_at(tgt.stand_pos, now) < lane_blk_max_r)
 		local blink_ok_dist = (tgt.kind ~= "lane") and (d_stand >= 380) or (d_stand >= late_lane_d and lane_blk_safe)
-		if ui.blink_travel and ui.blink_travel:Get() and blink and H.can_cast(blink, me) and now >= (f.mobility_lock_until or 0) and blink_ok_dist and (not hold_dark or d_stand >= 900) then
+		local dark_blk_ok = (not hold_dark) or (tgt.kind ~= "lane" and d_stand >= 900)
+		local max_blk_risk = (tgt.kind == "lane") and lane_blk_max_r or 85
+		if ui.blink_travel and ui.blink_travel:Get() and blink and H.can_cast(blink, me) and now >= (f.mobility_lock_until or 0) and blink_ok_dist and dark_blk_ok then
 			local sec_b = H.dota_time(now) % 60
 			local guard_box = (sec_b >= 52.0 or sec_b <= 0.8)
 			local bpos = (d_stand <= 1150) and tgt.stand_pos or me_pos:Extend2D(tgt.stand_pos, 1120)
@@ -13774,7 +14090,7 @@ function H.tick_autofarm(me, now)
 					for ai = 1, #try_a do
 						local ca, sa = math.cos(try_a[ai]), math.sin(try_a[ai])
 						local cand_b = H.vec_ground(me_pos.x + (bx_b * ca - by_b * sa) * try_d[di], me_pos.y + (bx_b * sa + by_b * ca) * try_d[di], me_pos.z)
-						if H.is_traversable_clean(cand_b) and not H.is_inside_any_camp_box(cand_b, 55) and H.eval_risk_at(cand_b, now) < 85 then
+						if H.is_traversable_clean(cand_b) and not H.is_inside_any_camp_box(cand_b, 55) and H.eval_risk_at(cand_b, now) < max_blk_risk then
 							safe_b = cand_b
 							break
 						end
@@ -13782,7 +14098,8 @@ function H.tick_autofarm(me, now)
 				end
 				bpos = safe_b
 			end
-			if bpos and H.is_traversable_clean(bpos) and (not guard_box or not H.is_inside_any_camp_box(bpos, 55)) and H.eval_risk_at(bpos, now) < 85 then
+			local lane_b_ok = (tgt.kind ~= "lane") or (bpos and H.is_tp_dest_safe(me, bpos, now, false) and (((bpos.x + bpos.y) * my_sign_b <= 300) or state.threat.map_state == "FREE"))
+			if bpos and lane_b_ok and H.is_traversable_clean(bpos) and (not guard_box or not H.is_inside_any_camp_box(bpos, 55)) and H.eval_risk_at(bpos, now) < max_blk_risk then
 				if H.cast_pos(me, blink, bpos) then
 					f.mobility_lock_until = now + 0.45
 					f.next_order_at = now + 0.14
@@ -14175,6 +14492,8 @@ function H.tick_autofarm(me, now)
 	end
 	if res.finisher == "aa" then
 		f.target_badge = "AA"
+	elseif res.finisher == "laser" then
+		f.target_badge = "LASER"
 	elseif (res.marches_needed or 0) == 0 and (f.casts_done or 0) >= 1 then
 		f.target_badge = tostring(f.casts_done) .. "W OK"
 	elseif (f.plan_casts or 0) > 0 then
@@ -14292,6 +14611,34 @@ function H.tick_autofarm(me, now)
 			f.next_order_at = now + 0.16
 			f.farm_last_action_at = now
 			return
+		end
+	elseif res.finisher == "laser" and res.fin_target and Entity.IsAlive(res.fin_target) and tgt.kind ~= "lane" then
+		local laser_f = NPC.GetAbility(me, "tinker_laser")
+		if laser_f and H.can_cast(laser_f, me) then
+			local l_rng_f = 600 + H.get_cast_range_bonus(me)
+			local tp_lf = Entity.GetAbsOrigin(res.fin_target)
+			if tp_lf then
+				local d_lf = H.dist2d(me_pos, tp_lf)
+				if d_lf <= (l_rng_f + 20) then
+					if H.cast_target(me, laser_f, res.fin_target, true, "tnk_farm") then
+						f.finishing_aa = false
+						f.cast_lock_until = now + 0.48
+						f.next_order_at = now + 0.48
+						f.farm_last_action_at = now
+						f.target_badge = "LASER"
+						return
+					end
+				elseif d_lf <= (l_rng_f + 240) then
+					local step_lf = tp_lf:Extend2D(me_pos, math.max(120, l_rng_f - 40))
+					if H.is_traversable_clean(step_lf) and H.eval_risk_at(step_lf, now) < 60 then
+						H.move_to_smart(me, step_lf, now)
+						f.next_order_at = now + 0.14
+						f.farm_last_action_at = now
+						f.target_badge = "LASER"
+						return
+					end
+				end
+			end
 		end
 	elseif res.finisher == "aa" and res.fin_target and tgt.kind ~= "lane" and H.is_aa_allowed(me) then
 		if H.try_camp_aa(me, me_pos, tgt, res.fin_target, live_creeps, now, hp_frac, true) then
@@ -14500,8 +14847,12 @@ function H.tick_autofarm(me, now)
 		local m_cost = Ability.GetManaCost(march) or 120
 		local r_cost = Ability.GetManaCost(rearm) or 100
 		local k_cost_r = (keen and Ability.GetLevel(keen) >= 1) and (Ability.GetManaCost(keen) or 75) or 0
-		local commit_rearm = (tgt.kind ~= "lane" and (f.casts_done or 0) >= 1 and hp_frac >= 0.40)
-		if H.can_cast(rearm, me) and mana >= (r_cost + m_cost) and (H.in_fountain(me) or commit_rearm or H.get_avail_mana(me, 2.0) >= (r_cost + m_cost + k_cost_r)) then
+		local rlvl_cr = Ability.GetLevel(rearm) or 1
+		local rch_cr = (rlvl_cr == 3) and 1.25 or ((rlvl_cr == 2) and 2.0 or 2.75)
+		local near_fnt_cr = (fpos and H.dist2d(me_pos, fpos) <= 2500) or false
+		local av_rearm_cr = H.get_avail_mana(me, rch_cr + 1.5)
+		local commit_rearm = (tgt.kind ~= "lane" and (f.casts_done or 0) >= 1 and hp_frac >= 0.40 and (near_fnt_cr or av_rearm_cr >= (r_cost + m_cost + k_cost_r)))
+		if H.can_cast(rearm, me) and mana >= (r_cost + m_cost) and (H.in_fountain(me) or commit_rearm or av_rearm_cr >= (r_cost + m_cost + k_cost_r)) then
 			local is_anc_r = (tgt.kind == "pair" and tgt.pair and (tgt.pair.c1.tier == 3 or tgt.pair.c2.tier == 3)) or (tgt.kind == "camp" and tgt.camp and tgt.camp.tier == 3)
 			local is_late_r = (H.get_farm_phase(me) == "LATE")
 			if is_anc_r and (hp_frac < 0.72 or not is_late_r) and #live_creeps > 0 and now >= (f.camp_kite_cd or 0) then
@@ -21758,6 +22109,8 @@ function H.cfg_schema()
 		{ k = "tdx", w = "tower_defend_mult", t = "i", def = 260 },
 		{ k = "uf", w = "use_finishers", t = "b", def = true },
 		{ k = "fs", w = "fin_shiva", t = "b", def = true },
+		{ k = "fls", w = "fin_laser", t = "b", def = true },
+		{ k = "fll", w = "fin_laser_min_lvl", t = "i", def = 12 },
 		{ k = "fa", w = "fin_aa", t = "b", def = true },
 		{ k = "fah", w = "fin_aa_max_hits", t = "i", def = 3 },
 		{ k = "fal", w = "fin_aa_max_lvl", t = "i", def = 14 },
@@ -24013,6 +24366,16 @@ function script.OnParticleCreate(data)
 		state.farm._hz_idx[data.index] = GameRules.GetGameTime()
 	else
 		local low = nm:lower()
+		local rev_d, dmg_d = H.get_global_reveal_durations(low)
+		if (rev_d > 0 or dmg_d > 0) and not (me and owner and Entity.IsSameTeam(me, owner)) then
+			local t_gp = GameRules.GetGameTime()
+			if rev_d > 0 then
+				state.threat.global_reveal_until = math.max(state.threat.global_reveal_until or 0, t_gp + rev_d)
+			end
+			if dmg_d > 0 then
+				state.threat.global_dmg_until = math.max(state.threat.global_dmg_until or 0, t_gp + dmg_d)
+			end
+		end
 		local is_invis_pt = low:find("shadow_blade", 1, true)
 			or low:find("silver_edge", 1, true)
 			or low:find("invis_sword", 1, true)
@@ -24028,7 +24391,7 @@ function script.OnParticleCreate(data)
 		if is_invis_pt and not (me and owner and Entity.IsSameTeam(me, owner)) then
 			state.threat._invis_pt_idx = state.threat._invis_pt_idx or {}
 			state.threat._invis_pt_idx[data.index] = { at = GameRules.GetGameTime(), owner = owner }
-		elseif me and owner and owner ~= me and Entity.IsHero(owner) and not Entity.IsSameTeam(me, owner) and Entity.IsAlive(owner) and Entity.IsDormant(owner) then
+		elseif me and owner and owner ~= me and Entity.IsHero(owner) and not Entity.IsSameTeam(me, owner) and Entity.IsAlive(owner) and Entity.IsDormant(owner) and not H.is_global_fx_name(low) then
 			state.threat._fog_idx = state.threat._fog_idx or {}
 			state.threat._fog_idx[data.index] = { hero = owner, at = GameRules.GetGameTime() }
 		end
@@ -24175,24 +24538,31 @@ function script.OnStartSound(data)
 		end
 	end
 	local is_ally_src = (src == me) or (h == me) or (src and Entity.IsSameTeam(me, src)) or (h and Entity.IsSameTeam(me, h))
+	local snm_all = (data.name or ""):lower()
 	if not is_ally_src then
-		local snm = (data.name or ""):lower()
-		if snm ~= "" and (
-			snm:find("invis_sword", 1, true)
-			or snm:find("silver_edge", 1, true)
-			or snm:find("shadow_blade", 1, true)
-			or snm:find("shadow_walk", 1, true)
-			or snm:find("vendetta", 1, true)
-			or snm:find("shukuchi", 1, true)
-			or snm:find("skeleton_walk", 1, true)
-			or snm:find("moonlight_shadow", 1, true)
-			or snm:find("shadow_dance", 1, true)
-			or snm:find("smoke_of_deceit", 1, true)
-			or snm:find("glimmer_cape", 1, true)
-			or snm:find("riki_smoke", 1, true)
-			or snm:find("riki_tricks", 1, true)
-			or snm:find("slark_dark_pact", 1, true)
-			or snm:find("slark_pounce", 1, true)
+		local rev_s, dmg_s = H.get_global_reveal_durations(snm_all)
+		if rev_s > 0 then
+			state.threat.global_reveal_until = math.max(state.threat.global_reveal_until or 0, now + rev_s)
+		end
+		if dmg_s > 0 then
+			state.threat.global_dmg_until = math.max(state.threat.global_dmg_until or 0, now + dmg_s)
+		end
+		if snm_all ~= "" and (
+			snm_all:find("invis_sword", 1, true)
+			or snm_all:find("silver_edge", 1, true)
+			or snm_all:find("shadow_blade", 1, true)
+			or snm_all:find("shadow_walk", 1, true)
+			or snm_all:find("vendetta", 1, true)
+			or snm_all:find("shukuchi", 1, true)
+			or snm_all:find("skeleton_walk", 1, true)
+			or snm_all:find("moonlight_shadow", 1, true)
+			or snm_all:find("shadow_dance", 1, true)
+			or snm_all:find("smoke_of_deceit", 1, true)
+			or snm_all:find("glimmer_cape", 1, true)
+			or snm_all:find("riki_smoke", 1, true)
+			or snm_all:find("riki_tricks", 1, true)
+			or snm_all:find("slark_dark_pact", 1, true)
+			or snm_all:find("slark_pounce", 1, true)
 		) then
 			local mp = Entity.GetAbsOrigin(me)
 			local near_snd = (not data.position) or (not mp) or H.dist2d(mp, data.position) <= 2800
@@ -24205,7 +24575,7 @@ function script.OnStartSound(data)
 			end
 		end
 	end
-	if data.position and h and h ~= me and not Entity.IsSameTeam(me, h) and Entity.IsAlive(h) and Entity.IsDormant(h) then
+	if data.position and h and h ~= me and not Entity.IsSameTeam(me, h) and Entity.IsAlive(h) and Entity.IsDormant(h) and not H.is_global_fx_name(snm_all) then
 		H.record_fog_enemy_pos(me, h, data.position, now)
 	end
 end

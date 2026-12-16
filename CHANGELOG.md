@@ -2,6 +2,20 @@
 
 Русский | English - [README](README.md) | [Гайд (RU)](FEATURES.md) | [Feature Guide (EN)](FEATURES_EN.md) | [Direct Download](https://github.com/Paradox-IQ/better-tinker/releases/latest/download/tinker_pro.lua)
 
+## v1.0.12
+
+### Русский
+- Починен ложный побег и срыв ТП от глобальных способностей (ульта Зевса, Global Silence, Wrath of Nature, Rocket Flare, Thirst, Track, Amplify): глобальные партиклы, звуки и временный обзор больше не принимаются за врага/инвизника рядом и не сбивают Keen Teleport
+- Устранены суицидальные прыжки и ТП на опасные линии: запрещены блинки и ТП за реку на темной карте и вблизи вражеских вышек, починен обход опции Беречь Blink в темноте на дальней дистанции, добавлена строгая проверка безопасности в перехвате волны
+- Переработан точный расчет маны в Автофарме: единая формула с учетом активного тика Bottle, реального лимита глотков за время каста (60 маны/2.7с), Mana Draught и Arcane Ring; убран слив последней маны в Rearm без запаса на ТП домой
+- Добавлено умное опциональное добивание нейтралов Лазером (в шестеренке Умное добивание, с настраиваемым мин. уровнем, по умолчанию с 12 ур.): добивает одиночных жирных крипов только когда Лазер убивает, экономит Rearm+March и сохраняет ману на ТП
+
+### English
+- Fixed false panic-escapes and TP cancels from global abilities (Zeus Thundergod's Wrath, Global Silence, Wrath of Nature, Rocket Flare, Thirst, Track, Amplify): global particles, sounds, and temporary reveals no longer spoof a nearby fog/invis enemy or abort Keen Teleport
+- Eliminated suicidal lane jumps and TPs: blocked cross-river blinks and creep TPs on dark/cautious maps and near enemy towers, fixed dark-map Blink hold bypass at long distance, and gated lane wave hijack with full safety checks
+- Reworked Auto-Farm mana math into one accurate source of truth: accounts for active Bottle buff, realistic sip rate (60 mana/2.7s), Mana Draught and Arcane Ring; fixed spending final mana on Rearm without leaving Keen TP reserve
+- Added optional smart Laser neutral finisher (in Smart Finishers gear with configurable min hero level, default lvl 12): finishes lone tanky survivors only when Laser kills them, saves a full Rearm+March, and preserves home TP mana
+
 ## v1.0.11
 
 ### Русский

@@ -4,7 +4,7 @@ Better Tinker (Патч 7.42) для Umbrella (Dota 2): умный автофа�
 
 Better Tinker (Patch 7.42) for Umbrella Dota 2: smart Auto-Farm, 4 Combat styles + Combo Constructor, Siege (March + Turrets), predicted Starforge, Smart Escape, Turret Auto-Dodger, and built-in auto-updater.
 
-Latest Version: **v1.0.11** (`975899` bytes, SHA-256 `0E89FBD78AA2`)
+Latest Version: **v1.0.12** (`996535` bytes, SHA-256 `FBB6EC69E166`)
 
 ## Download / Скачать
 
@@ -15,14 +15,16 @@ Latest Version: **v1.0.11** (`975899` bytes, SHA-256 `0E89FBD78AA2`)
 
 ---
 
-## What's New in v1.0.11 / Что нового в v1.0.11
+## What's New in v1.0.12 / Что нового в v1.0.12
 
 ### Русский
-- Починен баг ручного отступления (Smart Escape): скрипт больше не сбивает собственный ультимейт Rearm на следующем тике после его запуска для отката турелей и блинка
-- Умный анти-оверконтроль Шарда (Warp Grenade), Хекса и Атоса в 1: Авто, 2: Прокаст и 3: Лок: не тратит 0.2с на Шард поверх долгого стана/Хроно/Блэкхола/Хекса (выше ДПС), но автоматически продлевает контроль стык-в-стык за ~0.5с до окончания (Хекс за 0.35с, только поверх жесткого стана)
-- Усилен Автододж Турелями через внутренний LinearProjectilesManager Umbrella: теперь ловит и уклоняется от партикловых снарядов вроде Bushwhack (Hoodwink), Blast Off (Techies) и Celestial Hammer (Dawnbreaker)
+- Починен ложный побег и срыв ТП от глобальных способностей (ульта Зевса, Global Silence, Wrath of Nature, Rocket Flare, Thirst, Track, Amplify): глобальные партиклы, звуки и временный обзор больше не принимаются за врага/инвизника рядом и не сбивают Keen Teleport
+- Устранены суицидальные прыжки и ТП на опасные линии: запрещены блинки и ТП за реку на темной карте и вблизи вражеских вышек, починен обход опции Беречь Blink в темноте на дальней дистанции, добавлена строгая проверка безопасности в перехвате волны
+- Переработан точный расчет маны в Автофарме: единая формула с учетом активного тика Bottle, реального лимита глотков за время каста (60 маны/2.7с), Mana Draught и Arcane Ring; убран слив последней маны в Rearm без запаса на ТП домой
+- Добавлено умное опциональное добивание нейтралов Лазером (в шестеренке Умное добивание, с настраиваемым мин. уровнем, по умолчанию с 12 ур.): добивает одиночных жирных крипов только когда Лазер убивает, экономит Rearm+March и сохраняет ману на ТП
 
 ### English
-- Fixed manual Smart Escape bug: no longer self-aborts its own Rearm on the next tick after starting Rearm to refresh Turrets and Blink
-- Smart chain-CC anti-overcontrol for Shard (Warp Grenade), Hex, and Atos across 1: Auto, 2: Burst, and 3: Lock: skips wasting 0.2s cast point on Warp over long stuns/Chrono/Black Hole/Hex for higher DPS, then seamlessly chains it right before CC expires (~0.5s window; Hex at 0.35s over hard stuns only)
-- Upgraded Turret Auto-Dodger with Umbrella's internal LinearProjectilesManager to catch particle-based projectiles like Hoodwink Bushwhack, Techies Blast Off, and Dawnbreaker Celestial Hammer
+- Fixed false panic-escapes and TP cancels from global abilities (Zeus Thundergod's Wrath, Global Silence, Wrath of Nature, Rocket Flare, Thirst, Track, Amplify): global particles, sounds, and temporary reveals no longer spoof a nearby fog/invis enemy or abort Keen Teleport
+- Eliminated suicidal lane jumps and TPs: blocked cross-river blinks and creep TPs on dark/cautious maps and near enemy towers, fixed dark-map Blink hold bypass at long distance, and gated lane wave hijack with full safety checks
+- Reworked Auto-Farm mana math into one accurate source of truth: accounts for active Bottle buff, realistic sip rate (60 mana/2.7s), Mana Draught and Arcane Ring; fixed spending final mana on Rearm without leaving Keen TP reserve
+- Added optional smart Laser neutral finisher (in Smart Finishers gear with configurable min hero level, default lvl 12): finishes lone tanky survivors only when Laser kills them, saves a full Rearm+March, and preserves home TP mana
