@@ -1566,23 +1566,34 @@ local K = {
 	SCRIPT_TITLE = "Tinker Pro",
 	DB_KEY = "tinker_pro",
 	FINGERPRINT_KEY = "tnk_group_main",
-	VERSION = "v1.0.10",
+	VERSION = "v1.0.11",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Крупная переработка Автофарма: убраны простои на фонтане (быстрый вылет с учетом 3с ауры, сброс кэша кемпов ровно в :00 и ранний пре-ТП к респавну), починен игнор 3x-4x стакнутой тройки (мульти-заходы с быстрым рефилом и реальная оценка голды стаков), ускорен ранний фарм на 6-11 ур. и кэширование спотов без фризов",
-			"Добавлен Помощник фарма (клик по метке двойного спота в мире сам встает и кастует Марши + шахматная подсказка лучшего спота/стака при ручной игре), Анти-фейл Rearm и ТП + буфер следующей кнопки, тумблер Защита автофарма и отдельный бинд Спам Маршей",
-			"Усилена защита от ганков и AoE: ловит инвизников по VBE (на себе, союзниках и крипах) и точкам ухода в инвиз на MapHack, обходит союзные и вражеские Хроносферы/Блэкхолы, активно вылезает из Static Storm, тучки Рики и опасных зон, отменяет опасный ТП и Rearm",
-			"Починено Умное комбо (1: Авто / Прокаст / Лок): аккуратный подход на край дальности Лазера, Шарда и предметов вместо спама одних турелей; ручка перетаскивания панели комбо теперь работает без Ctrl; обновлены HUD пилюля и 3 стиля Карты фарма",
+			"Починен баг ручного отступления (Smart Escape): скрипт больше не сбивает собственный ультимейт Rearm на следующем тике после его запуска для отката турелей и блинка",
+			"Умный анти-оверконтроль Шарда (Warp Grenade), Хекса и Атоса в 1: Авто, 2: Прокаст и 3: Лок: не тратит 0.2с на Шард поверх долгого стана/Хроно/Блэкхола/Хекса (выше ДПС), но автоматически продлевает контроль стык-в-стык за ~0.5с до окончания (Хекс за 0.35с, только поверх жесткого стана)",
+			"Усилен Автододж Турелями через внутренний LinearProjectilesManager Umbrella: теперь ловит и уклоняется от партикловых снарядов вроде Bushwhack (Hoodwink), Blast Off (Techies) и Celestial Hammer (Dawnbreaker)",
 		},
 		en = {
-			"Major Auto-Farm overhaul: eliminated Fountain idle stalls (faster departure using full linger aura, instant :00 camp cache reset, earlier pre-respawn TP), fixed ignored 3x-4x stacked Triangles (multi-trip clearing + true stack gold valuation), boosted early-game lvl 6-11 tempo, and cached pair building",
-			"Added Farm Assistant (click double-camp world badges for instant auto-clear + best-spot/stack hints in manual play), Anti-Fail Rearm & TP with Next-Action Queue, Auto-Farm Input Lock, and dedicated March Spam keybind",
-			"Upgraded threat & AoE defense: catches invisible enemies via VBE (self/allies/creeps) and MapHack invis-cast positions, avoids ally & enemy Chronosphere/Black Hole, actively escapes Static Storm, Riki Smoke Screen and lethal AoEs, and reliably aborts Rearm/TP",
-			"Fixed Smart Combo (1: Auto / Burst / Lock): steps safely to outer edge of Laser, Shard, and item range instead of spamming only Turrets; Combo Bar top grip drags directly without Ctrl; added magnetic edge-dock Status Pill and 3 Farm Map styles",
+			"Fixed manual Smart Escape bug: no longer self-aborts its own Rearm on the next tick after starting Rearm to refresh Turrets and Blink",
+			"Smart chain-CC anti-overcontrol for Shard (Warp Grenade), Hex, and Atos across 1: Auto, 2: Burst, and 3: Lock: skips wasting 0.2s cast point on Warp over long stuns/Chrono/Black Hole/Hex for higher DPS, then seamlessly chains it right before CC expires (~0.5s window; Hex at 0.35s over hard stuns only)",
+			"Upgraded Turret Auto-Dodger with Umbrella's internal LinearProjectilesManager to catch particle-based projectiles like Hoodwink Bushwhack, Techies Blast Off, and Dawnbreaker Celestial Hammer",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.0.11",
+			ru = {
+				"Починен баг ручного отступления (Smart Escape): скрипт больше не сбивает собственный ультимейт Rearm на следующем тике после его запуска для отката турелей и блинка",
+				"Умный анти-оверконтроль Шарда (Warp Grenade), Хекса и Атоса в 1: Авто, 2: Прокаст и 3: Лок: не тратит 0.2с на Шард поверх долгого стана/Хроно/Блэкхола/Хекса (выше ДПС), но автоматически продлевает контроль стык-в-стык за ~0.5с до окончания (Хекс за 0.35с, только поверх жесткого стана)",
+				"Усилен Автододж Турелями через внутренний LinearProjectilesManager Umbrella: теперь ловит и уклоняется от партикловых снарядов вроде Bushwhack (Hoodwink), Blast Off (Techies) и Celestial Hammer (Dawnbreaker)",
+			},
+			en = {
+				"Fixed manual Smart Escape bug: no longer self-aborts its own Rearm on the next tick after starting Rearm to refresh Turrets and Blink",
+				"Smart chain-CC anti-overcontrol for Shard (Warp Grenade), Hex, and Atos across 1: Auto, 2: Burst, and 3: Lock: skips wasting 0.2s cast point on Warp over long stuns/Chrono/Black Hole/Hex for higher DPS, then seamlessly chains it right before CC expires (~0.5s window; Hex at 0.35s over hard stuns only)",
+				"Upgraded Turret Auto-Dodger with Umbrella's internal LinearProjectilesManager to catch particle-based projectiles like Hoodwink Bushwhack, Techies Blast Off, and Dawnbreaker Celestial Hammer",
+			},
+		},
 		{
 			ver = "v1.0.10",
 			ru = {
@@ -2206,6 +2217,7 @@ local K = {
 		void_spirit_astral_step = { cat = "charge" },
 		sandking_burrowstrike = { cat = "charge" },
 		dawnbreaker_solar_guardian = { cat = "charge", point = true, radius = 520 },
+		dawnbreaker_celestial_hammer = { cat = "stun", point = true, radius = 300 },
 		shredder_timber_chain = { cat = "charge", linear = true, radius = 1400, speed = 2200 },
 	},
 	PHYS_CORES = {
@@ -8398,12 +8410,11 @@ function H.tick_smart_escape(me, now)
 		local eul_chk = NPC.GetItem(me, "item_cyclone", true)
 		local fs_chk = NPC.GetItem(me, "item_caduceus", true) or NPC.GetItem(me, "item_hurricane_pike", true) or NPC.GetItem(me, "item_force_staff", true)
 		local glim_chk = NPC.GetItem(me, "item_glimmer_cape", true)
-		local bkb_chk = NPC.GetItem(me, "item_black_king_bar", true)
-		if (ww_chk and H.can_cast(ww_chk, me))
-			or (eul_chk and H.can_cast(eul_chk, me))
-			or (fs_chk and H.can_cast(fs_chk, me))
-			or (glim_chk and (not glim_mod or glim_rem <= break_win) and H.can_cast(glim_chk, me))
-			or (bkb_chk and not NPC.HasModifier(me, "modifier_black_king_bar_immune") and H.can_cast(bkb_chk, me)) then
+		local near_act = incoming_spell or invis_danger or zone_danger or closest_dist < 850
+		if (fs_chk and H.can_cast(fs_chk, me))
+			or (ww_chk and near_act and H.can_cast(ww_chk, me))
+			or (glim_chk and near_act and (not glim_mod or glim_rem <= break_win) and H.can_cast(glim_chk, me))
+			or (eul_chk and (incoming_spell or closest_dist < 560) and H.can_cast(eul_chk, me)) then
 			item_esc_ready = true
 		end
 	end
@@ -8413,7 +8424,7 @@ function H.tick_smart_escape(me, now)
 		local rearm_mod = NPC.GetModifier(me, "modifier_tinker_rearm")
 		local rearm_rem = rearm_mod and ((Modifier.GetDieTime(rearm_mod) or 0) - now) or 0
 		local only_dark_vis = (not manual) and vis_dark_danger and (not invis_danger) and (not zone_danger) and (not closest_enemy) and (not incoming_spell) and (not tp_near)
-		local esc_self_rearm = (not manual) and (not invis_danger) and (not zone_danger) and (not has_ready_esc) and (not incoming_spell) and ((now - (esc.rearm_cast_at or -999)) <= 3.0) and closest_dist > 520
+		local esc_self_rearm = (not invis_danger) and (not zone_danger) and (not blink_ready) and (not turrets_ready) and (not incoming_spell) and ((now - (esc.rearm_cast_at or -999)) <= 3.2) and (manual or closest_dist > 520)
 		local narrow_finish = (not has_ready_esc) and (not invis_danger) and (not zone_danger) and (not incoming_spell) and rearm_rem > 0 and rearm_rem <= 0.45 and closest_dist >= 520 and (not manual or rearm_rem <= 0.25)
 		if only_dark_vis or esc_self_rearm or narrow_finish then
 			H.combat_glimmer_in_rearm(me, now)
@@ -17425,7 +17436,7 @@ function H.dodge_try_cast(me, threat_pos, enemy, ab_key, cat, is_lethal_global, 
 			return false
 		end
 	end
-	if cat == "melee" and state.combat and state.combat.active and (NPC.HasModifier(me, "modifier_tinker_rearm") or NPC.IsChannellingAbility(me) or state.rearm_pending) then
+	if cat == "melee" and ((state.combat and state.combat.active) or (state.escape and state.escape.active)) and (NPC.HasModifier(me, "modifier_tinker_rearm") or NPC.IsChannellingAbility(me) or state.rearm_pending) then
 		return false
 	end
 	local turrets = NPC.GetAbility(me, "tinker_deploy_turrets")
@@ -17473,6 +17484,8 @@ function H.dodge_match_proj_name(pname)
 	elseif lo:find("shackleshot", 1, true) then return "windrunner_shackleshot"
 	elseif lo:find("earthbind", 1, true) then return "meepo_earthbind"
 	elseif lo:find("bushwhack", 1, true) then return "hoodwink_bushwhack"
+	elseif lo:find("blast_off", 1, true) then return "techies_suicide"
+	elseif lo:find("celestial_hammer", 1, true) then return "dawnbreaker_celestial_hammer"
 	elseif lo:find("dead_shot", 1, true) then return "muerta_dead_shot"
 	elseif lo:find("timber_chain", 1, true) then return "shredder_timber_chain"
 	end
@@ -17682,6 +17695,18 @@ function H.tick_turret_dodge(me, now)
 					if sp and H.dodge_try_cast(me, sp, u, "elder_titan_echo_stomp", "stun", false, now) then
 						return
 					end
+				end
+			end
+		end
+	end
+
+	local lpm = _G and _G["LinearProjectilesManager"]
+	if type(lpm) == "table" and type(lpm.get_list) == "function" then
+		local plist = lpm:get_list()
+		if type(plist) == "table" then
+			for _, lp in pairs(plist) do
+				if type(lp) == "table" and lp.origin and lp.velocity then
+					H.dodge_on_linear_proj(lp)
 				end
 			end
 		end
@@ -18242,8 +18267,8 @@ function H.try_combat_danger_escape(me, target, now)
 end
 
 function H.get_target_cc_info(target, now)
-	local imm_rem, hex_rem, inv_rem = 0, 0, 0
-	if not target then return 0, 0, 0, 0 end
+	local imm_rem, hex_rem, inv_rem, stun_rem, warp_rem = 0, 0, 0, 0, 0
+	if not target then return 0, 0, 0, 0, 0, 0 end
 	local t = now or GameRules.GetGameTime()
 	if NPC.GetStatesDuration then
 		local st = NPC.GetStatesDuration(target, K.CC_STATE_MAP, true)
@@ -18251,6 +18276,7 @@ function H.get_target_cc_info(target, now)
 			local sr = tonumber(st[Enum.ModifierState.MODIFIER_STATE_STUNNED]) or 0
 			local rr = tonumber(st[Enum.ModifierState.MODIFIER_STATE_ROOTED]) or 0
 			local hr = tonumber(st[Enum.ModifierState.MODIFIER_STATE_HEXED]) or 0
+			if sr > stun_rem then stun_rem = sr end
 			if sr > imm_rem then imm_rem = sr end
 			if rr > imm_rem then imm_rem = rr end
 			if hr > hex_rem then hex_rem = hr end
@@ -18261,7 +18287,15 @@ function H.get_target_cc_info(target, now)
 		if m then
 			local dt = Modifier.GetDieTime(m) or 0
 			local rem = (dt > t) and (dt - t) or 1.45
+			if rem > stun_rem then stun_rem = rem end
 			if rem > imm_rem then imm_rem = rem end
+		end
+	end
+	local wm = NPC.GetModifier(target, "modifier_tinker_warp_grenade")
+	if wm then
+		local wdt = Modifier.GetDieTime(wm) or 0
+		if wdt > t then
+			warp_rem = wdt - t
 		end
 	end
 	for i = 1, #K.INVULN_TIMED_MODS do
@@ -18274,7 +18308,26 @@ function H.get_target_cc_info(target, now)
 			end
 		end
 	end
-	return imm_rem, hex_rem, math.max(imm_rem, hex_rem), inv_rem
+	return imm_rem, hex_rem, math.max(imm_rem, hex_rem), inv_rem, stun_rem, warp_rem
+end
+
+function H.combat_should_skip_warp(me, chk, dist, now)
+	if now < (state.combat.sf_impact_until or 0) then return true end
+	local warp_no_cc = (ui.combat_warp_no_cc == nil) or (ui.combat_warp_no_cc:Get() == true)
+	if not warp_no_cc or not chk then return false end
+	local amp = me and H.get_spell_amp(me) or 0
+	local lethal_dmg = 150 * (chk.magic_mult or 0.75) * (1 + amp)
+	if (chk.hp or 9999) <= lethal_dmg then return false end
+	local lead_t = 0.45 + math.min(0.20, (dist or 500) / 3000)
+	local cc_left = math.max(chk.cc_immobile_rem or 0, chk.cc_hex_rem or 0, chk.cc_warp_rem or 0)
+	return cc_left > lead_t
+end
+
+function H.combat_should_skip_hex(chk)
+	if not chk then return false end
+	if chk.hexed then return true end
+	local hard_left = math.max(chk.cc_stun_rem or 0, chk.cc_hex_rem or 0)
+	return hard_left > 0.35
 end
 
 function H.combat_target_checks(me, target, now)
@@ -18294,6 +18347,8 @@ function H.combat_target_checks(me, target, now)
 		silenced = false,
 		cc_immobile_rem = 0,
 		cc_hex_rem = 0,
+		cc_stun_rem = 0,
+		cc_warp_rem = 0,
 		cc_rem = 0,
 		magic_mult = 0.75,
 		hp = 0,
@@ -18313,9 +18368,11 @@ function H.combat_target_checks(me, target, now)
 	res.max_hp = math.max(1, Entity.GetMaxHealth(target) or 1)
 	res.hp_pct = res.hp / res.max_hp
 
-	local imm_rem, hex_rem, cc_rem, inv_rem = H.get_target_cc_info(target, now)
+	local imm_rem, hex_rem, cc_rem, inv_rem, stun_rem, warp_rem = H.get_target_cc_info(target, now)
 	res.cc_immobile_rem = imm_rem
 	res.cc_hex_rem = hex_rem
+	res.cc_stun_rem = stun_rem
+	res.cc_warp_rem = warp_rem
 	res.cc_rem = cc_rem
 	res.invuln_rem = inv_rem
 	res.invuln_timed = (inv_rem > 0.05)
@@ -18749,13 +18806,13 @@ function H.combat_cast_items(me, target, chk, style, dist, now)
 	for _, choice in ipairs(items) do
 		if choice == "tnk_ci_bkb" or choice == "tnk_ci_sustain" then
 			if H.combat_cast_sustain_items(me, style, now, choice) then return true end
-		elseif choice == "tnk_ci_hex" and not chk.hexed then
+		elseif choice == "tnk_ci_hex" and not H.combat_should_skip_hex(chk) then
 			local hex = NPC.GetItem(me, "item_sheepstick", true)
 			if try_tgt(hex, 800, true, true, false) then return true end
 		elseif choice == "tnk_ci_orchid" and not chk.silenced then
 			local orc = H.combat_get_item(me, { "item_bloodthorn", "item_orchid" })
 			if try_tgt(orc, 900, true, true, false) then return true end
-		elseif choice == "tnk_ci_atos" and not chk.controlled then
+		elseif choice == "tnk_ci_atos" and math.max(chk.cc_immobile_rem or 0, chk.cc_hex_rem or 0) <= 0.45 then
 			local gl = NPC.GetItem(me, "item_gungir", true)
 			if gl and H.can_cast(gl, me) and not (resp_bkb and chk.bkb) then
 				local r = H.combat_cast_range(me, gl, 1100)
@@ -19474,7 +19531,6 @@ function H.combat_cast_burst(me, target, chk, dist, now, dyn_opts)
 	local bm_block = resp_bm and chk.bm and my_hp_pct < 0.55
 	local allow_blink = (not dyn_opts) or (dyn_opts.allow_blink ~= false)
 	local allow_sf = (not dyn_opts) or (dyn_opts.allow_starforge ~= false)
-	local warp_no_cc = (ui.combat_warp_no_cc == nil) or (ui.combat_warp_no_cc:Get() == true)
 
 	local main_rng = l_rng
 	local sf_chk = (allow_sf and ui.cmb_use_items:Get("tnk_ci_starforge"))
@@ -19508,7 +19564,7 @@ function H.combat_cast_burst(me, target, chk, dist, now, dyn_opts)
 		return true
 	end
 
-	if ui.cmb_use_items:Get("tnk_ci_hex") and not chk.hexed and not chk.linken then
+	if ui.cmb_use_items:Get("tnk_ci_hex") and not H.combat_should_skip_hex(chk) and not chk.linken then
 		local hex = NPC.GetItem(me, "item_sheepstick", true)
 		if hex and H.can_cast(hex, me) and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) then
 			if dist <= H.combat_cast_range(me, hex, 800) + 15 and H.cast_target(me, hex, target, true, "tnk_cmb") then
@@ -19540,7 +19596,7 @@ function H.combat_cast_burst(me, target, chk, dist, now, dyn_opts)
 	end
 
 	local sf_falling = (now < (state.combat.sf_impact_until or 0))
-	local skip_warp = (warp_no_cc and (chk.hexed or chk.rooted_or_stunned)) or sf_falling
+	local skip_warp = H.combat_should_skip_warp(me, chk, dist, now)
 	if not skip_warp and warp and H.can_cast(warp, me) and dist <= w_rng + 20 and not chk.linken and not (resp_bkb and chk.bkb) then
 		if not (resp_lotus and chk.lotus) then
 			if H.cast_target(me, warp, target, true, "tnk_cmb") then
@@ -19592,7 +19648,7 @@ function H.combat_cast_burst(me, target, chk, dist, now, dyn_opts)
 	if not skip_warp and warp and H.can_cast(warp, me) and not chk.linken and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) then
 		add_pend(w_rng)
 	end
-	if ui.cmb_use_items:Get("tnk_ci_hex") and not chk.hexed and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) then
+	if ui.cmb_use_items:Get("tnk_ci_hex") and not H.combat_should_skip_hex(chk) and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) then
 		local hx_p = NPC.GetItem(me, "item_sheepstick", true)
 		if hx_p and H.can_cast(hx_p, me) then
 			add_pend(H.combat_cast_range(me, hx_p, 800))
@@ -19694,7 +19750,7 @@ function H.combat_cast_lock(me, target, chk, dist, now)
 		return true
 	end
 
-	if use_it and ui.cmb_use_items:Get("tnk_ci_hex") and not chk.hexed and not chk.linken then
+	if use_it and ui.cmb_use_items:Get("tnk_ci_hex") and not H.combat_should_skip_hex(chk) and not chk.linken then
 		local hex = NPC.GetItem(me, "item_sheepstick", true)
 		if hex and H.can_cast(hex, me) and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) then
 			if dist <= H.combat_cast_range(me, hex, 800) + 15 and H.cast_target(me, hex, target, true, "tnk_cmb") then
@@ -19706,8 +19762,8 @@ function H.combat_cast_lock(me, target, chk, dist, now)
 	end
 
 	local has_warp = warp and (Ability.GetLevel(warp) or 0) > 0
-	local sf_falling_l = (now < (state.combat.sf_impact_until or 0))
-	local warp_ready = has_warp and (not sf_falling_l) and H.can_cast(warp, me) and dist <= w_rng + 20 and not chk.linken and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus)
+	local skip_warp_l = H.combat_should_skip_warp(me, chk, dist, now)
+	local warp_ready = has_warp and (not skip_warp_l) and H.can_cast(warp, me) and dist <= w_rng + 20 and not chk.linken and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus)
 	local turrets_ready = turrets and H.can_cast(turrets, me) and now >= (state.farm.mobility_lock_until or 0) and dist <= (t_rng + 480)
 
 	if turrets_ready and warp_ready and dist <= (t_rng - 25) and (dist + 300) > t_rng then
@@ -19790,7 +19846,7 @@ function H.combat_cast_lock(me, target, chk, dist, now)
 			if not pend_l or r > pend_l then pend_l = r end
 		end
 	end
-	if has_warp and (not sf_falling_l) and H.can_cast(warp, me) and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) then
+	if has_warp and (not skip_warp_l) and H.can_cast(warp, me) and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) then
 		add_pend_l(w_rng)
 	end
 	if laser and H.can_cast(laser, me) and not bm_block and not (resp_lotus and chk.lotus and chk.hp > 380) then
@@ -19799,7 +19855,7 @@ function H.combat_cast_lock(me, target, chk, dist, now)
 	if turrets and H.can_cast(turrets, me) and dist > (t_rng + 480) then
 		add_pend_l(t_rng)
 	end
-	if use_it and ui.cmb_use_items:Get("tnk_ci_hex") and not chk.hexed and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) then
+	if use_it and ui.cmb_use_items:Get("tnk_ci_hex") and not H.combat_should_skip_hex(chk) and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) then
 		local hx_l = NPC.GetItem(me, "item_sheepstick", true)
 		if hx_l and H.can_cast(hx_l, me) then
 			add_pend_l(H.combat_cast_range(me, hx_l, 800))
@@ -20290,7 +20346,8 @@ function H.combat_cast_dynamic(me, target, chk, dist, now)
 		return H.combat_cast_siege(me, target, chk, dist, now)
 	end
 
-	if ev.my_has_shard and not chk.bkb and ev.en_near_tgt <= 1 and not ev.my_burst_ready and dist <= 780 then
+	local hard_cc_d = math.max(chk.cc_immobile_rem or 0, chk.cc_hex_rem or 0)
+	if ev.my_has_shard and not chk.bkb and hard_cc_d < 0.85 and ev.en_near_tgt <= 1 and not ev.my_burst_ready and dist <= 780 then
 		c.dyn_sub = "lock"
 		c.resolved_style = "lock"
 		c.status_text = L("tnk_slot_1_short") .. ": " .. L("tnk_slot_3_short")
