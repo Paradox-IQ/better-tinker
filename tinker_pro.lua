@@ -523,7 +523,7 @@ local localization = qLocalization.new({
 		tnk_upd_m_ask = "Ask me",
 		tnk_upd_m_auto = "Auto",
 		tnk_upd_m_off = "Off",
-		tnk_upd_status_lbl = "v1.2.0",
+		tnk_upd_status_lbl = "v1.2.1",
 		tnk_upd_check = "Check / Update",
 		tnk_upd_check_tip = "Check GitHub for a newer version and open the update card if available.",
 		tnk_upd_changelog = "What's New",
@@ -924,7 +924,7 @@ local localization = qLocalization.new({
 		tnk_assist_best = "BEST",
 		tnk_assist_stack_fmt = "STACK :%02d",
 		tnk_ks_hint = "Kill Stealer Active (Synergy)",
-		tnk_ks_hint_tip = "Built-in Umbrella Kill Stealer is enabled. Tinker Pro yields briefly to its casts; disable right-click steal in Kill Stealer if auto-attacks cancel mid-combo.",
+		tnk_ks_hint_tip = "Built-in Umbrella Kill Stealer is enabled. Tinker Pro yields briefly to its casts; disable right-click steal and Dagon/auto-cast in Kill Stealer on Tinker so it cannot cancel Rearm or attacks.",
 	},
 	ru = {
 		tnk_group_farm = "Автофарм",
@@ -1140,7 +1140,7 @@ local localization = qLocalization.new({
 		tnk_upd_m_ask = "Спрашивать",
 		tnk_upd_m_auto = "Авто",
 		tnk_upd_m_off = "Выкл",
-		tnk_upd_status_lbl = "v1.2.0",
+		tnk_upd_status_lbl = "v1.2.1",
 		tnk_upd_check = "Проверить / Обновить",
 		tnk_upd_check_tip = "Проверить новую версию на GitHub и открыть карточку обновления.",
 		tnk_upd_changelog = "Что нового",
@@ -1541,7 +1541,7 @@ local localization = qLocalization.new({
 		tnk_assist_best = "ЛУЧШИЙ",
 		tnk_assist_stack_fmt = "СТАК :%02d",
 		tnk_ks_hint = "Активен встроенный Kill Stealer",
-		tnk_ks_hint_tip = "У вас включен встроенный Kill Stealer Umbrella. Tinker Pro уступает его кастам; если сбиваются тычки в комбо, отключите стил с руки в настройках Kill Stealer.",
+		tnk_ks_hint_tip = "У вас включен встроенный Kill Stealer Umbrella. Tinker Pro уступает его кастам; отключите стил с руки и авто-Дагон в настройках Kill Stealer на Тинкере, чтобы он не сбивал Rearm и тычки.",
 	},
 })
 
@@ -1584,23 +1584,34 @@ local K = {
 	SCRIPT_TITLE = "Tinker Pro",
 	DB_KEY = "tinker_pro",
 	FINGERPRINT_KEY = "tnk_group_main",
-	VERSION = "v1.2.0",
+	VERSION = "v1.2.1",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Прокаст в 1 тик без искусственных пауз: мгновенные предметы (BKB, Hex, Orchid, Atos/Gleipnir, Nullifier, EBlade, Shiva, Dagon и боевые нейтралки) теперь жмутся одной пачкой за 1 тик при развороте к цели с защитой от дабл-каста и полета EBlade; бэксвинг Лазера сразу обнуляется при уходе скилла в КД, а в Конструкторе заработала та же быстрая связка",
-			"Мгновенное добивание (Instant Execute) и ротация 7.42: если цель умирает сразу от Дагона, Кадуцея, Шарда или Лазера, скрипт добивает ее моментально без лишних Турелей/Маршей; в полном прокасте Турели (0.10с) летят раньше Лазера (0.40с) с предиктом движения цели (+0.48с) и защитой от случайного самоотталкивания",
-			"Живой Блинк Тинкера и анти-суицид Блинк к курсору: добавлен Блинк-репозишн перед Rearm (уход на безопасный угол/в деревья, если герой виден, вплотную к врагу или реармит в той же точке), приоритет деревьев и хайграунда теперь работает во всех стилях боя, а Блинк к курсору больше не прыгает в хитбокс врага и жмется только по делу (сближение, репоз после Rearm или далекий курсор)",
-			"Живое движение в бою и четкая разница стилей: Тинкер плавно скользит к курсору между кастами, не тратит время на бесполезные тычки с руки в мид/лейте (11+ ур.), делает шаг-кайт перед Rearm в упор; Авто теперь сам переключается на Лок против мобильных героев с эскейпами, а Политика Маршей честно отрабатывает все режимы (Умно, Rearm 2+/контроль, Всегда, Выкл)",
+			"Починен Glimmer Cape в Конструкторе комбо и после Rearm: связка Глиммер -> Rearm теперь жмет Rearm сразу за 1 тик без паузы на 1.35с, а в кастомном слоте с ручным Глиммером авто-Глиммер в Rearm больше не перебивает порядок; также убрана задержка следующего цикла комбо после окончания Rearm с Глиммером",
+			"Усилена защита канала Rearm и мгновенный выход из него: поправлен битовый флаг поведения предметов при касте во время канала (для Glimmer/Shiva/Shadow Blade больше никогда не отключается защита канала), закрыто микро-окно между тиками старта Rearm, а при завершении или сбитии Rearm кулдаун приказов и шага сбрасывается моментально без простоя",
+			"Точный цикл прокаста и Конструктора: комбо больше не уходит в преждевременный Rearm во время полета Ethereal Blade (скорость снаряда обновлена под 7.42) или на тике шага к дистанции каста, защитный Блинк от БКБ/Осады всегда отходит безопасно даже в режиме Блинка к курсору, а в список эскейпов Авто -> Лок добавлены Kez, Slark, Dark Willow, Ringmaster и Ember",
 		},
 		en = {
-			"1-tick instant item burst with zero artificial sleeps: 0-cast-point items (BKB, Hex, Orchid, Atos/Gleipnir, Nullifier, EBlade, Shiva, Dagon, offensive neutrals) now chain in a single tick when facing target with per-item debounce and EBlade flight sync; Laser backswing cancels the instant it enters cooldown, and Custom Builder chains instant items the same way",
-			"Instant Lethal Execute & true Patch 7.42 spell order: lethal targets are executed immediately with Dagon, Caduceus, Warp Grenade, or Laser without wasting slow Turrets/March/Starforge; Deploy Turrets (0.10s) now fires before Laser (0.40s) with velocity prediction (+0.48s) and self-knockback safety clamp",
-			"Live Tinker Blink-Repositioning & anti-suicide Cursor Blink: added pre-Rearm Reposition Blink when exposed, too close, or repeating the same Rearm spot; tree-edge & high-ground preference now works across all combat styles, and Cursor Blink clamps outside enemy hitboxes while triggering only when engaging, repositioning after Rearm, or aiming cursor far",
-			"Fluid combat movement & sharper slot roles: continuous cursor gliding during Hit & Run and cast windows, no more useless late-game right-clicks (lvl 11+ with Rearm), pre-Rearm melee kite step, Auto now routes to Lock against escape-ready mobile heroes, and Combat March Policy cleanly honors Smart / Rearm Lv2+ / Always / Off",
+			"Fixed Glimmer Cape in Custom Combo Builder and post-Rearm cycles: placing Glimmer before Rearm now chains directly into Rearm with zero 1.35s invis stall, Custom slots with manual Glimmer before Rearm are no longer hijacked by auto Glimmer-in-Rearm, and normal combos no longer pause after finishing Rearm under Glimmer",
+			"Hardened Rearm channel protection & instant recovery: fixed bitwise behavior checks for channel-safe item casting (native IGNORE_CHANNEL items like Glimmer/Shiva never toggle halt flags and now pass real target origin), unified Rearm pending guard across order/move/anti-fail, and cleared order/move locks immediately when Rearm finishes or gets interrupted",
+			"Tighter burst & Custom Builder flow: blocked premature Rearm while Ethereal Blade is mid-flight (updated to Patch 7.42 projectile speed) or while stepping into cast range, forced defensive BKB/Siege Blinks to disengage safely even in Cursor Blink mode, and added Kez, Slark, Dark Willow, Ringmaster, and Ember escapes to Auto -> Lock",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.1",
+			ru = {
+				"Починен Glimmer Cape в Конструкторе комбо и после Rearm: связка Глиммер -> Rearm теперь жмет Rearm сразу за 1 тик без паузы на 1.35с, а в кастомном слоте с ручным Глиммером авто-Глиммер в Rearm больше не перебивает порядок; также убрана задержка следующего цикла комбо после окончания Rearm с Глиммером",
+				"Усилена защита канала Rearm и мгновенный выход из него: поправлен битовый флаг поведения предметов при касте во время канала (для Glimmer/Shiva/Shadow Blade больше никогда не отключается защита канала), закрыто микро-окно между тиками старта Rearm, а при завершении или сбитии Rearm кулдаун приказов и шага сбрасывается моментально без простоя",
+				"Точный цикл прокаста и Конструктора: комбо больше не уходит в преждевременный Rearm во время полета Ethereal Blade (скорость снаряда обновлена под 7.42) или на тике шага к дистанции каста, защитный Блинк от БКБ/Осады всегда отходит безопасно даже в режиме Блинка к курсору, а в список эскейпов Авто -> Лок добавлены Kez, Slark, Dark Willow, Ringmaster и Ember",
+			},
+			en = {
+				"Fixed Glimmer Cape in Custom Combo Builder and post-Rearm cycles: placing Glimmer before Rearm now chains directly into Rearm with zero 1.35s invis stall, Custom slots with manual Glimmer before Rearm are no longer hijacked by auto Glimmer-in-Rearm, and normal combos no longer pause after finishing Rearm under Glimmer",
+				"Hardened Rearm channel protection & instant recovery: fixed bitwise behavior checks for channel-safe item casting (native IGNORE_CHANNEL items like Glimmer/Shiva never toggle halt flags and now pass real target origin), unified Rearm pending guard across order/move/anti-fail, and cleared order/move locks immediately when Rearm finishes or gets interrupted",
+				"Tighter burst & Custom Builder flow: blocked premature Rearm while Ethereal Blade is mid-flight (updated to Patch 7.42 projectile speed) or while stepping into cast range, forced defensive BKB/Siege Blinks to disengage safely even in Cursor Blink mode, and added Kez, Slark, Dark Willow, Ringmaster, and Ember escapes to Auto -> Lock",
+			},
+		},
 		{
 			ver = "v1.2.0",
 			ru = {
@@ -1878,8 +1889,16 @@ local K = {
 		faceless_void_time_walk = true,
 		storm_spirit_ball_lightning = true,
 		ember_spirit_activate_fire_remnant = true,
+		ember_spirit_sleight_of_fist = true,
 		slark_pounce = true,
 		slark_dark_pact = true,
+		slark_shadow_dance = true,
+		kez_grappling_claw = true,
+		kez_ravens_veil = true,
+		kez_raptor_dance = true,
+		dark_willow_shadow_realm = true,
+		ringmaster_the_box = true,
+		ringmaster_whoopee_cushion = true,
 		weaver_shukuchi = true,
 		morphling_waveform = true,
 		mirana_leap = true,
@@ -2069,6 +2088,14 @@ local K = {
 		{ msg = "CDOTAClientMsg_TeleportRequiresHalt", cvar = "dota_player_teleport_requires_halt" },
 		{ msg = "CDOTAClientMsg_ChannelRequiresHalt", cvar = "dota_player_channel_requires_halt" },
 		{ msg = "CDOTAClientMsg_InteractionChannelsRequireHalt", cvar = "dota_player_interaction_channels_require_halt" },
+	},
+	CHANNEL_SAFE_SELF_ITEMS = {
+		item_glimmer_cape = true,
+		item_shivas_guard = true,
+		item_phase_boots = true,
+		item_invis_sword = true,
+		item_silver_edge = true,
+		item_shadow_amulet = true,
 	},
 	CHANNEL_KEY_MODS = {
 		Enum.ButtonCode.KEY_LSHIFT,
@@ -3846,6 +3873,7 @@ local state = {
 		custom_loaded = false,
 		builder_slot = 5,
 		invis_cast_at = -999,
+		invis_hold_until = 0,
 		trace_last_sig = nil,
 		status_text = "",
 	},
@@ -4859,12 +4887,14 @@ function H.reset_match_state()
 		c.cast_phase_ab = nil
 		c.cast_phase_cd = 0
 		c.item_cast_at = {}
+		c.invis_hold_until = 0
 		c.rearm_spot_pos = nil
 		c.was_rearming = false
 		c.last_rearm_end_at = -999
 		c.rearm_cycles = 0
 		c.art_last_pos = nil
 		c.invis_cast_at = -999
+		c.invis_hold_until = 0
 		c.trace_last_sig = nil
 		c.trace_last_at = -999
 		c.status_text = ""
@@ -5036,6 +5066,7 @@ function H.reset_match_state()
 		cb.eblade_flight_until = 0
 		cb.eblade_tgt = nil
 		cb.starforge_until = 0
+		cb.invis_hold_until = 0
 	end
 	R.tsz_cache = {}
 	R.tsz_count = 0
@@ -5233,6 +5264,20 @@ function H.is_disabled_self(me)
 	return false
 end
 
+function H.is_rearm_pending_guard(now)
+	local rp = state.rearm_pending
+	if not rp then return false end
+	local gt = now or GameRules.GetGameTime() or 0
+	if gt < (rp.started_at or 0) - 0.1 or gt >= (rp.until_at or 0) then
+		return false
+	end
+	if not rp.saw_chan then
+		return (gt - (rp.started_at or 0)) < 0.72
+	end
+	local ch_dur = (rp.chan_last_at or gt) - (rp.chan_started_at or gt)
+	return ch_dur < 0.35 and (gt - (rp.chan_last_at or 0)) < 0.08
+end
+
 function H.issue_order(me, order, target, pos, ability, queue, exec_fast, ident)
 	if not me then return false end
 	local pl = Players.GetLocal()
@@ -5248,11 +5293,8 @@ function H.issue_order(me, order, target, pos, ability, queue, exec_fast, ident)
 			or NPC.HasModifier(me, "modifier_teleporting")
 			or NPC.IsChannellingAbility(me)
 			or (rearm_g and (Ability.IsChannelling(rearm_g) or Ability.IsInAbilityPhase(rearm_g)))
-		if not ch_now and state.rearm_pending then
-			local gt_i = GameRules.GetGameTime() or 0
-			if (not state.rearm_pending.saw_chan) and (gt_i - (state.rearm_pending.started_at or 0)) < 0.72 then
-				ch_now = true
-			end
+		if not ch_now and H.is_rearm_pending_guard() then
+			ch_now = true
 		end
 		if ch_now then
 			return false
@@ -5351,11 +5393,8 @@ function H.move_to(me, pos, exec_fast, ident, queue)
 			or NPC.HasModifier(me, "modifier_teleporting")
 			or NPC.IsChannellingAbility(me)
 			or (rearm_m and (Ability.IsChannelling(rearm_m) or Ability.IsInAbilityPhase(rearm_m)))
-		if not ch_m and state.rearm_pending then
-			local gt_m = GameRules.GetGameTime() or 0
-			if (not state.rearm_pending.saw_chan) and (gt_m - (state.rearm_pending.started_at or 0)) < 0.72 then
-				ch_m = true
-			end
+		if not ch_m and H.is_rearm_pending_guard() then
+			ch_m = true
 		end
 		if ch_m then
 			return false
@@ -9294,7 +9333,9 @@ function H.tick_smart_escape(me, now)
 end
 
 function H.has_behavior(flags, bit)
-	return (math.floor(tonumber(flags) or 0) // bit) % 2 == 1
+	local f = math.tointeger(flags)
+	local b = math.tointeger(bit)
+	return f ~= nil and b ~= nil and b ~= 0 and (f & b) ~= 0
 end
 
 function H.read_halt_defaults()
@@ -9345,14 +9386,19 @@ end
 function H.cast_during_channel(me, ability, order, target, now)
 	if not me or not ability then return false end
 	local f = state.farm
+	local anm = Ability.GetName(ability) or ""
 	local flags = Ability.GetBehavior(ability)
 	local b_ign = Enum.AbilityBehavior.DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL
 	local b_dcc = Enum.AbilityBehavior.DOTA_ABILITY_BEHAVIOR_DONT_CANCEL_CHANNEL
-	local native_safe = H.has_behavior(flags, b_ign) or H.has_behavior(flags, b_dcc)
+	local self_or_nt = (target == nil or target == me)
+	local native_safe = H.has_behavior(flags, b_ign)
+		or H.has_behavior(flags, b_dcc)
+		or (self_or_nt and K.CHANNEL_SAFE_SELF_ITEMS and K.CHANNEL_SAFE_SELF_ITEMS[anm] == true)
 	if not native_safe then
 		H.send_halt_flags(true)
 	end
-	local ok = H.issue_order(me, order, target, Vector(0, 0, 0), ability, false, true, "tnk_ch")
+	local cast_pos = (target and Entity.IsNPC(target) and Entity.GetAbsOrigin(target)) or Vector(0, 0, 0)
+	local ok = H.issue_order(me, order, target, cast_pos, ability, false, true, "tnk_ch")
 	if not native_safe then
 		local lat = (NetChannel and type(NetChannel.GetLatency) == "function") and (NetChannel.GetLatency() or 0.05) or 0.05
 		f.halt_set_at = now
@@ -9404,7 +9450,7 @@ function H.tick_bottle(me, now)
 	local is_rearm_mod = NPC.HasModifier(me, "modifier_tinker_rearm")
 	local rearm_b = NPC.GetAbility(me, "tinker_rearm")
 	local rearm_phase = rearm_b and Ability.IsInAbilityPhase(rearm_b) or false
-	local rearm_settled = is_rearm_mod and (not rearm_phase) and ((now - (f.last_rearm_at or -999)) >= 0.34)
+	local rearm_settled = is_rearm_mod and (not rearm_phase) and NPC.IsChannellingAbility(me) and ((now - (f.last_rearm_at or -999)) >= 0.34)
 	local live_ch = is_tp or rearm_settled
 
 	if live_ch then
@@ -9502,7 +9548,7 @@ function H.tick_neutrals(me, now)
 	local is_tp = NPC.HasModifier(me, "modifier_teleporting")
 	local rearm_n = NPC.GetAbility(me, "tinker_rearm")
 	local rearm_n_phase = rearm_n and Ability.IsInAbilityPhase(rearm_n) or false
-	local rearm_n_settled = NPC.HasModifier(me, "modifier_tinker_rearm") and (not rearm_n_phase) and ((now - (f.last_rearm_at or -999)) >= 0.34)
+	local rearm_n_settled = NPC.HasModifier(me, "modifier_tinker_rearm") and (not rearm_n_phase) and NPC.IsChannellingAbility(me) and ((now - (f.last_rearm_at or -999)) >= 0.34)
 	local live_ch = NPC.IsChannellingAbility(me) or is_tp
 
 	if nm == "item_mana_draught" then
@@ -9877,6 +9923,9 @@ function H.channel_items_on_key(data)
 	end
 
 	if H.has_behavior(flags, b_ut) then
+		if native then
+			return true
+		end
 		if f.ch_pending and f.ch_pending.item == it and (now - f.ch_pending.at) <= 0.4 then
 			f.ch_pending = nil
 			H.cast_during_channel(me, it, Enum.UnitOrder.DOTA_UNIT_ORDER_CAST_TARGET, me, now)
@@ -18931,10 +18980,26 @@ end
 function H.combat_glimmer_in_rearm(me, now)
 	if not (ui.combat_glimmer_rearm and ui.combat_glimmer_rearm:Get()) then return false end
 	if not me or not Entity.IsAlive(me) then return false end
+	local slot_info = K.COMBAT_SLOTS[state.combat.slot]
+	if slot_info and slot_info.kind == "custom" then
+		local sl = H.combat_get_custom_slot(state.combat.slot)
+		local acts = sl and sl.actions or nil
+		if acts then
+			local glim_idx, rearm_idx = nil, nil
+			for ai = 1, #acts do
+				if acts[ai] == "glimmer" and not glim_idx then glim_idx = ai end
+				if acts[ai] == "rearm" and not rearm_idx then rearm_idx = ai end
+			end
+			if glim_idx and ((not rearm_idx) or glim_idx < rearm_idx) then
+				return false
+			end
+		end
+	end
 	local rearm = NPC.GetAbility(me, "tinker_rearm")
 	if rearm and Ability.IsInAbilityPhase(rearm) then return false end
-	if not NPC.HasModifier(me, "modifier_tinker_rearm") then return false end
-	if NPC.HasModifier(me, "modifier_item_glimmer_cape_fade") or NPC.HasModifier(me, "modifier_invisible") then return false end
+	if not NPC.HasModifier(me, "modifier_tinker_rearm") or not NPC.IsChannellingAbility(me) then return false end
+	if (now - (state.farm.last_rearm_at or -999)) < 0.16 then return false end
+	if NPC.HasModifier(me, "modifier_item_glimmer_cape_fade") or NPC.HasModifier(me, "modifier_invisible") or NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_INVISIBLE) then return false end
 	local glim = NPC.GetItem(me, "item_glimmer_cape", true)
 	if not glim or not H.can_cast(glim, me) then return false end
 	local me_pos = Entity.GetAbsOrigin(me)
@@ -18951,11 +19016,11 @@ end
 
 function H.combat_should_hold_invis(me, me_pos, chk, now)
 	if not me or not me_pos then return false end
+	if now >= (state.combat.invis_hold_until or 0) then return false end
 	local invis_now = NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_INVISIBLE)
 		or NPC.HasModifier(me, "modifier_item_glimmer_cape_fade")
 	if not invis_now then return false end
 	if H.is_revealed_invis(me, me_pos, now) then return false end
-	if (now - (state.combat.invis_cast_at or -999)) >= 1.35 then return false end
 	if chk and chk.is_combo_lethal then return false end
 	return true
 end
@@ -19963,7 +20028,7 @@ function H.combat_find_safe_blink_pos(me, target, style, now, req_range, min_hop
 	if not blink or not H.can_cast(blink, me) then return nil end
 	local bmode = ui.combat_blink_mode and ui.combat_blink_mode:Get() or 0
 	if bmode == 2 then return nil end
-	if bmode == 1 or ((not force_smart) and ui.combat_blink_cursor and ui.combat_blink_cursor:Get()) then
+	if (not force_smart) and (bmode == 1 or (ui.combat_blink_cursor and ui.combat_blink_cursor:Get())) then
 		return H.combat_find_cursor_blink_pos(me, now, target)
 	end
 	local me_pos = Entity.GetAbsOrigin(me)
@@ -20139,7 +20204,7 @@ function H.combat_try_reposition_blink(me, target, chk, style, dist, now, allow_
 		return false
 	end
 	local rep_style = (no_closer or style == "siege") and "siege" or style
-	local bpos = H.combat_find_safe_blink_pos(me, target, rep_style, now, nil, 320, true)
+	local bpos = H.combat_find_safe_blink_pos(me, target, rep_style, now, nil, 320, bmode ~= 1)
 	if not bpos then return false end
 	local d_hop = H.dist2d(me_pos, bpos)
 	local d_new = H.dist2d(bpos, chk.pos)
@@ -20284,6 +20349,7 @@ function H.combat_cast_sustain_items(me, style, now, choice)
 				if H.cast_target(me, glim, me, true, "tnk_cmb") then
 					H.combat_mark_item_cast("item_glimmer_cape", now)
 					state.combat.invis_cast_at = now
+					state.combat.invis_hold_until = now + 1.35
 					state.combat.last_cast_at = now
 					state.combat.next_order_at = now + 0.03
 					H.trace_combat(now, "glimmer", me, "CAST", "low_hp")
@@ -20414,7 +20480,7 @@ function H.combat_cast_items(me, target, chk, style, dist, now)
 			if (not did_targeted) or facing_ok then
 				local eb = NPC.GetItem(me, "item_ethereal_blade", true)
 				if try_tgt(eb, 800, true, true, true) then
-					local fl_t = H.clamp(dist / 1275, 0.12, 0.65) + 0.09
+					local fl_t = H.clamp(dist / 1400, 0.10, 0.56) + 0.07
 					state.combat.eblade_flight_until = now + fl_t
 					state.combat.eblade_tgt = target
 					did_eblade = true
@@ -20581,8 +20647,25 @@ function H.combat_cast_items(me, target, chk, style, dist, now)
 end
 
 function H.combat_try_rearm(me, now, force_rearm)
+	if H.is_channeling(me, now) or H.is_disabled_self(me) then
+		return false
+	end
 	if now < (state.farm.mobility_lock_until or 0) - 0.55 then
 		return false
+	end
+	if not force_rearm then
+		local eb_t = state.combat.eblade_tgt
+		if eb_t and now < (state.combat.eblade_flight_until or 0) and Entity.IsAlive(eb_t) and not Entity.IsDormant(eb_t)
+			and not NPC.HasModifier(eb_t, "modifier_item_ethereal_blade_ethereal")
+			and not NPC.HasState(eb_t, Enum.ModifierState.MODIFIER_STATE_ATTACK_IMMUNE)
+		then
+			local dg_f = H.combat_find_dagon(me)
+			local mp_r = Entity.GetAbsOrigin(me)
+			local tp_r = Entity.GetAbsOrigin(eb_t)
+			if dg_f and H.can_cast(dg_f, me) and mp_r and tp_r and H.dist2d(mp_r, tp_r) <= H.combat_cast_range(me, dg_f, 700) + 25 then
+				return false
+			end
+		end
 	end
 	local rearm = NPC.GetAbility(me, "tinker_rearm")
 	if not rearm or not H.can_cast(rearm, me) then return false end
@@ -21506,6 +21589,9 @@ function H.combat_cast_burst(me, target, chk, dist, now, dyn_opts)
 		if H.combat_hit_and_run(me, target, chk, "burst", dist, now, pending_r) then
 			return true
 		end
+		if dist <= (pending_r + 220) and not (resp_bkb and chk.bkb and dist < 460 and not me_bkb_b) then
+			return true
+		end
 	end
 
 	local bkb_melee_block = resp_bkb and chk.bkb and dist < 460 and not me_bkb_b
@@ -21700,6 +21786,9 @@ function H.combat_cast_lock(me, target, chk, dist, now)
 			return true
 		end
 		if H.combat_hit_and_run(me, target, chk, "lock", dist, now, pend_l) then
+			return true
+		end
+		if dist <= (pend_l + 220) and not bkb_melee_lock then
 			return true
 		end
 	end
@@ -22557,7 +22646,7 @@ function H.combat_exec_action(me, target, chk, dist, act_id, now, req_r)
 		return (not chk.hexed) and try_t(NPC.GetItem(me, "item_sheepstick", true), 800, true, true, false, 0.03)
 	elseif act_id == "eblade" then
 		if (not chk.ethereal) and try_t(NPC.GetItem(me, "item_ethereal_blade", true), 800, true, true, true, 0.03) then
-			state.combat.eblade_flight_until = now + H.clamp(dist / 1275, 0.12, 0.65) + 0.09
+			state.combat.eblade_flight_until = now + H.clamp(dist / 1400, 0.10, 0.56) + 0.07
 			state.combat.eblade_tgt = target
 			return true
 		end
@@ -22695,6 +22784,7 @@ function H.combat_cast_custom(me, target, chk, dist, now)
 	end
 	local any_inst = false
 	local did_tgt_inst = false
+	local blocked_oor = false
 	for i = 1, #acts do
 		local aid = acts[i]
 		local is_noturn_inst = (aid == "bkb" or aid == "shiva")
@@ -22740,6 +22830,7 @@ function H.combat_cast_custom(me, target, chk, dist, now)
 			end
 			return true
 		elseif st == "out_of_range" then
+			blocked_oor = true
 			if any_inst then
 				state.combat.next_order_at = now + 0.03
 				return true
@@ -22770,7 +22861,7 @@ function H.combat_cast_custom(me, target, chk, dist, now)
 	end
 	local resp_bkb_c = ui.combat_respect_bkb and ui.combat_respect_bkb:Get()
 	local bkb_melee_c = resp_bkb_c and chk.bkb and dist < 460 and not H.me_has_debuff_immune(me)
-	if sl.opt_rearm and not bkb_melee_c then
+	if sl.opt_rearm and (not blocked_oor) and (not bkb_melee_c) then
 		local any_cd_c = false
 		local c_abs_r = { "tinker_laser", "tinker_march_of_the_machines", "tinker_deploy_turrets", "tinker_warp_grenade" }
 		for ci = 1, #c_abs_r do
@@ -24559,6 +24650,7 @@ function H.tick_combat(me, now)
 		c.cast_phase_ab = nil
 		c.cast_phase_cd = 0
 		c.item_cast_at = {}
+		c.invis_hold_until = 0
 		c.rearm_spot_pos = nil
 		c.rearm_cycles = 0
 		c.was_rearming = false
@@ -24588,6 +24680,7 @@ function H.tick_combat(me, now)
 		c.cast_phase_ab = nil
 		c.cast_phase_cd = 0
 		c.item_cast_at = {}
+		c.invis_hold_until = 0
 		c.rearm_spot_pos = nil
 		c.rearm_cycles = 0
 		c.was_rearming = false
@@ -24596,8 +24689,16 @@ function H.tick_combat(me, now)
 	end
 	c.active = true
 	local rearm_now = NPC.HasModifier(me, "modifier_tinker_rearm")
-	if c.was_rearming and not rearm_now then
+	local rearm_ab_tc = NPC.GetAbility(me, "tinker_rearm")
+	local rearm_still_ch = NPC.IsChannellingAbility(me)
+		or (rearm_ab_tc and (Ability.IsChannelling(rearm_ab_tc) or Ability.IsInAbilityPhase(rearm_ab_tc)))
+	if c.was_rearming and (not rearm_now) and (not rearm_still_ch) then
 		c.last_rearm_end_at = now
+		c.next_order_at = 0
+		c.next_move_at = 0
+		if state.rearm_pending and state.rearm_pending.saw_chan and (now - (state.rearm_pending.chan_started_at or 0)) >= 0.09 then
+			state.rearm_pending = nil
+		end
 	end
 	c.was_rearming = rearm_now
 	H.combat_glimmer_in_rearm(me, now)
@@ -24690,10 +24791,12 @@ function H.tick_combat(me, now)
 			local or_cb = ui.cmb_use_items:Get("tnk_ci_orchid") and (not chk.silenced) and H.combat_get_item(me, { "item_bloodthorn", "item_orchid" }) or nil
 			local eb_cb = ui.cmb_use_items:Get("tnk_ci_eblade") and (not chk.ethereal) and NPC.GetItem(me, "item_ethereal_blade", true) or nil
 			local dg_cb = ui.cmb_use_items:Get("tnk_ci_dagon") and (not chk.unkillable) and H.combat_find_dagon(me) or nil
+			local sh_cb = ui.cmb_use_items:Get("tnk_ci_shiva") and NPC.GetItem(me, "item_shivas_guard", true) or nil
 			if (hx_cb and H.can_cast(hx_cb, me) and tgt_dist <= H.combat_cast_range(me, hx_cb, 800) + 15)
 				or (or_cb and H.can_cast(or_cb, me) and tgt_dist <= H.combat_cast_range(me, or_cb, 900) + 15)
 				or (eb_cb and H.can_cast(eb_cb, me) and tgt_dist <= H.combat_cast_range(me, eb_cb, 800) + 15)
 				or (dg_cb and H.can_cast(dg_cb, me) and tgt_dist <= H.combat_cast_range(me, dg_cb, 700) + 15)
+				or (sh_cb and H.can_cast(sh_cb, me) and tgt_dist <= 860)
 			then
 				inst_item_ready = true
 			end
@@ -24798,7 +24901,7 @@ function H.get_antifail_chan_kind(me, now)
 	then
 		return "rearm"
 	end
-	if state.rearm_pending and (not state.rearm_pending.saw_chan) and (t - (state.rearm_pending.started_at or 0)) < 0.72 then
+	if H.is_rearm_pending_guard(t) then
 		return "rearm"
 	end
 	if ui.antifail_tp and ui.antifail_tp:Get() then
@@ -24824,7 +24927,7 @@ function H.is_channel_safe_ability(me, ab, target)
 	if nm == "item_bottle" or nm == "item_mana_draught" or nm == "item_shivas_guard" or nm == "item_phase_boots" then
 		return true
 	end
-	if (nm == "item_invis_sword" or nm == "item_silver_edge" or nm == "item_shadow_amulet") and (target == nil or target == me) then
+	if (nm == "item_glimmer_cape" or nm == "item_invis_sword" or nm == "item_silver_edge" or nm == "item_shadow_amulet") and (target == nil or target == me) then
 		return true
 	end
 	local flags = Ability.GetBehavior(ab)
@@ -25125,8 +25228,9 @@ function H.tick_march_spam(me, now)
 	local has_rearm_mod = NPC.HasModifier(me, "modifier_tinker_rearm")
 	local is_rearming = has_rearm_mod or (rearm and (Ability.IsChannelling(rearm) or rearm_phase_ms))
 	if is_rearming then
-		local rearm_settled_ms = has_rearm_mod and (not rearm_phase_ms) and ((now - (state.farm.last_rearm_at or -999)) >= 0.34)
-		if has_rearm_mod and (not rearm_phase_ms) and ui.mspam_glimmer and ui.mspam_glimmer:Get() then
+		local rearm_settled_ms = has_rearm_mod and (not rearm_phase_ms) and NPC.IsChannellingAbility(me) and ((now - (state.farm.last_rearm_at or -999)) >= 0.34)
+		local rearm_glim_ms = has_rearm_mod and (not rearm_phase_ms) and NPC.IsChannellingAbility(me) and ((now - (state.farm.last_rearm_at or -999)) >= 0.16)
+		if rearm_glim_ms and ui.mspam_glimmer and ui.mspam_glimmer:Get() then
 			local glim = NPC.GetItem(me, "item_glimmer_cape", true)
 			if glim and H.can_cast(glim, me) and not NPC.HasModifier(me, "modifier_item_glimmer_cape_fade") and not NPC.HasModifier(me, "modifier_invisible") and not NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_INVISIBLE) then
 				local near_en = Heroes.InRadius(me_pos, 1400, Entity.GetTeamNum(me), Enum.TeamType.TEAM_ENEMY) or {}
@@ -25980,6 +26084,10 @@ function script.OnPrepareUnitOrders(data)
 		if is_manual_tp or is_enemy_cast then
 			H.disable_autofarm(now)
 		end
+	end
+
+	if is_cast_ord and data.ability and Ability.GetName(data.ability) == "tinker_rearm" and not data.queue then
+		state.farm.last_rearm_at = now
 	end
 
 	local af_kind = H.get_antifail_chan_kind(me, now)
