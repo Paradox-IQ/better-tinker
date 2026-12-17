@@ -2,6 +2,14 @@
 
 Русский | English - [README](README.md) | [Гайд (RU)](FEATURES.md) | [Feature Guide (EN)](FEATURES_EN.md) | [Direct Download](https://github.com/Paradox-IQ/better-tinker/releases/latest/download/tinker_pro.lua)
 
+## v1.2.2
+
+### Русский
+- Починен критический баг Smart Escape с купленным Wind Waker: скрипт больше не путает пассивный модификатор предмета в инвентаре с активным полетом в ветрах, поэтому Блинк, Турели, сейв-предметы и Rearm в побеге снова работают штатно (спасибо xakaer1007 за багрепорт!)
+
+### English
+- Fixed critical Smart Escape bug when carrying Wind Waker: the script no longer mistakes Wind Waker's passive inventory modifier for an active cyclone buff, restoring Blink Dagger, Deploy Turrets, defensive items, and Rearm during escape (thanks xakaer1007 for the report!)
+
 ## v1.2.1
 
 ### Русский

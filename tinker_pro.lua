@@ -523,7 +523,7 @@ local localization = qLocalization.new({
 		tnk_upd_m_ask = "Ask me",
 		tnk_upd_m_auto = "Auto",
 		tnk_upd_m_off = "Off",
-		tnk_upd_status_lbl = "v1.2.1",
+		tnk_upd_status_lbl = "v1.2.2",
 		tnk_upd_check = "Check / Update",
 		tnk_upd_check_tip = "Check GitHub for a newer version and open the update card if available.",
 		tnk_upd_changelog = "What's New",
@@ -1140,7 +1140,7 @@ local localization = qLocalization.new({
 		tnk_upd_m_ask = "Спрашивать",
 		tnk_upd_m_auto = "Авто",
 		tnk_upd_m_off = "Выкл",
-		tnk_upd_status_lbl = "v1.2.1",
+		tnk_upd_status_lbl = "v1.2.2",
 		tnk_upd_check = "Проверить / Обновить",
 		tnk_upd_check_tip = "Проверить новую версию на GitHub и открыть карточку обновления.",
 		tnk_upd_changelog = "Что нового",
@@ -1584,21 +1584,26 @@ local K = {
 	SCRIPT_TITLE = "Tinker Pro",
 	DB_KEY = "tinker_pro",
 	FINGERPRINT_KEY = "tnk_group_main",
-	VERSION = "v1.2.1",
+	VERSION = "v1.2.2",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Починен Glimmer Cape в Конструкторе комбо и после Rearm: связка Глиммер -> Rearm теперь жмет Rearm сразу за 1 тик без паузы на 1.35с, а в кастомном слоте с ручным Глиммером авто-Глиммер в Rearm больше не перебивает порядок; также убрана задержка следующего цикла комбо после окончания Rearm с Глиммером",
-			"Усилена защита канала Rearm и мгновенный выход из него: поправлен битовый флаг поведения предметов при касте во время канала (для Glimmer/Shiva/Shadow Blade больше никогда не отключается защита канала), закрыто микро-окно между тиками старта Rearm, а при завершении или сбитии Rearm кулдаун приказов и шага сбрасывается моментально без простоя",
-			"Точный цикл прокаста и Конструктора: комбо больше не уходит в преждевременный Rearm во время полета Ethereal Blade (скорость снаряда обновлена под 7.42) или на тике шага к дистанции каста, защитный Блинк от БКБ/Осады всегда отходит безопасно даже в режиме Блинка к курсору, а в список эскейпов Авто -> Лок добавлены Kez, Slark, Dark Willow, Ringmaster и Ember",
+			"Починен критический баг Smart Escape с купленным Wind Waker: скрипт больше не путает пассивный модификатор предмета в инвентаре с активным полетом в ветрах, поэтому Блинк, Турели, сейв-предметы и Rearm в побеге снова работают штатно (спасибо xakaer1007 за багрепорт!)",
 		},
 		en = {
-			"Fixed Glimmer Cape in Custom Combo Builder and post-Rearm cycles: placing Glimmer before Rearm now chains directly into Rearm with zero 1.35s invis stall, Custom slots with manual Glimmer before Rearm are no longer hijacked by auto Glimmer-in-Rearm, and normal combos no longer pause after finishing Rearm under Glimmer",
-			"Hardened Rearm channel protection & instant recovery: fixed bitwise behavior checks for channel-safe item casting (native IGNORE_CHANNEL items like Glimmer/Shiva never toggle halt flags and now pass real target origin), unified Rearm pending guard across order/move/anti-fail, and cleared order/move locks immediately when Rearm finishes or gets interrupted",
-			"Tighter burst & Custom Builder flow: blocked premature Rearm while Ethereal Blade is mid-flight (updated to Patch 7.42 projectile speed) or while stepping into cast range, forced defensive BKB/Siege Blinks to disengage safely even in Cursor Blink mode, and added Kez, Slark, Dark Willow, Ringmaster, and Ember escapes to Auto -> Lock",
+			"Fixed critical Smart Escape bug when carrying Wind Waker: the script no longer mistakes Wind Waker's passive inventory modifier for an active cyclone buff, restoring Blink Dagger, Deploy Turrets, defensive items, and Rearm during escape (thanks xakaer1007 for the report!)",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.2",
+			ru = {
+				"Починен критический баг Smart Escape с купленным Wind Waker: скрипт больше не путает пассивный модификатор предмета в инвентаре с активным полетом в ветрах, поэтому Блинк, Турели, сейв-предметы и Rearm в побеге снова работают штатно (спасибо xakaer1007 за багрепорт!)",
+			},
+			en = {
+				"Fixed critical Smart Escape bug when carrying Wind Waker: the script no longer mistakes Wind Waker's passive inventory modifier for an active cyclone buff, restoring Blink Dagger, Deploy Turrets, defensive items, and Rearm during escape (thanks xakaer1007 for the report!)",
+			},
+		},
 		{
 			ver = "v1.2.1",
 			ru = {
@@ -8426,14 +8431,22 @@ end
 function H.get_cyclone_mod(me, now)
 	if not me then return nil, 0, false end
 	local t = now or GameRules.GetGameTime()
-	local m_ww = NPC.GetModifier(me, "modifier_wind_waker") or NPC.GetModifier(me, "modifier_item_wind_waker")
+	local m_ww = NPC.GetModifier(me, "modifier_wind_waker")
 	if m_ww then
-		return m_ww, (Modifier.GetDieTime(m_ww) or 0) - t, true
+		local rem_w = (Modifier.GetDieTime(m_ww) or 0) - t
+		if rem_w > 0 then
+			return m_ww, rem_w, true
+		end
 	end
 	local m_eul = NPC.GetModifier(me, "modifier_eul_cyclone")
 	if m_eul then
-		local ww_it = NPC.GetItem(me, "item_wind_waker", true)
-		return m_eul, (Modifier.GetDieTime(m_eul) or 0) - t, (ww_it ~= nil)
+		local rem_e = (Modifier.GetDieTime(m_eul) or 0) - t
+		if rem_e > 0 then
+			local caster_e = Modifier.GetCaster and Modifier.GetCaster(m_eul) or nil
+			local ww_it = NPC.GetItem(me, "item_wind_waker", true)
+			local is_self_ww = (ww_it ~= nil) and (caster_e == nil or caster_e == me) and (Ability.GetCooldown(ww_it) or 0) > 0
+			return m_eul, rem_e, is_self_ww
+		end
 	end
 	return nil, 0, false
 end
