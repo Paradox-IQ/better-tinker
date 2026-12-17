@@ -2,15 +2,21 @@
 
 Русский | English - [README](README.md) | [Гайд (RU)](FEATURES.md) | [Feature Guide (EN)](FEATURES_EN.md) | [Direct Download](https://github.com/Paradox-IQ/better-tinker/releases/latest/download/tinker_pro.lua)
 
-## v1.0.14
+## v1.0.15
 
 ### Русский
-- Добавлен опциональный тумблер Выключать автофарм при бое / ТП: при зажатии кнопки Комбо, ручном Keen Teleport / свитке ТП или ручном касте по вражескому герою Автофарм сразу отключается (вместе с тогглом), не мешая драке после прилета
+- Оптимизация FPS в долгих матчах (60-80+ мин) и без фриза на старте: тяжелые тики фарма/боя/побега переведены на честные 30 Гц, поиск спотов разбит по кадрам (до 2мс/кадр без авто-F7), добавлен кэш в OnDraw и защита от краша на нерусской Windows (ASCII-проверка путей)
+- Усилен Автофарм: на линиях Тинкер прячется в кусты/деревья вне обзора крипов, на Эншентах и стаках умно жмет Лазер (ускоряя зачистку и экономя Rearm+March), а MapHack учитывается точнее для состояния карты и побега из тумана
+- Глубокая доработка Боя и MapHack: комбо-Блинк, шаг на каст и Турели теперь видят врагов из MapHack в тумане и не прыгают в засаду; добавлен реальный расчет EHP, барьеров и летального урона героев по живым KV (убран хардкод 380 на Лазер в Лотус)
+- Закрыты боевые баги из аудита: убран холостой Rearm ради предметов в конструкторе, заработал Eul/Wind Waker с защитой союзного контроля (Хроно/Блэкхол/Дуэль/Арена), Лазер больше не тратится в БКБ, добавлена защита свежего Глиммера, починены Hurricane Pike (425), Mirror Shield, Turret Pull и встроен Debug Combat Trace
 
 ### English
-- Added optional toggle Stop Auto-Farm on Fight / TP: automatically disables Auto-Farm (and resets its toggle bind) when holding Combo, manually casting Keen Teleport / TP Scroll, or manually casting a spell/item on an enemy hero so farm never hijacks teamfights
+- Major performance & crash-safety pass (60-80+ min matches): moved heavy farm/combat/escape loops to true 30 Hz server ticks, time-sliced camp/pair init (<= 2ms/frame to prevent match-start F7 freeze), cached OnDraw panels, and fixed non-Russian Windows Lua security crashes via strict ASCII path guards
+- Upgraded Auto-Farm: lane farming now actively hides inside/behind side trees out of creep vision, Laser now accelerates Ancient camps and Splash/Aghs stacks (not only single survivors), and MapHack tracking feeds map safety and fog escape reliably
+- MapHack-aware Combat & Dynamic Hero EHP: combat Blink, range-stepping, and Turret Push now respect MapHack fog enemies instead of blinking blindly into fog; added dynamic KV hero damage, barrier, and lethal burst math (removed hardcoded 380 Lotus Laser threshold)
+- Fixed audited combat bugs: stopped wasted Rearm for items in Custom slots, implemented Eul/Wind Waker with ally CC protection (Chrono/Black Hole/Duel/Arena), blocked Laser into Debuff Immunity, added fresh Glimmer protection, fixed Hurricane Pike enemy range (425), Mirror Shield, Turret Pull, and added Debug Combat Trace
 
-## v1.0.13
+## v1.0.14
 
 ### Русский
 - Починен честный релоад автоапдейтера: в режиме Спрашивать и при ручной установке через карточку скрипты больше не перезагружаются сами через 1.2с, а ждут нажатия кнопки Перезагрузить
