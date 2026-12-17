@@ -4,7 +4,7 @@ Better Tinker (Патч 7.42) для Umbrella (Dota 2): умный автофа�
 
 Better Tinker (Patch 7.42) for Umbrella Dota 2: smart Auto-Farm, 4 Combat styles + Combo Constructor, Siege (March + Turrets), predicted Starforge, Smart Escape, Turret Auto-Dodger, and built-in auto-updater.
 
-Latest Version: **v1.0.15** (`1033814` bytes, SHA-256 `5930BA011A56`)
+Latest Version: **v1.1.0** (`1033812` bytes, SHA-256 `92C210B55678`)
 
 ## Download / Скачать
 
@@ -15,7 +15,7 @@ Latest Version: **v1.0.15** (`1033814` bytes, SHA-256 `5930BA011A56`)
 
 ---
 
-## What's New in v1.0.15 / Что нового в v1.0.15
+## What's New in v1.1.0 / Что нового в v1.1.0
 
 ### Русский
 - Оптимизация FPS в долгих матчах (60-80+ мин) и без фриза на старте: тяжелые тики фарма/боя/побега переведены на честные 30 Гц, поиск спотов разбит по кадрам (до 2мс/кадр без авто-F7), добавлен кэш в OnDraw и защита от краша на нерусской Windows (ASCII-проверка путей)
