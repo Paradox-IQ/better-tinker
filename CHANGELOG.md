@@ -2,6 +2,20 @@
 
 Русский | English - [README](README.md) | [Гайд (RU)](FEATURES.md) | [Feature Guide (EN)](FEATURES_EN.md) | [Direct Download](https://github.com/Paradox-IQ/better-tinker/releases/latest/download/tinker_pro.lua)
 
+## v1.1.1
+
+### Русский
+- Починен пропуск двойных кемпов после 1 Марша в тумане (14+23, 3+16, 4+26): скрипт больше не бросает неразведанную пару через 1.6с после первого каста и дочищает оба кемпа до конца; также улучшено добивание последнего мелкого крипа с руки перед возвратом на базу
+- Устранен обрыв Rearm в автофарме и спаме Маршей: Mana Draught во время каста теперь применяется безопасно на себя (как Bottle), для Glimmer Cape убрано отключение защиты каста, введены задержка старта Rearm и защита H.move_to от сбития канала
+- Починен Алтарь мудрости и фарм линий: скрипт проверяет реальные заряды/КД алтаря и не застревает в деревьях (добавлена точка подхода и антизалипание); исправлена логика безопасной защиты вышек (Рошан больше не блокирует деф линии) и бесконечный цикл PRE-WAVE
+- Переработан боевой режим Авто: убран ложный уход в Осаду в рендже Лазера/Шарда с Аганимом, комбо сначала сокращает дистанцию Блинком или шагом до Лазера/Шарда/предметов вместо спама Турелей издалека, добавлен отход от БКБ в упор без холостого Rearm, Шард в Осаде и уведомление при клике по Блинку в панели
+
+### English
+- Fixed skipping fog double camps after 1 March (14+23, 3+16, 4+26): unseen pairs are no longer aborted 1.6s after the first cast and now finish clearing cleanly; also improved right-click finishing of lone low-HP survivors before returning to Fountain
+- Fixed Rearm cancellations in Auto-Farm and March Spam: Mana Draught now self-targets safely during channels (like Bottle), native IGNORE_CHANNEL items (Glimmer Cape) no longer toggle halt flags, Rearm startup grace and H.move_to channel guard prevent accidental interrupts
+- Fixed Wisdom Shrine & lane wave farming: live charge/CD inspection prevents chasing already-taken shrines, walkable ring stand + stuck timeout stop tree stalls, allied tower defense is no longer blocked by distant fights (e.g. Roshan), and PRE-WAVE reset loop is fixed
+- Overhauled Auto Combat mode: removed false Siege hijack inside Laser/Shard range with Aghanim's, Burst now closes distance via Blink/Step for Laser + Shard + items before long-range Turret Pull, added melee BKB disengage (no more Rearming in melee range), Warp Grenade in Siege, and Blink badge toggle toast
+
 ## v1.1.0
 
 ### Русский
