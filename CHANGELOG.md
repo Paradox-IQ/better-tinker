@@ -2,15 +2,15 @@
 
 Русский | English - [README](README.md) | [Гайд (RU)](FEATURES.md) | [Feature Guide (EN)](FEATURES_EN.md) | [Direct Download](https://github.com/Paradox-IQ/better-tinker/releases/latest/download/tinker_pro.lua)
 
-## v1.2.2
+## v1.2.3
 
 ### Русский
-- Починен критический баг Smart Escape с купленным Wind Waker: скрипт больше не путает пассивный модификатор предмета в инвентаре с активным полетом в ветрах, поэтому Блинк, Турели, сейв-предметы и Rearm в побеге снова работают штатно (спасибо xakaer1007 за багрепорт!)
+- Починен бесконечный цикл Rearm -> срыв -> Glimmer в Автофарме (спасибо 666999dark за репорт!): партиклы и звук собственного или союзного Глиммера/инвиза больше не принимаются за вражеского инвизника под ногами, а Smart Escape больше не сбивает Rearm ради Глиммера (жмет его прямо в канале) и не обрывает только что запущенный Rearm/Keen TP под Глиммером
 
 ### English
-- Fixed critical Smart Escape bug when carrying Wind Waker: the script no longer mistakes Wind Waker's passive inventory modifier for an active cyclone buff, restoring Blink Dagger, Deploy Turrets, defensive items, and Rearm during escape (thanks xakaer1007 for the report!)
+- Fixed infinite Rearm -> abort -> Glimmer loop during Auto-Farm (thanks 666999dark for reporting!): self and allied Glimmer/invis particles and sounds are no longer misclassified as an enemy invis hero at Tinker's feet, Smart Escape casts Glimmer channel-safely during Rearm instead of cancelling it, and escape Rearm/Keen TP start/keep conditions are now fully consistent under Glimmer
 
-## v1.2.1
+## v1.2.2
 
 ### Русский
 - Починен Glimmer Cape в Конструкторе комбо и после Rearm: связка Глиммер -> Rearm теперь жмет Rearm сразу за 1 тик без паузы на 1.35с, а в кастомном слоте с ручным Глиммером авто-Глиммер в Rearm больше не перебивает порядок; также убрана задержка следующего цикла комбо после окончания Rearm с Глиммером

@@ -4,7 +4,7 @@ Better Tinker (Патч 7.42) для Umbrella (Dota 2): умный автофа�
 
 Better Tinker (Patch 7.42) for Umbrella Dota 2: smart Auto-Farm, 4 Combat styles + Combo Constructor, Siege (March + Turrets), predicted Starforge, Smart Escape, Turret Auto-Dodger, and built-in auto-updater.
 
-Latest Version: **v1.2.2** (`1083083` bytes, SHA-256 `63F9A28CB99B`)
+Latest Version: **v1.2.3** (`1088072` bytes, SHA-256 `E37BB797D6EE`)
 
 ## Download / Скачать
 
@@ -15,10 +15,10 @@ Latest Version: **v1.2.2** (`1083083` bytes, SHA-256 `63F9A28CB99B`)
 
 ---
 
-## What's New in v1.2.2 / Что нового в v1.2.2
+## What's New in v1.2.3 / Что нового в v1.2.3
 
 ### Русский
-- Починен критический баг Smart Escape с купленным Wind Waker: скрипт больше не путает пассивный модификатор предмета в инвентаре с активным полетом в ветрах, поэтому Блинк, Турели, сейв-предметы и Rearm в побеге снова работают штатно (спасибо xakaer1007 за багрепорт!)
+- Починен бесконечный цикл Rearm -> срыв -> Glimmer в Автофарме (спасибо 666999dark за репорт!): партиклы и звук собственного или союзного Глиммера/инвиза больше не принимаются за вражеского инвизника под ногами, а Smart Escape больше не сбивает Rearm ради Глиммера (жмет его прямо в канале) и не обрывает только что запущенный Rearm/Keen TP под Глиммером
 
 ### English
-- Fixed critical Smart Escape bug when carrying Wind Waker: the script no longer mistakes Wind Waker's passive inventory modifier for an active cyclone buff, restoring Blink Dagger, Deploy Turrets, defensive items, and Rearm during escape (thanks xakaer1007 for the report!)
+- Fixed infinite Rearm -> abort -> Glimmer loop during Auto-Farm (thanks 666999dark for reporting!): self and allied Glimmer/invis particles and sounds are no longer misclassified as an enemy invis hero at Tinker's feet, Smart Escape casts Glimmer channel-safely during Rearm instead of cancelling it, and escape Rearm/Keen TP start/keep conditions are now fully consistent under Glimmer

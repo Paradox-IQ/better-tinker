@@ -523,7 +523,7 @@ local localization = qLocalization.new({
 		tnk_upd_m_ask = "Ask me",
 		tnk_upd_m_auto = "Auto",
 		tnk_upd_m_off = "Off",
-		tnk_upd_status_lbl = "v1.2.2",
+		tnk_upd_status_lbl = "v1.2.3",
 		tnk_upd_check = "Check / Update",
 		tnk_upd_check_tip = "Check GitHub for a newer version and open the update card if available.",
 		tnk_upd_changelog = "What's New",
@@ -1140,7 +1140,7 @@ local localization = qLocalization.new({
 		tnk_upd_m_ask = "Спрашивать",
 		tnk_upd_m_auto = "Авто",
 		tnk_upd_m_off = "Выкл",
-		tnk_upd_status_lbl = "v1.2.2",
+		tnk_upd_status_lbl = "v1.2.3",
 		tnk_upd_check = "Проверить / Обновить",
 		tnk_upd_check_tip = "Проверить новую версию на GitHub и открыть карточку обновления.",
 		tnk_upd_changelog = "Что нового",
@@ -1584,28 +1584,28 @@ local K = {
 	SCRIPT_TITLE = "Tinker Pro",
 	DB_KEY = "tinker_pro",
 	FINGERPRINT_KEY = "tnk_group_main",
-	VERSION = "v1.2.2",
+	VERSION = "v1.2.3",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Починен критический баг Smart Escape с купленным Wind Waker: скрипт больше не путает пассивный модификатор предмета в инвентаре с активным полетом в ветрах, поэтому Блинк, Турели, сейв-предметы и Rearm в побеге снова работают штатно (спасибо xakaer1007 за багрепорт!)",
+			"Починен бесконечный цикл Rearm -> срыв -> Glimmer в Автофарме (спасибо 666999dark за репорт!): партиклы и звук собственного или союзного Глиммера/инвиза больше не принимаются за вражеского инвизника под ногами, а Smart Escape больше не сбивает Rearm ради Глиммера (жмет его прямо в канале) и не обрывает только что запущенный Rearm/Keen TP под Глиммером",
 		},
 		en = {
-			"Fixed critical Smart Escape bug when carrying Wind Waker: the script no longer mistakes Wind Waker's passive inventory modifier for an active cyclone buff, restoring Blink Dagger, Deploy Turrets, defensive items, and Rearm during escape (thanks xakaer1007 for the report!)",
+			"Fixed infinite Rearm -> abort -> Glimmer loop during Auto-Farm (thanks 666999dark for reporting!): self and allied Glimmer/invis particles and sounds are no longer misclassified as an enemy invis hero at Tinker's feet, Smart Escape casts Glimmer channel-safely during Rearm instead of cancelling it, and escape Rearm/Keen TP start/keep conditions are now fully consistent under Glimmer",
 		},
 	},
 	CHANGELOG_HISTORY = {
 		{
-			ver = "v1.2.2",
+			ver = "v1.2.3",
 			ru = {
-				"Починен критический баг Smart Escape с купленным Wind Waker: скрипт больше не путает пассивный модификатор предмета в инвентаре с активным полетом в ветрах, поэтому Блинк, Турели, сейв-предметы и Rearm в побеге снова работают штатно (спасибо xakaer1007 за багрепорт!)",
+				"Починен бесконечный цикл Rearm -> срыв -> Glimmer в Автофарме (спасибо 666999dark за репорт!): партиклы и звук собственного или союзного Глиммера/инвиза больше не принимаются за вражеского инвизника под ногами, а Smart Escape больше не сбивает Rearm ради Глиммера (жмет его прямо в канале) и не обрывает только что запущенный Rearm/Keen TP под Глиммером",
 			},
 			en = {
-				"Fixed critical Smart Escape bug when carrying Wind Waker: the script no longer mistakes Wind Waker's passive inventory modifier for an active cyclone buff, restoring Blink Dagger, Deploy Turrets, defensive items, and Rearm during escape (thanks xakaer1007 for the report!)",
+				"Fixed infinite Rearm -> abort -> Glimmer loop during Auto-Farm (thanks 666999dark for reporting!): self and allied Glimmer/invis particles and sounds are no longer misclassified as an enemy invis hero at Tinker's feet, Smart Escape casts Glimmer channel-safely during Rearm instead of cancelling it, and escape Rearm/Keen TP start/keep conditions are now fully consistent under Glimmer",
 			},
 		},
 		{
-			ver = "v1.2.1",
+			ver = "v1.2.2",
 			ru = {
 				"Починен Glimmer Cape в Конструкторе комбо и после Rearm: связка Глиммер -> Rearm теперь жмет Rearm сразу за 1 тик без паузы на 1.35с, а в кастомном слоте с ручным Глиммером авто-Глиммер в Rearm больше не перебивает порядок; также убрана задержка следующего цикла комбо после окончания Rearm с Глиммером",
 				"Усилена защита канала Rearm и мгновенный выход из него: поправлен битовый флаг поведения предметов при касте во время канала (для Glimmer/Shiva/Shadow Blade больше никогда не отключается защита канала), закрыто микро-окно между тиками старта Rearm, а при завершении или сбитии Rearm кулдаун приказов и шага сбрасывается моментально без простоя",
@@ -3738,6 +3738,7 @@ local state = {
 		rearm_cast_at = 0,
 		rearm_ch_started = false,
 		turrets_cast_at = 0,
+		glim_cast_at = -999,
 		status_text = "",
 		last_toast_at = -999,
 	},
@@ -3803,6 +3804,7 @@ local state = {
 	},
 	ks_hint_at = -999,
 	ks_hint_w = nil,
+	last_self_invis_at = -999,
 	hud = {
 		loaded = false,
 		status_pos = { x = 20, y = 120 },
@@ -4994,8 +4996,10 @@ function H.reset_match_state()
 	esc.rearm_cast_at = 0
 	esc.rearm_ch_started = false
 	esc.turrets_cast_at = 0
+	esc.glim_cast_at = -999
 	esc.abort_sent_at = -999
 	esc.rearm_abort_at = -999
+	state.last_self_invis_at = -999
 	esc.status_text = ""
 	esc.last_toast_at = -999
 	local dg = state.dodge
@@ -5363,6 +5367,9 @@ function H.start_rearm_cast(me, rearm, now, ident)
 	local cd_b = Ability.GetCooldown(rearm) or 0
 	if H.cast_no_target(me, rearm, true, ident) then
 		state.farm.last_rearm_at = now
+		if ident ~= "tnk_esc" and state.escape then
+			state.escape.rearm_cast_at = -999
+		end
 		state.rearm_pending = {
 			ent = rearm,
 			cd_before = cd_b,
@@ -7748,11 +7755,69 @@ function H.record_fog_enemy_pos(me, hero_ent, pos, now)
 	return true
 end
 
+function H.is_ally_invis_event(me, pos, owner_ent, now)
+	if not me then return false end
+	if owner_ent then
+		if owner_ent == me or Entity.IsSameTeam(me, owner_ent) then
+			return true
+		end
+		if Entity.IsNPC(owner_ent) and not Entity.IsSameTeam(me, owner_ent) then
+			return false
+		end
+	end
+	local t_now = now or GameRules.GetGameTime() or 0
+	local me_pos = Entity.GetAbsOrigin(me)
+	local recent_self = ((t_now - (state.last_self_invis_at or -999)) <= 1.6)
+		or (state.combat and (t_now - (state.combat.invis_cast_at or -999)) <= 1.6)
+		or (state.escape and (t_now - (state.escape.glim_cast_at or -999)) <= 1.6)
+	if recent_self and ((not pos) or (not me_pos) or H.dist2d(me_pos, pos) <= 440) then
+		return true
+	end
+	local my_team = Entity.GetTeamNum(me)
+	local check_items = { "item_glimmer_cape", "item_invis_sword", "item_silver_edge", "item_shadow_amulet" }
+	local all_h = Heroes.GetAll() or {}
+	for i = 1, #all_h do
+		local ah = all_h[i]
+		if ah and Entity.IsAlive(ah) and Entity.GetTeamNum(ah) == my_team then
+			local ap = Entity.GetAbsOrigin(ah)
+			local close_ok = (pos ~= nil and ap ~= nil and H.dist2d(ap, pos) <= 340)
+			local near_no_pos = (pos == nil and (not me_pos or (ap ~= nil and H.dist2d(me_pos, ap) <= 1400)))
+			if close_ok or near_no_pos then
+				if close_ok and (
+					NPC.HasModifier(ah, "modifier_item_glimmer_cape_fade")
+					or NPC.HasModifier(ah, "modifier_smoke_of_deceit")
+					or NPC.HasModifier(ah, "modifier_mirana_moonlight_shadow")
+					or NPC.HasModifier(ah, "modifier_invisible")
+					or NPC.HasState(ah, Enum.ModifierState.MODIFIER_STATE_INVISIBLE)
+				) then
+					return true
+				end
+				local cd_win = close_ok and 2.0 or 1.4
+				for ci = 1, #check_items do
+					local it = NPC.GetItem(ah, check_items[ci], true)
+					if it and ((not Item) or type(Item.IsItemEnabled) ~= "function" or Item.IsItemEnabled(it)) then
+						local cd = Ability.GetCooldown(it) or 0
+						local clen = (Ability.GetCooldownLength and Ability.GetCooldownLength(it)) or 0
+						if cd > 0 and clen > 0 and (clen - cd) <= cd_win then
+							return true
+						end
+					end
+				end
+			end
+		end
+	end
+	return false
+end
+
 function H.record_invis_cast(pos, now, hero_ent)
 	if not pos then return false end
 	local px, py = pos.x or 0, pos.y or 0
 	if math.abs(px) < 1 and math.abs(py) < 1 then return false end
 	local t_now = now or GameRules.GetGameTime()
+	local me_r = Heroes.GetLocal()
+	if me_r and H.is_ally_invis_event(me_r, pos, hero_ent, t_now) then
+		return false
+	end
 	local th = state.threat
 	th.invis_casts = th.invis_casts or {}
 	local list = th.invis_casts
@@ -8929,6 +8994,7 @@ function H.tick_smart_escape(me, now)
 			th.danger_now = false
 			esc.active = false
 			esc.manual = false
+			esc.rearm_cast_at = -999
 			esc.phase = "IDLE"
 			esc.status_text = ""
 			return false
@@ -9026,31 +9092,53 @@ function H.tick_smart_escape(me, now)
 	local rearm = NPC.GetAbility(me, "tinker_rearm")
 	local turrets = NPC.GetAbility(me, "tinker_deploy_turrets")
 	local laser_ch = NPC.GetAbility(me, "tinker_laser")
+	local is_rearm_now = NPC.HasModifier(me, "modifier_tinker_rearm") or (rearm and (Ability.IsInAbilityPhase(rearm) or Ability.IsChannelling(rearm)))
 	local turrets_ready = (manual or (ui.esc_turret_jump and ui.esc_turret_jump:Get())) and turrets and H.can_cast(turrets, me) and now >= (state.farm.mobility_lock_until or 0)
+	local real_invis_tp = invis_danger and not H.has_global_reveal(me, now)
+	local near_act = incoming_spell or invis_danger or zone_danger or closest_dist < 850
+	local can_hold_rearm_env = (not real_invis_tp) and (not zone_danger) and (not incoming_spell)
+	local only_dark_vis = (not manual) and vis_dark_danger and (not invis_danger) and (not zone_danger) and (not closest_enemy) and (not incoming_spell) and (not tp_near)
+	local hidden_in_trees = false
+	if (not manual) and not NPC.IsVisibleToEnemies(me) then
+		local tr_esc = Trees.InRadius(me_pos, 260, true)
+		hidden_in_trees = (tr_esc ~= nil and #tr_esc >= 2)
+	end
+	local enemy_cc_safe = (closest_enemy ~= nil) and (NPC.HasModifier(closest_enemy, "modifier_tinker_laser_blind") or NPC.HasModifier(closest_enemy, "modifier_tinker_warp_grenade") or H.is_ethereal_self(me))
+	local glim_faded_safe = hold_invis and (NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_INVISIBLE) or not NPC.IsVisibleToEnemies(me))
 	local item_esc_ready = false
 	if manual or (ui.esc_items and ui.esc_items:Get()) then
 		local ww_chk = NPC.GetItem(me, "item_wind_waker", true)
 		local eul_chk = NPC.GetItem(me, "item_cyclone", true)
 		local fs_chk = NPC.GetItem(me, "item_caduceus", true) or NPC.GetItem(me, "item_hurricane_pike", true) or NPC.GetItem(me, "item_force_staff", true)
 		local glim_chk = NPC.GetItem(me, "item_glimmer_cape", true)
-		local near_act = incoming_spell or invis_danger or zone_danger or closest_dist < 850
 		if (fs_chk and H.can_cast(fs_chk, me))
 			or (ww_chk and near_act and H.can_cast(ww_chk, me))
-			or (glim_chk and near_act and (not glim_mod or glim_rem <= break_win) and H.can_cast(glim_chk, me))
+			or ((not is_rearm_now) and glim_chk and near_act and (not glim_mod or glim_rem <= break_win) and H.can_cast(glim_chk, me))
 			or (eul_chk and (incoming_spell or closest_dist < 560) and H.can_cast(eul_chk, me)) then
 			item_esc_ready = true
 		end
 	end
 	local has_ready_esc = blink_ready or turrets_ready or item_esc_ready
 
-	if NPC.HasModifier(me, "modifier_tinker_rearm") or (rearm and (Ability.IsInAbilityPhase(rearm) or Ability.IsChannelling(rearm))) then
+	if is_rearm_now then
 		local rearm_mod = NPC.GetModifier(me, "modifier_tinker_rearm")
 		local rearm_rem = rearm_mod and ((Modifier.GetDieTime(rearm_mod) or 0) - now) or 0
-		local only_dark_vis = (not manual) and vis_dark_danger and (not invis_danger) and (not zone_danger) and (not closest_enemy) and (not incoming_spell) and (not tp_near)
-		local esc_self_rearm = (not invis_danger) and (not zone_danger) and (not blink_ready) and (not turrets_ready) and (not incoming_spell) and ((now - (esc.rearm_cast_at or -999)) <= 3.2) and (manual or closest_dist > 520)
-		local narrow_finish = (not has_ready_esc) and (not invis_danger) and (not zone_danger) and (not incoming_spell) and rearm_rem > 0 and rearm_rem <= 0.45 and closest_dist >= 520 and (not manual or rearm_rem <= 0.25)
-		if only_dark_vis or esc_self_rearm or narrow_finish then
-			H.combat_glimmer_in_rearm(me, now)
+		local esc_self_rearm = can_hold_rearm_env and ((now - (esc.rearm_cast_at or -999)) <= 3.8) and (manual or closest_dist > 520 or enemy_cc_safe or hidden_in_trees or glim_faded_safe)
+		local safe_invis_rearm = (not manual) and can_hold_rearm_env and glim_faded_safe and closest_dist > 520
+		local narrow_finish = (not has_ready_esc) and can_hold_rearm_env and rearm_rem > 0 and rearm_rem <= 0.45 and closest_dist >= 520 and (not manual or rearm_rem <= 0.25)
+		if only_dark_vis or esc_self_rearm or safe_invis_rearm or narrow_finish then
+			if (manual or (ui.esc_items and ui.esc_items:Get())) and near_act and rearm_mod and NPC.IsChannellingAbility(me) and (not (rearm and Ability.IsInAbilityPhase(rearm))) and (now - (state.farm.last_rearm_at or -999)) >= 0.16 and (now - (esc.glim_cast_at or -999)) >= 0.25 and (not glim_mod or glim_rem <= break_win) then
+				local glim_ch = NPC.GetItem(me, "item_glimmer_cape", true)
+				if glim_ch and H.can_cast(glim_ch, me) then
+					state.last_self_invis_at = now
+					esc.glim_cast_at = now
+					if H.cast_during_channel(me, glim_ch, Enum.UnitOrder.DOTA_UNIT_ORDER_CAST_TARGET, me, now) then
+						state.combat.invis_cast_at = now
+					end
+				end
+			else
+				H.combat_glimmer_in_rearm(me, now)
+			end
 			esc.phase = "REARM"
 			esc.status_text = "REARMING"
 			return true
@@ -9078,9 +9166,8 @@ function H.tick_smart_escape(me, now)
 
 	local keen = NPC.GetAbility(me, "tinker_keen_teleport")
 	if NPC.HasModifier(me, "modifier_teleporting") or (keen and (Ability.IsChannelling(keen) or Ability.IsInAbilityPhase(keen))) then
-		local real_invis_tp = invis_danger and not H.has_global_reveal(me, now)
 		local home_tp_dist = f.tp_is_home and 620 or 700
-		local keep_tp = (not manual) and (not incoming_spell) and (not real_invis_tp) and (not zone_danger) and closest_dist > home_tp_dist
+		local keep_tp = (not manual) and can_hold_rearm_env and (closest_dist > home_tp_dist or hidden_in_trees or only_dark_vis or (glim_faded_safe and closest_dist > 520))
 		if keep_tp then
 			esc.phase = "TP"
 			esc.status_text = "KEEN TP"
@@ -9123,8 +9210,11 @@ function H.tick_smart_escape(me, now)
 					return true
 				end
 			end
-			if glim and (not glim_mod or glim_rem <= break_win) and H.can_cast(glim, me) then
+			if glim and (now - (esc.glim_cast_at or -999)) >= 0.25 and (not glim_mod or glim_rem <= break_win) and H.can_cast(glim, me) then
+				state.last_self_invis_at = now
+				esc.glim_cast_at = now
 				if H.cast_target(me, glim, me, true, "tnk_esc") then
+					state.combat.invis_cast_at = now
 					esc.next_order_at = now + 0.07
 					esc.phase = "GLIMMER"
 					esc.status_text = "GLIMMER"
@@ -9275,8 +9365,8 @@ function H.tick_smart_escape(me, now)
 	end
 
 	local rlvl_esc = (rearm and Ability.GetLevel(rearm)) or 0
-	local auto_rearm_t = (not manual and rlvl_esc >= 2 and (not blink_ready) and (closest_dist > 520 or (closest_enemy and (NPC.HasModifier(closest_enemy, "modifier_tinker_laser_blind") or NPC.HasModifier(closest_enemy, "modifier_tinker_warp_grenade") or H.is_ethereal_self(me)))))
-	if (manual or auto_rearm_t) and (manual or (ui.esc_rearm_turrets and ui.esc_rearm_turrets:Get())) and rearm and turrets and Ability.GetLevel(turrets) >= 1 and Ability.GetCooldown(turrets) > 0.6 and (now - (esc.rearm_abort_at or -999)) > 1.2 and H.can_cast(rearm, me) then
+	local auto_rearm_t = (not manual and rlvl_esc >= 2 and (not blink_ready) and (closest_dist > 520 or enemy_cc_safe))
+	if can_hold_rearm_env and (manual or auto_rearm_t) and (manual or (ui.esc_rearm_turrets and ui.esc_rearm_turrets:Get())) and rearm and turrets and Ability.GetLevel(turrets) >= 1 and Ability.GetCooldown(turrets) > 0.6 and (now - (esc.rearm_abort_at or -999)) > 1.2 and H.can_cast(rearm, me) then
 		if H.start_rearm_cast(me, rearm, now, "tnk_esc") then
 			esc.rearm_cast_at = now
 			esc.next_order_at = now + 0.25
@@ -9309,9 +9399,8 @@ function H.tick_smart_escape(me, now)
 	end
 
 	if not manual then
-		local tr = Trees.InRadius(me_pos, 260, true)
-		local hidden_in_trees = (not NPC.IsVisibleToEnemies(me)) and tr and #tr >= 2
-		if (not zone_danger) and ((((not invis_danger) and closest_dist > 1050) or hidden_in_trees or vis_dark_danger or hold_invis)) and fpos then
+		local safe_home_tp = can_hold_rearm_env and (closest_dist > 1050 or hidden_in_trees or only_dark_vis or (glim_faded_safe and closest_dist > 520))
+		if safe_home_tp and fpos then
 			if keen and H.can_cast(keen, me) then
 				if H.cast_pos(me, keen, fpos, true, "tnk_esc") then
 					f.tp_started_at = now
@@ -9326,6 +9415,7 @@ function H.tick_smart_escape(me, now)
 				end
 			elseif rearm and keen and Ability.GetCooldown(keen) > 3.0 and (now - (esc.rearm_abort_at or -999)) > 1.2 and H.can_cast(rearm, me) then
 				if H.start_rearm_cast(me, rearm, now, "tnk_esc") then
+					esc.rearm_cast_at = now
 					esc.next_order_at = now + 0.25
 					esc.phase = "REARM"
 					esc.status_text = "REARM -> TP"
@@ -19020,6 +19110,7 @@ function H.combat_glimmer_in_rearm(me, now)
 	local near_en = Heroes.InRadius(me_pos, 1350, Entity.GetTeamNum(me), Enum.TeamType.TEAM_ENEMY) or {}
 	if #near_en == 0 then return false end
 	if H.cast_during_channel(me, glim, Enum.UnitOrder.DOTA_UNIT_ORDER_CAST_TARGET, me, now) then
+		state.last_self_invis_at = now
 		state.combat.invis_cast_at = now
 		H.trace_combat(now, "glimmer_rearm", me, "CAST", "channel_safe")
 		return true
@@ -20361,6 +20452,7 @@ function H.combat_cast_sustain_items(me, style, now, choice)
 			if glim and H.can_cast(glim, me) and not H.combat_item_debounced("item_glimmer_cape", now) and not NPC.HasModifier(me, "modifier_item_glimmer_cape_fade") then
 				if H.cast_target(me, glim, me, true, "tnk_cmb") then
 					H.combat_mark_item_cast("item_glimmer_cape", now)
+					state.last_self_invis_at = now
 					state.combat.invis_cast_at = now
 					state.combat.invis_hold_until = now + 1.35
 					state.combat.last_cast_at = now
@@ -22676,6 +22768,7 @@ function H.combat_exec_action(me, target, chk, dist, act_id, now, req_r)
 		if glim and H.can_cast(glim, me) and not H.combat_item_debounced("item_glimmer_cape", now) and not NPC.HasModifier(me, "modifier_item_glimmer_cape_fade") then
 			if H.cast_target(me, glim, me, true, "tnk_cmb") then
 				H.combat_mark_item_cast("item_glimmer_cape", now)
+				state.last_self_invis_at = now
 				state.combat.invis_cast_at = now
 				state.combat.last_cast_at = now
 				state.combat.next_order_at = now + 0.03
@@ -25249,6 +25342,7 @@ function H.tick_march_spam(me, now)
 				local near_en = Heroes.InRadius(me_pos, 1400, Entity.GetTeamNum(me), Enum.TeamType.TEAM_ENEMY) or {}
 				if #near_en > 0 then
 					if H.cast_during_channel(me, glim, Enum.UnitOrder.DOTA_UNIT_ORDER_CAST_TARGET, me, now) then
+						state.last_self_invis_at = now
 						state.combat.invis_cast_at = now
 						H.trace_combat(now, "mspam_glimmer", me, "CAST", "channel_safe")
 					end
@@ -26099,8 +26193,13 @@ function script.OnPrepareUnitOrders(data)
 		end
 	end
 
-	if is_cast_ord and data.ability and Ability.GetName(data.ability) == "tinker_rearm" and not data.queue then
-		state.farm.last_rearm_at = now
+	if is_cast_ord and data.ability and not data.queue then
+		local ab_ord_nm = Ability.GetName(data.ability) or ""
+		if ab_ord_nm == "tinker_rearm" then
+			state.farm.last_rearm_at = now
+		elseif ab_ord_nm == "item_glimmer_cape" or ab_ord_nm == "item_invis_sword" or ab_ord_nm == "item_silver_edge" or ab_ord_nm == "item_shadow_amulet" or ab_ord_nm == "item_smoke_of_deceit" then
+			state.last_self_invis_at = now
+		end
 	end
 
 	local af_kind = H.get_antifail_chan_kind(me, now)
@@ -26300,7 +26399,7 @@ function script.OnParticleCreate(data)
 			or low:find("glimmer_cape", 1, true)
 			or low:find("windwalk", 1, true)
 			or low:find("riki_blink", 1, true)
-		if is_invis_pt and not (me and owner and Entity.IsSameTeam(me, owner)) then
+		if is_invis_pt and (state.threat.total_alive or 0) > 0 and not (me and owner and (owner == me or Entity.IsSameTeam(me, owner))) then
 			state.threat._invis_pt_idx = state.threat._invis_pt_idx or {}
 			state.threat._invis_pt_idx[data.index] = { at = GameRules.GetGameTime(), owner = owner }
 		elseif me and owner and owner ~= me and Entity.IsHero(owner) and not Entity.IsSameTeam(me, owner) and Entity.IsAlive(owner) and Entity.IsDormant(owner) and not H.is_global_fx_name(low) then
@@ -26333,8 +26432,8 @@ function script.OnParticleUpdate(data)
 		if data.controlPoint == 0 and data.position then
 			iv_map[data.index] = nil
 			local me = Heroes.GetLocal()
-			if me and not (iv_rec.owner and Entity.IsSameTeam(me, iv_rec.owner)) then
-				local now_iv = GameRules.GetGameTime()
+			local now_iv = GameRules.GetGameTime()
+			if me and (state.threat.total_alive or 0) > 0 and not H.is_ally_invis_event(me, data.position, iv_rec.owner, now_iv) then
 				local mp_iv = Entity.GetAbsOrigin(me)
 				if mp_iv and H.dist2d(mp_iv, data.position) <= 2800 then
 					H.record_invis_cast(data.position, now_iv, iv_rec.owner)
@@ -26478,7 +26577,7 @@ function script.OnStartSound(data)
 		) then
 			local mp = Entity.GetAbsOrigin(me)
 			local near_snd = (not data.position) or (not mp) or H.dist2d(mp, data.position) <= 2800
-			if near_snd then
+			if near_snd and (state.threat.total_alive or 0) > 0 and not H.is_ally_invis_event(me, data.position, h or src, now) then
 				if data.position then
 					H.record_invis_cast(data.position, now, h)
 				else
