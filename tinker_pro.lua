@@ -523,7 +523,7 @@ local localization = qLocalization.new({
 		tnk_upd_m_ask = "Ask me",
 		tnk_upd_m_auto = "Auto",
 		tnk_upd_m_off = "Off",
-		tnk_upd_status_lbl = "v1.1.1",
+		tnk_upd_status_lbl = "v1.2.0",
 		tnk_upd_check = "Check / Update",
 		tnk_upd_check_tip = "Check GitHub for a newer version and open the update card if available.",
 		tnk_upd_changelog = "What's New",
@@ -1140,7 +1140,7 @@ local localization = qLocalization.new({
 		tnk_upd_m_ask = "Спрашивать",
 		tnk_upd_m_auto = "Авто",
 		tnk_upd_m_off = "Выкл",
-		tnk_upd_status_lbl = "v1.1.1",
+		tnk_upd_status_lbl = "v1.2.0",
 		tnk_upd_check = "Проверить / Обновить",
 		tnk_upd_check_tip = "Проверить новую версию на GitHub и открыть карточку обновления.",
 		tnk_upd_changelog = "Что нового",
@@ -1584,23 +1584,38 @@ local K = {
 	SCRIPT_TITLE = "Tinker Pro",
 	DB_KEY = "tinker_pro",
 	FINGERPRINT_KEY = "tnk_group_main",
-	VERSION = "v1.1.1",
+	VERSION = "v1.2.0",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Починен пропуск двойных кемпов после 1 Марша в тумане (14+23, 3+16, 4+26): скрипт больше не бросает неразведанную пару через 1.6с после первого каста и дочищает оба кемпа до конца; также улучшено добивание последнего мелкого крипа с руки перед возвратом на базу",
-			"Устранен обрыв Rearm в автофарме и спаме Маршей: Mana Draught во время каста теперь применяется безопасно на себя (как Bottle), для Glimmer Cape убрано отключение защиты каста, введены задержка старта Rearm и защита H.move_to от сбития канала",
-			"Починен Алтарь мудрости и фарм линий: скрипт проверяет реальные заряды/КД алтаря и не застревает в деревьях (добавлена точка подхода и антизалипание); исправлена логика безопасной защиты вышек (Рошан больше не блокирует деф линии) и бесконечный цикл PRE-WAVE",
-			"Переработан боевой режим Авто: убран ложный уход в Осаду в рендже Лазера/Шарда с Аганимом, комбо сначала сокращает дистанцию Блинком или шагом до Лазера/Шарда/предметов вместо спама Турелей издалека, добавлен отход от БКБ в упор без холостого Rearm, Шард в Осаде и уведомление при клике по Блинку в панели",
+			"Прокаст в 1 тик без искусственных пауз: мгновенные предметы (BKB, Hex, Orchid, Atos/Gleipnir, Nullifier, EBlade, Shiva, Dagon и боевые нейтралки) теперь жмутся одной пачкой за 1 тик при развороте к цели с защитой от дабл-каста и полета EBlade; бэксвинг Лазера сразу обнуляется при уходе скилла в КД, а в Конструкторе заработала та же быстрая связка",
+			"Мгновенное добивание (Instant Execute) и ротация 7.42: если цель умирает сразу от Дагона, Кадуцея, Шарда или Лазера, скрипт добивает ее моментально без лишних Турелей/Маршей; в полном прокасте Турели (0.10с) летят раньше Лазера (0.40с) с предиктом движения цели (+0.48с) и защитой от случайного самоотталкивания",
+			"Живой Блинк Тинкера и анти-суицид Блинк к курсору: добавлен Блинк-репозишн перед Rearm (уход на безопасный угол/в деревья, если герой виден, вплотную к врагу или реармит в той же точке), приоритет деревьев и хайграунда теперь работает во всех стилях боя, а Блинк к курсору больше не прыгает в хитбокс врага и жмется только по делу (сближение, репоз после Rearm или далекий курсор)",
+			"Живое движение в бою и четкая разница стилей: Тинкер плавно скользит к курсору между кастами, не тратит время на бесполезные тычки с руки в мид/лейте (11+ ур.), делает шаг-кайт перед Rearm в упор; Авто теперь сам переключается на Лок против мобильных героев с эскейпами, а Политика Маршей честно отрабатывает все режимы (Умно, Rearm 2+/контроль, Всегда, Выкл)",
 		},
 		en = {
-			"Fixed skipping fog double camps after 1 March (14+23, 3+16, 4+26): unseen pairs are no longer aborted 1.6s after the first cast and now finish clearing cleanly; also improved right-click finishing of lone low-HP survivors before returning to Fountain",
-			"Fixed Rearm cancellations in Auto-Farm and March Spam: Mana Draught now self-targets safely during channels (like Bottle), native IGNORE_CHANNEL items (Glimmer Cape) no longer toggle halt flags, Rearm startup grace and H.move_to channel guard prevent accidental interrupts",
-			"Fixed Wisdom Shrine & lane wave farming: live charge/CD inspection prevents chasing already-taken shrines, walkable ring stand + stuck timeout stop tree stalls, allied tower defense is no longer blocked by distant fights (e.g. Roshan), and PRE-WAVE reset loop is fixed",
-			"Overhauled Auto Combat mode: removed false Siege hijack inside Laser/Shard range with Aghanim's, Burst now closes distance via Blink/Step for Laser + Shard + items before long-range Turret Pull, added melee BKB disengage (no more Rearming in melee range), Warp Grenade in Siege, and Blink badge toggle toast",
+			"1-tick instant item burst with zero artificial sleeps: 0-cast-point items (BKB, Hex, Orchid, Atos/Gleipnir, Nullifier, EBlade, Shiva, Dagon, offensive neutrals) now chain in a single tick when facing target with per-item debounce and EBlade flight sync; Laser backswing cancels the instant it enters cooldown, and Custom Builder chains instant items the same way",
+			"Instant Lethal Execute & true Patch 7.42 spell order: lethal targets are executed immediately with Dagon, Caduceus, Warp Grenade, or Laser without wasting slow Turrets/March/Starforge; Deploy Turrets (0.10s) now fires before Laser (0.40s) with velocity prediction (+0.48s) and self-knockback safety clamp",
+			"Live Tinker Blink-Repositioning & anti-suicide Cursor Blink: added pre-Rearm Reposition Blink when exposed, too close, or repeating the same Rearm spot; tree-edge & high-ground preference now works across all combat styles, and Cursor Blink clamps outside enemy hitboxes while triggering only when engaging, repositioning after Rearm, or aiming cursor far",
+			"Fluid combat movement & sharper slot roles: continuous cursor gliding during Hit & Run and cast windows, no more useless late-game right-clicks (lvl 11+ with Rearm), pre-Rearm melee kite step, Auto now routes to Lock against escape-ready mobile heroes, and Combat March Policy cleanly honors Smart / Rearm Lv2+ / Always / Off",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.0",
+			ru = {
+				"Прокаст в 1 тик без искусственных пауз: мгновенные предметы (BKB, Hex, Orchid, Atos/Gleipnir, Nullifier, EBlade, Shiva, Dagon и боевые нейтралки) теперь жмутся одной пачкой за 1 тик при развороте к цели с защитой от дабл-каста и полета EBlade; бэксвинг Лазера сразу обнуляется при уходе скилла в КД, а в Конструкторе заработала та же быстрая связка",
+				"Мгновенное добивание (Instant Execute) и ротация 7.42: если цель умирает сразу от Дагона, Кадуцея, Шарда или Лазера, скрипт добивает ее моментально без лишних Турелей/Маршей; в полном прокасте Турели (0.10с) летят раньше Лазера (0.40с) с предиктом движения цели (+0.48с) и защитой от случайного самоотталкивания",
+				"Живой Блинк Тинкера и анти-суицид Блинк к курсору: добавлен Блинк-репозишн перед Rearm (уход на безопасный угол/в деревья, если герой виден, вплотную к врагу или реармит в той же точке), приоритет деревьев и хайграунда теперь работает во всех стилях боя, а Блинк к курсору больше не прыгает в хитбокс врага и жмется только по делу (сближение, репоз после Rearm или далекий курсор)",
+				"Живое движение в бою и четкая разница стилей: Тинкер плавно скользит к курсору между кастами, не тратит время на бесполезные тычки с руки в мид/лейте (11+ ур.), делает шаг-кайт перед Rearm в упор; Авто теперь сам переключается на Лок против мобильных героев с эскейпами, а Политика Маршей честно отрабатывает все режимы (Умно, Rearm 2+/контроль, Всегда, Выкл)",
+			},
+			en = {
+				"1-tick instant item burst with zero artificial sleeps: 0-cast-point items (BKB, Hex, Orchid, Atos/Gleipnir, Nullifier, EBlade, Shiva, Dagon, offensive neutrals) now chain in a single tick when facing target with per-item debounce and EBlade flight sync; Laser backswing cancels the instant it enters cooldown, and Custom Builder chains instant items the same way",
+				"Instant Lethal Execute & true Patch 7.42 spell order: lethal targets are executed immediately with Dagon, Caduceus, Warp Grenade, or Laser without wasting slow Turrets/March/Starforge; Deploy Turrets (0.10s) now fires before Laser (0.40s) with velocity prediction (+0.48s) and self-knockback safety clamp",
+				"Live Tinker Blink-Repositioning & anti-suicide Cursor Blink: added pre-Rearm Reposition Blink when exposed, too close, or repeating the same Rearm spot; tree-edge & high-ground preference now works across all combat styles, and Cursor Blink clamps outside enemy hitboxes while triggering only when engaging, repositioning after Rearm, or aiming cursor far",
+				"Fluid combat movement & sharper slot roles: continuous cursor gliding during Hit & Run and cast windows, no more useless late-game right-clicks (lvl 11+ with Rearm), pre-Rearm melee kite step, Auto now routes to Lock against escape-ready mobile heroes, and Combat March Policy cleanly honors Smart / Rearm Lv2+ / Always / Off",
+			},
+		},
 		{
 			ver = "v1.1.1",
 			ru = {
@@ -3813,6 +3828,14 @@ local state = {
 		eblade_flight_until = 0,
 		eblade_tgt = nil,
 		starforge_until = 0,
+		cast_phase_until = 0,
+		cast_phase_ab = nil,
+		cast_phase_cd = 0,
+		item_cast_at = {},
+		rearm_spot_pos = nil,
+		was_rearming = false,
+		last_rearm_end_at = -999,
+		rearm_cycles = 0,
 		last_toast_at = -999,
 		monkey_side = 1,
 		danger_zones = {},
@@ -4832,6 +4855,14 @@ function H.reset_match_state()
 		c.eblade_flight_until = 0
 		c.eblade_tgt = nil
 		c.starforge_until = 0
+		c.cast_phase_until = 0
+		c.cast_phase_ab = nil
+		c.cast_phase_cd = 0
+		c.item_cast_at = {}
+		c.rearm_spot_pos = nil
+		c.was_rearming = false
+		c.last_rearm_end_at = -999
+		c.rearm_cycles = 0
 		c.art_last_pos = nil
 		c.invis_cast_at = -999
 		c.trace_last_sig = nil
@@ -18771,14 +18802,41 @@ end
 
 function H.combat_cast_range(me, ab, base_fb)
 	local bonus = H.get_cast_range_bonus(me)
-	local r = (ab and Ability.GetCastRange and Ability.GetCastRange(ab)) or 0
-	if r <= 0 then
-		return (base_fb or 600) + bonus
+	if ab then
+		local anm = Ability.GetName and Ability.GetName(ab) or ""
+		if anm == "item_blink" or anm == "item_arcane_blink" or anm == "item_swift_blink" or anm == "item_overwhelming_blink" then
+			local br = (Ability.GetLevelSpecialValueFor and Ability.GetLevelSpecialValueFor(ab, "blink_range", 1)) or 0
+			if type(br) ~= "number" or br < 800 then
+				br = (anm == "item_arcane_blink") and 1400 or 1200
+			end
+			return br + bonus
+		end
+		local r = (Ability.GetCastRange and Ability.GetCastRange(ab)) or 0
+		if r > 0 then
+			local extra = 0
+			if anm:sub(1, 10) == "item_dagon" and Ability.GetLevelSpecialValueFor then
+				local crb = Ability.GetLevelSpecialValueFor(ab, "cast_range_bonus")
+				if type(crb) == "number" and crb > 0 and r <= 650 then
+					extra = crb
+				end
+			end
+			return r + extra + bonus
+		end
 	end
-	if base_fb and r <= base_fb + 5 and bonus > 0 then
-		return r + bonus
+	return (base_fb or 600) + bonus
+end
+
+function H.combat_lock_cast_move(ab, cd_before, now, phase_pad, move_pad)
+	if phase_pad and phase_pad > 0 then
+		state.combat.cast_phase_until = math.max(state.combat.cast_phase_until or 0, now + phase_pad)
+		if ab then
+			state.combat.cast_phase_ab = ab
+			state.combat.cast_phase_cd = cd_before or 0
+		end
 	end
-	return r
+	if move_pad and move_pad > 0 then
+		state.combat.next_move_at = math.max(state.combat.next_move_at or 0, now + move_pad)
+	end
 end
 
 function H.combat_find_dagon(me)
@@ -18808,6 +18866,22 @@ function H.combat_is_busy(me, now)
 	if H.is_disabled_self(me) then return true end
 	if state.escape and state.escape.active then return true end
 	if now < (state.combat.starforge_until or 0) then return true end
+	if (state.combat.cast_phase_until or 0) > 0 then
+		local cp_ab = state.combat.cast_phase_ab
+		if cp_ab and Entity.IsAbility(cp_ab) and (Ability.GetCooldown(cp_ab) or 0) > (state.combat.cast_phase_cd or 0) + 0.05 then
+			state.combat.cast_phase_until = 0
+			state.combat.cast_phase_ab = nil
+			state.combat.cast_phase_cd = 0
+			state.combat.next_order_at = 0
+			state.combat.next_move_at = 0
+		elseif now < state.combat.cast_phase_until then
+			return true
+		else
+			state.combat.cast_phase_until = 0
+			state.combat.cast_phase_ab = nil
+			state.combat.cast_phase_cd = 0
+		end
+	end
 	local lp = state.combat.laser_pending
 	if lp then
 		if now < lp.started_at - 0.1 or now >= lp.until_at or not lp.ent or not Entity.IsAbility(lp.ent) or (lp.tgt and (not Entity.IsAlive(lp.tgt) or Entity.IsDormant(lp.tgt))) then
@@ -18816,8 +18890,8 @@ function H.combat_is_busy(me, now)
 			local cur_lcd = Ability.GetCooldown(lp.ent) or 0
 			if cur_lcd > (lp.cd_before or 0) + 0.05 then
 				state.combat.laser_pending = nil
-				state.combat.next_order_at = math.min(state.combat.next_order_at or now, now + 0.04)
-				state.combat.next_move_at = math.min(state.combat.next_move_at or now, now + 0.04)
+				state.combat.next_order_at = 0
+				state.combat.next_move_at = 0
 			elseif Ability.IsInAbilityPhase(lp.ent) then
 				lp.saw_phase = true
 				lp.phase_end_at = 0
@@ -19717,12 +19791,19 @@ function H.combat_pop_linken(me, target, chk, dist, now)
 		if magic_only and resp_bkb and chk.bkb then return false end
 		local r = fixed_r and (fixed_r + H.get_cast_range_bonus(me)) or H.combat_cast_range(me, ab, base_r)
 		if dist > r + 20 then return false end
+		local cd_p = Ability.GetCooldown(ab) or 0
 		if H.cast_target(me, ab, target, true, "tnk_cmb") then
 			state.combat.last_linken_at = now
 			state.combat.last_linken_tgt = target
 			state.combat.last_cast_at = now
 			state.combat.next_order_at = now + 0.14
-			H.trace_combat(now, "pop_linken", target, "CAST", Ability.GetName(ab) or "ab")
+			local pnm_l = Ability.GetName(ab) or ""
+			if pnm_l == "tinker_warp_grenade" then
+				H.combat_lock_cast_move(ab, cd_p, now, 0.16, 0.24)
+			elseif pnm_l ~= "tinker_laser" then
+				H.combat_lock_cast_move(nil, 0, now, (dist > r - 25) and 0.12 or 0.06, 0.16)
+			end
+			H.trace_combat(now, "pop_linken", target, "CAST", pnm_l ~= "" and pnm_l or "ab")
 			return true
 		end
 		return false
@@ -19769,7 +19850,23 @@ function H.combat_pop_linken(me, target, chk, dist, now)
 	return false
 end
 
-function H.combat_find_cursor_blink_pos(me, now)
+function H.combat_item_debounced(ab_name, now)
+	if not ab_name then return false end
+	local map = state.combat.item_cast_at
+	if not map then return false end
+	local prev = map[ab_name]
+	return prev ~= nil and (now - prev) < 0.16
+end
+
+function H.combat_mark_item_cast(ab_name, now)
+	if not ab_name then return end
+	if not state.combat.item_cast_at then
+		state.combat.item_cast_at = {}
+	end
+	state.combat.item_cast_at[ab_name] = now
+end
+
+function H.combat_find_cursor_blink_pos(me, now, target)
 	local blink = H.find_blink(me)
 	if not blink or not H.can_cast(blink, me) then return nil end
 	local bmode = ui.combat_blink_mode and ui.combat_blink_mode:Get() or 0
@@ -19779,12 +19876,67 @@ function H.combat_find_cursor_blink_pos(me, now)
 	if not me_pos or not cur_pos then return nil end
 	local dx, dy, cd = H.norm2d(cur_pos.x - me_pos.x, cur_pos.y - me_pos.y)
 	if cd < 180 then return nil end
-	local b_range = math.min(1180, math.max(960, H.combat_cast_range(me, blink, 1200) - 25))
+	local b_range = math.max(960, H.combat_cast_range(me, blink, 1200) - 25)
 	local zones = H.combat_danger_zones(me, now)
 	local step = math.min(cd, b_range)
 	local p0 = H.vec_ground(me_pos.x + dx * step, me_pos.y + dy * step, me_pos.z)
-	if H.is_traversable_clean(p0) and not H.pos_in_danger_zone(p0, zones, 75) then
+	local all_en = H.get_threat_enemy_positions(me, me_pos, 1650, now, nil, 4.0)
+	local safe_d = (ui.combat_blink_safe_dist and ui.combat_blink_safe_dist:Get()) or 520
+	local l_rng_c = H.combat_cast_range(me, NPC.GetAbility(me, "tinker_laser"), 600)
+	local min_en_gap = 315
+
+	local function pos_clear_of_enemies(pt)
+		for ei = 1, #all_en do
+			local ep = all_en[ei]
+			local fog_fresh = ep.fog and ((ep.age or 99) <= 2.5)
+			if (not ep.fog) or fog_fresh then
+				local gap_e = ep.fog and (min_en_gap + 65) or min_en_gap
+				if H.dist2d_xy(pt.x, pt.y, ep.x, ep.y) < gap_e then
+					return false, ep
+				end
+			end
+		end
+		return true, nil
+	end
+
+	local p0_ok, blocker = pos_clear_of_enemies(p0)
+	if p0_ok and H.is_traversable_clean(p0) and not H.pos_in_danger_zone(p0, zones, 75) then
 		return p0
+	end
+	if blocker then
+		local ring_r = math.max(345, math.min(safe_d, l_rng_c - 40))
+		local bx, by = H.norm2d(me_pos.x - blocker.x, me_pos.y - blocker.y)
+		if math.abs(bx) < 0.01 and math.abs(by) < 0.01 then bx, by = -dx, -dy end
+		local base_a = math.atan(by, bx)
+		local try_off = { 0, 0.40, -0.40, 0.85, -0.85, 1.35, -1.35, 1.90, -1.90 }
+		local best_c, best_sc = nil, -1e18
+		for ai = 1, #try_off do
+			local a = base_a + try_off[ai]
+			local cx = blocker.x + math.cos(a) * ring_r
+			local cy = blocker.y + math.sin(a) * ring_r
+			local d_m = H.dist2d_xy(me_pos.x, me_pos.y, cx, cy)
+			if d_m >= 160 then
+				if d_m > b_range then
+					local nx, ny = H.norm2d(cx - me_pos.x, cy - me_pos.y)
+					cx = me_pos.x + nx * b_range
+					cy = me_pos.y + ny * b_range
+				end
+				local cand = H.vec_ground(cx, cy, me_pos.z)
+				local clr = pos_clear_of_enemies(cand)
+				if clr and H.is_traversable_clean(cand) and not H.pos_in_danger_zone(cand, zones, 75) then
+					local sc = -H.dist2d(cand, cur_pos) * 0.65
+					if target and Entity.IsAlive(target) then
+						local tp = Entity.GetAbsOrigin(target)
+						if tp and H.has_clear_sight(cand, tp) then sc = sc + 260 end
+					end
+					if sc > best_sc then
+						best_sc = sc
+						best_c = cand
+					end
+				end
+			end
+		end
+		if best_c then return best_c end
 	end
 	local try_r = { step, math.max(180, step - 95), math.min(b_range, step + 95), math.max(180, step - 190) }
 	local try_a = { 0, 0.22, -0.22, 0.45, -0.45, 0.72, -0.72 }
@@ -19796,7 +19948,8 @@ function H.combat_find_cursor_blink_pos(me, now)
 				local ca, sa = math.cos(a), math.sin(a)
 				local vx, vy = dx * ca - dy * sa, dx * sa + dy * ca
 				local p = H.vec_ground(me_pos.x + vx * rr, me_pos.y + vy * rr, me_pos.z)
-				if H.is_traversable_clean(p) and not H.pos_in_danger_zone(p, zones, 75) then
+				local clr = pos_clear_of_enemies(p)
+				if clr and H.is_traversable_clean(p) and not H.pos_in_danger_zone(p, zones, 75) then
 					return p
 				end
 			end
@@ -19805,26 +19958,27 @@ function H.combat_find_cursor_blink_pos(me, now)
 	return nil
 end
 
-function H.combat_find_safe_blink_pos(me, target, style, now, req_range)
+function H.combat_find_safe_blink_pos(me, target, style, now, req_range, min_hop_override, force_smart)
 	local blink = H.find_blink(me)
 	if not blink or not H.can_cast(blink, me) then return nil end
 	local bmode = ui.combat_blink_mode and ui.combat_blink_mode:Get() or 0
 	if bmode == 2 then return nil end
-	if bmode == 1 or (ui.combat_blink_cursor and ui.combat_blink_cursor:Get()) then
-		return H.combat_find_cursor_blink_pos(me, now)
+	if bmode == 1 or ((not force_smart) and ui.combat_blink_cursor and ui.combat_blink_cursor:Get()) then
+		return H.combat_find_cursor_blink_pos(me, now, target)
 	end
 	local me_pos = Entity.GetAbsOrigin(me)
 	local t_pos = target and Entity.GetAbsOrigin(target) or nil
 	if not me_pos or not t_pos then return nil end
 	local zones = H.combat_danger_zones(me, now)
-	local b_range = math.min(1180, math.max(960, H.combat_cast_range(me, blink, 1200) - 25))
+	local b_range = math.max(960, H.combat_cast_range(me, blink, 1200) - 25)
 	local cur_pos = Input.GetWorldCursorPos() or t_pos
 	local fpos = H.get_fountains(me) or Vector(-7456, -6938, 393)
 
 	local laser = NPC.GetAbility(me, "tinker_laser")
 	local l_rng = H.combat_cast_range(me, laser, 650)
 	local t_rng = H.combat_cast_range(me, NPC.GetAbility(me, "tinker_deploy_turrets"), K.TURRET_CAST_BASE)
-	local w_rng = H.combat_cast_range(me, NPC.GetAbility(me, "tinker_warp_grenade"), 700)
+	local warp_sb = NPC.GetAbility(me, "tinker_warp_grenade")
+	local w_rng = (warp_sb and (Ability.GetLevel(warp_sb) or 0) > 0) and H.combat_cast_range(me, warp_sb, 700) or l_rng
 	local safe_d = (ui.combat_blink_safe_dist and ui.combat_blink_safe_dist:Get()) or 520
 	local pref_trees = (ui.combat_blink_trees and ui.combat_blink_trees:Get()) == true
 	local need_los = (style ~= "siege")
@@ -19850,10 +20004,10 @@ function H.combat_find_safe_blink_pos(me, target, style, now, req_range)
 
 	local best_p, best_sc = nil, -1e18
 	local base_ang = math.atan(me_pos.y - t_pos.y, me_pos.x - t_pos.x)
-	local offsets = { 0, 0.35, -0.35, 0.72, -0.72, 1.15, -1.15, 1.60, -1.60 }
-	local min_ok = (style == "siege") and (safe_d * 0.76) or math.max(240, math.min(safe_d * 0.68, ideal_d - 80))
+	local offsets = { 0, 0.35, -0.35, 0.72, -0.72, 1.15, -1.15, 1.60, -1.60, 2.15, -2.15 }
+	local min_ok = (style == "siege") and (safe_d * 0.76) or math.max(260, math.min(safe_d * 0.70, ideal_d - 80))
 	local radii = { ideal_d, math.max(min_ok + 20, ideal_d - 105) }
-	local min_hop = (dist_to_t > target_cap + 20) and 135 or 220
+	local min_hop = min_hop_override or ((dist_to_t > target_cap + 20) and 135 or 220)
 
 	for ri = 1, #radii do
 		local rad_r = radii[ri]
@@ -19877,10 +20031,11 @@ function H.combat_find_safe_blink_pos(me, target, style, now, req_range)
 						if need_los and req_range and dt > req_range - 15 then
 							sc = sc - (dt - (req_range - 15)) * 3.2
 						end
-						sc = sc - H.dist2d(cand, cur_pos) * 0.16
+						sc = sc - H.dist2d(cand, cur_pos) * 0.42
 						sc = sc - H.dist2d(cand, fpos) * 0.02
+						local has_los_c = (not need_los) or H.has_clear_sight(cand, t_pos)
 						if need_los then
-							if H.has_clear_sight(cand, t_pos) then
+							if has_los_c then
 								sc = sc + 360
 							elseif t_pos.z > cand.z + 115 then
 								sc = sc - 1100
@@ -19888,12 +20043,15 @@ function H.combat_find_safe_blink_pos(me, target, style, now, req_range)
 								sc = sc - 380
 							end
 						end
-						if pref_trees and style == "siege" then
+						if pref_trees and has_los_c then
 							local tr_n = Trees.InRadius(cand, 250, true)
 							local t_cnt = tr_n and #tr_n or 0
 							if t_cnt >= 2 then
-								sc = sc + math.min(t_cnt, 5) * 28
+								sc = sc + math.min(t_cnt, 5) * ((style == "siege") and 34 or 26)
 							end
+						end
+						if cand.z >= (t_pos.z + 45) and has_los_c then
+							sc = sc + 160
 						end
 						local in_fog_cand = has_fow and (not FogOfWar.IsPointVisible(cand))
 						if in_fog_cand and map_not_free and style ~= "siege" then
@@ -19928,7 +20086,7 @@ function H.combat_find_safe_blink_pos(me, target, style, now, req_range)
 			end
 		end
 	end
-	if not best_p then
+	if not best_p and not min_hop_override then
 		local rx, ry = H.norm2d(t_pos.x - me_pos.x, t_pos.y - me_pos.y)
 		local step = math.min(b_range, math.max(150, dist_to_t - ideal_d))
 		if step >= 135 then
@@ -19937,7 +20095,7 @@ function H.combat_find_safe_blink_pos(me, target, style, now, req_range)
 				local ca, sa = math.cos(ray_a[ai]), math.sin(ray_a[ai])
 				local vx, vy = rx * ca - ry * sa, rx * sa + ry * ca
 				local cand = H.vec_ground(me_pos.x + vx * step, me_pos.y + vy * step, me_pos.z)
-				if H.is_traversable_clean(cand) and not H.pos_in_danger_zone(cand, zones, 85) then
+				if H.is_traversable_clean(cand) and not H.pos_in_danger_zone(cand, zones, 85) and H.dist2d(cand, t_pos) >= min_ok then
 					local fog_blocked = false
 					for oi = 1, #other_pts do
 						local op = other_pts[oi]
@@ -19957,6 +20115,113 @@ function H.combat_find_safe_blink_pos(me, target, style, now, req_range)
 	return best_p
 end
 
+function H.combat_try_reposition_blink(me, target, chk, style, dist, now, allow_blink, no_closer)
+	if not allow_blink or not me or not target or not chk or not chk.valid then return false end
+	local bmode = ui.combat_blink_mode and ui.combat_blink_mode:Get() or 0
+	if bmode == 2 then return false end
+	if (now - (state.combat.last_blink_at or -999)) < 0.45 then return false end
+	if (state.combat.eblade_tgt == target) and (now < (state.combat.eblade_flight_until or 0)) and (not chk.ethereal) then
+		local dg_r = (ui.cmb_use_items and ui.cmb_use_items:Get("tnk_ci_dagon")) and H.combat_find_dagon(me) or nil
+		if dg_r and H.can_cast(dg_r, me) then return false end
+	end
+	local blink = H.find_blink(me)
+	if not blink or not H.can_cast(blink, me) then return false end
+	local me_pos = Entity.GetAbsOrigin(me)
+	if not me_pos then return false end
+	local safe_d = (ui.combat_blink_safe_dist and ui.combat_blink_safe_dist:Get()) or 520
+	local too_close = dist < math.max(400, safe_d * 0.80)
+	local same_rearm_tile = state.combat.rearm_spot_pos and (H.dist2d(me_pos, state.combat.rearm_spot_pos) < 220) or false
+	local other_close = false
+	local near_th = H.get_threat_enemy_positions(me, me_pos, 520, now, target, 3.5)
+	if #near_th > 0 then other_close = true end
+	local exposed = (NPC.IsVisibleToEnemies and NPC.IsVisibleToEnemies(me) == true) and (same_rearm_tile or dist < 950)
+	if not (too_close or other_close or exposed) then
+		return false
+	end
+	local rep_style = (no_closer or style == "siege") and "siege" or style
+	local bpos = H.combat_find_safe_blink_pos(me, target, rep_style, now, nil, 320, true)
+	if not bpos then return false end
+	local d_hop = H.dist2d(me_pos, bpos)
+	local d_new = H.dist2d(bpos, chk.pos)
+	if d_hop < 260 or d_new < math.max(350, safe_d * 0.72) then
+		return false
+	end
+	if no_closer and d_new < dist - 30 then
+		return false
+	end
+	if H.cast_pos(me, blink, bpos, true, "tnk_cmb") then
+		state.combat.last_blink_at = now
+		state.combat.last_cast_at = now
+		state.combat.next_order_at = now + 0.03
+		H.trace_combat(now, "blink", target, "CAST", "rearm_reposition")
+		return true
+	end
+	return false
+end
+
+function H.combat_try_instant_execute(me, target, chk, dist, now)
+	if not me or not target or not chk or not chk.valid or chk.linken or chk.unkillable then return false end
+	local resp_bkb = ui.combat_respect_bkb and ui.combat_respect_bkb:Get()
+	local resp_lotus = ui.combat_respect_lotus and ui.combat_respect_lotus:Get()
+	local resp_bm = ui.combat_respect_bm and ui.combat_respect_bm:Get()
+	local my_hp_pct = (Entity.GetHealth(me) or 1) / math.max(1, Entity.GetMaxHealth(me) or 1)
+	local bm_block = resp_bm and chk.bm and my_hp_pct < 0.55
+	if resp_bkb and chk.bkb then return false end
+
+	if ui.cmb_use_items and ui.cmb_use_items:Get("tnk_ci_dagon") and not bm_block and not (resp_lotus and chk.lotus) then
+		local dg = H.combat_find_dagon(me)
+		if dg and H.can_cast(dg, me) and not H.combat_item_debounced(Ability.GetName(dg), now) then
+			if dist <= H.combat_cast_range(me, dg, 700) + 20 then
+				local _, dg_lethal = H.calc_item_hero_dmg(me, dg, target, chk)
+				if dg_lethal and H.cast_target(me, dg, target, true, "tnk_cmb") then
+					H.combat_mark_item_cast(Ability.GetName(dg), now)
+					state.combat.last_cast_at = now
+					state.combat.next_order_at = now + 0.03
+					H.trace_combat(now, "execute_dagon", target, "CAST", "lethal")
+					return true
+				end
+			end
+		end
+	end
+
+	if ui.cmb_use_items and ui.cmb_use_items:Get("tnk_ci_caduceus") and not (resp_lotus and chk.lotus) then
+		local cad = NPC.GetItem(me, "item_caduceus", true)
+		if cad and H.can_cast(cad, me) and not H.combat_item_debounced("item_caduceus", now) then
+			if dist <= (850 + H.get_cast_range_bonus(me) + 15) then
+				local _, cad_lethal = H.calc_item_hero_dmg(me, cad, target, chk)
+				if cad_lethal and H.cast_target(me, cad, target, true, "tnk_cmb") then
+					H.combat_mark_item_cast("item_caduceus", now)
+					state.combat.last_cast_at = now
+					state.combat.next_order_at = now + 0.03
+					H.trace_combat(now, "execute_caduceus", target, "CAST", "lethal")
+					return true
+				end
+			end
+		end
+	end
+
+	if chk.is_warp_lethal and not (resp_lotus and chk.lotus) then
+		local warp = NPC.GetAbility(me, "tinker_warp_grenade")
+		if warp and H.can_cast(warp, me) and dist <= (H.combat_cast_range(me, warp, 700) + 20) then
+			local cd_w = Ability.GetCooldown(warp) or 0
+			if H.cast_target(me, warp, target, true, "tnk_cmb") then
+				state.combat.last_cast_at = now
+				state.combat.next_order_at = now + 0.04
+				H.combat_lock_cast_move(warp, cd_w, now, 0.16, 0.26)
+				H.trace_combat(now, "execute_warp", target, "CAST", "lethal")
+				return true
+			end
+		end
+	end
+
+	if chk.is_laser_lethal and not bm_block then
+		if H.combat_cast_laser(me, target, chk, dist, now) then
+			return true
+		end
+	end
+	return false
+end
+
 function H.combat_cast_sustain_items(me, style, now, choice)
 	if not choice then
 		for _, option in ipairs(ui.cmb_use_items:ListEnabled() or {}) do
@@ -19973,11 +20238,12 @@ function H.combat_cast_sustain_items(me, style, now, choice)
 
 	if choice == "tnk_ci_bkb" then
 		local bkb = NPC.GetItem(me, "item_black_king_bar", true)
-		if bkb and H.can_cast(bkb, me) and not H.me_has_debuff_immune(me) then
+		if bkb and H.can_cast(bkb, me) and not H.combat_item_debounced("item_black_king_bar", now) and not H.me_has_debuff_immune(me) then
 			if (style == "siege" and en_cnt >= 2 and hp_pct < 0.72) or (en_cnt >= 1 and hp_pct < 0.42) then
 				if H.cast_no_target(me, bkb, true, "tnk_cmb") then
+					H.combat_mark_item_cast("item_black_king_bar", now)
 					state.combat.last_cast_at = now
-					state.combat.next_order_at = now + 0.08
+					state.combat.next_order_at = now + 0.03
 					H.trace_combat(now, "bkb", me, "CAST", "sustain")
 					return true
 				end
@@ -19987,35 +20253,39 @@ function H.combat_cast_sustain_items(me, style, now, choice)
 	if choice == "tnk_ci_sustain" then
 		if hp_pct < ((style == "siege") and 0.72 or 0.55) and en_cnt >= 1 then
 			local bs = NPC.GetItem(me, "item_bloodstone", true)
-			if bs and H.can_cast(bs, me) and H.cast_no_target(me, bs, true, "tnk_cmb") then
+			if bs and H.can_cast(bs, me) and not H.combat_item_debounced("item_bloodstone", now) and H.cast_no_target(me, bs, true, "tnk_cmb") then
+				H.combat_mark_item_cast("item_bloodstone", now)
 				state.combat.last_cast_at = now
-				state.combat.next_order_at = now + 0.08
+				state.combat.next_order_at = now + 0.03
 				return true
 			end
 			local shr = NPC.GetItem(me, "item_eternal_shroud", true)
-			if shr and H.can_cast(shr, me) and H.cast_no_target(me, shr, true, "tnk_cmb") then
+			if shr and H.can_cast(shr, me) and not H.combat_item_debounced("item_eternal_shroud", now) and H.cast_no_target(me, shr, true, "tnk_cmb") then
+				H.combat_mark_item_cast("item_eternal_shroud", now)
 				state.combat.last_cast_at = now
-				state.combat.next_order_at = now + 0.08
+				state.combat.next_order_at = now + 0.03
 				return true
 			end
 		end
 		if hp_pct < ((style == "siege") and 0.80 or 0.58) and en_cnt >= 1 then
 			local lot = NPC.GetItem(me, "item_lotus_orb", true)
-			if lot and H.can_cast(lot, me) and not NPC.HasModifier(me, "modifier_item_lotus_orb_active") then
+			if lot and H.can_cast(lot, me) and not H.combat_item_debounced("item_lotus_orb", now) and not NPC.HasModifier(me, "modifier_item_lotus_orb_active") then
 				if H.cast_target(me, lot, me, true, "tnk_cmb") then
+					H.combat_mark_item_cast("item_lotus_orb", now)
 					state.combat.last_cast_at = now
-					state.combat.next_order_at = now + 0.08
+					state.combat.next_order_at = now + 0.03
 					return true
 				end
 			end
 		end
 		if hp_pct < 0.45 and en_cnt >= 1 then
 			local glim = NPC.GetItem(me, "item_glimmer_cape", true)
-			if glim and H.can_cast(glim, me) and not NPC.HasModifier(me, "modifier_item_glimmer_cape_fade") then
+			if glim and H.can_cast(glim, me) and not H.combat_item_debounced("item_glimmer_cape", now) and not NPC.HasModifier(me, "modifier_item_glimmer_cape_fade") then
 				if H.cast_target(me, glim, me, true, "tnk_cmb") then
+					H.combat_mark_item_cast("item_glimmer_cape", now)
 					state.combat.invis_cast_at = now
 					state.combat.last_cast_at = now
-					state.combat.next_order_at = now + 0.08
+					state.combat.next_order_at = now + 0.03
 					H.trace_combat(now, "glimmer", me, "CAST", "low_hp")
 					return true
 				end
@@ -20042,9 +20312,25 @@ function H.combat_cast_items(me, target, chk, style, dist, now)
 		end
 	end
 
+	local facing_ok = true
+	if NPC.IsTurning and NPC.IsTurning(me) then
+		facing_ok = false
+	elseif NPC.FindRotationAngle and chk.pos then
+		local ang_i = NPC.FindRotationAngle(me, chk.pos) or 0
+		if type(ang_i) == "number" and ang_i > 0.38 then
+			facing_ok = false
+		end
+	end
+
+	local any_cast = false
+	local did_hex = false
+	local did_eblade = false
+	local did_targeted = false
+
 	local function try_tgt(ab, base_r, block_bkb, block_lotus, block_bm)
 		if not ab or not H.can_cast(ab, me) then return false end
 		local anm = Ability.GetName(ab) or "item"
+		if H.combat_item_debounced(anm, now) then return false end
 		if block_bkb and resp_bkb and chk.bkb then
 			H.trace_combat(now, anm, target, "SKIP", "bkb")
 			return false
@@ -20064,8 +20350,10 @@ function H.combat_cast_items(me, target, chk, style, dist, now)
 		local r = H.combat_cast_range(me, ab, base_r)
 		if dist > r + 15 then return false end
 		if H.cast_target(me, ab, target, true, "tnk_cmb") then
+			H.combat_mark_item_cast(anm, now)
 			state.combat.last_cast_at = now
-			state.combat.next_order_at = now + 0.08
+			any_cast = true
+			did_targeted = true
 			H.trace_combat(now, anm, target, "CAST", style)
 			return true
 		end
@@ -20074,61 +20362,85 @@ function H.combat_cast_items(me, target, chk, style, dist, now)
 
 	for _, choice in ipairs(items) do
 		if choice == "tnk_ci_bkb" or choice == "tnk_ci_sustain" then
-			if H.combat_cast_sustain_items(me, style, now, choice) then return true end
-		elseif choice == "tnk_ci_hex" and not H.combat_should_skip_hex(chk) then
-			local hex = NPC.GetItem(me, "item_sheepstick", true)
-			if try_tgt(hex, 800, true, true, false) then return true end
-		elseif choice == "tnk_ci_orchid" and not chk.silenced then
-			local orc = H.combat_get_item(me, { "item_bloodthorn", "item_orchid" })
-			if try_tgt(orc, 900, true, true, false) then return true end
-		elseif choice == "tnk_ci_atos" and math.max(chk.cc_immobile_rem or 0, chk.cc_hex_rem or 0) <= 0.45 then
-			local gl = NPC.GetItem(me, "item_gungir", true)
-			if gl and H.can_cast(gl, me) and not (resp_bkb and chk.bkb) then
-				local r = H.combat_cast_range(me, gl, 1100)
-				if dist <= r + 15 and H.cast_pos(me, gl, chk.pos, true, "tnk_cmb") then
-					state.combat.last_cast_at = now
-					state.combat.next_order_at = now + 0.08
+			if H.combat_cast_sustain_items(me, style, now, choice) then
+				any_cast = true
+				if state.combat.invis_cast_at == now then
+					state.combat.next_order_at = now + 0.03
 					return true
 				end
 			end
-			local atos = NPC.GetItem(me, "item_rod_of_atos", true)
-			if try_tgt(atos, 1150, true, true, false) then return true end
+		elseif choice == "tnk_ci_hex" and not H.combat_should_skip_hex(chk) then
+			if (not did_targeted) or facing_ok then
+				local hex = NPC.GetItem(me, "item_sheepstick", true)
+				if try_tgt(hex, 800, true, true, false) then
+					did_hex = true
+				end
+			end
+		elseif choice == "tnk_ci_orchid" and not chk.silenced then
+			if (not did_targeted) or facing_ok then
+				local orc = H.combat_get_item(me, { "item_bloodthorn", "item_orchid" })
+				try_tgt(orc, 900, true, true, false)
+			end
+		elseif choice == "tnk_ci_atos" and (not did_hex) and math.max(chk.cc_immobile_rem or 0, chk.cc_hex_rem or 0) <= 0.45 then
+			if (not did_targeted) or facing_ok then
+				local gl = NPC.GetItem(me, "item_gungir", true)
+				if gl and H.can_cast(gl, me) and not H.combat_item_debounced("item_gungir", now) and not (resp_bkb and chk.bkb) then
+					local r = H.combat_cast_range(me, gl, 1100)
+					if dist <= r + 15 and H.cast_pos(me, gl, chk.pos, true, "tnk_cmb") then
+						H.combat_mark_item_cast("item_gungir", now)
+						state.combat.last_cast_at = now
+						any_cast = true
+						did_targeted = true
+						H.trace_combat(now, "item_gungir", target, "CAST", style)
+					end
+				else
+					local atos = NPC.GetItem(me, "item_rod_of_atos", true)
+					try_tgt(atos, 1150, true, true, false)
+				end
+			end
 		elseif choice == "tnk_ci_nullifier" then
-			local nul = NPC.GetItem(me, "item_nullifier", true)
-			local has_save = chk.ethereal
-				or NPC.HasModifier(target, "modifier_item_glimmer_cape_fade")
-				or NPC.HasModifier(target, "modifier_windrunner_windrun")
-				or NPC.HasModifier(target, "modifier_item_aeon_disk_buff")
-				or NPC.HasModifier(target, "modifier_item_satanic_unholy")
-			if has_save or (style ~= "siege" and dist <= 850) then
-				if try_tgt(nul, 900, true, true, false) then return true end
+			if (not did_targeted) or facing_ok then
+				local nul = NPC.GetItem(me, "item_nullifier", true)
+				local has_save = chk.ethereal
+					or NPC.HasModifier(target, "modifier_item_glimmer_cape_fade")
+					or NPC.HasModifier(target, "modifier_windrunner_windrun")
+					or NPC.HasModifier(target, "modifier_item_aeon_disk_buff")
+					or NPC.HasModifier(target, "modifier_item_satanic_unholy")
+				if has_save or (style ~= "siege" and dist <= 850) then
+					try_tgt(nul, 900, true, true, false)
+				end
 			end
 		elseif choice == "tnk_ci_eblade" and not chk.ethereal then
-			local eb = NPC.GetItem(me, "item_ethereal_blade", true)
-			if try_tgt(eb, 800, true, true, true) then
-				local fl_t = H.clamp(dist / 1275, 0.12, 0.65) + 0.09
-				state.combat.eblade_flight_until = now + fl_t
-				state.combat.eblade_tgt = target
-				return true
+			if (not did_targeted) or facing_ok then
+				local eb = NPC.GetItem(me, "item_ethereal_blade", true)
+				if try_tgt(eb, 800, true, true, true) then
+					local fl_t = H.clamp(dist / 1275, 0.12, 0.65) + 0.09
+					state.combat.eblade_flight_until = now + fl_t
+					state.combat.eblade_tgt = target
+					did_eblade = true
+				end
 			end
 		elseif choice == "tnk_ci_dagon" and not chk.unkillable then
-			local eb_ready = (ui.cmb_use_items:Get("tnk_ci_eblade")) and NPC.GetItem(me, "item_ethereal_blade", true) or nil
-			local wait_eb_cast = eb_ready and H.can_cast(eb_ready, me) and not chk.ethereal and not chk.linken and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) and dist <= H.combat_cast_range(me, eb_ready, 800) + 15
-			local wait_eb_fly = (state.combat.eblade_tgt == target) and (now < (state.combat.eblade_flight_until or 0)) and (not chk.ethereal)
-			if not wait_eb_cast and not wait_eb_fly then
-				local dg = H.combat_find_dagon(me)
-				if try_tgt(dg, 700, true, true, true) then return true end
+			if (not did_targeted) or facing_ok then
+				local eb_ready = (ui.cmb_use_items:Get("tnk_ci_eblade")) and NPC.GetItem(me, "item_ethereal_blade", true) or nil
+				local wait_eb_cast = did_eblade or (eb_ready and H.can_cast(eb_ready, me) and not H.combat_item_debounced("item_ethereal_blade", now) and not chk.ethereal and not chk.linken and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) and dist <= H.combat_cast_range(me, eb_ready, 800) + 15)
+				local wait_eb_fly = (state.combat.eblade_tgt == target) and (now < (state.combat.eblade_flight_until or 0)) and (not chk.ethereal)
+				if not wait_eb_cast and not wait_eb_fly then
+					local dg = H.combat_find_dagon(me)
+					try_tgt(dg, 700, true, true, true)
+				end
 			end
 		elseif choice == "tnk_ci_shiva" and dist <= 860 then
 			local shiva = NPC.GetItem(me, "item_shivas_guard", true)
-			if shiva and H.can_cast(shiva, me) and H.cast_no_target(me, shiva, true, "tnk_cmb") then
+			if shiva and H.can_cast(shiva, me) and not H.combat_item_debounced("item_shivas_guard", now) and H.cast_no_target(me, shiva, true, "tnk_cmb") then
+				H.combat_mark_item_cast("item_shivas_guard", now)
 				state.combat.last_cast_at = now
-				state.combat.next_order_at = now + 0.08
-				return true
+				any_cast = true
+				H.trace_combat(now, "item_shivas_guard", target, "CAST", style)
 			end
 		elseif choice == "tnk_ci_caduceus" then
 			local cad = NPC.GetItem(me, "item_caduceus", true)
-			if cad and H.can_cast(cad, me) then
+			if cad and H.can_cast(cad, me) and not H.combat_item_debounced("item_caduceus", now) then
 				local my_pos = Entity.GetAbsOrigin(me)
 				local sf_it = ui.cmb_use_items:Get("tnk_ci_starforge")
 					and (NPC.GetItem(me, "item_starforge", true) or NPC.GetItem(me, "item_meteor_hammer", true)) or nil
@@ -20141,14 +20453,15 @@ function H.combat_cast_items(me, target, chk, style, dist, now)
 							if ah and ah ~= me and Entity.IsAlive(ah) then
 								local ahp = (Entity.GetHealth(ah) or 1) / math.max(1, Entity.GetMaxHealth(ah) or 1)
 								if ahp < 0.55 and H.cast_target(me, cad, ah, true, "tnk_cmb") then
+									H.combat_mark_item_cast("item_caduceus", now)
 									state.combat.last_cast_at = now
-									state.combat.next_order_at = now + 0.10
+									state.combat.next_order_at = now + 0.05
 									return true
 								end
 							end
 						end
 					end
-				elseif not chk.controlled and not chk.hexed and not sf_pend and (dist < 285 or (my_hp_pct < 0.50 and dist < 350)) then
+				elseif not chk.controlled and not chk.hexed and not did_hex and not sf_pend and (dist < 285 or (my_hp_pct < 0.50 and dist < 350)) then
 					if H.combat_cast_force_away(me, target, chk, chk.pos, now) then
 						return true
 					end
@@ -20157,10 +20470,11 @@ function H.combat_cast_items(me, target, chk, style, dist, now)
 					if dist <= cad_en_r + 15 then
 						local _, cad_lethal = H.calc_item_hero_dmg(me, cad, target, chk)
 						local ang_to_me = (NPC.FindRotationAngle and NPC.FindRotationAngle(target, my_pos)) or 3.14
-						local pull_chase = (not chk.controlled) and (not chk.ally_cc_active) and dist >= 560 and ang_to_me <= 0.75
+						local pull_chase = (not chk.controlled) and (not did_hex) and (not chk.ally_cc_active) and dist >= 560 and ang_to_me <= 0.75
 						if (cad_lethal or pull_chase) and H.cast_target(me, cad, target, true, "tnk_cmb") then
+							H.combat_mark_item_cast("item_caduceus", now)
 							state.combat.last_cast_at = now
-							state.combat.next_order_at = now + 0.10
+							state.combat.next_order_at = now + 0.05
 							return true
 						end
 					end
@@ -20174,15 +20488,16 @@ function H.combat_cast_items(me, target, chk, style, dist, now)
 				if my_hp_pct < 0.34 and #near_div > 0 and not H.me_has_debuff_immune(me) then
 					if H.cast_target(me, eul, me, true, "tnk_cmb") then
 						state.combat.last_cast_at = now
-						state.combat.next_order_at = now + 0.10
+						state.combat.next_order_at = now + 0.06
 						H.trace_combat(now, "eul_self", me, "CAST", "low_hp_save")
 						return true
 					end
-				else
+				elseif not did_hex then
 					local is_chan = (NPC.IsChannellingAbility and NPC.IsChannellingAbility(target)) == true
 					local peel_ok = (not chk.ally_cc_active) and (chk.cc_rem or 0) <= 0.40 and (not chk.controlled) and (not chk.is_combo_lethal) and dist < 310 and my_hp_pct < 0.65
 					if is_chan or peel_ok then
 						if try_tgt(eul, 550, true, true, false) then
+							state.combat.next_order_at = now + 0.06
 							H.trace_combat(now, "eul_tgt", target, "CAST", is_chan and "interrupt" or "peel")
 							return true
 						end
@@ -20195,7 +20510,7 @@ function H.combat_cast_items(me, target, chk, style, dist, now)
 				local sf_it = ui.cmb_use_items:Get("tnk_ci_starforge")
 					and (NPC.GetItem(me, "item_starforge", true) or NPC.GetItem(me, "item_meteor_hammer", true)) or nil
 				local sf_pend = sf_it and H.can_cast(sf_it, me) and dist <= H.combat_cast_range(me, sf_it, 600) + 25
-				if not chk.controlled and not chk.hexed and not sf_pend and (dist < 285 or (my_hp_pct < 0.50 and dist < 350)) then
+				if not chk.controlled and not chk.hexed and not did_hex and not sf_pend and (dist < 285 or (my_hp_pct < 0.50 and dist < 350)) then
 					if H.combat_cast_force_away(me, target, chk, chk.pos, now) then
 						return true
 					end
@@ -20205,44 +20520,62 @@ function H.combat_cast_items(me, target, chk, style, dist, now)
 			local neut = H.get_neutral_item(me)
 			if neut and H.can_cast(neut, me) then
 				local nn = Ability.GetName(neut) or ""
-				if nn == "item_rippers_lash" and not chk.linken and not (resp_bkb and chk.bkb) then
-					if try_tgt(neut, 750, true, false, false) then return true end
-				elseif (nn == "item_crippling_crossbow" or nn == "item_psychic_headband") and not (resp_bkb and chk.bkb) then
-					local nr = H.combat_cast_range(me, neut, 750)
-					if dist <= nr + 15 and H.cast_target(me, neut, target, true, "tnk_cmb") then
-						state.combat.last_cast_at = now
-						state.combat.next_order_at = now + 0.08
-						return true
-					end
-				elseif nn == "item_jidi_pollen_bag" and dist <= 750 and not (resp_bkb and chk.bkb) then
-					if H.cast_pos(me, neut, chk.pos, true, "tnk_cmb") then
-						state.combat.last_cast_at = now
-						state.combat.next_order_at = now + 0.08
-						return true
-					end
-				elseif nn == "item_havoc_hammer" and dist <= 380 and not (resp_bkb and chk.bkb) then
-					if H.cast_no_target(me, neut, true, "tnk_cmb") then
-						state.combat.last_cast_at = now
-						state.combat.next_order_at = now + 0.08
-						return true
-					end
-				elseif nn == "item_ex_machina" then
-					local hex = NPC.GetItem(me, "item_sheepstick", true)
-					local dg = H.combat_find_dagon(me)
-					local eb = NPC.GetItem(me, "item_ethereal_blade", true)
-					local blk = H.find_blink(me)
-					local need_ref = (hex and (Ability.GetCooldown(hex) or 0) > 2.0)
-						or (dg and (Ability.GetCooldown(dg) or 0) > 2.0)
-						or (eb and (Ability.GetCooldown(eb) or 0) > 2.0)
-						or (blk and (Ability.GetCooldown(blk) or 0) > 2.0)
-					if need_ref and H.cast_no_target(me, neut, true, "tnk_cmb") then
-						state.combat.last_cast_at = now
-						state.combat.next_order_at = now + 0.08
-						return true
+				if not H.combat_item_debounced(nn, now) then
+					if nn == "item_rippers_lash" and not (resp_bkb and chk.bkb) then
+						if (not did_targeted) or facing_ok then
+							local nr_r = H.combat_cast_range(me, neut, 850)
+							if dist <= nr_r + 15 and H.cast_pos(me, neut, chk.pos, true, "tnk_cmb") then
+								H.combat_mark_item_cast(nn, now)
+								state.combat.last_cast_at = now
+								any_cast = true
+								did_targeted = true
+							end
+						end
+					elseif (nn == "item_crippling_crossbow" or nn == "item_psychic_headband") and not (resp_bkb and chk.bkb) then
+						if (not did_targeted) or facing_ok then
+							local nr = H.combat_cast_range(me, neut, 750)
+							if dist <= nr + 15 and H.cast_target(me, neut, target, true, "tnk_cmb") then
+								H.combat_mark_item_cast(nn, now)
+								state.combat.last_cast_at = now
+								any_cast = true
+								did_targeted = true
+							end
+						end
+					elseif nn == "item_jidi_pollen_bag" and dist <= 750 and not (resp_bkb and chk.bkb) then
+						if ((not did_targeted) or facing_ok) and H.cast_pos(me, neut, chk.pos, true, "tnk_cmb") then
+							H.combat_mark_item_cast(nn, now)
+							state.combat.last_cast_at = now
+							any_cast = true
+							did_targeted = true
+						end
+					elseif nn == "item_havoc_hammer" and dist <= 380 and not (resp_bkb and chk.bkb) then
+						if H.cast_no_target(me, neut, true, "tnk_cmb") then
+							H.combat_mark_item_cast(nn, now)
+							state.combat.last_cast_at = now
+							any_cast = true
+						end
+					elseif nn == "item_ex_machina" then
+						local hex = NPC.GetItem(me, "item_sheepstick", true)
+						local dg = H.combat_find_dagon(me)
+						local eb = NPC.GetItem(me, "item_ethereal_blade", true)
+						local blk = H.find_blink(me)
+						local need_ref = (hex and (Ability.GetCooldown(hex) or 0) > 2.0)
+							or (dg and (Ability.GetCooldown(dg) or 0) > 2.0)
+							or (eb and (Ability.GetCooldown(eb) or 0) > 2.0)
+							or (blk and (Ability.GetCooldown(blk) or 0) > 2.0)
+						if need_ref and H.cast_no_target(me, neut, true, "tnk_cmb") then
+							H.combat_mark_item_cast(nn, now)
+							state.combat.last_cast_at = now
+							any_cast = true
+						end
 					end
 				end
 			end
 		end
+	end
+	if any_cast then
+		state.combat.next_order_at = now + (facing_ok and 0.02 or 0.03)
+		return true
 	end
 	return false
 end
@@ -20265,8 +20598,10 @@ function H.combat_try_rearm(me, now, force_rearm)
 	if not any_cd then return false end
 	if H.start_rearm_cast(me, rearm, now, "tnk_cmb") then
 		state.combat.last_cast_at = now
-		state.combat.next_order_at = math.max(state.combat.next_order_at or 0, now + 0.36)
-		state.combat.next_move_at = math.max(state.combat.next_move_at or 0, now + 0.62)
+		state.combat.rearm_spot_pos = Entity.GetAbsOrigin(me)
+		state.combat.rearm_cycles = (state.combat.rearm_cycles or 0) + 1
+		state.combat.next_order_at = math.max(state.combat.next_order_at or 0, now + 0.34)
+		state.combat.next_move_at = math.max(state.combat.next_move_at or 0, now + 0.56)
 		H.trace_combat(now, "rearm", me, "CAST", force_rearm and "forced" or "ab_cd")
 		return true
 	end
@@ -20312,7 +20647,7 @@ function H.combat_hit_and_run(me, target, chk, style, dist, now, req_range)
 	local warp = NPC.GetAbility(me, "tinker_warp_grenade")
 	local turrets = NPC.GetAbility(me, "tinker_deploy_turrets")
 	local l_rng = H.combat_cast_range(me, laser, 600)
-	local w_rng = H.combat_cast_range(me, warp, 700)
+	local w_rng = (warp and (Ability.GetLevel(warp) or 0) > 0) and H.combat_cast_range(me, warp, 700) or l_rng
 	local t_rng = H.combat_cast_range(me, turrets, K.TURRET_CAST_BASE)
 	local keep_pct = (ui.combat_keep_dist and ui.combat_keep_dist:Get()) or 68
 	local ref_r = (style == "burst" or style == "lock" or style == "custom") and math.max(atk_r, l_rng * 0.92) or atk_r
@@ -20401,7 +20736,10 @@ function H.combat_hit_and_run(me, target, chk, style, dist, now, req_range)
 		return false
 	end
 
-	if not req_range and not chk.ethereal and dist <= atk_r + 30 and not H.combat_should_hold_invis(me, me_pos, chk, now) then
+	local hero_lvl_hr = (NPC.GetCurrentLevel and NPC.GetCurrentLevel(me)) or 1
+	local rearm_hr = NPC.GetAbility(me, "tinker_rearm")
+	local allow_aa_hr = (hero_lvl_hr < 11) or (not rearm_hr) or ((Ability.GetLevel(rearm_hr) or 0) < 1) or ((NPC.GetMana(me) or 0) < 180)
+	if allow_aa_hr and not req_range and not chk.ethereal and dist <= atk_r + 30 and not H.combat_should_hold_invis(me, me_pos, chk, now) then
 		local atk_cd = 0.72
 		if NPC.GetAttackTime then
 			local at = NPC.GetAttackTime(me)
@@ -20419,17 +20757,15 @@ function H.combat_hit_and_run(me, target, chk, style, dist, now, req_range)
 		end
 	end
 
-	if (now - (state.combat.last_attack_at or -999)) < 1.5 then
-		local cp = Input.GetWorldCursorPos()
-		if cp and H.dist2d(me_pos, cp) > 75 then
-			local mx, my = H.norm2d(cp.x - me_pos.x, cp.y - me_pos.y)
-			local orb_p = H.vec_ground(me_pos.x + mx * 210, me_pos.y + my * 210, me_pos.z)
-			local do_p = H.dist2d(orb_p, chk.pos)
-			if do_p >= (eff_keep - 20) and do_p <= want_cast_r and H.is_traversable_clean(orb_p) and not H.pos_in_danger_zone(orb_p, zones, 75) then
-				H.move_to(me, orb_p, true, "tnk_cmb")
-				state.combat.next_move_at = now + 0.11
-				return true
-			end
+	local cp = Input.GetWorldCursorPos()
+	if cp and H.dist2d(me_pos, cp) > 110 then
+		local mx, my = H.norm2d(cp.x - me_pos.x, cp.y - me_pos.y)
+		local orb_p = H.vec_ground(me_pos.x + mx * 210, me_pos.y + my * 210, me_pos.z)
+		local do_p = H.dist2d(orb_p, chk.pos)
+		if do_p >= (eff_keep - 20) and do_p <= want_cast_r and H.is_traversable_clean(orb_p) and not H.pos_in_danger_zone(orb_p, zones, 75) then
+			H.move_to(me, orb_p, true, "tnk_cmb")
+			state.combat.next_move_at = now + 0.09
+			return true
 		end
 	end
 	return false
@@ -20601,26 +20937,67 @@ function H.combat_cast_turret_pull(me, target, chk, now)
 	local me_pos = Entity.GetAbsOrigin(me)
 	if not me_pos then return false end
 	local t_rng = H.combat_cast_range(me, turrets, K.TURRET_CAST_BASE)
-	local dx, dy, dist = H.norm2d(chk.pos.x - me_pos.x, chk.pos.y - me_pos.y)
-	if dist > t_rng + 480 then return false end
+	local px, py = chk.pos.x, chk.pos.y
+	local c = state.combat
+	if not chk.rooted_or_stunned and (c.tgt_vel_spd or 0) >= 45 and (math.abs(c.tgt_vel_x or 0) + math.abs(c.tgt_vel_y or 0)) > 0.2 then
+		local lead = math.min((c.tgt_vel_spd or 0) * 0.48, 210)
+		px = px + c.tgt_vel_x * lead
+		py = py + c.tgt_vel_y * lead
+	end
+	local dx, dy, dist_p = H.norm2d(px - me_pos.x, py - me_pos.y)
+	if dist_p < 15 then
+		dx, dy = H.norm2d(chk.pos.x - me_pos.x, chk.pos.y - me_pos.y)
+		if math.abs(dx) < 0.01 and math.abs(dy) < 0.01 then
+			local fwd_t = Entity.GetRotation and Entity.GetRotation(me) and Entity.GetRotation(me):GetForward() or nil
+			dx = (fwd_t and fwd_t.x) or 1
+			dy = (fwd_t and fwd_t.y) or 0
+		end
+	end
+	if dist_p > t_rng + 480 then return false end
 	local pull_on = ((not ui.combat_turret_pull) or ui.combat_turret_pull:Get()) and not chk.ally_cc_active
-	local target_d
-	if pull_on then
-		if (dist + 115) <= (t_rng - 10) then
-			target_d = dist + 115
-		elseif dist > (t_rng + 200) then
-			target_d = t_rng - 10
+	local min_no_self_kb = math.min(t_rng - 10, 265)
+	local cast_p
+	if chk.ally_cc_active then
+		if dist_p >= 535 then
+			local safe_td = math.max(min_no_self_kb, math.min(t_rng - 10, dist_p - 270))
+			cast_p = H.vec_ground(me_pos.x + dx * safe_td, me_pos.y + dy * safe_td, chk.pos.z)
 		else
-			target_d = math.max(120, math.min(t_rng - 10, dist - 260))
+			local px_lat = -dy
+			local py_lat = dx
+			local best_lat = nil
+			for _, sign in ipairs({ 1, -1 }) do
+				local lx = chk.pos.x + px_lat * (275 * sign)
+				local ly = chk.pos.y + py_lat * (275 * sign)
+				local d_me_l = H.dist2d_xy(me_pos.x, me_pos.y, lx, ly)
+				if d_me_l >= min_no_self_kb and d_me_l <= (t_rng - 10) then
+					best_lat = H.vec_ground(lx, ly, chk.pos.z)
+					break
+				end
+			end
+			if not best_lat then return false end
+			cast_p = best_lat
+		end
+		if H.dist2d(cast_p, chk.pos) < 260 then
+			return false
 		end
 	else
-		target_d = math.min(t_rng - 10, dist)
+		local target_d
+		if pull_on then
+			target_d = math.min(t_rng - 10, dist_p + 95)
+		else
+			target_d = math.min(t_rng - 10, dist_p)
+		end
+		if target_d < min_no_self_kb then
+			target_d = min_no_self_kb
+		end
+		cast_p = H.vec_ground(me_pos.x + dx * target_d, me_pos.y + dy * target_d, chk.pos.z)
 	end
-	local cast_p = H.vec_ground(me_pos.x + dx * target_d, me_pos.y + dy * target_d, chk.pos.z)
+	local cd_t = Ability.GetCooldown(turrets) or 0
 	if H.cast_pos(me, turrets, cast_p, true, "tnk_cmb") then
 		state.combat.last_cast_at = now
-		state.combat.next_order_at = now + 0.14
-		H.trace_combat(now, "turret_pull", target, "CAST", pull_on and "pull" or "dps")
+		state.combat.next_order_at = now + 0.04
+		H.combat_lock_cast_move(turrets, cd_t, now, 0.14, 0.18)
+		H.trace_combat(now, "turret_pull", target, "CAST", chk.ally_cc_active and "ally_cc_safe" or (pull_on and "pull_pred" or "dps_pred"))
 		return true
 	end
 	return false
@@ -20712,8 +21089,8 @@ function H.mark_laser_pending(me, laser, target, cd_b, dist, l_rng, now)
 		until_at = now + total_cp + 0.34,
 	}
 	state.combat.last_cast_at = now
-	state.combat.next_order_at = math.max(state.combat.next_order_at or 0, now + math.min(0.55, total_cp * 0.90))
-	state.combat.next_move_at = math.max(state.combat.next_move_at or 0, now + math.min(0.68, total_cp + 0.10))
+	state.combat.next_order_at = math.max(state.combat.next_order_at or 0, now + math.min(0.45, total_cp * 0.85))
+	state.combat.next_move_at = math.max(state.combat.next_move_at or 0, now + math.min(0.58, total_cp + 0.08))
 end
 
 function H.combat_cast_laser(me, target, chk, dist, now)
@@ -20863,8 +21240,10 @@ function H.combat_cast_burst(me, target, chk, dist, now, dyn_opts)
 	local march = NPC.GetAbility(me, "tinker_march_of_the_machines")
 	local turrets = NPC.GetAbility(me, "tinker_deploy_turrets")
 	local warp = NPC.GetAbility(me, "tinker_warp_grenade")
+	local rearm_ab = NPC.GetAbility(me, "tinker_rearm")
 	local l_rng = H.combat_cast_range(me, laser, 600)
-	local w_rng = H.combat_cast_range(me, warp, 700)
+	local w_rng = (warp and (Ability.GetLevel(warp) or 0) > 0) and H.combat_cast_range(me, warp, 700) or 0
+	local t_rng_b = H.combat_cast_range(me, turrets, K.TURRET_CAST_BASE)
 	local safe_d = (ui.combat_blink_safe_dist and ui.combat_blink_safe_dist:Get()) or 520
 	local resp_bkb = ui.combat_respect_bkb and ui.combat_respect_bkb:Get()
 	local resp_lotus = ui.combat_respect_lotus and ui.combat_respect_lotus:Get()
@@ -20881,17 +21260,15 @@ function H.combat_cast_burst(me, target, chk, dist, now, dyn_opts)
 			H.trace_combat(now, "bkb_kite", target, "CAST", "force_away")
 			return true
 		end
-		if allow_blink then
-			local b_esc = H.combat_find_safe_blink_pos(me, target, "siege", now)
-			if b_esc and H.dist2d(b_esc, chk.pos) > dist + 180 then
-				local blk_e = H.find_blink(me)
-				if blk_e and H.cast_pos(me, blk_e, b_esc, true, "tnk_cmb") then
-					state.combat.last_blink_at = now
-					state.combat.last_cast_at = now
-					state.combat.next_order_at = now + 0.08
-					H.trace_combat(now, "bkb_kite", target, "CAST", "blink_away")
-					return true
-				end
+		local b_esc = H.combat_find_safe_blink_pos(me, target, "siege", now, nil, nil, true)
+		if b_esc and H.dist2d(b_esc, chk.pos) > dist + 180 then
+			local blk_e = H.find_blink(me)
+			if blk_e and H.cast_pos(me, blk_e, b_esc, true, "tnk_cmb") then
+				state.combat.last_blink_at = now
+				state.combat.last_cast_at = now
+				state.combat.next_order_at = now + 0.03
+				H.trace_combat(now, "bkb_kite", target, "CAST", "blink_away")
+				return true
 			end
 		end
 		if turrets and H.can_cast(turrets, me) and now >= (state.farm.mobility_lock_until or 0) then
@@ -20920,7 +21297,7 @@ function H.combat_cast_burst(me, target, chk, dist, now, dyn_opts)
 			if blink and H.cast_pos(me, blink, bpos, true, "tnk_cmb") then
 				state.combat.last_blink_at = now
 				state.combat.last_cast_at = now
-				state.combat.next_order_at = now + 0.08
+				state.combat.next_order_at = now + 0.03
 				H.trace_combat(now, "blink", target, "CAST", "burst_engage")
 				return true
 			end
@@ -20928,6 +21305,10 @@ function H.combat_cast_burst(me, target, chk, dist, now, dyn_opts)
 	end
 
 	if chk.linken and H.combat_pop_linken(me, target, chk, dist, now) then
+		return true
+	end
+
+	if H.combat_try_instant_execute(me, target, chk, dist, now) then
 		return true
 	end
 
@@ -20939,51 +21320,16 @@ function H.combat_cast_burst(me, target, chk, dist, now, dyn_opts)
 		return true
 	end
 
-	if ui.cmb_use_items:Get("tnk_ci_hex") and not H.combat_should_skip_hex(chk) and not chk.linken then
-		local hex = NPC.GetItem(me, "item_sheepstick", true)
-		if hex and H.can_cast(hex, me) and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) then
-			if dist <= H.combat_cast_range(me, hex, 800) + 15 and H.cast_target(me, hex, target, true, "tnk_cmb") then
-				state.combat.last_cast_at = now
-				state.combat.next_order_at = now + 0.08
-				H.trace_combat(now, "hex", target, "CAST", "ok")
-				return true
-			end
-		end
+	if H.combat_cast_items(me, target, chk, "burst", dist, now) then
+		return true
 	end
 
 	if allow_sf and H.combat_cast_starforge(me, target, chk, dist, now) then
 		return true
 	end
 
-	if H.combat_cast_items(me, target, chk, "burst", dist, now) then
-		return true
-	end
-
-	if H.combat_cast_laser(me, target, chk, dist, now) then
-		return true
-	end
-
-	local wait_eb = (state.combat.eblade_tgt == target) and (now < (state.combat.eblade_flight_until or 0)) and (not chk.ethereal)
-	if wait_eb then
-		local dg_w = (ui.cmb_use_items:Get("tnk_ci_dagon")) and H.combat_find_dagon(me) or nil
-		if dg_w and H.can_cast(dg_w, me) and dist <= H.combat_cast_range(me, dg_w, 700) + 20 then
-			return true
-		end
-	end
-
 	local sf_falling = (now < (state.combat.sf_impact_until or 0))
 	local skip_warp = H.combat_should_skip_warp(me, chk, dist, now)
-	if not skip_warp and warp and H.can_cast(warp, me) and dist <= w_rng + 20 and not chk.linken and not (resp_bkb and chk.bkb) then
-		if not (resp_lotus and chk.lotus) then
-			if H.cast_target(me, warp, target, true, "tnk_cmb") then
-				state.combat.last_cast_at = now
-				state.combat.next_order_at = now + 0.12
-				H.trace_combat(now, "warp", target, "CAST", chk.is_warp_lethal and "lethal" or "ok")
-				return true
-			end
-		end
-	end
-
 	local pending_r = nil
 	local function add_pend(r)
 		if dist > r + 15 and dist <= r + 450 then
@@ -21035,7 +21381,7 @@ function H.combat_cast_burst(me, target, chk, dist, now, dyn_opts)
 			add_pend(H.combat_cast_range(me, dg_p, 700))
 		end
 	end
-	if pending_r and dist <= (pending_r + 360) then
+	if pending_r and dist > math.max(l_rng, w_rng) + 20 and dist <= (pending_r + 360) then
 		if allow_blink then
 			local bpos = H.combat_find_safe_blink_pos(me, target, "burst", now, pending_r)
 			if bpos then
@@ -21043,7 +21389,7 @@ function H.combat_cast_burst(me, target, chk, dist, now, dyn_opts)
 				if blink and H.cast_pos(me, blink, bpos, true, "tnk_cmb") then
 					state.combat.last_blink_at = now
 					state.combat.last_cast_at = now
-					state.combat.next_order_at = now + 0.08
+					state.combat.next_order_at = now + 0.03
 					H.trace_combat(now, "blink", target, "CAST", "close_range")
 					return true
 				end
@@ -21056,33 +21402,86 @@ function H.combat_cast_burst(me, target, chk, dist, now, dyn_opts)
 	end
 
 	local tmode = ui.cmb_turret_mode and ui.cmb_turret_mode:Get() or 0
-	if turrets and H.can_cast(turrets, me) and now >= (state.farm.mobility_lock_until or 0) then
-		local t_rng_b = H.combat_cast_range(me, turrets, K.TURRET_CAST_BASE)
-		if tmode == 3 or (tmode ~= 2 and (not sf_falling) and (not sf_ready) and dist < safe_d * 0.56) then
+	local tur_rdy_b = turrets and H.can_cast(turrets, me) and now >= (state.farm.mobility_lock_until or 0)
+	if tur_rdy_b and dist <= (t_rng_b + 160) then
+		if tmode == 3 or (tmode ~= 2 and (not sf_falling) and (not sf_ready) and dist < safe_d * 0.52) then
 			if H.combat_cast_turret_push(me, chk.pos, 0, now) then
 				return true
 			end
-		elseif tmode == 1 or tmode == 2 or dist <= (t_rng_b + 480) then
+		elseif tmode ~= 3 then
 			if H.combat_cast_turret_pull(me, target, chk, now) then
 				return true
 			end
 		end
 	end
 
-	local mpol = ui.combat_march_policy and ui.combat_march_policy:Get() or 0
-	if (mpol == 1 or aghs_heal_m) and march and H.can_cast(march, me) and dist <= 880 then
-		if aghs_heal_m and H.combat_aim_heal_march(me, target, chk, now) then
-			H.trace_combat(now, "march", target, "CAST", "aghs_heal")
+	if H.combat_cast_laser(me, target, chk, dist, now) then
+		return true
+	end
+
+	local wait_eb = (state.combat.eblade_tgt == target) and (now < (state.combat.eblade_flight_until or 0)) and (not chk.ethereal)
+	if wait_eb then
+		local dg_w = (ui.cmb_use_items:Get("tnk_ci_dagon")) and H.combat_find_dagon(me) or nil
+		if dg_w and H.can_cast(dg_w, me) and dist <= H.combat_cast_range(me, dg_w, 700) + 20 then
 			return true
 		end
-		local dx, dy = H.norm2d(chk.pos.x - me_pos.x, chk.pos.y - me_pos.y)
-		local mpos = H.vec_ground(me_pos.x + dx * 220, me_pos.y + dy * 220, me_pos.z)
-		if H.cast_pos(me, march, mpos, true, "tnk_cmb") then
-			H.record_march(me, mpos, now)
-			state.combat.last_cast_at = now
-			state.combat.next_order_at = now + 0.14
-			H.trace_combat(now, "march", target, "CAST", "burst")
+	end
+
+	if not skip_warp and warp and (Ability.GetLevel(warp) or 0) > 0 and H.can_cast(warp, me) and dist <= w_rng + 20 and not chk.linken and not (resp_bkb and chk.bkb) then
+		if not (resp_lotus and chk.lotus) then
+			local cd_wb = Ability.GetCooldown(warp) or 0
+			if H.cast_target(me, warp, target, true, "tnk_cmb") then
+				state.combat.last_cast_at = now
+				state.combat.next_order_at = now + 0.04
+				H.combat_lock_cast_move(warp, cd_wb, now, 0.16, 0.26)
+				H.trace_combat(now, "warp", target, "CAST", chk.is_warp_lethal and "lethal" or "ok")
+				return true
+			end
+		end
+	end
+
+	if tur_rdy_b and tmode ~= 3 and (tmode == 1 or tmode == 2 or dist <= (t_rng_b + 480)) then
+		if H.combat_cast_turret_pull(me, target, chk, now) then
 			return true
+		end
+	end
+
+	local mpol = ui.combat_march_policy and ui.combat_march_policy:Get() or 0
+	if mpol ~= 3 and march and H.can_cast(march, me) and dist <= 880 then
+		local rearm_lvl = rearm_ab and (Ability.GetLevel(rearm_ab) or 0) or 0
+		local want_march = aghs_heal_m or (mpol == 1)
+		if not want_march and mpol == 2 then
+			want_march = (rearm_lvl >= 2) or (chk.controlled == true)
+		elseif not want_march and mpol == 0 then
+			local en_m = dyn_opts and dyn_opts.en_in_march or nil
+			if en_m == nil then
+				local near_m = Heroes.InRadius(me_pos, 880, Entity.GetTeamNum(me), Enum.TeamType.TEAM_ENEMY) or {}
+				en_m = 0
+				for mi = 1, #near_m do
+					local mh = near_m[mi]
+					if mh and Entity.IsAlive(mh) and not (NPC.IsIllusion and NPC.IsIllusion(mh)) then
+						en_m = en_m + 1
+					end
+				end
+			end
+			want_march = (en_m >= 2) or (rearm_lvl >= 2 and chk.controlled == true)
+		end
+		if want_march then
+			if aghs_heal_m and H.combat_aim_heal_march(me, target, chk, now) then
+				H.trace_combat(now, "march", target, "CAST", "aghs_heal")
+				return true
+			end
+			local dx, dy = H.norm2d(chk.pos.x - me_pos.x, chk.pos.y - me_pos.y)
+			local mpos = H.vec_ground(me_pos.x + dx * 220, me_pos.y + dy * 220, me_pos.z)
+			local cd_mb = Ability.GetCooldown(march) or 0
+			if H.cast_pos(me, march, mpos, true, "tnk_cmb") then
+				H.record_march(me, mpos, now)
+				state.combat.last_cast_at = now
+				state.combat.next_order_at = now + 0.14
+				H.combat_lock_cast_move(march, cd_mb, now, 0.18, 0.56)
+				H.trace_combat(now, "march", target, "CAST", "burst")
+				return true
+			end
 		end
 	end
 
@@ -21094,7 +21493,7 @@ function H.combat_cast_burst(me, target, chk, dist, now, dyn_opts)
 				if blink and H.cast_pos(me, blink, bpos, true, "tnk_cmb") then
 					state.combat.last_blink_at = now
 					state.combat.last_cast_at = now
-					state.combat.next_order_at = now + 0.08
+					state.combat.next_order_at = now + 0.03
 					H.trace_combat(now, "blink", target, "CAST", "pending")
 					return true
 				end
@@ -21110,8 +21509,22 @@ function H.combat_cast_burst(me, target, chk, dist, now, dyn_opts)
 	end
 
 	local bkb_melee_block = resp_bkb and chk.bkb and dist < 460 and not me_bkb_b
-	if (not bkb_melee_block) and H.combat_try_rearm(me, now, false) then
-		return true
+	local any_cd_b = (laser and Ability.GetLevel(laser) > 0 and (Ability.GetCooldown(laser) or 0) > 0.35)
+		or (turrets and Ability.GetLevel(turrets) > 0 and (Ability.GetCooldown(turrets) or 0) > 0.35)
+		or (warp and Ability.GetLevel(warp) > 0 and (Ability.GetCooldown(warp) or 0) > 0.35)
+		or (march and Ability.GetLevel(march) > 0 and (Ability.GetCooldown(march) or 0) > 0.35)
+	if (not bkb_melee_block) and any_cd_b then
+		if H.combat_try_reposition_blink(me, target, chk, "burst", dist, now, true, not allow_blink) then
+			return true
+		end
+		if (not me_bkb_b) and (not chk.controlled) and dist < 310 and (now - (state.combat.last_cast_at or 0)) < 0.70 then
+			if H.combat_hit_and_run(me, target, chk, "siege", dist, now) then
+				return true
+			end
+		end
+		if H.combat_try_rearm(me, now, false) then
+			return true
+		end
 	end
 
 	return H.combat_hit_and_run(me, target, chk, bkb_melee_block and "siege" or "burst", dist, now)
@@ -21123,8 +21536,8 @@ function H.combat_cast_lock(me, target, chk, dist, now)
 	local laser = NPC.GetAbility(me, "tinker_laser")
 	local turrets = NPC.GetAbility(me, "tinker_deploy_turrets")
 	local warp = NPC.GetAbility(me, "tinker_warp_grenade")
-	local w_rng = H.combat_cast_range(me, warp, 700)
 	local l_rng = H.combat_cast_range(me, laser, 600)
+	local w_rng = (warp and (Ability.GetLevel(warp) or 0) > 0) and H.combat_cast_range(me, warp, 700) or l_rng
 	local t_rng = H.combat_cast_range(me, turrets, K.TURRET_CAST_BASE)
 	local resp_bkb = ui.combat_respect_bkb and ui.combat_respect_bkb:Get()
 	local resp_lotus = ui.combat_respect_lotus and ui.combat_respect_lotus:Get()
@@ -21140,13 +21553,13 @@ function H.combat_cast_lock(me, target, chk, dist, now)
 			H.trace_combat(now, "bkb_kite", target, "CAST", "lock_force")
 			return true
 		end
-		local b_esc_l = H.combat_find_safe_blink_pos(me, target, "siege", now)
+		local b_esc_l = H.combat_find_safe_blink_pos(me, target, "siege", now, nil, nil, true)
 		if b_esc_l and H.dist2d(b_esc_l, chk.pos) > dist + 180 then
 			local blk_el = H.find_blink(me)
 			if blk_el and H.cast_pos(me, blk_el, b_esc_l, true, "tnk_cmb") then
 				state.combat.last_blink_at = now
 				state.combat.last_cast_at = now
-				state.combat.next_order_at = now + 0.08
+				state.combat.next_order_at = now + 0.03
 				H.trace_combat(now, "bkb_kite", target, "CAST", "lock_blink")
 				return true
 			end
@@ -21171,29 +21584,26 @@ function H.combat_cast_lock(me, target, chk, dist, now)
 			if blink and H.cast_pos(me, blink, bpos, true, "tnk_cmb") then
 				state.combat.last_blink_at = now
 				state.combat.last_cast_at = now
-				state.combat.next_order_at = now + 0.08
+				state.combat.next_order_at = now + 0.03
 				return true
 			end
 		end
-	end
-
-	if H.combat_cast_sustain_items(me, "lock", now) then
-		return true
 	end
 
 	if chk.linken and H.combat_pop_linken(me, target, chk, dist, now) then
 		return true
 	end
 
-	if use_it and ui.cmb_use_items:Get("tnk_ci_hex") and not H.combat_should_skip_hex(chk) and not chk.linken then
-		local hex = NPC.GetItem(me, "item_sheepstick", true)
-		if hex and H.can_cast(hex, me) and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) then
-			if dist <= H.combat_cast_range(me, hex, 800) + 15 and H.cast_target(me, hex, target, true, "tnk_cmb") then
-				state.combat.last_cast_at = now
-				state.combat.next_order_at = now + 0.08
-				return true
-			end
-		end
+	if H.combat_try_instant_execute(me, target, chk, dist, now) then
+		return true
+	end
+
+	if H.combat_cast_items(me, target, chk, "lock", dist, now) then
+		return true
+	end
+
+	if use_it and ui.cmb_use_items:Get("tnk_ci_starforge") and H.combat_cast_starforge(me, target, chk, dist, now) then
+		return true
 	end
 
 	local has_warp = warp and (Ability.GetLevel(warp) or 0) > 0
@@ -21201,20 +21611,31 @@ function H.combat_cast_lock(me, target, chk, dist, now)
 	local warp_ready = has_warp and (not skip_warp_l) and H.can_cast(warp, me) and dist <= w_rng + 20 and not chk.linken and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus)
 	local turrets_ready = turrets and H.can_cast(turrets, me) and now >= (state.farm.mobility_lock_until or 0) and dist <= (t_rng + 480)
 
-	if turrets_ready and warp_ready and dist <= (t_rng - 25) and (dist + 300) > t_rng then
+	if turrets_ready and dist <= (t_rng + 140) and not (dist < 320 and warp_ready and not chk.controlled) then
 		if H.combat_cast_turret_pull(me, target, chk, now) then
 			return true
 		end
 	end
 
-	if (chk.controlled or dist >= 320) and dist <= l_rng + 10 and H.combat_cast_laser(me, target, chk, dist, now) then
+	if (chk.controlled or dist >= 320 or not warp_ready) and dist <= l_rng + 15 and H.combat_cast_laser(me, target, chk, dist, now) then
 		return true
 	end
 
+	local wait_eb_fly = (state.combat.eblade_tgt == target) and (now < (state.combat.eblade_flight_until or 0)) and (not chk.ethereal)
+	if wait_eb_fly and use_it and ui.cmb_use_items:Get("tnk_ci_dagon") and not chk.unkillable and not chk.linken and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) and not bm_block then
+		local dg_w = H.combat_find_dagon(me)
+		if dg_w and H.can_cast(dg_w, me) and dist <= H.combat_cast_range(me, dg_w, 700) + 20 then
+			return true
+		end
+	end
+
 	if warp_ready then
+		local cd_wl = Ability.GetCooldown(warp) or 0
 		if H.cast_target(me, warp, target, true, "tnk_cmb") then
 			state.combat.last_cast_at = now
-			state.combat.next_order_at = now + 0.12
+			state.combat.next_order_at = now + 0.04
+			H.combat_lock_cast_move(warp, cd_wl, now, 0.16, 0.26)
+			H.trace_combat(now, "warp", target, "CAST", "lock")
 			return true
 		end
 	end
@@ -21225,54 +21646,8 @@ function H.combat_cast_lock(me, target, chk, dist, now)
 		end
 	end
 
-	if use_it and ui.cmb_use_items:Get("tnk_ci_eblade") and not chk.ethereal and not chk.linken and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) and not bm_block then
-		local eb = NPC.GetItem(me, "item_ethereal_blade", true)
-		if eb and H.can_cast(eb, me) and dist <= H.combat_cast_range(me, eb, 800) + 15 then
-			if H.cast_target(me, eb, target, true, "tnk_cmb") then
-				local fl_t = H.clamp(dist / 1275, 0.12, 0.65) + 0.09
-				state.combat.eblade_flight_until = now + fl_t
-				state.combat.eblade_tgt = target
-				state.combat.last_cast_at = now
-				state.combat.next_order_at = now + 0.08
-				return true
-			end
-		end
-	end
-
-	local wait_eb_fly = (state.combat.eblade_tgt == target) and (now < (state.combat.eblade_flight_until or 0)) and (not chk.ethereal)
-	if use_it and ui.cmb_use_items:Get("tnk_ci_dagon") and not chk.unkillable and not chk.linken and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) and not bm_block then
-		local eb_it = (ui.cmb_use_items:Get("tnk_ci_eblade")) and NPC.GetItem(me, "item_ethereal_blade", true) or nil
-		local wait_eb_cast = eb_it and H.can_cast(eb_it, me) and not chk.ethereal and dist <= H.combat_cast_range(me, eb_it, 800) + 15
-		if not wait_eb_cast and not wait_eb_fly then
-			local dg = H.combat_find_dagon(me)
-			if dg and H.can_cast(dg, me) and dist <= H.combat_cast_range(me, dg, 700) + 15 then
-				if H.cast_target(me, dg, target, true, "tnk_cmb") then
-					state.combat.last_cast_at = now
-					state.combat.next_order_at = now + 0.08
-					return true
-				end
-			end
-		end
-	end
-
-	if use_it and ui.cmb_use_items:Get("tnk_ci_shiva") and dist <= 860 then
-		local shiva = NPC.GetItem(me, "item_shivas_guard", true)
-		if shiva and H.can_cast(shiva, me) and H.cast_no_target(me, shiva, true, "tnk_cmb") then
-			state.combat.last_cast_at = now
-			state.combat.next_order_at = now + 0.08
-			return true
-		end
-	end
-
 	if H.combat_cast_laser(me, target, chk, dist, now) then
 		return true
-	end
-
-	if wait_eb_fly and use_it and ui.cmb_use_items:Get("tnk_ci_dagon") and not chk.unkillable and not chk.linken and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) and not bm_block then
-		local dg_w = H.combat_find_dagon(me)
-		if dg_w and H.can_cast(dg_w, me) and dist <= H.combat_cast_range(me, dg_w, 700) + 20 then
-			return true
-		end
 	end
 
 	local pend_l = nil
@@ -21309,6 +21684,18 @@ function H.combat_cast_lock(me, target, chk, dist, now)
 		end
 	end
 	if pend_l then
+		if dist <= (pend_l + 360) then
+			local bpos_l = H.combat_find_safe_blink_pos(me, target, "lock", now, pend_l)
+			if bpos_l then
+				local blink_l = H.find_blink(me)
+				if blink_l and H.cast_pos(me, blink_l, bpos_l, true, "tnk_cmb") then
+					state.combat.last_blink_at = now
+					state.combat.last_cast_at = now
+					state.combat.next_order_at = now + 0.03
+					return true
+				end
+			end
+		end
 		if H.combat_step_to_cast_range(me, target, chk, dist, pend_l, now) then
 			return true
 		end
@@ -21322,8 +21709,13 @@ function H.combat_cast_lock(me, target, chk, dist, now)
 		and ((has_warp and (Ability.GetCooldown(warp) or 0) > 0.35)
 			or (turrets and Ability.GetLevel(turrets) > 0 and (Ability.GetCooldown(turrets) or 0) > 0.35)
 			or (laser and Ability.GetLevel(laser) > 0 and (Ability.GetCooldown(laser) or 0) > 0.35))
-	if (not bkb_melee_lock) and need_rearm and H.combat_try_rearm(me, now, false) then
-		return true
+	if (not bkb_melee_lock) and need_rearm then
+		if H.combat_try_reposition_blink(me, target, chk, "lock", dist, now, true) then
+			return true
+		end
+		if H.combat_try_rearm(me, now, false) then
+			return true
+		end
 	end
 
 	return H.combat_hit_and_run(me, target, chk, bkb_melee_lock and "siege" or "lock", dist, now)
@@ -21468,10 +21860,12 @@ function H.combat_aim_heal_march(me, target, chk, now)
 		end
 	end
 	local mpos = H.vec_ground(me_pos.x + best_dx * 240, me_pos.y + best_dy * 240, me_pos.z)
+	local cd_mh = Ability.GetCooldown(march) or 0
 	if H.cast_pos(me, march, mpos, true, "tnk_cmb") then
 		H.record_march(me, mpos, now)
 		state.combat.last_cast_at = now
 		state.combat.next_order_at = now + 0.14
+		H.combat_lock_cast_move(march, cd_mh, now, 0.18, 0.56)
 		return true
 	end
 	return false
@@ -21503,16 +21897,20 @@ function H.combat_cast_siege(me, target, chk, dist, now)
 		end
 	end
 	local in_dz = H.pos_in_danger_zone(me_pos, zones, 45)
+	if (not in_dz) and target and chk and chk.valid and H.combat_try_instant_execute(me, target, chk, dist, now) then
+		return true
+	end
 	if (closest_e and closest_d < 600) or in_dz then
 		local ref_e = closest_e or target
 		local ep = ref_e and Entity.GetAbsOrigin(ref_e) or nil
 		if ref_e then
-			local bpos = H.combat_find_safe_blink_pos(me, ref_e, "siege", now)
+			local bpos = H.combat_find_safe_blink_pos(me, ref_e, "siege", now, nil, nil, true)
 			if bpos and (in_dz or (ep and H.dist2d(bpos, ep) > closest_d + 150)) then
 				local blink = H.find_blink(me)
 				if blink and H.cast_pos(me, blink, bpos, true, "tnk_cmb") then
+					state.combat.last_blink_at = now
 					state.combat.last_cast_at = now
-					state.combat.next_order_at = now + 0.08
+					state.combat.next_order_at = now + 0.03
 					return true
 				end
 			end
@@ -21532,26 +21930,28 @@ function H.combat_cast_siege(me, target, chk, dist, now)
 	if #(ui.cmb_use_items:ListEnabled() or {}) > 0 then
 		if ui.cmb_use_items:Get("tnk_ci_shiva") then
 			local shiva = NPC.GetItem(me, "item_shivas_guard", true)
-			if shiva and H.can_cast(shiva, me) then
+			if shiva and H.can_cast(shiva, me) and not H.combat_item_debounced("item_shivas_guard", now) then
 				local en_s = Heroes.InRadius(me_pos, 860, my_team, Enum.TeamType.TEAM_ENEMY) or {}
 				if #en_s > 0 and H.cast_no_target(me, shiva, true, "tnk_cmb") then
+					H.combat_mark_item_cast("item_shivas_guard", now)
 					state.combat.last_cast_at = now
-					state.combat.next_order_at = now + 0.08
+					state.combat.next_order_at = now + 0.03
 					return true
 				end
 			end
 		end
 		if ui.cmb_use_items:Get("tnk_ci_caduceus") then
 			local cad = NPC.GetItem(me, "item_caduceus", true)
-			if cad and H.can_cast(cad, me) then
+			if cad and H.can_cast(cad, me) and not H.combat_item_debounced("item_caduceus", now) then
 				local al_h = Heroes.InRadius(me_pos, H.combat_cast_range(me, cad, 600), my_team, Enum.TeamType.TEAM_FRIEND) or {}
 				for i = 1, #al_h do
 					local ah = al_h[i]
 					if ah and ah ~= me and Entity.IsAlive(ah) then
 						local ahp = (Entity.GetHealth(ah) or 1) / math.max(1, Entity.GetMaxHealth(ah) or 1)
 						if ahp < 0.55 and H.cast_target(me, cad, ah, true, "tnk_cmb") then
+							H.combat_mark_item_cast("item_caduceus", now)
 							state.combat.last_cast_at = now
-							state.combat.next_order_at = now + 0.10
+							state.combat.next_order_at = now + 0.04
 							return true
 						end
 					end
@@ -21569,10 +21969,12 @@ function H.combat_cast_siege(me, target, chk, dist, now)
 			local dx, dy, d_a = H.norm2d(aim_p.x - me_pos.x, aim_p.y - me_pos.y)
 			if d_a < 15 then dx, dy = 1, 0 end
 			local mpos = H.vec_ground(me_pos.x + dx * 240, me_pos.y + dy * 240, me_pos.z)
+			local cd_ms = Ability.GetCooldown(march) or 0
 			if H.cast_pos(me, march, mpos, true, "tnk_cmb") then
 				H.record_march(me, mpos, now)
 				state.combat.last_cast_at = now
 				state.combat.next_order_at = now + 0.14
+				H.combat_lock_cast_move(march, cd_ms, now, 0.18, 0.56)
 				return true
 			end
 		end
@@ -21594,11 +21996,15 @@ function H.combat_cast_siege(me, target, chk, dist, now)
 				end
 			end
 		end
-		if t_aim and H.cast_pos(me, turrets, t_aim, true, "tnk_cmb") then
-			state.combat.art_last_pos = t_aim
-			state.combat.last_cast_at = now
-			state.combat.next_order_at = now + 0.14
-			return true
+		if t_aim then
+			local cd_ts = Ability.GetCooldown(turrets) or 0
+			if H.cast_pos(me, turrets, t_aim, true, "tnk_cmb") then
+				state.combat.art_last_pos = t_aim
+				state.combat.last_cast_at = now
+				state.combat.next_order_at = now + 0.04
+				H.combat_lock_cast_move(turrets, cd_ts, now, 0.14, 0.18)
+				return true
+			end
 		end
 	end
 
@@ -21614,9 +22020,11 @@ function H.combat_cast_siege(me, target, chk, dist, now)
 			and dist <= (H.combat_cast_range(me, warp_s, 700) + 20)
 			and not chk.linken and not (resp_bkb_s and chk.bkb) and not (resp_lot_s and chk.lotus)
 		then
+			local cd_ws = Ability.GetCooldown(warp_s) or 0
 			if H.cast_target(me, warp_s, target, true, "tnk_cmb") then
 				state.combat.last_cast_at = now
-				state.combat.next_order_at = now + 0.12
+				state.combat.next_order_at = now + 0.04
+				H.combat_lock_cast_move(warp_s, cd_ws, now, 0.16, 0.26)
 				H.trace_combat(now, "warp", target, "CAST", "siege")
 				return true
 			end
@@ -21630,8 +22038,13 @@ function H.combat_cast_siege(me, target, chk, dist, now)
 	local w_cd = target and chk and chk.valid and (w_ab_s and Ability.GetLevel(w_ab_s) > 0 and (Ability.GetCooldown(w_ab_s) or 0) > 0.35)
 	local resp_bkb_sg = ui.combat_respect_bkb and ui.combat_respect_bkb:Get()
 	local bkb_melee_sg = target and chk and chk.valid and resp_bkb_sg and chk.bkb and dist < 460 and not H.me_has_debuff_immune(me)
-	if (not bkb_melee_sg) and (m_cd or t_cd or l_cd or w_cd) and H.combat_try_rearm(me, now, false) then
-		return true
+	if (not bkb_melee_sg) and (m_cd or t_cd or l_cd or w_cd) then
+		if target and chk and chk.valid and H.combat_try_reposition_blink(me, target, chk, "siege", dist, now, true) then
+			return true
+		end
+		if H.combat_try_rearm(me, now, false) then
+			return true
+		end
 	end
 
 	if target and chk and chk.valid then
@@ -21827,7 +22240,11 @@ function H.combat_cast_dynamic(me, target, chk, dist, now)
 	end
 
 	local hard_cc_d = math.max(chk.cc_immobile_rem or 0, chk.cc_hex_rem or 0)
-	if ev.my_has_shard and not chk.bkb and hard_cc_d < 0.85 and ev.en_near_tgt <= 1 and not ev.my_burst_ready and dist <= 780 then
+	local w_rng_d = (warp_d and (Ability.GetLevel(warp_d) or 0) > 0) and H.combat_cast_range(me, warp_d, 700) or 700
+	local lock_mobile = ev.my_has_shard and (not chk.bkb) and hard_cc_d < 0.85 and ev.en_near_tgt <= 2
+		and (not target_lethal) and dist <= (w_rng_d + 140)
+		and ((ev.tgt_escape_ready and not ev.my_instant_lock) or (ev.en_near_tgt <= 1 and not ev.my_burst_ready and dist <= 780))
+	if lock_mobile then
 		c.dyn_sub = "lock"
 		c.resolved_style = "lock"
 		c.status_text = L("tnk_slot_1_short") .. ": " .. L("tnk_slot_3_short")
@@ -21844,6 +22261,7 @@ function H.combat_cast_dynamic(me, target, chk, dist, now)
 		allow_blink = (ev.en_near_tgt <= 3 or me_bkb or cur_blk_a or target_lethal),
 		allow_starforge = safe_sf,
 		aghs_heal_march = (ev.my_has_aghs and ev.wounded_allies >= 2 and ev.en_in_march >= 1),
+		en_in_march = ev.en_in_march,
 	})
 end
 
@@ -21973,6 +22391,8 @@ function H.combat_action_status(me, target, chk, dist, act_id, now, next_req_r)
 
 	local function chk_tgt(ab, base_r, bkb_b, lot_b, bm_b)
 		if not ab or not H.can_cast(ab, me) then return "skip", 0 end
+		local anm = Ability.GetName(ab) or ""
+		if anm ~= "" and H.combat_item_debounced(anm, now) then return "skip", 0 end
 		if bkb_b and resp_bkb and chk.bkb then return "skip", 0 end
 		if lot_b and resp_lotus and chk.lotus then return "skip", 0 end
 		if bm_b and bm_block then return "skip", 0 end
@@ -22013,7 +22433,7 @@ function H.combat_action_status(me, target, chk, dist, act_id, now, next_req_r)
 		return "ready", sr
 	elseif act_id == "glimmer" then
 		local glim = NPC.GetItem(me, "item_glimmer_cape", true)
-		if glim and H.can_cast(glim, me) and not NPC.HasModifier(me, "modifier_item_glimmer_cape_fade") then
+		if glim and H.can_cast(glim, me) and not H.combat_item_debounced("item_glimmer_cape", now) and not NPC.HasModifier(me, "modifier_item_glimmer_cape_fade") then
 			return "ready", 0
 		end
 		return "skip", 0
@@ -22036,7 +22456,7 @@ function H.combat_action_status(me, target, chk, dist, act_id, now, next_req_r)
 		return chk_tgt(H.combat_get_item(me, { "item_bloodthorn", "item_orchid" }), 900, true, true, false)
 	elseif act_id == "shiva" then
 		local sh = NPC.GetItem(me, "item_shivas_guard", true)
-		if not sh or not H.can_cast(sh, me) then return "skip", 0 end
+		if not sh or not H.can_cast(sh, me) or H.combat_item_debounced("item_shivas_guard", now) then return "skip", 0 end
 		if dist > 860 then return "out_of_range", 820 end
 		return "ready", 820
 	elseif act_id == "nullifier" then
@@ -22044,7 +22464,7 @@ function H.combat_action_status(me, target, chk, dist, act_id, now, next_req_r)
 	elseif act_id == "atos" then
 		if chk.controlled then return "skip", 0 end
 		local gl = NPC.GetItem(me, "item_gungir", true)
-		if gl and H.can_cast(gl, me) and not (resp_bkb and chk.bkb) then
+		if gl and H.can_cast(gl, me) and not H.combat_item_debounced("item_gungir", now) and not (resp_bkb and chk.bkb) then
 			local gr = H.combat_cast_range(me, gl, 1100)
 			if dist > gr + 15 then return "out_of_range", gr end
 			return "ready", gr
@@ -22052,7 +22472,7 @@ function H.combat_action_status(me, target, chk, dist, act_id, now, next_req_r)
 		return chk_tgt(NPC.GetItem(me, "item_rod_of_atos", true), 1150, true, true, false)
 	elseif act_id == "bkb" then
 		local bkb = NPC.GetItem(me, "item_black_king_bar", true)
-		if bkb and H.can_cast(bkb, me) and not H.me_has_debuff_immune(me) then
+		if bkb and H.can_cast(bkb, me) and not H.combat_item_debounced("item_black_king_bar", now) and not H.me_has_debuff_immune(me) then
 			return "ready", 0
 		end
 		return "skip", 0
@@ -22102,6 +22522,8 @@ function H.combat_exec_action(me, target, chk, dist, act_id, now, req_r)
 
 	local function try_t(ab, base_r, bkb_b, lot_b, bm_b, delay)
 		if not ab or not H.can_cast(ab, me) then return false end
+		local anm = Ability.GetName(ab) or ""
+		if anm ~= "" and H.combat_item_debounced(anm, now) then return false end
 		if bkb_b and resp_bkb and chk.bkb then return false end
 		if lot_b and resp_lotus and chk.lotus then return false end
 		if bm_b and bm_block then return false end
@@ -22109,8 +22531,11 @@ function H.combat_exec_action(me, target, chk, dist, act_id, now, req_r)
 		local r = H.combat_cast_range(me, ab, base_r)
 		if dist > r + 20 then return false end
 		if H.cast_target(me, ab, target, true, "tnk_cmb") then
+			if anm:sub(1, 5) == "item_" then
+				H.combat_mark_item_cast(anm, now)
+			end
 			state.combat.last_cast_at = now
-			state.combat.next_order_at = now + (delay or 0.09)
+			state.combat.next_order_at = now + (delay or 0.03)
 			return true
 		end
 		return false
@@ -22123,15 +22548,15 @@ function H.combat_exec_action(me, target, chk, dist, act_id, now, req_r)
 			if blk and H.cast_pos(me, blk, bpos, true, "tnk_cmb") then
 				state.combat.last_blink_at = now
 				state.combat.last_cast_at = now
-				state.combat.next_order_at = now + 0.08
+				state.combat.next_order_at = now + 0.03
 				return true
 			end
 		end
 		return false
 	elseif act_id == "hex" then
-		return (not chk.hexed) and try_t(NPC.GetItem(me, "item_sheepstick", true), 800, true, true, false, 0.08)
+		return (not chk.hexed) and try_t(NPC.GetItem(me, "item_sheepstick", true), 800, true, true, false, 0.03)
 	elseif act_id == "eblade" then
-		if (not chk.ethereal) and try_t(NPC.GetItem(me, "item_ethereal_blade", true), 800, true, true, true, 0.08) then
+		if (not chk.ethereal) and try_t(NPC.GetItem(me, "item_ethereal_blade", true), 800, true, true, true, 0.03) then
 			state.combat.eblade_flight_until = now + H.clamp(dist / 1275, 0.12, 0.65) + 0.09
 			state.combat.eblade_tgt = target
 			return true
@@ -22141,16 +22566,17 @@ function H.combat_exec_action(me, target, chk, dist, act_id, now, req_r)
 		if (state.combat.eblade_tgt == target) and (now < (state.combat.eblade_flight_until or 0)) and (not chk.ethereal) then
 			return true
 		end
-		return (not chk.unkillable) and try_t(H.combat_find_dagon(me), 700, true, true, true, 0.08)
+		return (not chk.unkillable) and try_t(H.combat_find_dagon(me), 700, true, true, true, 0.03)
 	elseif act_id == "starforge" then
 		return H.combat_cast_starforge(me, target, chk, dist, now, true)
 	elseif act_id == "glimmer" then
 		local glim = NPC.GetItem(me, "item_glimmer_cape", true)
-		if glim and H.can_cast(glim, me) and not NPC.HasModifier(me, "modifier_item_glimmer_cape_fade") then
+		if glim and H.can_cast(glim, me) and not H.combat_item_debounced("item_glimmer_cape", now) and not NPC.HasModifier(me, "modifier_item_glimmer_cape_fade") then
 			if H.cast_target(me, glim, me, true, "tnk_cmb") then
+				H.combat_mark_item_cast("item_glimmer_cape", now)
 				state.combat.invis_cast_at = now
 				state.combat.last_cast_at = now
-				state.combat.next_order_at = now + 0.08
+				state.combat.next_order_at = now + 0.03
 				H.trace_combat(now, "custom_glimmer", me, "CAST", "ok")
 				return true
 			end
@@ -22165,36 +22591,39 @@ function H.combat_exec_action(me, target, chk, dist, act_id, now, req_r)
 		if (not is_chan) and (chk.ally_cc_active or (chk.cc_rem or 0) > 0.40) then
 			return false
 		end
-		return try_t(H.combat_get_item(me, { "item_wind_waker", "item_cyclone" }), 550, true, true, false, 0.08)
+		return try_t(H.combat_get_item(me, { "item_wind_waker", "item_cyclone" }), 550, true, true, false, 0.03)
 	elseif act_id == "orchid" then
-		return (not chk.silenced) and try_t(H.combat_get_item(me, { "item_bloodthorn", "item_orchid" }), 900, true, true, false, 0.08)
+		return (not chk.silenced) and try_t(H.combat_get_item(me, { "item_bloodthorn", "item_orchid" }), 900, true, true, false, 0.03)
 	elseif act_id == "shiva" then
 		local sh = NPC.GetItem(me, "item_shivas_guard", true)
-		if sh and H.can_cast(sh, me) and dist <= 880 and H.cast_no_target(me, sh, true, "tnk_cmb") then
+		if sh and H.can_cast(sh, me) and not H.combat_item_debounced("item_shivas_guard", now) and dist <= 880 and H.cast_no_target(me, sh, true, "tnk_cmb") then
+			H.combat_mark_item_cast("item_shivas_guard", now)
 			state.combat.last_cast_at = now
-			state.combat.next_order_at = now + 0.08
+			state.combat.next_order_at = now + 0.03
 			return true
 		end
 		return false
 	elseif act_id == "nullifier" then
-		return try_t(NPC.GetItem(me, "item_nullifier", true), 900, true, true, false, 0.08)
+		return try_t(NPC.GetItem(me, "item_nullifier", true), 900, true, true, false, 0.03)
 	elseif act_id == "atos" then
 		if chk.controlled then return false end
 		local gl = NPC.GetItem(me, "item_gungir", true)
-		if gl and H.can_cast(gl, me) and not (resp_bkb and chk.bkb) and dist <= H.combat_cast_range(me, gl, 1100) + 15 then
+		if gl and H.can_cast(gl, me) and not H.combat_item_debounced("item_gungir", now) and not (resp_bkb and chk.bkb) and dist <= H.combat_cast_range(me, gl, 1100) + 15 then
 			if H.cast_pos(me, gl, chk.pos, true, "tnk_cmb") then
+				H.combat_mark_item_cast("item_gungir", now)
 				state.combat.last_cast_at = now
-				state.combat.next_order_at = now + 0.08
+				state.combat.next_order_at = now + 0.03
 				return true
 			end
 		end
-		return try_t(NPC.GetItem(me, "item_rod_of_atos", true), 1150, true, true, false, 0.08)
+		return try_t(NPC.GetItem(me, "item_rod_of_atos", true), 1150, true, true, false, 0.03)
 	elseif act_id == "bkb" then
 		local bkb = NPC.GetItem(me, "item_black_king_bar", true)
-		if bkb and H.can_cast(bkb, me) and not H.me_has_debuff_immune(me) then
+		if bkb and H.can_cast(bkb, me) and not H.combat_item_debounced("item_black_king_bar", now) and not H.me_has_debuff_immune(me) then
 			if H.cast_no_target(me, bkb, true, "tnk_cmb") then
+				H.combat_mark_item_cast("item_black_king_bar", now)
 				state.combat.last_cast_at = now
-				state.combat.next_order_at = now + 0.08
+				state.combat.next_order_at = now + 0.03
 				return true
 			end
 		end
@@ -22202,7 +22631,13 @@ function H.combat_exec_action(me, target, chk, dist, act_id, now, req_r)
 	elseif act_id == "laser" then
 		return H.combat_cast_laser(me, target, chk, dist, now)
 	elseif act_id == "warp" then
-		return try_t(NPC.GetAbility(me, "tinker_warp_grenade"), 700, true, true, false, 0.12)
+		local w_ab_c = NPC.GetAbility(me, "tinker_warp_grenade")
+		local cd_wc = w_ab_c and (Ability.GetCooldown(w_ab_c) or 0) or 0
+		if try_t(w_ab_c, 700, true, true, false, 0.04) then
+			H.combat_lock_cast_move(w_ab_c, cd_wc, now, 0.16, 0.26)
+			return true
+		end
+		return false
 	elseif act_id == "march" then
 		return dist <= 900 and H.combat_aim_heal_march(me, target, chk, now)
 	elseif act_id == "turrets" then
@@ -22219,9 +22654,11 @@ function H.combat_exec_action(me, target, chk, dist, act_id, now, req_r)
 				local dx, dy = H.norm2d(chk.pos.x - me_pos.x, chk.pos.y - me_pos.y)
 				local pd = math.min(dist, t_rng - 15)
 				local tpos = H.vec_ground(me_pos.x + dx * pd, me_pos.y + dy * pd, chk.pos.z)
+				local cd_tc = Ability.GetCooldown(turrets) or 0
 				if H.cast_pos(me, turrets, tpos, true, "tnk_cmb") then
 					state.combat.last_cast_at = now
-					state.combat.next_order_at = now + 0.14
+					state.combat.next_order_at = now + 0.04
+					H.combat_lock_cast_move(turrets, cd_tc, now, 0.14, 0.18)
 					return true
 				end
 			end
@@ -22247,8 +22684,21 @@ function H.combat_cast_custom(me, target, chk, dist, now)
 		end
 	end
 	local move_cur_on = (ui.combat_move_cursor_fight and ui.combat_move_cursor_fight:Get() == true)
+	local facing_ok = true
+	if NPC.IsTurning and NPC.IsTurning(me) then
+		facing_ok = false
+	elseif NPC.FindRotationAngle and chk.pos then
+		local ang_c = NPC.FindRotationAngle(me, chk.pos) or 0
+		if type(ang_c) == "number" and ang_c > 0.38 then
+			facing_ok = false
+		end
+	end
+	local any_inst = false
+	local did_tgt_inst = false
 	for i = 1, #acts do
 		local aid = acts[i]
+		local is_noturn_inst = (aid == "bkb" or aid == "shiva")
+		local is_tgt_inst = (aid == "hex" or aid == "orchid" or aid == "atos" or aid == "nullifier" or aid == "eblade" or aid == "dagon")
 		local next_req_r = nil
 		if aid == "blink" then
 			for k = i + 1, #acts do
@@ -22261,12 +22711,39 @@ function H.combat_cast_custom(me, target, chk, dist, now)
 		end
 		local st, req_r = H.combat_action_status(me, target, chk, dist, aid, now, next_req_r)
 		if st == "ready" then
-			if H.combat_exec_action(me, target, chk, dist, aid, now, next_req_r) then
-				return true
+			if is_noturn_inst then
+				if H.combat_exec_action(me, target, chk, dist, aid, now, next_req_r) then
+					any_inst = true
+				end
+			elseif is_tgt_inst then
+				if (not did_tgt_inst) or facing_ok then
+					if H.combat_exec_action(me, target, chk, dist, aid, now, next_req_r) then
+						any_inst = true
+						did_tgt_inst = true
+					end
+				else
+					state.combat.next_order_at = now + 0.03
+					return true
+				end
+			else
+				if any_inst then
+					state.combat.next_order_at = now + (facing_ok and 0.02 or 0.03)
+					return true
+				end
+				if H.combat_exec_action(me, target, chk, dist, aid, now, next_req_r) then
+					return true
+				end
 			end
 		elseif st == "wait" then
+			if any_inst then
+				state.combat.next_order_at = now + 0.03
+			end
 			return true
 		elseif st == "out_of_range" then
+			if any_inst then
+				state.combat.next_order_at = now + 0.03
+				return true
+			end
 			if sl.opt_blink then
 				local bpos = H.combat_find_safe_blink_pos(me, target, "custom", now, req_r)
 				if bpos then
@@ -22274,7 +22751,7 @@ function H.combat_cast_custom(me, target, chk, dist, now)
 					if blk and H.cast_pos(me, blk, bpos, true, "tnk_cmb") then
 						state.combat.last_blink_at = now
 						state.combat.last_cast_at = now
-						state.combat.next_order_at = now + 0.08
+						state.combat.next_order_at = now + 0.03
 						return true
 					end
 				end
@@ -22287,11 +22764,31 @@ function H.combat_cast_custom(me, target, chk, dist, now)
 			break
 		end
 	end
-	if sl.opt_rearm and H.combat_try_rearm(me, now, false) then
+	if any_inst then
+		state.combat.next_order_at = now + (facing_ok and 0.02 or 0.03)
 		return true
 	end
-	if sl.opt_hitrun or move_cur_on then
-		return H.combat_hit_and_run(me, target, chk, "custom", dist, now)
+	local resp_bkb_c = ui.combat_respect_bkb and ui.combat_respect_bkb:Get()
+	local bkb_melee_c = resp_bkb_c and chk.bkb and dist < 460 and not H.me_has_debuff_immune(me)
+	if sl.opt_rearm and not bkb_melee_c then
+		local any_cd_c = false
+		local c_abs_r = { "tinker_laser", "tinker_march_of_the_machines", "tinker_deploy_turrets", "tinker_warp_grenade" }
+		for ci = 1, #c_abs_r do
+			local ab = NPC.GetAbility(me, c_abs_r[ci])
+			if ab and Ability.GetLevel(ab) > 0 and (Ability.GetCooldown(ab) or 0) > 0.35 then
+				any_cd_c = true
+				break
+			end
+		end
+		if any_cd_c and sl.opt_blink and H.combat_try_reposition_blink(me, target, chk, "custom", dist, now, true) then
+			return true
+		end
+		if H.combat_try_rearm(me, now, false) then
+			return true
+		end
+	end
+	if sl.opt_hitrun or move_cur_on or bkb_melee_c then
+		return H.combat_hit_and_run(me, target, chk, bkb_melee_c and "siege" or "custom", dist, now)
 	end
 	return false
 end
@@ -24058,6 +24555,13 @@ function H.tick_combat(me, now)
 		c.laser_pending = nil
 		c.starforge_until = 0
 		c.sf_impact_until = 0
+		c.cast_phase_until = 0
+		c.cast_phase_ab = nil
+		c.cast_phase_cd = 0
+		c.item_cast_at = {}
+		c.rearm_spot_pos = nil
+		c.rearm_cycles = 0
+		c.was_rearming = false
 		return false
 	end
 	if ui.combat_slot then
@@ -24080,10 +24584,22 @@ function H.tick_combat(me, now)
 		c.laser_pending = nil
 		c.starforge_until = 0
 		c.sf_impact_until = 0
+		c.cast_phase_until = 0
+		c.cast_phase_ab = nil
+		c.cast_phase_cd = 0
+		c.item_cast_at = {}
+		c.rearm_spot_pos = nil
+		c.rearm_cycles = 0
+		c.was_rearming = false
 		c.status_text = ""
 		return false
 	end
 	c.active = true
+	local rearm_now = NPC.HasModifier(me, "modifier_tinker_rearm")
+	if c.was_rearming and not rearm_now then
+		c.last_rearm_end_at = now
+	end
+	c.was_rearming = rearm_now
 	H.combat_glimmer_in_rearm(me, now)
 	if NPC.HasModifier(me, "modifier_wind_waker") then
 		if now >= (c.next_move_at or 0) then
@@ -24106,6 +24622,17 @@ function H.tick_combat(me, now)
 		return true
 	end
 	if now < (c.next_order_at or 0) then
+		if ui.combat_move_cursor_fight and ui.combat_move_cursor_fight:Get() == true and now >= (c.next_move_at or 0) then
+			local mp_g = Entity.GetAbsOrigin(me)
+			local cp_g = Input.GetWorldCursorPos()
+			if mp_g and cp_g and H.dist2d(mp_g, cp_g) > 65 then
+				local zones_g = H.combat_danger_zones(me, now)
+				if not H.pos_in_danger_zone(cp_g, zones_g, 65) then
+					H.move_to(me, cp_g, true, "tnk_cmb")
+					c.next_move_at = now + 0.09
+				end
+			end
+		end
 		return true
 	end
 	if H.is_ext_cast_yielding(now) then
@@ -24127,15 +24654,72 @@ function H.tick_combat(me, now)
 	local bmode = ui.combat_blink_mode and ui.combat_blink_mode:Get() or 0
 	if cur_blk_on and bmode ~= 2 and (now - (c.last_blink_at or -999)) >= 0.25 then
 		local wait_eb_c = target and (c.eblade_tgt == target) and (now < (c.eblade_flight_until or 0)) and chk and chk.valid and (not chk.ethereal) and (ui.cmb_use_items and ui.cmb_use_items:Get("tnk_ci_dagon"))
-		if not wait_eb_c then
-			local cb_pos = H.combat_find_cursor_blink_pos(me, now)
+		local tgt_dist = (me_pos and target and chk and chk.valid and chk.pos) and H.dist2d(me_pos, chk.pos) or 9999
+		local l_rng_c = H.combat_cast_range(me, NPC.GetAbility(me, "tinker_laser"), 600)
+		local cur_pos_b = Input.GetWorldCursorPos()
+		local resp_bkb_cb = ui.combat_respect_bkb and ui.combat_respect_bkb:Get()
+		local resp_lot_cb = ui.combat_respect_lotus and ui.combat_respect_lotus:Get()
+		local lethal_now = false
+		if target and chk and chk.valid and (not chk.linken) and (not chk.unkillable) and (not (resp_bkb_cb and chk.bkb)) then
+			if tgt_dist <= (l_rng_c + 20) and (chk.is_laser_lethal or chk.is_warp_lethal or chk.is_combo_lethal) then
+				lethal_now = true
+			elseif not (resp_lot_cb and chk.lotus) then
+				local warp_cb = NPC.GetAbility(me, "tinker_warp_grenade")
+				if chk.is_warp_lethal and warp_cb and (Ability.GetLevel(warp_cb) or 0) > 0 and H.can_cast(warp_cb, me) and tgt_dist <= (H.combat_cast_range(me, warp_cb, 700) + 20) then
+					lethal_now = true
+				end
+				if not lethal_now and ui.cmb_use_items and ui.cmb_use_items:Get("tnk_ci_dagon") then
+					local dg_lcb = H.combat_find_dagon(me)
+					if dg_lcb and H.can_cast(dg_lcb, me) and tgt_dist <= (H.combat_cast_range(me, dg_lcb, 700) + 20) then
+						local _, dg_lk = H.calc_item_hero_dmg(me, dg_lcb, target, chk)
+						if dg_lk then lethal_now = true end
+					end
+				end
+				if not lethal_now and ui.cmb_use_items and ui.cmb_use_items:Get("tnk_ci_caduceus") then
+					local cad_lcb = NPC.GetItem(me, "item_caduceus", true)
+					if cad_lcb and H.can_cast(cad_lcb, me) and tgt_dist <= (850 + H.get_cast_range_bonus(me) + 15) then
+						local _, cad_lk = H.calc_item_hero_dmg(me, cad_lcb, target, chk)
+						if cad_lk then lethal_now = true end
+					end
+				end
+			end
+		end
+		local inst_item_ready = false
+		if target and chk and chk.valid and (not chk.linken) and (not (resp_bkb_cb and chk.bkb)) and (not (resp_lot_cb and chk.lotus)) and tgt_dist >= 340 and tgt_dist <= (l_rng_c + 20) and ui.cmb_use_items then
+			local hx_cb = ui.cmb_use_items:Get("tnk_ci_hex") and (not H.combat_should_skip_hex(chk)) and NPC.GetItem(me, "item_sheepstick", true) or nil
+			local or_cb = ui.cmb_use_items:Get("tnk_ci_orchid") and (not chk.silenced) and H.combat_get_item(me, { "item_bloodthorn", "item_orchid" }) or nil
+			local eb_cb = ui.cmb_use_items:Get("tnk_ci_eblade") and (not chk.ethereal) and NPC.GetItem(me, "item_ethereal_blade", true) or nil
+			local dg_cb = ui.cmb_use_items:Get("tnk_ci_dagon") and (not chk.unkillable) and H.combat_find_dagon(me) or nil
+			if (hx_cb and H.can_cast(hx_cb, me) and tgt_dist <= H.combat_cast_range(me, hx_cb, 800) + 15)
+				or (or_cb and H.can_cast(or_cb, me) and tgt_dist <= H.combat_cast_range(me, or_cb, 900) + 15)
+				or (eb_cb and H.can_cast(eb_cb, me) and tgt_dist <= H.combat_cast_range(me, eb_cb, 800) + 15)
+				or (dg_cb and H.can_cast(dg_cb, me) and tgt_dist <= H.combat_cast_range(me, dg_cb, 700) + 15)
+			then
+				inst_item_ready = true
+			end
+		end
+		local want_cur_blink = false
+		if (not target) or (not chk) or (not chk.valid) then
+			want_cur_blink = true
+		elseif style == "siege" then
+			want_cur_blink = (tgt_dist < 420)
+				or ((now - (c.last_rearm_end_at or -999)) <= 0.65)
+				or (me_pos and cur_pos_b and H.dist2d(me_pos, cur_pos_b) >= 620)
+		else
+			want_cur_blink = (tgt_dist > (l_rng_c + 20))
+				or (tgt_dist < 340)
+				or ((not inst_item_ready) and ((now - (c.last_rearm_end_at or -999)) <= 0.65 or (me_pos and cur_pos_b and H.dist2d(me_pos, cur_pos_b) >= 480)))
+		end
+		if (not wait_eb_c) and (not lethal_now) and want_cur_blink then
+			local cb_pos = H.combat_find_cursor_blink_pos(me, now, target)
 			if cb_pos then
 				local blink = H.find_blink(me)
 				if blink and H.cast_pos(me, blink, cb_pos, true, "tnk_cmb") then
 					c.last_blink_at = now
 					c.last_cast_at = now
-					c.next_order_at = now + 0.07
+					c.next_order_at = now + 0.03
 					c.status_text = "BLINK"
+					H.trace_combat(now, "blink", target or me, "CAST", "cursor_smart")
 					return true
 				end
 			end
