@@ -523,7 +523,7 @@ local localization = qLocalization.new({
 		tnk_upd_m_ask = "Ask me",
 		tnk_upd_m_auto = "Auto",
 		tnk_upd_m_off = "Off",
-		tnk_upd_status_lbl = "v1.2.6",
+		tnk_upd_status_lbl = "v1.2.7",
 		tnk_upd_check = "Check / Update",
 		tnk_upd_check_tip = "Check GitHub for a newer version and open the update card if available.",
 		tnk_upd_changelog = "What's New",
@@ -1148,7 +1148,7 @@ local localization = qLocalization.new({
 		tnk_upd_m_ask = "Спрашивать",
 		tnk_upd_m_auto = "Авто",
 		tnk_upd_m_off = "Выкл",
-		tnk_upd_status_lbl = "v1.2.6",
+		tnk_upd_status_lbl = "v1.2.7",
 		tnk_upd_check = "Проверить / Обновить",
 		tnk_upd_check_tip = "Проверить новую версию на GitHub и открыть карточку обновления.",
 		tnk_upd_changelog = "Что нового",
@@ -1600,23 +1600,38 @@ local K = {
 	SCRIPT_TITLE = "Tinker Pro",
 	DB_KEY = "tinker_pro",
 	FINGERPRINT_KEY = "tnk_group_main",
-	VERSION = "v1.2.6",
+	VERSION = "v1.2.7",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Поддержка клонов, Аганим-копий и боевых саммонов (спасибо xakaer1007 за репорт по Arc Warden!):",
-			"Комбо теперь работает по клону Arc Warden (Tempest Double), клонам Meepo, Аганим-копии Vengeful Spirit, Мишке Lone Druid и пандам Brewmaster, а также опционально по Голему Warlock, птицам Visage и обычным иллюзиям",
-			"Добавлен мультиселект Доп. цели комбо в настройках боя (обычные герои всегда имеют приоритет при равной позиции у курсора)",
-			"Те же боевые копии, Мишка и панды теперь учитываются в Auto-Blind, Smart Escape, прицеливании Маршей и Доджере Турелями"
+			"Анти-суицид боевого Блинка и умный приоритет Шарда (спасибо bonov2083 и fazeee за репорты!):",
+			"Жесткий анти-суицид фильтр боевого Блинка: больше не прыгает в центр замеса под 2+ врагов без BKB, выбирает безопасный внешний край дальности каста или отменяет прыжок, а также честно считает врагов вокруг цели на всей дистанции",
+			"Усилен Блинк к курсору: не залезает в клещи между 2+ врагами и учитывает Мишку, панды, Аганим Vengeful Spirit и Tempest Double как живые угрозы",
+			"Умный приоритет Шарда (Warp Flare) в Burst и Lock: если цель чуть дальше Лазера, но достается Шардом, сразу кидает Шард первым для 100% замедления и добирает Турелями и Лазером; вблизи оставляет Шард последним, чтобы не выталкивать из-под Лазера"
 		},
 		en = {
-			"Support for clones, Aghs copies, and hero-like summons (thanks to xakaer1007 for the Arc Warden report!):",
-			"Combo now works on Arc Warden Tempest Double, Meepo Clones, Vengeful Spirit Aghs Illusion, Lone Druid Spirit Bear, and Brewmaster Brewlings, plus optional Warlock Golem, Visage Familiars, and regular illusions",
-			"Added Extra Combo Targets selector in Combat settings (real heroes always take priority over nearby copies and summons)",
-			"Those combat copies, Spirit Bear, and Brewlings are now also recognized by Auto-Blind, Smart Escape, March aiming, and Turret Dodger"
+			"Anti-suicide Combat Blink and smart Warp Flare priority (thanks to bonov2083 and fazeee for the reports!):",
+			"Hard anti-suicide filter for Combat Blink: no longer blinks into 2+ enemies without BKB, prefers outer cast-range positions or cancels unsafe blinks, and counts enemies around the target at full range",
+			"Improved Cursor Blink safety: avoids blinking into a 2+ enemy sandwich and treats Spirit Bear, Brewlings, Venge Aghs, and Tempest Double as live blink-avoidance threats",
+			"Smart Warp Flare (Shard) priority in Burst and Lock: opens with Shard when target is outside Laser range but inside Shard range for instant 100% slow, and keeps Shard after Laser at close range"
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.7",
+			ru = {
+				"Анти-суицид боевого Блинка и умный приоритет Шарда (спасибо bonov2083 и fazeee за репорты!):",
+				"Жесткий анти-суицид фильтр боевого Блинка: больше не прыгает в центр замеса под 2+ врагов без BKB, выбирает безопасный внешний край дальности каста или отменяет прыжок, а также честно считает врагов вокруг цели на всей дистанции",
+				"Усилен Блинк к курсору: не залезает в клещи между 2+ врагами и учитывает Мишку, панды, Аганим Vengeful Spirit и Tempest Double как живые угрозы",
+				"Умный приоритет Шарда (Warp Flare) в Burst и Lock: если цель чуть дальше Лазера, но достается Шардом, сразу кидает Шард первым для 100% замедления и добирает Турелями и Лазером; вблизи оставляет Шард последним, чтобы не выталкивать из-под Лазера"
+			},
+			en = {
+				"Anti-suicide Combat Blink and smart Warp Flare priority (thanks to bonov2083 and fazeee for the reports!):",
+				"Hard anti-suicide filter for Combat Blink: no longer blinks into 2+ enemies without BKB, prefers outer cast-range positions or cancels unsafe blinks, and counts enemies around the target at full range",
+				"Improved Cursor Blink safety: avoids blinking into a 2+ enemy sandwich and treats Spirit Bear, Brewlings, Venge Aghs, and Tempest Double as live blink-avoidance threats",
+				"Smart Warp Flare (Shard) priority in Burst and Lock: opens with Shard when target is outside Laser range but inside Shard range for instant 100% slow, and keeps Shard after Laser at close range"
+			},
+		},
 		{
 			ver = "v1.2.6",
 			ru = {
@@ -8231,10 +8246,21 @@ function H.get_threat_enemy_positions(me, ref_pos, radius, now, exclude_ent, max
 	local t_now = now or GameRules.GetGameTime()
 	local my_team = Entity.GetTeamNum(me)
 	local seen_e = {}
-	local vis_hs = Heroes.InRadius(ref_pos, r, my_team, Enum.TeamType.TEAM_ENEMY, true, true) or {}
+	local vis_hs = Heroes.InRadius(ref_pos, r, my_team, Enum.TeamType.TEAM_ENEMY, false, true) or {}
+	local vis_list = {}
+	local seen_sp = {}
 	for i = 1, #vis_hs do
 		local eh = vis_hs[i]
-		if eh and eh ~= exclude_ent and Entity.IsAlive(eh) and not NPC.IsIllusion(eh) then
+		if eh and not seen_sp[eh] and eh ~= exclude_ent and Entity.IsAlive(eh) and H.is_hero_threat_unit(eh) then
+			seen_sp[eh] = true
+			vis_list[#vis_list + 1] = eh
+		end
+	end
+	if exclude_ent then seen_sp[exclude_ent] = true end
+	H.append_special_threats(me, ref_pos, r, t_now, vis_list, seen_sp)
+	for i = 1, #vis_list do
+		local eh = vis_list[i]
+		if eh and eh ~= exclude_ent and Entity.IsAlive(eh) then
 			local ex, ey, ez = H.get_xyz(eh)
 			if ex then
 				local idx = Entity.GetIndex(eh)
@@ -20678,21 +20704,48 @@ function H.combat_find_cursor_blink_pos(me, now, target)
 	local zones = H.combat_danger_zones(me, now)
 	local step = math.min(cd, b_range)
 	local p0 = H.vec_ground(me_pos.x + dx * step, me_pos.y + dy * step, me_pos.z)
-	local all_en = H.get_threat_enemy_positions(me, me_pos, 1650, now, nil, 4.0)
+	local all_en = H.get_threat_enemy_positions(me, me_pos, math.max(1650, b_range + 600), now, nil, 4.0)
+	local me_bkb = H.me_has_debuff_immune(me)
 	local safe_d = (ui.combat_blink_safe_dist and ui.combat_blink_safe_dist:Get()) or 520
 	local l_rng_c = H.combat_cast_range(me, NPC.GetAbility(me, "tinker_laser"), 600)
-	local min_en_gap = 315
+	local min_en_gap = 365
+	local me_close_540 = 0
+	for ei = 1, #all_en do
+		local ep = all_en[ei]
+		if ep.fog then
+			if (ep.age or 99) <= 2.5 and H.dist2d_xy(me_pos.x, me_pos.y, ep.x, ep.y) < 560 then
+				me_close_540 = me_close_540 + 1
+			end
+		elseif not H.is_enemy_neutralized(ep.ent) and H.dist2d_xy(me_pos.x, me_pos.y, ep.x, ep.y) < 540 then
+			me_close_540 = me_close_540 + 1
+		end
+	end
 
 	local function pos_clear_of_enemies(pt)
+		local close_540 = 0
+		local closest_ep = nil
+		local closest_d = 1e18
 		for ei = 1, #all_en do
 			local ep = all_en[ei]
 			local fog_fresh = ep.fog and ((ep.age or 99) <= 2.5)
-			if (not ep.fog) or fog_fresh then
+			local live_ok = (not ep.fog) and (not H.is_enemy_neutralized(ep.ent))
+			if live_ok or fog_fresh then
+				local de = H.dist2d_xy(pt.x, pt.y, ep.x, ep.y)
 				local gap_e = ep.fog and (min_en_gap + 65) or min_en_gap
-				if H.dist2d_xy(pt.x, pt.y, ep.x, ep.y) < gap_e then
+				if de < gap_e then
 					return false, ep
 				end
+				if de < (ep.fog and 560 or 540) then
+					close_540 = close_540 + 1
+					if de < closest_d then
+						closest_d = de
+						closest_ep = ep
+					end
+				end
 			end
+		end
+		if (not me_bkb) and close_540 >= 2 and close_540 > me_close_540 then
+			return false, closest_ep
 		end
 		return true, nil
 	end
@@ -20703,7 +20756,7 @@ function H.combat_find_cursor_blink_pos(me, now, target)
 		return p0
 	end
 	if blocker then
-		local ring_r = math.max(345, math.min(safe_d, l_rng_c - 40))
+		local ring_r = math.max(min_en_gap + 15, math.min(safe_d, l_rng_c - 40))
 		local bx, by = H.norm2d(me_pos.x - blocker.x, me_pos.y - blocker.y)
 		if math.abs(bx) < 0.01 and math.abs(by) < 0.01 then bx, by = -dx, -dy end
 		local base_a = math.atan(by, bx)
@@ -20763,7 +20816,7 @@ function H.combat_find_cursor_blink_pos(me, now, target)
 	return nil
 end
 
-function H.combat_find_safe_blink_pos(me, target, style, now, req_range, min_hop_override, force_smart)
+function H.combat_find_safe_blink_pos(me, target, style, now, req_range, min_hop_override, force_smart, is_emergency)
 	local blink = H.find_blink(me)
 	if not blink or not H.can_cast(blink, me) then return nil end
 	local bmode = ui.combat_blink_mode and ui.combat_blink_mode:Get() or 0
@@ -20802,17 +20855,79 @@ function H.combat_find_safe_blink_pos(me, target, style, now, req_range, min_hop
 		ideal_d = math.max(math.min(safe_d, 480), math.min(t_rng - 75, w_rng - 50))
 	end
 
-	local other_pts = H.get_threat_enemy_positions(me, t_pos, 1550, now, target, 6.0)
+	local other_pts = H.get_threat_enemy_positions(me, t_pos, math.max(1550, ideal_d + 680), now, target, 6.0)
 	local towers = state.farm.towers_cache or {}
 	local map_not_free = (state.threat and state.threat.map_state ~= "FREE")
 	local has_fow = (FogOfWar and type(FogOfWar.IsPointVisible) == "function")
 	local has_cam_s = (Humanizer and type(Humanizer.IsInServerCameraBounds) == "function")
+	local me_bkb = H.me_has_debuff_immune(me)
+	local is_siege = (style == "siege")
+	local is_escape = (is_emergency == true)
+	local tgt_neut = H.is_enemy_neutralized(target)
+	local me_other_close = 0
+	for oi = 1, #other_pts do
+		local op = other_pts[oi]
+		if op.fog then
+			if (op.age or 99) <= 3.0 and H.dist2d_xy(me_pos.x, me_pos.y, op.x, op.y) < 600 then
+				me_other_close = me_other_close + 1
+			end
+		elseif not H.is_enemy_neutralized(op.ent) and H.dist2d_xy(me_pos.x, me_pos.y, op.x, op.y) < 560 then
+			me_other_close = me_other_close + 1
+		end
+	end
+
+	local function is_blink_spot_suicide(cand, dt)
+		if me_bkb then return false end
+		local other_close_560 = 0
+		local other_very_close = 0
+		local other_cc_close = 0
+		local other_650 = 0
+		for oi = 1, #other_pts do
+			local op = other_pts[oi]
+			local do_e = H.dist2d_xy(cand.x, cand.y, op.x, op.y)
+			if op.fog then
+				local age_o = op.age or 99
+				if age_o <= 3.0 then
+					if do_e < 650 then other_650 = other_650 + 1 end
+					if do_e < 600 then other_close_560 = other_close_560 + 1 end
+					if age_o <= 2.5 and do_e < 450 then other_very_close = other_very_close + 1 end
+				end
+			elseif not H.is_enemy_neutralized(op.ent) then
+				if do_e < 650 then other_650 = other_650 + 1 end
+				if do_e < 560 then other_close_560 = other_close_560 + 1 end
+				if do_e < 410 then other_very_close = other_very_close + 1 end
+				local un_op = op.ent and (NPC.GetUnitName(op.ent) or "") or ""
+				local has_cc = (op.rec and (op.rec.has_cc_ready or op.rec.is_ganker)) or K.GANKERS[un_op]
+				local is_melee = op.ent and NPC.IsRanged and (not NPC.IsRanged(op.ent))
+				if (has_cc and do_e < 520) or (is_melee and do_e < 440) then
+					other_cc_close = other_cc_close + 1
+				end
+			end
+		end
+		if is_escape then
+			return other_close_560 > 0 and other_close_560 > me_other_close
+		end
+		if other_very_close >= 1 then return true end
+		if other_close_560 >= 2 then return true end
+		local tot_650 = other_650 + ((dt < 650 and not tgt_neut) and 1 or 0)
+		if tot_650 >= 3 then return true end
+		if other_cc_close >= 1 and tot_650 >= 2 then return true end
+		return false
+	end
 
 	local best_p, best_sc = nil, -1e18
 	local base_ang = math.atan(me_pos.y - t_pos.y, me_pos.x - t_pos.x)
 	local offsets = { 0, 0.35, -0.35, 0.72, -0.72, 1.15, -1.15, 1.60, -1.60, 2.15, -2.15 }
-	local min_ok = (style == "siege") and (safe_d * 0.76) or math.max(260, math.min(safe_d * 0.70, ideal_d - 80))
-	local radii = { ideal_d, math.max(min_ok + 20, ideal_d - 105) }
+	local min_ok = is_siege and (safe_d * 0.76) or math.max(260, math.min(safe_d * 0.70, ideal_d - 80))
+	local outer_d = math.max(ideal_d, target_cap)
+	local radii
+	if is_siege then
+		radii = { ideal_d, math.max(min_ok + 20, ideal_d - 105) }
+	elseif math.abs(outer_d - ideal_d) >= 35 then
+		radii = { outer_d, ideal_d, math.max(min_ok + 20, ideal_d - 95) }
+	else
+		radii = { ideal_d, math.max(min_ok + 20, ideal_d - 95) }
+	end
 	local min_hop = min_hop_override or ((dist_to_t > target_cap + 20) and 135 or 220)
 
 	for ri = 1, #radii do
@@ -20831,7 +20946,7 @@ function H.combat_find_safe_blink_pos(me, target, style, now, req_range, min_hop
 				local cand = H.vec_ground(cx, cy, me_pos.z)
 				if H.is_traversable_clean(cand) and not H.pos_in_danger_zone(cand, zones, 85) then
 					local dt = H.dist2d(cand, t_pos)
-					if dt >= min_ok then
+					if dt >= min_ok and not is_blink_spot_suicide(cand, dt) then
 						local sc = 0
 						sc = sc - math.abs(dt - ideal_d) * 1.15
 						if need_los and req_range and dt > req_range - 15 then
@@ -20896,21 +21011,33 @@ function H.combat_find_safe_blink_pos(me, target, style, now, req_range, min_hop
 		end
 	end
 	if not best_p and not min_hop_override then
-		local rx, ry = H.norm2d(t_pos.x - me_pos.x, t_pos.y - me_pos.y)
-		local step = math.min(b_range, math.max(150, dist_to_t - ideal_d))
+		local rx, ry = is_escape and H.norm2d(me_pos.x - t_pos.x, me_pos.y - t_pos.y) or H.norm2d(t_pos.x - me_pos.x, t_pos.y - me_pos.y)
+		local step = is_escape and math.min(b_range, 560) or math.min(b_range, math.max(150, dist_to_t - ideal_d))
 		if step >= 135 then
 			local ray_a = { 0, 0.25, -0.25, 0.50, -0.50 }
 			for ai = 1, #ray_a do
 				local ca, sa = math.cos(ray_a[ai]), math.sin(ray_a[ai])
 				local vx, vy = rx * ca - ry * sa, rx * sa + ry * ca
 				local cand = H.vec_ground(me_pos.x + vx * step, me_pos.y + vy * step, me_pos.z)
-				if H.is_traversable_clean(cand) and not H.pos_in_danger_zone(cand, zones, 85) and H.dist2d(cand, t_pos) >= min_ok then
+				local dt_fb = H.dist2d(cand, t_pos)
+				if H.is_traversable_clean(cand) and not H.pos_in_danger_zone(cand, zones, 85) and dt_fb >= min_ok and ((not is_escape) or dt_fb > dist_to_t + 120) and (me_bkb or not is_blink_spot_suicide(cand, dt_fb)) then
 					local fog_blocked = false
-					for oi = 1, #other_pts do
-						local op = other_pts[oi]
-						if H.dist2d_xy(cand.x, cand.y, op.x, op.y) < (op.fog and 580 or 480) then
-							fog_blocked = true
-							break
+					if (not me_bkb) and (not is_escape) then
+						for ti = 1, #towers do
+							local tw = towers[ti]
+							if tw and not tw.is_ally and H.dist2d(cand, tw.pos) < 820 and H.dist2d(me_pos, tw.pos) >= 850 then
+								fog_blocked = true
+								break
+							end
+						end
+					end
+					if not fog_blocked then
+						for oi = 1, #other_pts do
+							local op = other_pts[oi]
+							if H.dist2d_xy(cand.x, cand.y, op.x, op.y) < (op.fog and 580 or 480) then
+								fog_blocked = true
+								break
+							end
 						end
 					end
 					if not fog_blocked then
@@ -22200,7 +22327,7 @@ function H.combat_cast_burst(me, target, chk, dist, now, dyn_opts)
 			H.trace_combat(now, "bkb_kite", target, "CAST", "force_away")
 			return true
 		end
-		local b_esc = H.combat_find_safe_blink_pos(me, target, "siege", now, nil, nil, true)
+		local b_esc = H.combat_find_safe_blink_pos(me, target, "siege", now, nil, nil, true, true)
 		if b_esc and H.dist2d(b_esc, chk.pos) > dist + 180 then
 			local blk_e = H.find_blink(me)
 			if blk_e and H.combat_cast_blink(me, blk_e, b_esc, target, now, "bkb_away", true) then
@@ -22327,6 +22454,19 @@ function H.combat_cast_burst(me, target, chk, dist, now, dyn_opts)
 		end
 	end
 
+	local warp_ready_b = (not skip_warp) and warp and (Ability.GetLevel(warp) or 0) > 0 and H.can_cast(warp, me)
+		and dist <= w_rng + 20 and not chk.linken and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus)
+	if warp_ready_b and dist > l_rng + 10 then
+		local cd_wb = Ability.GetCooldown(warp) or 0
+		if H.cast_target(me, warp, target, true, "tnk_cmb") then
+			state.combat.last_cast_at = now
+			state.combat.next_order_at = now + 0.04
+			H.combat_lock_cast_move(warp, cd_wb, now, 0.16, 0.26)
+			H.trace_combat(now, "warp", target, "CAST", "burst_catch")
+			return true
+		end
+	end
+
 	local tmode = ui.cmb_turret_mode and ui.cmb_turret_mode:Get() or 0
 	local tur_rdy_b = turrets and H.can_cast(turrets, me) and now >= (state.farm.mobility_lock_until or 0)
 	if tur_rdy_b and dist <= (t_rng_b + 160) then
@@ -22353,16 +22493,14 @@ function H.combat_cast_burst(me, target, chk, dist, now, dyn_opts)
 		end
 	end
 
-	if not skip_warp and warp and (Ability.GetLevel(warp) or 0) > 0 and H.can_cast(warp, me) and dist <= w_rng + 20 and not chk.linken and not (resp_bkb and chk.bkb) then
-		if not (resp_lotus and chk.lotus) then
-			local cd_wb = Ability.GetCooldown(warp) or 0
-			if H.cast_target(me, warp, target, true, "tnk_cmb") then
-				state.combat.last_cast_at = now
-				state.combat.next_order_at = now + 0.04
-				H.combat_lock_cast_move(warp, cd_wb, now, 0.16, 0.26)
-				H.trace_combat(now, "warp", target, "CAST", chk.is_warp_lethal and "lethal" or "ok")
-				return true
-			end
+	if warp_ready_b then
+		local cd_wb = Ability.GetCooldown(warp) or 0
+		if H.cast_target(me, warp, target, true, "tnk_cmb") then
+			state.combat.last_cast_at = now
+			state.combat.next_order_at = now + 0.04
+			H.combat_lock_cast_move(warp, cd_wb, now, 0.16, 0.26)
+			H.trace_combat(now, "warp", target, "CAST", chk.is_warp_lethal and "lethal" or "ok")
+			return true
 		end
 	end
 
@@ -22483,7 +22621,7 @@ function H.combat_cast_lock(me, target, chk, dist, now)
 			H.trace_combat(now, "bkb_kite", target, "CAST", "lock_force")
 			return true
 		end
-		local b_esc_l = H.combat_find_safe_blink_pos(me, target, "siege", now, nil, nil, true)
+		local b_esc_l = H.combat_find_safe_blink_pos(me, target, "siege", now, nil, nil, true, true)
 		if b_esc_l and H.dist2d(b_esc_l, chk.pos) > dist + 180 then
 			local blk_el = H.find_blink(me)
 			if blk_el and H.combat_cast_blink(me, blk_el, b_esc_l, target, now, "lock_away", true) then
@@ -22538,6 +22676,17 @@ function H.combat_cast_lock(me, target, chk, dist, now)
 	local warp_ready = has_warp and (not skip_warp_l) and H.can_cast(warp, me) and dist <= w_rng + 20 and not chk.linken and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus)
 	local turrets_ready = turrets and H.can_cast(turrets, me) and now >= (state.farm.mobility_lock_until or 0) and dist <= (t_rng + 480)
 	local tmode_l = ui.cmb_turret_mode and ui.cmb_turret_mode:Get() or 0
+
+	if warp_ready and dist > l_rng + 10 then
+		local cd_wl = Ability.GetCooldown(warp) or 0
+		if H.cast_target(me, warp, target, true, "tnk_cmb") then
+			state.combat.last_cast_at = now
+			state.combat.next_order_at = now + 0.04
+			H.combat_lock_cast_move(warp, cd_wl, now, 0.16, 0.26)
+			H.trace_combat(now, "warp", target, "CAST", "lock_catch")
+			return true
+		end
+	end
 
 	if turrets_ready and tmode_l == 3 then
 		if dist <= 580 and H.combat_cast_turret_push(me, chk.pos, 0, now) then
@@ -22850,7 +22999,7 @@ function H.combat_cast_siege(me, target, chk, dist, now)
 		local ref_e = closest_e or target
 		local ep = ref_e and Entity.GetAbsOrigin(ref_e) or nil
 		if ref_e then
-			local bpos = H.combat_find_safe_blink_pos(me, ref_e, "siege", now, nil, nil, true)
+			local bpos = H.combat_find_safe_blink_pos(me, ref_e, "siege", now, nil, nil, true, true)
 			if bpos and (in_dz or (ep and H.dist2d(bpos, ep) > closest_d + 150)) then
 				local blink = H.find_blink(me)
 				if blink and H.combat_cast_blink(me, blink, bpos, ref_e, now, "siege_escape", true) then
@@ -23076,6 +23225,17 @@ function H.combat_eval_dynamic(me, target, chk, dist, now)
 		end
 	end
 	H.append_special_threats(me, me_pos, 1150, now, all_en, seen_d)
+	if chk and chk.pos then
+		local tgt_en_raw = Heroes.InRadius(chk.pos, 750, my_team, Enum.TeamType.TEAM_ENEMY) or {}
+		for i = 1, #tgt_en_raw do
+			local eh = tgt_en_raw[i]
+			if eh and not seen_d[eh] and Entity.IsAlive(eh) and H.is_hero_threat_unit(eh) then
+				seen_d[eh] = true
+				all_en[#all_en + 1] = eh
+			end
+		end
+		H.append_special_threats(me, chk.pos, 750, now, all_en, seen_d)
+	end
 	local en_mid_near = 0
 	local en_near_tgt = 0
 	local en_in_march = 0
@@ -23121,10 +23281,31 @@ function H.combat_eval_dynamic(me, target, chk, dist, now)
 	end
 
 	local fog_near = H.get_threat_enemy_positions(me, me_pos, 1150, now, nil, 4.0)
+	local fog_seen = {}
 	for i = 1, #fog_near do
 		local fe = fog_near[i]
 		if fe.fog then
-			local dm = fe.dist
+			local fk = fe.ent or fe.rec
+			if fk then fog_seen[fk] = true end
+		end
+	end
+	if chk and chk.pos then
+		local fog_tgt = H.get_threat_enemy_positions(me, chk.pos, 750, now, nil, 4.0)
+		for i = 1, #fog_tgt do
+			local fe = fog_tgt[i]
+			if fe.fog then
+				local fk = fe.ent or fe.rec
+				if not fk or not fog_seen[fk] then
+					if fk then fog_seen[fk] = true end
+					fog_near[#fog_near + 1] = fe
+				end
+			end
+		end
+	end
+	for i = 1, #fog_near do
+		local fe = fog_near[i]
+		if fe.fog then
+			local dm = H.dist2d_xy(me_pos.x, me_pos.y, fe.x, fe.y)
 			local dt = H.dist2d_xy(chk.pos.x, chk.pos.y, fe.x, fe.y)
 			if dm <= 980 then en_mid_near = en_mid_near + 1 end
 			if dt <= 680 then en_near_tgt = en_near_tgt + 1 end
@@ -23243,7 +23424,7 @@ function H.combat_cast_dynamic(me, target, chk, dist, now)
 	switch_log("burst")
 	local cur_blk_a = (ui.combat_blink_cursor and ui.combat_blink_cursor:Get() == true)
 	return H.combat_cast_burst(me, target, chk, dist, now, {
-		allow_blink = (ev.en_near_tgt <= 3 or me_bkb or cur_blk_a or target_lethal),
+		allow_blink = (ev.en_near_tgt <= 2 or me_bkb or cur_blk_a or (target_lethal and ev.en_near_tgt <= 3)),
 		allow_starforge = safe_sf,
 		aghs_heal_march = (ev.my_has_aghs and ev.wounded_allies >= 2 and ev.en_in_march >= 1),
 		en_in_march = ev.en_in_march,

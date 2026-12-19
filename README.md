@@ -4,7 +4,7 @@ Better Tinker (Патч 7.42) для Umbrella (Dota 2): умный автофа�
 
 Better Tinker (Patch 7.42) for Umbrella Dota 2: smart Auto-Farm, 4 Combat styles + Combo Constructor, Siege (March + Turrets), predicted Starforge, Smart Escape, Turret Auto-Dodger, and built-in auto-updater.
 
-Latest Version: **v1.2.6** (`1134438` bytes, SHA-256 `F751AEB1E888`)
+Latest Version: **v1.2.7** (`1142868` bytes, SHA-256 `E3F614A934DD`)
 
 ## Download / Скачать
 
@@ -15,16 +15,16 @@ Latest Version: **v1.2.6** (`1134438` bytes, SHA-256 `F751AEB1E888`)
 
 ---
 
-## What's New in v1.2.6 / Что нового в v1.2.6
+## What's New in v1.2.7 / Что нового в v1.2.7
 
 ### Русский
-- Поддержка клонов, Аганим-копий и боевых саммонов (спасибо xakaer1007 за репорт по Arc Warden!):
-- Комбо теперь работает по клону Arc Warden (Tempest Double), клонам Meepo, Аганим-копии Vengeful Spirit, Мишке Lone Druid и пандам Brewmaster, а также опционально по Голему Warlock, птицам Visage и обычным иллюзиям
-- Добавлен мультиселект Доп. цели комбо в настройках боя (обычные герои всегда имеют приоритет при равной позиции у курсора)
-- Те же боевые копии, Мишка и панды теперь учитываются в Auto-Blind, Smart Escape, прицеливании Маршей и Доджере Турелями
+- Анти-суицид боевого Блинка и умный приоритет Шарда (спасибо bonov2083 и fazeee за репорты!):
+- Жесткий анти-суицид фильтр боевого Блинка: больше не прыгает в центр замеса под 2+ врагов без BKB, выбирает безопасный внешний край дальности каста или отменяет прыжок, а также честно считает врагов вокруг цели на всей дистанции
+- Усилен Блинк к курсору: не залезает в клещи между 2+ врагами и учитывает Мишку, панды, Аганим Vengeful Spirit и Tempest Double как живые угрозы
+- Умный приоритет Шарда (Warp Flare) в Burst и Lock: если цель чуть дальше Лазера, но достается Шардом, сразу кидает Шард первым для 100% замедления и добирает Турелями и Лазером; вблизи оставляет Шард последним, чтобы не выталкивать из-под Лазера
 
 ### English
-- Support for clones, Aghs copies, and hero-like summons (thanks to xakaer1007 for the Arc Warden report!):
-- Combo now works on Arc Warden Tempest Double, Meepo Clones, Vengeful Spirit Aghs Illusion, Lone Druid Spirit Bear, and Brewmaster Brewlings, plus optional Warlock Golem, Visage Familiars, and regular illusions
-- Added Extra Combo Targets selector in Combat settings (real heroes always take priority over nearby copies and summons)
-- Those combat copies, Spirit Bear, and Brewlings are now also recognized by Auto-Blind, Smart Escape, March aiming, and Turret Dodger
+- Anti-suicide Combat Blink and smart Warp Flare priority (thanks to bonov2083 and fazeee for the reports!):
+- Hard anti-suicide filter for Combat Blink: no longer blinks into 2+ enemies without BKB, prefers outer cast-range positions or cancels unsafe blinks, and counts enemies around the target at full range
+- Improved Cursor Blink safety: avoids blinking into a 2+ enemy sandwich and treats Spirit Bear, Brewlings, Venge Aghs, and Tempest Double as live blink-avoidance threats
+- Smart Warp Flare (Shard) priority in Burst and Lock: opens with Shard when target is outside Laser range but inside Shard range for instant 100% slow, and keeps Shard after Laser at close range
