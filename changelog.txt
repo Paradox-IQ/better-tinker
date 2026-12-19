@@ -1,15 +1,11 @@
-[v1.2.4]
+[v1.2.5]
 ru:
-- Крупный рефакторинг боевого движка и доджера (спасибо за разборы и репорты 666999dark и xakaer1007!):
-- Исправлен провал Блинк-врыва и задержка 1.5-3с перед комбо: добавлены умный учет разворота, синхронизация с Humanizer, анти-спам и фолбэк Блинка в бой
-- Переработана логика Starforge / Meteor Hammer и связка прокаста (Патч 7.42): больше не летит в свободно бегущую цель без контроля; сначала летят Hex/Atos и Ethereal Blade, и только потом Starforge с точным расчетом тайминга, за ним сразу Dagon до Rearm
-- Починен затык Dagon после Rearm и спам Glimmer в Rearm: Dagon больше не откладывается за Rearm и не перебивается другими приказами за 1 тик
-- Доджер Турелями пофиксил добег Бары (и других рывков): турели больше не тратятся впустую с другого конца карты, а ставятся на перехват прямо под Бару перед ударом для сбития разгона
-- Автофарм: усилен приоритет стака и фарма своего Треугольника с Древними (споты 3 и 28 за Свет и зеркало за Тьму)
+- Крупная волна исправлений по итогам глубокого аудита кода и механик Dota 2:
+- Бой, доджер и сейв: убран срыв канала из-за чужой цели Doom/Winter's Curse, исправлены ключи Clockwerk и Pit of Malice, добавлена конечная длина линейных снарядов, Блинк теперь выпрыгивает из Kinetic Field и Arena, исправлен расчёт lethal по реальной мане/дальности, усилен Auto-Blind через точную цель атаки, защищены Counterspell/Mirror и полёт EBlade перед Dagon
+- Управление и интерфейсы: ручной Smart Escape и Bottle работают даже при выключенном автофарме, новый клик после канала сбрасывает старую очередь, пустой Custom-слот больше не запускает Burst, исправлена пересборка темы на закрытом меню (сильный прирост FPS), разнесены клики между панелями и сохранение режима Blink на бейджах
+- Автофарм, Bottle и апдейтер: Марш перед домом больше не съедает ману на Rearm+Keen, исправлены условия пары Древних и пред-Реарма TP перед :00, сохранение адреса при отмене опасного TP, стаки не срываются в :54, Bottle не пьёт хранимую руну, исправлены ордера и дальности нейтралок, а апдейтер защищает оригинал и локальные правки при обновлении
 en:
-- Major Combat & Turret Dodger overhaul (special thanks to 666999dark and xakaer1007 for reports!):
-- Fixed 1.5-3s Blink engage freeze & dropped orders: unified turn-aware Blink casting, cooldown-sync unlock, camera-bounds scoring, and anti-spam fallback
-- Overhauled Starforge / Meteor Hammer & Patch 7.42 combo sequence: never wastes Starforge on uncontrolled walking targets; casts Hex/Atos + Ethereal Blade before Starforge, followed immediately by Dagon before Rearm
-- Fixed Dagon firing after Rearm and Glimmer-in-Rearm queue flooding: targeted items lock cleanly until server cooldown instead of overwriting each other in 1 tick
-- Turret Auto-Dodger overhaul for Spirit Breaker Charge and dashes: stops wasting Turrets cross-map and drops them directly on Charge's predicted path to cancel it
-- Auto-Farm: boosted proactive stacking and farming priority for own Ancient + Large Triangle double camp (spots 3 & 28)
+- Major reliability, FPS, and mechanics fix wave from deep code & KV audit:
+- Combat, Dodger & Escape: stopped cancelling channels on allied Doom/Winter's Curse, fixed Clockwerk and Pit of Malice keys, bounded linear projectile length, enabled Blink out of Kinetic Field/Arena, made lethal math respect real mana/range, improved Auto-Blind target tracking, protected Counterspell/Mirror, and fixed EBlade flight wait before Dagon
+- Controls & UI: manual Smart Escape and Bottle now work with Auto-Farm off, fresh manual clicks clear stale channel queue, empty Custom slot shows EMPTY SLOT instead of firing Burst, fixed closed-menu theme rebuild every frame (major FPS gain), isolated panel mouse ownership, and preserved Cursor Blink on badge toggle
+- Auto-Farm, Bottle & Updater: return-home March reserves real Rearm+Keen mana, fixed Ancient pair and pre-spawn Rearm logic bugs, preserved TP destination before abort ban, stopped :54 stack cancellations, prevented drinking stored Bottle runes, fixed neutral item orders/ranges, and hardened updater backups and duplicate checks
