@@ -1,11 +1,11 @@
-[v1.2.9]
+[v1.2.10]
 ru:
-- Срочный фикс Bottle и новый визуал захвата цели (спасибо bonov2083 за репорт!):
-- Исправлен критический баг с v1.2.5, из-за которого Bottle вообще перестал питься (несовпадение знакового -1 и беззнакового DOTA_RUNE_INVALID): снова корректно пьется в Rearm, TP, на фонтане, в автофарме и спаме Маршей, а хранимые руны по-прежнему защищены
-- Разблокированы переключатели Умного Bottle и безопасных предметов в канале, когда выключен Автофарм (логика уже работала независимо)
-- Переработан визуал захваченной цели в комбо (рисуется только при зажатой кнопке комбо, в цветах текущей темы меню): плавная линия от Тинкера к цели, двойное пульсирующее кольцо с вращающимися рисками прицела и компактный шеврон над головой цели
+- Фикс добивания Лазером и реальной дальности каста (спасибо zivanov1 и fazeee за репорты!):
+- Учтена реальная сумма радиусов моделей (хитбоксов) для всех таргет-кнопок (Лазер, Шард, Дагон, Хекс, Етерил, Орчид, Алебарда, Нуллифаер, Форс, Еул): убрана мертвая зона на максимальной дистанции, где скрипт зря шел пешком вместо мгновенного каста
+- Добавлено безопасное добивание в 1-2 шага для летального Лазера, Шарда, Дагона и Кадуцея в Прокасте и Локе (Осада всегда бьет только с места): отдает каст напрямую с защитой от толпы, опасных зон, отводящего курсора и мгновенной разблокировкой при Блинке врага
+- Исправлен баг в Прокасте, когда Шард на перезарядке мешал сближению под летальный Лазер и тратил время на Турели и Марши до добивания цели с лоу HP
 en:
-- Critical Smart Bottle fix and upgraded combo target lock visual (thanks to bonov2083 for the report!):
-- Fixed critical v1.2.5 regression that stopped Bottle from drinking anywhere (signed -1 vs unsigned DOTA_RUNE_INVALID mismatch): Bottle now drinks properly during Rearm, TP, Fountain, Auto-Farm, and March Spam while still preserving stored runes
-- Unlocked Smart Bottle and safe channel item controls in menu when Auto-Farm is disabled (they already worked independently)
-- Upgraded active combo target lock visual (shown strictly while holding Combo key, synced to live menu theme): glowing tether line from Tinker to target, pulsing double reticle with rotating crosshair ticks, and minimal overhead chevron
+- Fixed lethal Laser finishing and true cast range (thanks to zivanov1 and fazeee for the reports!):
+- Added true hull-radius padding for all unit-target spells and items (Laser, Warp Flare, Dagon, Hex, EBlade, Orchid, Halberd, Nullifier, Force, Eul), eliminating the max-range dead zone that caused unnecessary walking instead of instant casts
+- Added safe native 1-2 step walk-cast lethal execute for Laser, Warp Flare, Dagon, and Caduceus in Burst and Lock (Siege stays strictly in place), guarded against crowds, danger zones, retreating cursor, and instant unlock if target blinks away
+- Fixed Burst range and priority bug where Warp Flare on cooldown blocked closing distance for lethal Laser and wasted time on Turrets or March before finishing low-HP targets
