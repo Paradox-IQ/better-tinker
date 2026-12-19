@@ -523,7 +523,7 @@ local localization = qLocalization.new({
 		tnk_upd_m_ask = "Ask me",
 		tnk_upd_m_auto = "Auto",
 		tnk_upd_m_off = "Off",
-		tnk_upd_status_lbl = "v1.2.7",
+		tnk_upd_status_lbl = "v1.2.8",
 		tnk_upd_check = "Check / Update",
 		tnk_upd_check_tip = "Check GitHub for a newer version and open the update card if available.",
 		tnk_upd_changelog = "What's New",
@@ -774,6 +774,7 @@ local localization = qLocalization.new({
 		tnk_lnk_eblade = "Ethereal Blade",
 		tnk_lnk_orchid = "Orchid / Bloodthorn",
 		tnk_lnk_laser = "Laser",
+		tnk_lnk_halberd = "Heaven's Halberd / Skypiercer",
 		tnk_lnk_dagon = "Dagon",
 		tnk_lnk_hex = "Hex",
 		tnk_combat_respect_bkb = "Respect BKB / Debuff Immunity",
@@ -793,6 +794,7 @@ local localization = qLocalization.new({
 		tnk_ci_shiva = "Shiva's Guard",
 		tnk_ci_orchid = "Orchid / Bloodthorn",
 		tnk_ci_atos = "Rod of Atos / Gleipnir",
+		tnk_ci_halberd = "Heaven's Halberd / Skypiercer",
 		tnk_ci_nullifier = "Nullifier",
 		tnk_ci_force = "Force Staff / Hurricane Pike",
 		tnk_ci_eul = "Eul / Wind Waker",
@@ -837,6 +839,7 @@ local localization = qLocalization.new({
 		tnk_act_shiva = "Shiva's Guard",
 		tnk_act_nullifier = "Nullifier",
 		tnk_act_atos = "Atos / Gleipnir",
+		tnk_act_halberd = "Halberd / Skypiercer",
 		tnk_act_eul = "Eul / Wind Waker",
 		tnk_act_starforge = "Starforge / Meteor Hammer",
 		tnk_act_glimmer = "Glimmer Cape",
@@ -1148,7 +1151,7 @@ local localization = qLocalization.new({
 		tnk_upd_m_ask = "Спрашивать",
 		tnk_upd_m_auto = "Авто",
 		tnk_upd_m_off = "Выкл",
-		tnk_upd_status_lbl = "v1.2.7",
+		tnk_upd_status_lbl = "v1.2.8",
 		tnk_upd_check = "Проверить / Обновить",
 		tnk_upd_check_tip = "Проверить новую версию на GitHub и открыть карточку обновления.",
 		tnk_upd_changelog = "Что нового",
@@ -1399,6 +1402,7 @@ local localization = qLocalization.new({
 		tnk_lnk_eblade = "Ethereal Blade",
 		tnk_lnk_orchid = "Orchid / Bloodthorn",
 		tnk_lnk_laser = "Лазер",
+		tnk_lnk_halberd = "Heaven's Halberd / Skypiercer",
 		tnk_lnk_dagon = "Dagon",
 		tnk_lnk_hex = "Хекс",
 		tnk_combat_respect_bkb = "Учитывать БКБ / Иммун к эффектам",
@@ -1418,6 +1422,7 @@ local localization = qLocalization.new({
 		tnk_ci_shiva = "Shiva's Guard",
 		tnk_ci_orchid = "Orchid / Bloodthorn",
 		tnk_ci_atos = "Rod of Atos / Gleipnir",
+		tnk_ci_halberd = "Heaven's Halberd / Skypiercer",
 		tnk_ci_nullifier = "Nullifier",
 		tnk_ci_force = "Force Staff / Hurricane Pike",
 		tnk_ci_eul = "Eul / Wind Waker",
@@ -1462,6 +1467,7 @@ local localization = qLocalization.new({
 		tnk_act_shiva = "Шива",
 		tnk_act_nullifier = "Нуллифаер",
 		tnk_act_atos = "Атос / Глейпнир",
+		tnk_act_halberd = "Алебарда / Skypiercer",
 		tnk_act_eul = "Еул / Винд Вейкер",
 		tnk_act_starforge = "Starforge / Meteor Hammer",
 		tnk_act_glimmer = "Глиммер",
@@ -1600,23 +1606,38 @@ local K = {
 	SCRIPT_TITLE = "Tinker Pro",
 	DB_KEY = "tinker_pro",
 	FINGERPRINT_KEY = "tnk_group_main",
-	VERSION = "v1.2.7",
+	VERSION = "v1.2.8",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Анти-суицид боевого Блинка и умный приоритет Шарда (спасибо bonov2083 и fazeee за репорты!):",
-			"Жесткий анти-суицид фильтр боевого Блинка: больше не прыгает в центр замеса под 2+ врагов без BKB, выбирает безопасный внешний край дальности каста или отменяет прыжок, а также честно считает врагов вокруг цели на всей дистанции",
-			"Усилен Блинк к курсору: не залезает в клещи между 2+ врагами и учитывает Мишку, панды, Аганим Vengeful Spirit и Tempest Double как живые угрозы",
-			"Умный приоритет Шарда (Warp Flare) в Burst и Lock: если цель чуть дальше Лазера, но достается Шардом, сразу кидает Шард первым для 100% замедления и добирает Турелями и Лазером; вблизи оставляет Шард последним, чтобы не выталкивать из-под Лазера"
+			"Поддержка Heaven's Halberd и Skypiercer в комбо (спасибо shivvykkol за идею!):",
+			"Добавлены парой Heaven's Halberd и улучшенный Skypiercer в боевые предметы (включены по умолчанию, работают по любой цели в Авто, Прокасте, Локе и вблизи в Осаде)",
+			"Умная цепочка дизарма: не наслаивается на Хекс, стан или уже активную Алебарду (продлевается под конец), не тратится в BKB, Lotus и Linken, но накидывается поверх Ethereal Blade",
+			"Добавлены кликабельные бейджи ВКЛ/ВЫКЛ в инвентаре, иконка в Конструкторе (сама меняется на Skypiercer при апгрейде), учет в Ex Machina и опция сбития Линки (выключена по умолчанию)"
 		},
 		en = {
-			"Anti-suicide Combat Blink and smart Warp Flare priority (thanks to bonov2083 and fazeee for the reports!):",
-			"Hard anti-suicide filter for Combat Blink: no longer blinks into 2+ enemies without BKB, prefers outer cast-range positions or cancels unsafe blinks, and counts enemies around the target at full range",
-			"Improved Cursor Blink safety: avoids blinking into a 2+ enemy sandwich and treats Spirit Bear, Brewlings, Venge Aghs, and Tempest Double as live blink-avoidance threats",
-			"Smart Warp Flare (Shard) priority in Burst and Lock: opens with Shard when target is outside Laser range but inside Shard range for instant 100% slow, and keeps Shard after Laser at close range"
+			"Heaven's Halberd and Skypiercer combo support (thanks to shivvykkol for the suggestion!):",
+			"Added paired Heaven's Halberd and upgraded Skypiercer to Combat Items (enabled by default, casts on any valid target in Auto, Burst, Lock, and close range in Siege)",
+			"Smart disarm chaining: avoids stacking over Hex, stun, or active disarm (chains right before expiry), respects BKB, Lotus, and Linken, and still applies over Ethereal Blade",
+			"Added inventory ON/OFF badges for both items, Combo Constructor icon (auto-switches to Skypiercer when upgraded), Ex Machina refresh check, and optional Linken breaker entry (OFF by default)"
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.8",
+			ru = {
+				"Поддержка Heaven's Halberd и Skypiercer в комбо (спасибо shivvykkol за идею!):",
+				"Добавлены парой Heaven's Halberd и улучшенный Skypiercer в боевые предметы (включены по умолчанию, работают по любой цели в Авто, Прокасте, Локе и вблизи в Осаде)",
+				"Умная цепочка дизарма: не наслаивается на Хекс, стан или уже активную Алебарду (продлевается под конец), не тратится в BKB, Lotus и Linken, но накидывается поверх Ethereal Blade",
+				"Добавлены кликабельные бейджи ВКЛ/ВЫКЛ в инвентаре, иконка в Конструкторе (сама меняется на Skypiercer при апгрейде), учет в Ex Machina и опция сбития Линки (выключена по умолчанию)"
+			},
+			en = {
+				"Heaven's Halberd and Skypiercer combo support (thanks to shivvykkol for the suggestion!):",
+				"Added paired Heaven's Halberd and upgraded Skypiercer to Combat Items (enabled by default, casts on any valid target in Auto, Burst, Lock, and close range in Siege)",
+				"Smart disarm chaining: avoids stacking over Hex, stun, or active disarm (chains right before expiry), respects BKB, Lotus, and Linken, and still applies over Ethereal Blade",
+				"Added inventory ON/OFF badges for both items, Combo Constructor icon (auto-switches to Skypiercer when upgraded), Ex Machina refresh check, and optional Linken breaker entry (OFF by default)"
+			},
+		},
 		{
 			ver = "v1.2.7",
 			ru = {
@@ -2031,6 +2052,7 @@ local K = {
 		{ id = "force", code = "f", key = "tnk_act_force", icon = "panorama/images/items/force_staff_png.vtex_c", pair = { { "item_caduceus", "panorama/images/items/caduceus_png.vtex_c" }, { "item_hurricane_pike", "panorama/images/items/hurricane_pike_png.vtex_c" } } },
 		{ id = "orchid", code = "o", key = "tnk_act_orchid", icon = "panorama/images/items/orchid_png.vtex_c", pair = { { "item_bloodthorn", "panorama/images/items/bloodthorn_png.vtex_c" } } },
 		{ id = "atos", code = "a", key = "tnk_act_atos", icon = "panorama/images/items/rod_of_atos_png.vtex_c", pair = { { "item_gungir", "panorama/images/items/gungir_png.vtex_c" } } },
+		{ id = "halberd", code = "y", key = "tnk_act_halberd", icon = "panorama/images/items/heavens_halberd_png.vtex_c", pair = { { "item_skypiercer", "panorama/images/items/skypiercer_png.vtex_c" } } },
 		{ id = "eul", code = "u", key = "tnk_act_eul", icon = "panorama/images/items/cyclone_png.vtex_c", pair = { { "item_wind_waker", "panorama/images/items/wind_waker_png.vtex_c" } } },
 		{ id = "shiva", code = "s", key = "tnk_act_shiva", icon = "panorama/images/items/shivas_guard_png.vtex_c" },
 		{ id = "glimmer", code = "g", key = "tnk_act_glimmer", icon = "panorama/images/items/glimmer_cape_png.vtex_c" },
@@ -2057,6 +2079,8 @@ local K = {
 		item_bloodthorn = { w = "cmb_use_items", item = "tnk_ci_orchid" },
 		item_rod_of_atos = { w = "cmb_use_items", item = "tnk_ci_atos" },
 		item_gungir = { w = "cmb_use_items", item = "tnk_ci_atos" },
+		item_heavens_halberd = { w = "cmb_use_items", item = "tnk_ci_halberd" },
+		item_skypiercer = { w = "cmb_use_items", item = "tnk_ci_halberd" },
 		item_nullifier = { w = "cmb_use_items", item = "tnk_ci_nullifier" },
 		item_black_king_bar = { w = "cmb_use_items", item = "tnk_ci_bkb" },
 		item_bloodstone = { w = "cmb_use_items", item = "tnk_ci_sustain" },
@@ -2068,8 +2092,8 @@ local K = {
 		item_swift_blink = { w = "combat_blink_mode", blink = true },
 		item_overwhelming_blink = { w = "combat_blink_mode", blink = true },
 	},
-	COMBAT_LINKEN_KEYS = { "tnk_lnk_force", "tnk_lnk_atos", "tnk_lnk_eul", "tnk_lnk_nullifier", "tnk_lnk_warp", "tnk_lnk_eblade", "tnk_lnk_orchid", "tnk_lnk_laser", "tnk_lnk_dagon", "tnk_lnk_hex" },
-	COMBAT_ITEM_KEYS = { "tnk_ci_bkb", "tnk_ci_sustain", "tnk_ci_hex", "tnk_ci_orchid", "tnk_ci_atos", "tnk_ci_nullifier", "tnk_ci_eblade", "tnk_ci_dagon", "tnk_ci_shiva", "tnk_ci_caduceus", "tnk_ci_force", "tnk_ci_eul", "tnk_ci_neutrals", "tnk_ci_starforge" },
+	COMBAT_LINKEN_KEYS = { "tnk_lnk_force", "tnk_lnk_atos", "tnk_lnk_eul", "tnk_lnk_nullifier", "tnk_lnk_warp", "tnk_lnk_eblade", "tnk_lnk_orchid", "tnk_lnk_laser", "tnk_lnk_halberd", "tnk_lnk_dagon", "tnk_lnk_hex" },
+	COMBAT_ITEM_KEYS = { "tnk_ci_bkb", "tnk_ci_sustain", "tnk_ci_hex", "tnk_ci_orchid", "tnk_ci_atos", "tnk_ci_halberd", "tnk_ci_nullifier", "tnk_ci_eblade", "tnk_ci_dagon", "tnk_ci_shiva", "tnk_ci_caduceus", "tnk_ci_force", "tnk_ci_eul", "tnk_ci_neutrals", "tnk_ci_starforge" },
 	CUSTOM_DEFAULTS = {
 		[5] = { actions = { "hex", "starforge", "eblade", "dagon", "laser", "rearm" }, opt_blink = true, opt_linken = true, opt_hitrun = true, opt_rearm = true },
 		[6] = { actions = { "warp", "turrets", "rearm", "glimmer" }, opt_blink = false, opt_linken = true, opt_hitrun = true, opt_rearm = true },
@@ -2113,6 +2137,7 @@ local K = {
 		[Enum.ModifierState.MODIFIER_STATE_ROOTED] = true,
 		[Enum.ModifierState.MODIFIER_STATE_HEXED] = true,
 		[Enum.ModifierState.MODIFIER_STATE_TAUNTED] = true,
+		[Enum.ModifierState.MODIFIER_STATE_DISARMED] = true,
 	},
 	AURA_CC_MODS = {
 		"modifier_faceless_void_chronosphere_freeze",
@@ -3542,6 +3567,7 @@ do
 		{ "tnk_lnk_eblade", "panorama/images/items/ethereal_blade_png.vtex_c", true },
 		{ "tnk_lnk_orchid", "panorama/images/items/orchid_png.vtex_c", true },
 		{ "tnk_lnk_laser", "panorama/images/spellicons/tinker_laser_png.vtex_c", true },
+		{ "tnk_lnk_halberd", "panorama/images/items/heavens_halberd_png.vtex_c", false },
 		{ "tnk_lnk_dagon", "panorama/images/items/dagon_5_png.vtex_c", false },
 		{ "tnk_lnk_hex", "panorama/images/items/sheepstick_png.vtex_c", false },
 	}, false)
@@ -3560,6 +3586,7 @@ do
 		{ "tnk_ci_hex", "panorama/images/items/sheepstick_png.vtex_c", true },
 		{ "tnk_ci_orchid", "panorama/images/items/orchid_png.vtex_c", true },
 		{ "tnk_ci_atos", "panorama/images/items/rod_of_atos_png.vtex_c", true },
+		{ "tnk_ci_halberd", "panorama/images/items/heavens_halberd_png.vtex_c", true },
 		{ "tnk_ci_nullifier", "panorama/images/items/nullifier_png.vtex_c", true },
 		{ "tnk_ci_eblade", "panorama/images/items/ethereal_blade_png.vtex_c", true },
 		{ "tnk_ci_dagon", "panorama/images/items/dagon_5_png.vtex_c", true },
@@ -20017,8 +20044,8 @@ function H.try_combat_danger_escape(me, target, now)
 end
 
 function H.get_target_cc_info(target, now)
-	local imm_rem, hex_rem, inv_rem, stun_rem, warp_rem = 0, 0, 0, 0, 0
-	if not target then return 0, 0, 0, 0, 0, 0 end
+	local imm_rem, hex_rem, inv_rem, stun_rem, warp_rem, disarm_rem, halberd_rem = 0, 0, 0, 0, 0, 0, 0
+	if not target then return 0, 0, 0, 0, 0, 0, false, 0, 0 end
 	local t = now or GameRules.GetGameTime()
 	if NPC.GetStatesDuration then
 		local st = NPC.GetStatesDuration(target, K.CC_STATE_MAP, true)
@@ -20027,12 +20054,14 @@ function H.get_target_cc_info(target, now)
 			local rr = tonumber(st[Enum.ModifierState.MODIFIER_STATE_ROOTED]) or 0
 			local hr = tonumber(st[Enum.ModifierState.MODIFIER_STATE_HEXED]) or 0
 			local tr = tonumber(st[Enum.ModifierState.MODIFIER_STATE_TAUNTED]) or 0
+			local dr = tonumber(st[Enum.ModifierState.MODIFIER_STATE_DISARMED]) or 0
 			if sr > stun_rem then stun_rem = sr end
 			if tr > stun_rem then stun_rem = tr end
 			if sr > imm_rem then imm_rem = sr end
 			if tr > imm_rem then imm_rem = tr end
 			if rr > imm_rem then imm_rem = rr end
 			if hr > hex_rem then hex_rem = hr end
+			if dr > disarm_rem then disarm_rem = dr end
 		end
 	end
 	local ally_cc_active = false
@@ -20053,6 +20082,14 @@ function H.get_target_cc_info(target, now)
 			warp_rem = wdt - t
 		end
 	end
+	local hm = NPC.GetModifier(target, "modifier_heavens_halberd_debuff")
+	if hm then
+		local hdt = Modifier.GetDieTime(hm) or 0
+		if hdt > t then
+			halberd_rem = hdt - t
+			if halberd_rem > disarm_rem then disarm_rem = halberd_rem end
+		end
+	end
 	for i = 1, #K.INVULN_TIMED_MODS do
 		local m = NPC.GetModifier(target, K.INVULN_TIMED_MODS[i])
 		if m then
@@ -20063,7 +20100,7 @@ function H.get_target_cc_info(target, now)
 			end
 		end
 	end
-	return imm_rem, hex_rem, math.max(imm_rem, hex_rem), inv_rem, stun_rem, warp_rem, ally_cc_active
+	return imm_rem, hex_rem, math.max(imm_rem, hex_rem), inv_rem, stun_rem, warp_rem, ally_cc_active, disarm_rem, halberd_rem
 end
 
 function H.get_hero_barriers(target)
@@ -20252,6 +20289,18 @@ function H.combat_should_skip_hex(chk)
 	return hard_left > 0.35
 end
 
+function H.combat_should_skip_halberd(chk)
+	if not chk then return false end
+	if (chk.halberd_rem or 0) > 0.35 then return true end
+	if chk.disarmed and (not chk.ethereal) then
+		if (chk.cc_disarm_rem or 0) > 0.35 or (not NPC.GetStatesDuration) then
+			return true
+		end
+	end
+	local hard_left = math.max(chk.cc_stun_rem or 0, chk.cc_hex_rem or 0)
+	return hard_left > 0.35
+end
+
 function H.refresh_special_units(me, now)
 	local c = state.combat
 	if not c or not me then return {} end
@@ -20419,10 +20468,13 @@ function H.combat_target_checks(me, target, now)
 		ally_cc_active = false,
 		hexed = false,
 		silenced = false,
+		disarmed = false,
 		cc_immobile_rem = 0,
 		cc_hex_rem = 0,
 		cc_stun_rem = 0,
 		cc_warp_rem = 0,
+		cc_disarm_rem = 0,
+		halberd_rem = 0,
 		cc_rem = 0,
 		magic_mult = 0.75,
 		magic_bar = 0,
@@ -20452,11 +20504,13 @@ function H.combat_target_checks(me, target, now)
 	res.max_hp = math.max(1, Entity.GetMaxHealth(target) or 1)
 	res.hp_pct = res.hp / res.max_hp
 
-	local imm_rem, hex_rem, cc_rem, inv_rem, stun_rem, warp_rem, ally_cc_act = H.get_target_cc_info(target, now)
+	local imm_rem, hex_rem, cc_rem, inv_rem, stun_rem, warp_rem, ally_cc_act, disarm_rem, halberd_rem = H.get_target_cc_info(target, now)
 	res.cc_immobile_rem = imm_rem
 	res.cc_hex_rem = hex_rem
 	res.cc_stun_rem = stun_rem
 	res.cc_warp_rem = warp_rem
+	res.cc_disarm_rem = disarm_rem or 0
+	res.halberd_rem = halberd_rem or 0
 	res.cc_rem = cc_rem
 	res.ally_cc_active = (ally_cc_act == true)
 	res.invuln_timed = (inv_rem > 0.05)
@@ -20492,6 +20546,9 @@ function H.combat_target_checks(me, target, now)
 		or NPC.HasModifier(target, "modifier_necrolyte_sadist_active")
 	res.hexed = NPC.HasState(target, Enum.ModifierState.MODIFIER_STATE_HEXED)
 	res.silenced = NPC.IsSilenced and NPC.IsSilenced(target) == true or false
+	res.disarmed = (res.cc_disarm_rem > 0.05)
+		or NPC.HasState(target, Enum.ModifierState.MODIFIER_STATE_DISARMED)
+		or NPC.HasModifier(target, "modifier_heavens_halberd_debuff")
 	res.rooted_or_stunned = (NPC.IsStunned and NPC.IsStunned(target) == true)
 		or NPC.HasState(target, Enum.ModifierState.MODIFIER_STATE_ROOTED)
 		or NPC.HasState(target, Enum.ModifierState.MODIFIER_STATE_TAUNTED)
@@ -20663,6 +20720,9 @@ function H.combat_pop_linken(me, target, chk, dist, now)
 				H.mark_laser_pending(me, ab, target, cd_bl, dist, H.combat_cast_range(me, ab, 600), now)
 				return true
 			end
+		elseif choice == "tnk_lnk_halberd" and not (resp_lotus and chk.lotus) then
+			local it = H.combat_get_item(me, { "item_skypiercer", "item_heavens_halberd" })
+			if try_pop(it, 500, true) then return true end
 		elseif choice == "tnk_lnk_dagon" and not (resp_lotus and chk.lotus) then
 			local dg = H.combat_find_dagon(me)
 			if try_pop(dg, 700, true) then return true end
@@ -21335,6 +21395,11 @@ function H.combat_cast_items(me, target, chk, style, dist, now)
 					return true
 				end
 			end
+		elseif choice == "tnk_ci_halberd" and not H.combat_should_skip_halberd(chk) then
+			local hlb = H.combat_get_item(me, { "item_skypiercer", "item_heavens_halberd" })
+			if try_tgt(hlb, 500, true, true, false) then
+				return true
+			end
 		elseif choice == "tnk_ci_nullifier" then
 			local nul = NPC.GetItem(me, "item_nullifier", true)
 			local has_save = chk.ethereal
@@ -21502,10 +21567,12 @@ function H.combat_cast_items(me, target, chk, style, dist, now)
 						local hex = NPC.GetItem(me, "item_sheepstick", true)
 						local dg = H.combat_find_dagon(me)
 						local eb = NPC.GetItem(me, "item_ethereal_blade", true)
+						local hlb_em = H.combat_get_item(me, { "item_skypiercer", "item_heavens_halberd" })
 						local blk = H.find_blink(me)
 						local need_ref = (hex and (Ability.GetCooldown(hex) or 0) > 2.0)
 							or (dg and (Ability.GetCooldown(dg) or 0) > 2.0)
 							or (eb and (Ability.GetCooldown(eb) or 0) > 2.0)
+							or (hlb_em and (Ability.GetCooldown(hlb_em) or 0) > 2.0)
 							or (blk and (Ability.GetCooldown(blk) or 0) > 2.0)
 						if need_ref and H.cast_no_target(me, neut, true, "tnk_cmb") then
 							H.combat_mark_item_cast(nn, now)
@@ -23044,6 +23111,38 @@ function H.combat_cast_siege(me, target, chk, dist, now)
 				end
 			end
 		end
+		if ui.cmb_use_items:Get("tnk_ci_halberd") then
+			local hlb_s = H.combat_get_item(me, { "item_skypiercer", "item_heavens_halberd" })
+			if hlb_s and H.can_cast(hlb_s, me) then
+				local anm_hs = Ability.GetName(hlb_s) or "item_heavens_halberd"
+				if not H.combat_item_debounced(anm_hs, now) then
+					local resp_bkb_s = ui.combat_respect_bkb and ui.combat_respect_bkb:Get()
+					local resp_lot_s = ui.combat_respect_lotus and ui.combat_respect_lotus:Get()
+					local h_rng_s = H.combat_cast_range(me, hlb_s, 500) + 15
+					local hcands = {}
+					if closest_e then hcands[#hcands + 1] = closest_e end
+					if target and target ~= closest_e then hcands[#hcands + 1] = target end
+					for hi = 1, #hcands do
+						local htgt = hcands[hi]
+						local hchk = (htgt == target and chk) or H.combat_target_checks(me, htgt, now)
+						if hchk and hchk.valid and not hchk.linken and not (resp_bkb_s and hchk.bkb) and not (resp_lot_s and hchk.lotus) and not H.combat_should_skip_halberd(hchk) then
+							if H.dist2d(me_pos, hchk.pos) <= h_rng_s then
+								local cd_s_hl = Ability.GetCooldown(hlb_s) or 0
+								if H.cast_target(me, hlb_s, htgt, true, "tnk_cmb") then
+									H.combat_mark_item_cast(anm_hs, now)
+									state.combat.last_cast_at = now
+									local lock_s_hl = H.combat_turn_lock_time(me, hchk.pos, 0.16)
+									state.combat.next_order_at = now + 0.03
+									H.combat_lock_cast_move(hlb_s, cd_s_hl, now, lock_s_hl, math.min(lock_s_hl, 0.18))
+									H.trace_combat(now, anm_hs, htgt, "CAST", "siege")
+									return true
+								end
+							end
+						end
+					end
+				end
+			end
+		end
 		if ui.cmb_use_items:Get("tnk_ci_caduceus") then
 			local cad = NPC.GetItem(me, "item_caduceus", true)
 			if cad and H.can_cast(cad, me) and not H.combat_item_debounced("item_caduceus", now) then
@@ -23639,6 +23738,9 @@ function H.combat_action_status(me, target, chk, dist, act_id, now, next_req_r)
 			return "ready", gr
 		end
 		return chk_tgt(NPC.GetItem(me, "item_rod_of_atos", true), 1150, true, true, false)
+	elseif act_id == "halberd" then
+		if H.combat_should_skip_halberd(chk) then return "skip", 0 end
+		return chk_tgt(H.combat_get_item(me, { "item_skypiercer", "item_heavens_halberd" }), 500, true, true, false)
 	elseif act_id == "bkb" then
 		local bkb = NPC.GetItem(me, "item_black_king_bar", true)
 		if bkb and H.can_cast(bkb, me) and not H.combat_item_debounced("item_black_king_bar", now) and not H.me_has_debuff_immune(me) then
@@ -23799,6 +23901,8 @@ function H.combat_exec_action(me, target, chk, dist, act_id, now, req_r)
 			end
 		end
 		return try_t(NPC.GetItem(me, "item_rod_of_atos", true), 1150, true, true, false, 0.03)
+	elseif act_id == "halberd" then
+		return (not H.combat_should_skip_halberd(chk)) and try_t(H.combat_get_item(me, { "item_skypiercer", "item_heavens_halberd" }), 500, true, true, false, 0.03)
 	elseif act_id == "bkb" then
 		local bkb = NPC.GetItem(me, "item_black_king_bar", true)
 		if bkb and H.can_cast(bkb, me) and not H.combat_item_debounced("item_black_king_bar", now) and not H.me_has_debuff_immune(me) then
@@ -23884,7 +23988,7 @@ function H.combat_cast_custom(me, target, chk, dist, now)
 	for i = 1, #acts do
 		local aid = acts[i]
 		local is_noturn_inst = (aid == "bkb" or aid == "shiva")
-		local is_tgt_inst = (aid == "hex" or aid == "orchid" or aid == "atos" or aid == "nullifier" or aid == "eblade" or aid == "dagon")
+		local is_tgt_inst = (aid == "hex" or aid == "orchid" or aid == "atos" or aid == "halberd" or aid == "nullifier" or aid == "eblade" or aid == "dagon")
 		local next_req_r = nil
 		if aid == "blink" then
 			for k = i + 1, #acts do
@@ -25065,6 +25169,7 @@ function H.cfg_schema()
 		{ k = "leb", w = "combat_linken_pop", item = "tnk_lnk_eblade", master = "clp", t = "b", def = true },
 		{ k = "lo", w = "combat_linken_pop", item = "tnk_lnk_orchid", master = "clp", t = "b", def = true },
 		{ k = "ll", w = "combat_linken_pop", item = "tnk_lnk_laser", master = "clp", t = "b", def = true },
+		{ k = "lhl", w = "combat_linken_pop", item = "tnk_lnk_halberd", master = "clp", t = "b", def = false },
 		{ k = "ld", w = "combat_linken_pop", item = "tnk_lnk_dagon", master = "clp", t = "b", def = false },
 		{ k = "lh", w = "combat_linken_pop", item = "tnk_lnk_hex", master = "clp", t = "b", def = false },
 		{ k = "crb", w = "combat_respect_bkb", t = "b", def = true },
@@ -25079,6 +25184,7 @@ function H.cfg_schema()
 		{ k = "cis", w = "cmb_use_items", item = "tnk_ci_shiva", master = "cui", t = "b", def = true },
 		{ k = "cio", w = "cmb_use_items", item = "tnk_ci_orchid", master = "cui", t = "b", def = true },
 		{ k = "cia", w = "cmb_use_items", item = "tnk_ci_atos", master = "cui", t = "b", def = true },
+		{ k = "cihl", w = "cmb_use_items", item = "tnk_ci_halberd", master = "cui", t = "b", def = true },
 		{ k = "cin", w = "cmb_use_items", item = "tnk_ci_nullifier", master = "cui", t = "b", def = true },
 		{ k = "cif", w = "cmb_use_items", item = "tnk_ci_force", master = "cui", t = "b", def = true },
 		{ k = "cieu", w = "cmb_use_items", item = "tnk_ci_eul", master = "cui", t = "b", def = true },
@@ -25963,11 +26069,13 @@ function H.tick_combat(me, now)
 		if target and chk and chk.valid and (not chk.linken) and (not (resp_bkb_cb and chk.bkb)) and (not (resp_lot_cb and chk.lotus)) and tgt_dist >= 340 and tgt_dist <= (l_rng_c + 20) and ui.cmb_use_items then
 			local hx_cb = ui.cmb_use_items:Get("tnk_ci_hex") and (not H.combat_should_skip_hex(chk)) and NPC.GetItem(me, "item_sheepstick", true) or nil
 			local or_cb = ui.cmb_use_items:Get("tnk_ci_orchid") and (not chk.silenced) and H.combat_get_item(me, { "item_bloodthorn", "item_orchid" }) or nil
+			local hlb_cb = ui.cmb_use_items:Get("tnk_ci_halberd") and (not H.combat_should_skip_halberd(chk)) and H.combat_get_item(me, { "item_skypiercer", "item_heavens_halberd" }) or nil
 			local eb_cb = ui.cmb_use_items:Get("tnk_ci_eblade") and (not chk.ethereal) and NPC.GetItem(me, "item_ethereal_blade", true) or nil
 			local dg_cb = ui.cmb_use_items:Get("tnk_ci_dagon") and (not chk.unkillable) and H.combat_find_dagon(me) or nil
 			local sh_cb = ui.cmb_use_items:Get("tnk_ci_shiva") and NPC.GetItem(me, "item_shivas_guard", true) or nil
 			if (hx_cb and H.can_cast(hx_cb, me) and tgt_dist <= H.combat_cast_range(me, hx_cb, 800) + 15)
 				or (or_cb and H.can_cast(or_cb, me) and tgt_dist <= H.combat_cast_range(me, or_cb, 900) + 15)
+				or (hlb_cb and H.can_cast(hlb_cb, me) and tgt_dist <= H.combat_cast_range(me, hlb_cb, 500) + 15)
 				or (eb_cb and H.can_cast(eb_cb, me) and tgt_dist <= H.combat_cast_range(me, eb_cb, 800) + 15)
 				or (dg_cb and H.can_cast(dg_cb, me) and tgt_dist <= H.combat_cast_range(me, dg_cb, 700) + 15)
 				or (sh_cb and H.can_cast(sh_cb, me) and tgt_dist <= 860)
