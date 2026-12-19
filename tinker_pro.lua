@@ -523,7 +523,7 @@ local localization = qLocalization.new({
 		tnk_upd_m_ask = "Ask me",
 		tnk_upd_m_auto = "Auto",
 		tnk_upd_m_off = "Off",
-		tnk_upd_status_lbl = "v1.2.8",
+		tnk_upd_status_lbl = "v1.2.9",
 		tnk_upd_check = "Check / Update",
 		tnk_upd_check_tip = "Check GitHub for a newer version and open the update card if available.",
 		tnk_upd_changelog = "What's New",
@@ -1151,7 +1151,7 @@ local localization = qLocalization.new({
 		tnk_upd_m_ask = "Спрашивать",
 		tnk_upd_m_auto = "Авто",
 		tnk_upd_m_off = "Выкл",
-		tnk_upd_status_lbl = "v1.2.8",
+		tnk_upd_status_lbl = "v1.2.9",
 		tnk_upd_check = "Проверить / Обновить",
 		tnk_upd_check_tip = "Проверить новую версию на GitHub и открыть карточку обновления.",
 		tnk_upd_changelog = "Что нового",
@@ -1606,23 +1606,38 @@ local K = {
 	SCRIPT_TITLE = "Tinker Pro",
 	DB_KEY = "tinker_pro",
 	FINGERPRINT_KEY = "tnk_group_main",
-	VERSION = "v1.2.8",
+	VERSION = "v1.2.9",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Поддержка Heaven's Halberd и Skypiercer в комбо (спасибо shivvykkol за идею!):",
-			"Добавлены парой Heaven's Halberd и улучшенный Skypiercer в боевые предметы (включены по умолчанию, работают по любой цели в Авто, Прокасте, Локе и вблизи в Осаде)",
-			"Умная цепочка дизарма: не наслаивается на Хекс, стан или уже активную Алебарду (продлевается под конец), не тратится в BKB, Lotus и Linken, но накидывается поверх Ethereal Blade",
-			"Добавлены кликабельные бейджи ВКЛ/ВЫКЛ в инвентаре, иконка в Конструкторе (сама меняется на Skypiercer при апгрейде), учет в Ex Machina и опция сбития Линки (выключена по умолчанию)"
+			"Срочный фикс Bottle и новый визуал захвата цели (спасибо bonov2083 за репорт!):",
+			"Исправлен критический баг с v1.2.5, из-за которого Bottle вообще перестал питься (несовпадение знакового -1 и беззнакового DOTA_RUNE_INVALID): снова корректно пьется в Rearm, TP, на фонтане, в автофарме и спаме Маршей, а хранимые руны по-прежнему защищены",
+			"Разблокированы переключатели Умного Bottle и безопасных предметов в канале, когда выключен Автофарм (логика уже работала независимо)",
+			"Переработан визуал захваченной цели в комбо (рисуется только при зажатой кнопке комбо, в цветах текущей темы меню): плавная линия от Тинкера к цели, двойное пульсирующее кольцо с вращающимися рисками прицела и компактный шеврон над головой цели"
 		},
 		en = {
-			"Heaven's Halberd and Skypiercer combo support (thanks to shivvykkol for the suggestion!):",
-			"Added paired Heaven's Halberd and upgraded Skypiercer to Combat Items (enabled by default, casts on any valid target in Auto, Burst, Lock, and close range in Siege)",
-			"Smart disarm chaining: avoids stacking over Hex, stun, or active disarm (chains right before expiry), respects BKB, Lotus, and Linken, and still applies over Ethereal Blade",
-			"Added inventory ON/OFF badges for both items, Combo Constructor icon (auto-switches to Skypiercer when upgraded), Ex Machina refresh check, and optional Linken breaker entry (OFF by default)"
+			"Critical Smart Bottle fix and upgraded combo target lock visual (thanks to bonov2083 for the report!):",
+			"Fixed critical v1.2.5 regression that stopped Bottle from drinking anywhere (signed -1 vs unsigned DOTA_RUNE_INVALID mismatch): Bottle now drinks properly during Rearm, TP, Fountain, Auto-Farm, and March Spam while still preserving stored runes",
+			"Unlocked Smart Bottle and safe channel item controls in menu when Auto-Farm is disabled (they already worked independently)",
+			"Upgraded active combo target lock visual (shown strictly while holding Combo key, synced to live menu theme): glowing tether line from Tinker to target, pulsing double reticle with rotating crosshair ticks, and minimal overhead chevron"
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.9",
+			ru = {
+				"Срочный фикс Bottle и новый визуал захвата цели (спасибо bonov2083 за репорт!):",
+				"Исправлен критический баг с v1.2.5, из-за которого Bottle вообще перестал питься (несовпадение знакового -1 и беззнакового DOTA_RUNE_INVALID): снова корректно пьется в Rearm, TP, на фонтане, в автофарме и спаме Маршей, а хранимые руны по-прежнему защищены",
+				"Разблокированы переключатели Умного Bottle и безопасных предметов в канале, когда выключен Автофарм (логика уже работала независимо)",
+				"Переработан визуал захваченной цели в комбо (рисуется только при зажатой кнопке комбо, в цветах текущей темы меню): плавная линия от Тинкера к цели, двойное пульсирующее кольцо с вращающимися рисками прицела и компактный шеврон над головой цели"
+			},
+			en = {
+				"Critical Smart Bottle fix and upgraded combo target lock visual (thanks to bonov2083 for the report!):",
+				"Fixed critical v1.2.5 regression that stopped Bottle from drinking anywhere (signed -1 vs unsigned DOTA_RUNE_INVALID mismatch): Bottle now drinks properly during Rearm, TP, Fountain, Auto-Farm, and March Spam while still preserving stored runes",
+				"Unlocked Smart Bottle and safe channel item controls in menu when Auto-Farm is disabled (they already worked independently)",
+				"Upgraded active combo target lock visual (shown strictly while holding Combo key, synced to live menu theme): glowing tether line from Tinker to target, pulsing double reticle with rotating crosshair ticks, and minimal overhead chevron"
+			},
+		},
 		{
 			ver = "v1.2.8",
 			ru = {
@@ -4060,7 +4075,7 @@ local R = {
 local function refresh_disabled()
 	local on = ui.enable:Get()
 	local fin_on = on and ui.use_finishers:Get()
-	local bot_on = on and ui.auto_bottle:Get()
+	local bot_on = ui.auto_bottle:Get()
 	local esc_on = on and ui.smart_escape:Get()
 	local blk_on = on and ui.blink_travel:Get()
 	local pm_on = on and ui.pause_manual:Get()
@@ -4118,10 +4133,10 @@ local function refresh_disabled()
 	ui.fin_aa_max_hits:Disabled(not aa_on)
 	ui.fin_aa_max_lvl:Disabled(not aa_on)
 	ui.camp_kite_hp:Disabled(not on)
-	ui.auto_bottle:Disabled(not on)
+	ui.auto_bottle:Disabled(false)
 	ui.bottle_channel:Disabled(not bot_on)
 	ui.bottle_fountain_tp:Disabled(not bot_on)
-	ui.manual_channel_items:Disabled(not on)
+	ui.manual_channel_items:Disabled(false)
 	ui.auto_neutrals:Disabled(not on)
 	ui.blink_travel:Disabled(not on)
 	ui.blink_hold_dark:Disabled(not blk_on)
@@ -9712,6 +9727,17 @@ function H.get_active_channel_ability(me)
 	return nil
 end
 
+function H.bottle_has_rune(bottle)
+	if not bottle or not Bottle or type(Bottle.GetRuneType) ~= "function" then return false end
+	local rt = Bottle.GetRuneType(bottle)
+	if type(rt) ~= "number" then return false end
+	if Enum and Enum.RuneType and Enum.RuneType.DOTA_RUNE_INVALID ~= nil and rt == Enum.RuneType.DOTA_RUNE_INVALID then
+		return false
+	end
+	local max_r = (Enum and Enum.RuneType and Enum.RuneType.DOTA_RUNE_COUNT) or 10
+	return rt >= 0 and rt < max_r
+end
+
 function H.tick_bottle(me, now)
 	if not (ui.auto_bottle and ui.auto_bottle:Get()) then return end
 	if H.is_disabled_self(me) then return end
@@ -9721,9 +9747,7 @@ function H.tick_bottle(me, now)
 	local bottle = NPC.GetItem(me, "item_bottle", true)
 	if not bottle or Ability.CanBeExecuted(bottle) ~= -1 then return end
 	if Item.GetCurrentCharges(bottle) <= 0 then return end
-	if Bottle and type(Bottle.GetRuneType) == "function" and Enum and Enum.RuneType and Enum.RuneType.DOTA_RUNE_INVALID ~= nil then
-		if Bottle.GetRuneType(bottle) ~= Enum.RuneType.DOTA_RUNE_INVALID then return end
-	end
+	if H.bottle_has_rune(bottle) then return end
 	if NPC.HasModifier(me, "modifier_bottle_regeneration") then return end
 
 	local hp = Entity.GetHealth(me) or 0
@@ -10279,9 +10303,7 @@ function H.get_avail_mana(me, extra_sec, plan_mode)
 	local sec_w = math.max(0, extra_sec or 0)
 	local bottle = NPC.GetItem(me, "item_bottle", true)
 	local charges = bottle and Item.GetCurrentCharges(bottle) or 0
-	if charges > 0 and Bottle and type(Bottle.GetRuneType) == "function" and Enum and Enum.RuneType and Enum.RuneType.DOTA_RUNE_INVALID ~= nil then
-		if Bottle.GetRuneType(bottle) ~= Enum.RuneType.DOTA_RUNE_INVALID then charges = 0 end
-	end
+	if charges > 0 and H.bottle_has_rune(bottle) then charges = 0 end
 	local active_b_mana = 0
 	local active_b_rem = 0
 	local bmod = NPC.GetModifier(me, "modifier_bottle_regeneration")
@@ -24210,10 +24232,58 @@ function H.draw_combat_world(me, now)
 		end
 	end
 
-	if c.active and c.target and Entity.IsAlive(c.target) then
+	if c.active and c.target and Entity.IsNPC(c.target) and Entity.IsAlive(c.target) and not Entity.IsDormant(c.target) then
 		local tp = Entity.GetAbsOrigin(c.target)
 		if tp then
-			H.world_circle(tp, 68, H.panel_alpha(pri, 0.85), 2.1)
+			local hi = th.active_widgets_text
+			local pulse = 0.5 + 0.5 * math.sin(now * 6.5)
+			local spin = now * 1.35
+			local dx, dy, dist_t = H.norm2d(tp.x - me_pos.x, tp.y - me_pos.y)
+			if dist_t > 140 then
+				local p1 = Vector(me_pos.x + dx * 56, me_pos.y + dy * 56, me_pos.z + 24)
+				local p2 = Vector(tp.x - dx * 76, tp.y - dy * 76, tp.z + 24)
+				local s1, ok1 = Render.WorldToScreen(p1)
+				local s2, ok2 = Render.WorldToScreen(p2)
+				if ok1 and ok2 then
+					Render.Line(s1, s2, H.panel_alpha(pri, 0.18), 4.4)
+					Render.Line(s1, s2, H.panel_alpha(pri, 0.82), 1.6)
+					Render.FilledCircle(s2, 5.5, H.panel_alpha(pri, 0.24), 0, 1, 14)
+					Render.FilledCircle(s2, 2.8, H.panel_alpha(hi, 0.92), 0, 1, 12)
+				end
+			end
+			H.world_circle(tp, 74 + pulse * 6, H.panel_alpha(pri, 0.22), 4.8)
+			H.world_circle(tp, 66, Color(8, 10, 14, 155), 3.4)
+			H.world_circle(tp, 66, H.panel_alpha(pri, 0.94), 2.0)
+			H.world_circle(tp, 63, H.panel_alpha(hi, 0.42), 1.0)
+			for k = 0, 3 do
+				local ang = spin + k * 1.5707963
+				local ca = math.cos(ang)
+				local sa = math.sin(ang)
+				local pa, ok_a = Render.WorldToScreen(Vector(tp.x + ca * 54, tp.y + sa * 54, tp.z))
+				local pb, ok_b = Render.WorldToScreen(Vector(tp.x + ca * 82, tp.y + sa * 82, tp.z))
+				if ok_a and ok_b then
+					Render.Line(pa, pb, H.panel_alpha(pri, 0.26), 3.6)
+					Render.Line(pa, pb, H.panel_alpha(hi, 0.88), 1.6)
+				end
+			end
+			local hs, hok = Render.WorldToScreen(Vector(tp.x, tp.y, tp.z + 190 + math.sin(now * 5.2) * 5))
+			if hok then
+				local hx = hs.x
+				local hy = hs.y
+				local p_l = Vec2(hx - 8, hy - 7)
+				local p_m = Vec2(hx, hy)
+				local p_r = Vec2(hx + 8, hy - 7)
+				Render.Line(p_l, p_m, Color(8, 10, 14, 190), 3.8)
+				Render.Line(p_m, p_r, Color(8, 10, 14, 190), 3.8)
+				Render.Line(p_l, p_m, H.panel_alpha(pri, 0.96), 2.0)
+				Render.Line(p_m, p_r, H.panel_alpha(pri, 0.96), 2.0)
+				local e_l = Vec2(hx - 4.5, hy - 11.5)
+				local e_m = Vec2(hx, hy - 7)
+				local e_r = Vec2(hx + 4.5, hy - 11.5)
+				Render.Line(e_l, e_m, H.panel_alpha(hi, 0.80), 1.4)
+				Render.Line(e_m, e_r, H.panel_alpha(hi, 0.80), 1.4)
+				Render.FilledCircle(Vec2(hx, hy - 12), 2.0, H.panel_alpha(pri, 0.90), 0, 1, 10)
+			end
 		end
 	end
 end
@@ -26527,10 +26597,7 @@ function H.tick_march_spam(me, now)
 			local mana = NPC.GetMana(me) or 0
 			local max_mana = math.max(1, NPC.GetMaxMana(me) or 1)
 			local bottle = NPC.GetItem(me, "item_bottle", true)
-			local bot_no_rune = true
-			if bottle and Bottle and type(Bottle.GetRuneType) == "function" and Enum and Enum.RuneType and Enum.RuneType.DOTA_RUNE_INVALID ~= nil then
-				if Bottle.GetRuneType(bottle) ~= Enum.RuneType.DOTA_RUNE_INVALID then bot_no_rune = false end
-			end
+			local bot_no_rune = not H.bottle_has_rune(bottle)
 			if bottle and bot_no_rune and Item.IsItemEnabled(bottle) and Ability.CanBeExecuted(bottle) == -1 and Item.GetCurrentCharges(bottle) > 0 and not NPC.HasModifier(me, "modifier_bottle_regeneration") and (hp < max_hp * 0.92 or mana < max_mana * 0.92) then
 				if H.cast_during_channel(me, bottle, Enum.UnitOrder.DOTA_UNIT_ORDER_CAST_TARGET, me, now) then
 					ms.last_sip_at = now
