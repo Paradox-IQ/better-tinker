@@ -4,7 +4,7 @@ Better Tinker (Патч 7.42) для Umbrella (Dota 2): умный автофа�
 
 Better Tinker (Patch 7.42) for Umbrella Dota 2: smart Auto-Farm, 4 Combat styles + Combo Constructor, Siege (March + Turrets), predicted Starforge, Smart Escape, Turret Auto-Dodger, and built-in auto-updater.
 
-Latest Version: **v1.2.10** (`1164888` bytes, SHA-256 `93652E866630`)
+Latest Version: **v1.2.11** (`1170194` bytes, SHA-256 `F66F43A51DC1`)
 
 ## Download / Скачать
 
@@ -15,16 +15,16 @@ Latest Version: **v1.2.10** (`1164888` bytes, SHA-256 `93652E866630`)
 
 ---
 
-## What's New in v1.2.10 / Что нового в v1.2.10
+## What's New in v1.2.11 / Что нового в v1.2.11
 
 ### Русский
-- Фикс добивания Лазером и реальной дальности каста (спасибо zivanov1 и fazeee за репорты!):
-- Учтена реальная сумма радиусов моделей (хитбоксов) для всех таргет-кнопок (Лазер, Шард, Дагон, Хекс, Етерил, Орчид, Алебарда, Нуллифаер, Форс, Еул): убрана мертвая зона на максимальной дистанции, где скрипт зря шел пешком вместо мгновенного каста
-- Добавлено безопасное добивание в 1-2 шага для летального Лазера, Шарда, Дагона и Кадуцея в Прокасте и Локе (Осада всегда бьет только с места): отдает каст напрямую с защитой от толпы, опасных зон, отводящего курсора и мгновенной разблокировкой при Блинке врага
-- Исправлен баг в Прокасте, когда Шард на перезарядке мешал сближению под летальный Лазер и тратил время на Турели и Марши до добивания цели с лоу HP
+- Фикс автоапдейтера: убрано залипание проверки обновлений на старом 12-часовом кэше jsDelivr (спасибо zivanov1 за репорт!):
+- Добавлены свежие источники проверки версии с коротким кэшем (GitHub Raw, jsDelivr Data API и GitHub Releases API) с запасным переходом на теговые зеркала CDN
+- Апдейтер больше не останавливается на первом зеркале со старой версией, а допроверяет остальные источники и берет самую свежую найденную версию
+- Усилена проверка списка изменений при обновлении, чтобы устаревший кэш зеркал не отдавал пустую карточку Что нового
 
 ### English
-- Fixed lethal Laser finishing and true cast range (thanks to zivanov1 and fazeee for the reports!):
-- Added true hull-radius padding for all unit-target spells and items (Laser, Warp Flare, Dagon, Hex, EBlade, Orchid, Halberd, Nullifier, Force, Eul), eliminating the max-range dead zone that caused unnecessary walking instead of instant casts
-- Added safe native 1-2 step walk-cast lethal execute for Laser, Warp Flare, Dagon, and Caduceus in Burst and Lock (Siege stays strictly in place), guarded against crowds, danger zones, retreating cursor, and instant unlock if target blinks away
-- Fixed Burst range and priority bug where Warp Flare on cooldown blocked closing distance for lethal Laser and wasted time on Turrets or March before finishing low-HP targets
+- Auto-updater fix: eliminated stale 12-hour jsDelivr cache causing false up-to-date checks (thanks to zivanov1 for the report!):
+- Added fresh low-TTL version check endpoints (GitHub Raw, jsDelivr Data API, and GitHub Releases API) with tagged CDN mirrors as fallback
+- Updater no longer stops on the first mirror returning an older cached version; it continues probing remaining sources and picks the highest version found
+- Hardened remote changelog validation so stale CDN cache cannot return an empty What's New card

@@ -2,6 +2,20 @@
 
 Русский | English - [README](README.md) | [Гайд (RU)](FEATURES.md) | [Feature Guide (EN)](FEATURES_EN.md) | [Direct Download](https://github.com/Paradox-IQ/better-tinker/releases/latest/download/tinker_pro.lua)
 
+## v1.2.11
+
+### Русский
+- Фикс автоапдейтера: убрано залипание проверки обновлений на старом 12-часовом кэше jsDelivr (спасибо zivanov1 за репорт!):
+- Добавлены свежие источники проверки версии с коротким кэшем (GitHub Raw, jsDelivr Data API и GitHub Releases API) с запасным переходом на теговые зеркала CDN
+- Апдейтер больше не останавливается на первом зеркале со старой версией, а допроверяет остальные источники и берет самую свежую найденную версию
+- Усилена проверка списка изменений при обновлении, чтобы устаревший кэш зеркал не отдавал пустую карточку Что нового
+
+### English
+- Auto-updater fix: eliminated stale 12-hour jsDelivr cache causing false up-to-date checks (thanks to zivanov1 for the report!):
+- Added fresh low-TTL version check endpoints (GitHub Raw, jsDelivr Data API, and GitHub Releases API) with tagged CDN mirrors as fallback
+- Updater no longer stops on the first mirror returning an older cached version; it continues probing remaining sources and picks the highest version found
+- Hardened remote changelog validation so stale CDN cache cannot return an empty What's New card
+
 ## v1.2.10
 
 ### Русский

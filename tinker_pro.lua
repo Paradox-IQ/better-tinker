@@ -1606,23 +1606,38 @@ local K = {
 	SCRIPT_TITLE = "Tinker Pro",
 	DB_KEY = "tinker_pro",
 	FINGERPRINT_KEY = "tnk_group_main",
-	VERSION = "v1.2.10",
+	VERSION = "v1.2.11",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Фикс добивания Лазером и реальной дальности каста (спасибо zivanov1 и fazeee за репорты!):",
-			"Учтена реальная сумма радиусов моделей (хитбоксов) для всех таргет-кнопок (Лазер, Шард, Дагон, Хекс, Етерил, Орчид, Алебарда, Нуллифаер, Форс, Еул): убрана мертвая зона на максимальной дистанции, где скрипт зря шел пешком вместо мгновенного каста",
-			"Добавлено безопасное добивание в 1-2 шага для летального Лазера, Шарда, Дагона и Кадуцея в Прокасте и Локе (Осада всегда бьет только с места): отдает каст напрямую с защитой от толпы, опасных зон, отводящего курсора и мгновенной разблокировкой при Блинке врага",
-			"Исправлен баг в Прокасте, когда Шард на перезарядке мешал сближению под летальный Лазер и тратил время на Турели и Марши до добивания цели с лоу HP"
+			"Фикс автоапдейтера: убрано залипание проверки обновлений на старом 12-часовом кэше jsDelivr (спасибо zivanov1 за репорт!):",
+			"Добавлены свежие источники проверки версии с коротким кэшем (GitHub Raw, jsDelivr Data API и GitHub Releases API) с запасным переходом на теговые зеркала CDN",
+			"Апдейтер больше не останавливается на первом зеркале со старой версией, а допроверяет остальные источники и берет самую свежую найденную версию",
+			"Усилена проверка списка изменений при обновлении, чтобы устаревший кэш зеркал не отдавал пустую карточку Что нового"
 		},
 		en = {
-			"Fixed lethal Laser finishing and true cast range (thanks to zivanov1 and fazeee for the reports!):",
-			"Added true hull-radius padding for all unit-target spells and items (Laser, Warp Flare, Dagon, Hex, EBlade, Orchid, Halberd, Nullifier, Force, Eul), eliminating the max-range dead zone that caused unnecessary walking instead of instant casts",
-			"Added safe native 1-2 step walk-cast lethal execute for Laser, Warp Flare, Dagon, and Caduceus in Burst and Lock (Siege stays strictly in place), guarded against crowds, danger zones, retreating cursor, and instant unlock if target blinks away",
-			"Fixed Burst range and priority bug where Warp Flare on cooldown blocked closing distance for lethal Laser and wasted time on Turrets or March before finishing low-HP targets"
+			"Auto-updater fix: eliminated stale 12-hour jsDelivr cache causing false up-to-date checks (thanks to zivanov1 for the report!):",
+			"Added fresh low-TTL version check endpoints (GitHub Raw, jsDelivr Data API, and GitHub Releases API) with tagged CDN mirrors as fallback",
+			"Updater no longer stops on the first mirror returning an older cached version; it continues probing remaining sources and picks the highest version found",
+			"Hardened remote changelog validation so stale CDN cache cannot return an empty What's New card"
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.11",
+			ru = {
+				"Фикс автоапдейтера: убрано залипание проверки обновлений на старом 12-часовом кэше jsDelivr (спасибо zivanov1 за репорт!):",
+				"Добавлены свежие источники проверки версии с коротким кэшем (GitHub Raw, jsDelivr Data API и GitHub Releases API) с запасным переходом на теговые зеркала CDN",
+				"Апдейтер больше не останавливается на первом зеркале со старой версией, а допроверяет остальные источники и берет самую свежую найденную версию",
+				"Усилена проверка списка изменений при обновлении, чтобы устаревший кэш зеркал не отдавал пустую карточку Что нового"
+			},
+			en = {
+				"Auto-updater fix: eliminated stale 12-hour jsDelivr cache causing false up-to-date checks (thanks to zivanov1 for the report!):",
+				"Added fresh low-TTL version check endpoints (GitHub Raw, jsDelivr Data API, and GitHub Releases API) with tagged CDN mirrors as fallback",
+				"Updater no longer stops on the first mirror returning an older cached version; it continues probing remaining sources and picks the highest version found",
+				"Hardened remote changelog validation so stale CDN cache cannot return an empty What's New card"
+			},
+		},
 		{
 			ver = "v1.2.10",
 			ru = {
@@ -2001,6 +2016,14 @@ local K = {
 		{ name = "jsDelivr GCore", base = "https://gcore.jsdelivr.net/gh/Paradox-IQ/better-tinker@", bust = false },
 		{ name = "jsDelivr Fastly", base = "https://fastly.jsdelivr.net/gh/Paradox-IQ/better-tinker@", bust = false },
 		{ name = "jsDelivr CDN", base = "https://cdn.jsdelivr.net/gh/Paradox-IQ/better-tinker@", bust = false },
+	},
+	UPD_VER_SOURCES = {
+		{ name = "GitHub Raw", url = "https://raw.githubusercontent.com/Paradox-IQ/better-tinker/main/version.txt", kind = "text", bust = true, fresh = true },
+		{ name = "jsDelivr API", url = "https://data.jsdelivr.com/v1/packages/gh/Paradox-IQ/better-tinker/resolved", kind = "jsdelivr", bust = true, fresh = true },
+		{ name = "GitHub API", url = "https://api.github.com/repos/Paradox-IQ/better-tinker/releases/latest", kind = "gh_release", bust = false, fresh = true },
+		{ name = "jsDelivr Fastly", url = "https://fastly.jsdelivr.net/gh/Paradox-IQ/better-tinker@latest/version.txt", kind = "text", bust = false, fresh = false },
+		{ name = "jsDelivr CDN", url = "https://cdn.jsdelivr.net/gh/Paradox-IQ/better-tinker@latest/version.txt", kind = "text", bust = false, fresh = false },
+		{ name = "jsDelivr GCore", url = "https://gcore.jsdelivr.net/gh/Paradox-IQ/better-tinker@latest/version.txt", kind = "text", bust = false, fresh = false },
 	},
 	UPD_FILE = "tinker_pro.lua",
 	UPD_MIN_BYTES = 10000,
@@ -2618,6 +2641,34 @@ function H.upd_ver_cmp(va, vb)
 		if va[i] > vb[i] then return 1 end
 	end
 	return 0
+end
+
+function H.upd_extract_ver(body, kind)
+	if type(body) ~= "string" or #body == 0 then
+		return nil
+	end
+	if body:sub(1, 3) == "\239\187\191" then
+		body = body:sub(4)
+	end
+	if body:find("^%s*<") then
+		return nil
+	end
+	if kind == "jsdelivr" then
+		local v = body:match('"version"%s*:%s*"([^"]+)"')
+		return v and H.upd_parse_ver(v) or nil
+	elseif kind == "gh_release" then
+		local assets_pos = body:find('"assets"%s*:')
+		local head = assets_pos and body:sub(1, assets_pos - 1) or body
+		if head:find('"draft"%s*:%s*true') or head:find('"prerelease"%s*:%s*true') then
+			return nil
+		end
+		local v = head:match('"tag_name"%s*:%s*"([^"]+)"')
+		return v and H.upd_parse_ver(v) or nil
+	end
+	if body:find("<", 1, true) then
+		return nil
+	end
+	return H.upd_parse_ver(body)
 end
 
 function H.upd_path_safe(path)
@@ -17720,7 +17771,12 @@ function H.upd_fetch(urls, idx, timeout_sec, validate_fn, on_done, is_stale_fn)
 		on_done(false, "no_url")
 		return
 	end
+	local settled = false
 	local sent = HTTP.Request("GET", url, { timeout = timeout_sec or 8, headers = { ["User-Agent"] = "Umbrella-" .. K.DB_KEY } }, function(res)
+		if settled then
+			return
+		end
+		settled = true
 		if is_stale_fn and is_stale_fn() then
 			return
 		end
@@ -17740,12 +17796,85 @@ function H.upd_fetch(urls, idx, timeout_sec, validate_fn, on_done, is_stale_fn)
 			on_done(false, err)
 		end
 	end, K.DB_KEY .. "_upd_" .. tostring(idx))
-	if sent == false then
+	if sent == false and not settled then
+		settled = true
 		if idx < #urls then
 			H.upd_fetch(urls, idx + 1, timeout_sec, validate_fn, on_done, is_stale_fn)
 		else
 			on_done(false, "send_fail")
 		end
+	end
+end
+
+function H.upd_fetch_ver(sources, idx, timeout_sec, cv_t, best_vt, last_err, on_done, is_stale_fn)
+	if is_stale_fn and is_stale_fn() then
+		return
+	end
+	if not HTTP or type(HTTP.Request) ~= "function" then
+		on_done(false, "no_http")
+		return
+	end
+	local src = sources[idx]
+	if not src or type(src.url) ~= "string" then
+		if best_vt then
+			on_done(true, best_vt)
+		else
+			on_done(false, last_err or "no_url")
+		end
+		return
+	end
+	local url = src.url
+	if src.bust and os and type(os.time) == "function" then
+		url = url .. "?t=" .. tostring(math.floor(os.time()))
+	end
+	local next_is_fresh = sources[idx + 1] ~= nil and sources[idx + 1].fresh == true
+	local function advance(next_best, next_err)
+		if src.fresh and (not next_is_fresh) and next_best and cv_t and H.upd_ver_cmp(next_best, cv_t) > 0 then
+			on_done(true, next_best)
+			return
+		end
+		if idx < #sources then
+			H.upd_fetch_ver(sources, idx + 1, timeout_sec, cv_t, next_best, next_err, on_done, is_stale_fn)
+		elseif next_best then
+			on_done(true, next_best)
+		else
+			on_done(false, next_err or "ver")
+		end
+	end
+	local settled = false
+	local sent = HTTP.Request("GET", url, {
+		timeout = timeout_sec or 4,
+		headers = {
+			["User-Agent"] = "Umbrella-" .. K.DB_KEY,
+			["Cache-Control"] = "no-cache",
+		},
+	}, function(res)
+		if settled then
+			return
+		end
+		settled = true
+		if is_stale_fn and is_stale_fn() then
+			return
+		end
+		local body = res and res.response or nil
+		local vt = nil
+		if res and tonumber(res.code) == 200 and type(body) == "string" and #body > 0 then
+			vt = H.upd_extract_ver(body, src.kind)
+		end
+		local next_best = best_vt
+		local next_err = last_err
+		if vt then
+			if not next_best or H.upd_ver_cmp(vt, next_best) > 0 then
+				next_best = vt
+			end
+		else
+			next_err = res and (res.error_message or tostring(res.code or "ver")) or "ver"
+		end
+		advance(next_best, next_err)
+	end, K.DB_KEY .. "_updv_" .. tostring(idx))
+	if sent == false and not settled then
+		settled = true
+		advance(best_vt, last_err or "send_fail")
 	end
 end
 
@@ -17757,12 +17886,16 @@ function H.upd_parse_changelog(body, target_ver)
 	local tgt_v = H.upd_parse_ver(target_ver)
 	local in_target = false
 	local matched_any = false
+	local saw_hdr = false
 	local cur_lang = nil
 	for raw in body:gmatch("[^\r\n]+") do
 		local line = raw:gsub("^%s+", ""):gsub("%s+$", "")
 		local hdr = line:match("^%[(.-)%]$")
 		if hdr then
 			local hv = H.upd_parse_ver(hdr)
+			if hv then
+				saw_hdr = true
+			end
 			if tgt_v and hv and H.upd_ver_cmp(hv, tgt_v) == 0 then
 				in_target = true
 				matched_any = true
@@ -17774,7 +17907,7 @@ function H.upd_parse_changelog(body, target_ver)
 			elseif in_target then
 				break
 			end
-		elseif in_target or not matched_any then
+		elseif in_target or ((not matched_any) and (not saw_hdr) and (not tgt_v)) then
 			local low = line:lower()
 			if low == "ru:" then
 				cur_lang = "ru"
@@ -17803,7 +17936,7 @@ function H.upd_parse_changelog(body, target_ver)
 	return { ru = ru_list, en = en_list }
 end
 
-function H.upd_fetch_changelog(target_ver, on_done)
+function H.upd_fetch_changelog(target_ver, on_done, is_stale_fn)
 	local urls = {}
 	for _, m in ipairs(K.UPD_MIRRORS) do
 		urls[#urls + 1] = H.upd_mirror_url(m, target_ver, "changelog.txt")
@@ -17812,14 +17945,14 @@ function H.upd_fetch_changelog(target_ver, on_done)
 		urls[#urls + 1] = H.upd_mirror_url(m, "main", "changelog.txt")
 	end
 	H.upd_fetch(urls, 1, 6, function(body)
-		return type(body) == "string" and #body > 0 and not body:find("^%s*<")
+		return type(body) == "string" and #body > 0 and not body:find("^%s*<") and H.upd_parse_changelog(body, target_ver) ~= nil
 	end, function(ok, body)
 		if ok then
 			on_done(H.upd_parse_changelog(body, target_ver))
 		else
 			on_done(nil)
 		end
-	end)
+	end, is_stale_fn)
 end
 
 function H.upd_open_card(mode)
@@ -18099,11 +18232,20 @@ function H.upd_check(manual)
 	if u.st == "checking" and (clk - (u.busy_since or 0)) <= 30 then
 		return
 	end
-	if type(K.UPD_MIRRORS) ~= "table" or #K.UPD_MIRRORS == 0 then
+	local has_ver_src = type(K.UPD_VER_SOURCES) == "table" and #K.UPD_VER_SOURCES > 0
+	local has_mirrors = type(K.UPD_MIRRORS) == "table" and #K.UPD_MIRRORS > 0
+	if not has_ver_src and not has_mirrors then
 		return
 	end
 	local mode = ui.upd_mode and ui.upd_mode:Get() or 0
 	if not manual and mode == 2 then
+		return
+	end
+	local cv_t = H.upd_parse_ver(K.VERSION)
+	if not cv_t then
+		u.st = "err"
+		u.err = "ver"
+		H.upd_refresh_ui()
 		return
 	end
 	u.req_id = (u.req_id or 0) + 1
@@ -18111,26 +18253,24 @@ function H.upd_check(manual)
 	u.st = "checking"
 	u.busy_since = clk
 	H.upd_refresh_ui()
-	local urls = {}
-	for _, m in ipairs(K.UPD_MIRRORS) do
-		urls[#urls + 1] = H.upd_mirror_url(m, "main", "version.txt")
+	local sources = {}
+	if has_ver_src then
+		for i = 1, #K.UPD_VER_SOURCES do
+			sources[#sources + 1] = K.UPD_VER_SOURCES[i]
+		end
+	else
+		for i = 1, #K.UPD_MIRRORS do
+			local m = K.UPD_MIRRORS[i]
+			sources[#sources + 1] = { name = m.name, url = m.base .. "main/version.txt", kind = "text", bust = m.bust == true, fresh = m.bust == true }
+		end
 	end
-	H.upd_fetch(urls, 1, 6, function(body)
-		return H.upd_parse_ver(body) ~= nil and not body:find("<")
-	end, function(ok, body)
+	H.upd_fetch_ver(sources, 1, 4, cv_t, nil, nil, function(ok, rv_t)
 		if u.req_id ~= my_id then
 			return
 		end
-		if not ok then
+		if not ok or type(rv_t) ~= "table" then
 			u.st = "err"
-			u.err = tostring(body or "ver")
-			H.upd_refresh_ui()
-			return
-		end
-		local rv_t = H.upd_parse_ver(body)
-		local cv_t = H.upd_parse_ver(K.VERSION)
-		if not rv_t or not cv_t then
-			u.st = "err"
+			u.err = tostring(rv_t or "ver")
 			H.upd_refresh_ui()
 			return
 		end
@@ -18168,6 +18308,8 @@ function H.upd_check(manual)
 					Render.CenteredNotification(string.format(L("tnk_upd_toast_avail"), rv), 6.0)
 				end
 			end
+		end, function()
+			return u.req_id ~= my_id
 		end)
 	end, function()
 		return u.req_id ~= my_id
