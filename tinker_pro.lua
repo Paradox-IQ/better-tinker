@@ -523,7 +523,7 @@ local localization = qLocalization.new({
 		tnk_upd_m_ask = "Ask me",
 		tnk_upd_m_auto = "Auto",
 		tnk_upd_m_off = "Off",
-		tnk_upd_status_lbl = "v1.2.5",
+		tnk_upd_status_lbl = "v1.2.6",
 		tnk_upd_check = "Check / Update",
 		tnk_upd_check_tip = "Check GitHub for a newer version and open the update card if available.",
 		tnk_upd_changelog = "What's New",
@@ -698,6 +698,14 @@ local localization = qLocalization.new({
 		tnk_combat_target_lock_tip = "Keeps focusing the locked hero while Combat key is held until dead, invulnerable, or out of range.",
 		tnk_combat_target_radius = "Cursor Target Radius",
 		tnk_combat_target_radius_tip = "Search radius around cursor for acquiring a combat target.",
+		tnk_combat_extra_targets = "Extra Combo Targets",
+		tnk_combat_extra_targets_tip = "Choose non-hero or clone units eligible for combo targeting (real heroes are always targeted).",
+		tnk_ct_clones = "Clones (Arc Warden / Meepo)",
+		tnk_ct_venge = "Vengeful Spirit Aghs",
+		tnk_ct_bear = "Lone Druid Spirit Bear",
+		tnk_ct_brew = "Brewmaster Brewlings",
+		tnk_ct_summons = "Warlock Golem / Visage Birds",
+		tnk_ct_illusions = "Regular Illusions",
 		tnk_combat_hitrun = "Hit & Run",
 		tnk_combat_hitrun_tip = "Weaves right-clicks and smooth distance-keeping movement between casts without interrupting Rearm or TP.",
 		tnk_gear_hitrun = "Hit & Run Settings",
@@ -1140,7 +1148,7 @@ local localization = qLocalization.new({
 		tnk_upd_m_ask = "Спрашивать",
 		tnk_upd_m_auto = "Авто",
 		tnk_upd_m_off = "Выкл",
-		tnk_upd_status_lbl = "v1.2.5",
+		tnk_upd_status_lbl = "v1.2.6",
 		tnk_upd_check = "Проверить / Обновить",
 		tnk_upd_check_tip = "Проверить новую версию на GitHub и открыть карточку обновления.",
 		tnk_upd_changelog = "Что нового",
@@ -1315,6 +1323,14 @@ local localization = qLocalization.new({
 		tnk_combat_target_lock_tip = "Держит выбранного врага в фокусе пока зажата клавиша комбо, пока он жив и в зоне досягаемости.",
 		tnk_combat_target_radius = "Радиус захвата у курсора",
 		tnk_combat_target_radius_tip = "Максимальная дистанция от курсора для поиска боевой цели.",
+		tnk_combat_extra_targets = "Доп. цели комбо",
+		tnk_combat_extra_targets_tip = "Выберите клонов и призванных юнитов, по которым работает комбо (обычные герои всегда в приоритете).",
+		tnk_ct_clones = "Клоны (Arc Warden / Meepo)",
+		tnk_ct_venge = "Аганим Vengeful Spirit",
+		tnk_ct_bear = "Мишка Lone Druid",
+		tnk_ct_brew = "Панды Brewmaster",
+		tnk_ct_summons = "Голем Warlock / птицы Visage",
+		tnk_ct_illusions = "Обычные иллюзии",
 		tnk_combat_hitrun = "Hit & Run",
 		tnk_combat_hitrun_tip = "Вплетает тычки и плавное удержание дистанции между кастами, никогда не сбивая Rearm или ТП.",
 		tnk_gear_hitrun = "Настройки Hit & Run",
@@ -1584,23 +1600,38 @@ local K = {
 	SCRIPT_TITLE = "Tinker Pro",
 	DB_KEY = "tinker_pro",
 	FINGERPRINT_KEY = "tnk_group_main",
-	VERSION = "v1.2.5",
+	VERSION = "v1.2.6",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Крупная волна исправлений по итогам глубокого аудита кода и механик Dota 2:",
-			"Бой, доджер и сейв: убран срыв канала из-за чужой цели Doom/Winter's Curse, исправлены ключи Clockwerk и Pit of Malice, добавлена конечная длина линейных снарядов, Блинк теперь выпрыгивает из Kinetic Field и Arena, исправлен расчёт lethal по реальной мане/дальности, усилен Auto-Blind через точную цель атаки, защищены Counterspell/Mirror и полёт EBlade перед Dagon",
-			"Управление и интерфейсы: ручной Smart Escape и Bottle работают даже при выключенном автофарме, новый клик после канала сбрасывает старую очередь, пустой Custom-слот больше не запускает Burst, исправлена пересборка темы на закрытом меню (сильный прирост FPS), разнесены клики между панелями и сохранение режима Blink на бейджах",
-			"Автофарм, Bottle и апдейтер: Марш перед домом больше не съедает ману на Rearm+Keen, исправлены условия пары Древних и пред-Реарма TP перед :00, сохранение адреса при отмене опасного TP, стаки не срываются в :54, Bottle не пьёт хранимую руну, исправлены ордера и дальности нейтралок, а апдейтер защищает оригинал и локальные правки при обновлении"
+			"Поддержка клонов, Аганим-копий и боевых саммонов (спасибо xakaer1007 за репорт по Arc Warden!):",
+			"Комбо теперь работает по клону Arc Warden (Tempest Double), клонам Meepo, Аганим-копии Vengeful Spirit, Мишке Lone Druid и пандам Brewmaster, а также опционально по Голему Warlock, птицам Visage и обычным иллюзиям",
+			"Добавлен мультиселект Доп. цели комбо в настройках боя (обычные герои всегда имеют приоритет при равной позиции у курсора)",
+			"Те же боевые копии, Мишка и панды теперь учитываются в Auto-Blind, Smart Escape, прицеливании Маршей и Доджере Турелями"
 		},
 		en = {
-			"Major reliability, FPS, and mechanics fix wave from deep code & KV audit:",
-			"Combat, Dodger & Escape: stopped cancelling channels on allied Doom/Winter's Curse, fixed Clockwerk and Pit of Malice keys, bounded linear projectile length, enabled Blink out of Kinetic Field/Arena, made lethal math respect real mana/range, improved Auto-Blind target tracking, protected Counterspell/Mirror, and fixed EBlade flight wait before Dagon",
-			"Controls & UI: manual Smart Escape and Bottle now work with Auto-Farm off, fresh manual clicks clear stale channel queue, empty Custom slot shows EMPTY SLOT instead of firing Burst, fixed closed-menu theme rebuild every frame (major FPS gain), isolated panel mouse ownership, and preserved Cursor Blink on badge toggle",
-			"Auto-Farm, Bottle & Updater: return-home March reserves real Rearm+Keen mana, fixed Ancient pair and pre-spawn Rearm logic bugs, preserved TP destination before abort ban, stopped :54 stack cancellations, prevented drinking stored Bottle runes, fixed neutral item orders/ranges, and hardened updater backups and duplicate checks"
+			"Support for clones, Aghs copies, and hero-like summons (thanks to xakaer1007 for the Arc Warden report!):",
+			"Combo now works on Arc Warden Tempest Double, Meepo Clones, Vengeful Spirit Aghs Illusion, Lone Druid Spirit Bear, and Brewmaster Brewlings, plus optional Warlock Golem, Visage Familiars, and regular illusions",
+			"Added Extra Combo Targets selector in Combat settings (real heroes always take priority over nearby copies and summons)",
+			"Those combat copies, Spirit Bear, and Brewlings are now also recognized by Auto-Blind, Smart Escape, March aiming, and Turret Dodger"
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.6",
+			ru = {
+				"Поддержка клонов, Аганим-копий и боевых саммонов (спасибо xakaer1007 за репорт по Arc Warden!):",
+				"Комбо теперь работает по клону Arc Warden (Tempest Double), клонам Meepo, Аганим-копии Vengeful Spirit, Мишке Lone Druid и пандам Brewmaster, а также опционально по Голему Warlock, птицам Visage и обычным иллюзиям",
+				"Добавлен мультиселект Доп. цели комбо в настройках боя (обычные герои всегда имеют приоритет при равной позиции у курсора)",
+				"Те же боевые копии, Мишка и панды теперь учитываются в Auto-Blind, Smart Escape, прицеливании Маршей и Доджере Турелями"
+			},
+			en = {
+				"Support for clones, Aghs copies, and hero-like summons (thanks to xakaer1007 for the Arc Warden report!):",
+				"Combo now works on Arc Warden Tempest Double, Meepo Clones, Vengeful Spirit Aghs Illusion, Lone Druid Spirit Bear, and Brewmaster Brewlings, plus optional Warlock Golem, Visage Familiars, and regular illusions",
+				"Added Extra Combo Targets selector in Combat settings (real heroes always take priority over nearby copies and summons)",
+				"Those combat copies, Spirit Bear, and Brewlings are now also recognized by Auto-Blind, Smart Escape, March aiming, and Turret Dodger"
+			},
+		},
 		{
 			ver = "v1.2.5",
 			ru = {
@@ -3426,6 +3457,16 @@ do
 	ui.combat_target_radius = g_cmb_main:Slider("tnk_combat_target_radius", 400, 1800, 950, "%d")
 	ui.combat_target_radius:Icon("\u{f1ce}")
 	ui.combat_target_radius:ToolTip("tnk_combat_target_radius_tip")
+	ui.combat_extra_targets = g_cmb_main:MultiSelect("tnk_combat_extra_targets", {
+		{ "tnk_ct_clones", "panorama/images/spellicons/arc_warden_tempest_double_png.vtex_c", true },
+		{ "tnk_ct_venge", "panorama/images/spellicons/vengefulspirit_command_aura_png.vtex_c", true },
+		{ "tnk_ct_bear", "panorama/images/spellicons/lone_druid_spirit_bear_png.vtex_c", true },
+		{ "tnk_ct_brew", "panorama/images/spellicons/brewmaster_primal_split_png.vtex_c", true },
+		{ "tnk_ct_summons", "panorama/images/spellicons/warlock_rain_of_chaos_png.vtex_c", false },
+		{ "tnk_ct_illusions", "panorama/images/spellicons/naga_siren_mirror_image_png.vtex_c", false },
+	}, true)
+	ui.combat_extra_targets:Icon("\u{f0c0}")
+	ui.combat_extra_targets:ToolTip("tnk_combat_extra_targets_tip")
 	ui.combat_hitrun = g_cmb_main:Switch("tnk_combat_hitrun", true, "\u{f70c}")
 	ui.combat_hitrun:ToolTip("tnk_combat_hitrun_tip")
 	local g_hr = ui.combat_hitrun:Gear("tnk_gear_hitrun")
@@ -3666,6 +3707,9 @@ local state = {
 		active_marches = {},
 		target = nil,
 		target_set_at = 0,
+		special_units = {},
+		special_kind = {},
+		special_at = -999,
 		camp_dying_until = {},
 		stack_phase = nil,
 		stack_hit_at = 0,
@@ -3897,6 +3941,9 @@ local state = {
 		dyn_sub = "burst",
 		target = nil,
 		target_set_at = 0,
+		special_units = {},
+		special_kind = {},
+		special_at = -999,
 		tgt_prev_ent = nil,
 		tgt_prev_x = 0,
 		tgt_prev_y = 0,
@@ -4119,6 +4166,7 @@ local function refresh_disabled()
 	ui.combat_target_mode:Disabled(not cmb_on)
 	ui.combat_target_lock:Disabled(not cmb_on)
 	ui.combat_target_radius:Disabled(not cmb_on)
+	ui.combat_extra_targets:Disabled(not cmb_on)
 	ui.combat_hitrun:Disabled(not cmb_on)
 	ui.combat_keep_dist:Disabled(not hr_on)
 	ui.combat_move_cursor:Disabled(not hr_on)
@@ -4972,6 +5020,9 @@ function H.reset_match_state()
 		c.invis_hold_until = 0
 		c.trace_last_sig = nil
 		c.trace_last_at = -999
+		c.special_units = {}
+		c.special_kind = {}
+		c.special_at = -999
 		c.status_text = ""
 	end
 	f.pre_spawn_cast_min = -1
@@ -8928,18 +8979,29 @@ function H.tick_smart_escape(me, now)
 	local has_magic_threat = false
 	local phys_target = nil
 	local my_team = Entity.GetTeamNum(me)
-	local enemies = Heroes.InRadius(me_pos, 1550, my_team, Enum.TeamType.TEAM_ENEMY, true, true) or {}
+	local specials_e = H.refresh_special_units(me, now)
+	local enemies_raw = Heroes.InRadius(me_pos, 1550, my_team, Enum.TeamType.TEAM_ENEMY, false, true) or {}
+	local enemies = {}
+	local seen_esc = {}
+	for i = 1, #enemies_raw do
+		local eh = enemies_raw[i]
+		if eh and not seen_esc[eh] and H.is_hero_threat_unit(eh) then
+			seen_esc[eh] = true
+			enemies[#enemies + 1] = eh
+		end
+	end
+	H.append_special_threats(me, me_pos, 1550, now, enemies, seen_esc, specials_e)
 	for i = 1, #enemies do
 		local eh = enemies[i]
 		local ext_dis = (not manual) and (eh == state.ext_disable_tgt) and (now < (state.ext_disable_until or 0))
 		if eh and Entity.IsAlive(eh) and (manual or (not ext_dis and not H.is_enemy_neutralized(eh))) then
 			local d = H.dist2d(me_pos, Entity.GetAbsOrigin(eh))
-			local un = NPC.GetUnitName(eh)
+			local un = NPC.GetUnitName(eh) or ""
 			if d < closest_dist then
 				closest_dist = d
 				closest_enemy = eh
 			end
-			if d < 850 and (K.PHYS_CORES[un] or (d < 500 and NPC.IsRanged and not NPC.IsRanged(eh))) then
+			if d < 850 and (K.PHYS_CORES[un] or un:sub(1, 24) == "npc_dota_lone_druid_bear" or (d < 500 and NPC.IsRanged and not NPC.IsRanged(eh))) then
 				has_phys_threat = true
 				if not phys_target or d < H.dist2d(me_pos, Entity.GetAbsOrigin(phys_target)) then phys_target = eh end
 			end
@@ -8982,7 +9044,7 @@ function H.tick_smart_escape(me, now)
 		local projs = tp_mgr.GetAll() or {}
 		for i = 1, #projs do
 			local p = projs[i]
-			if p and p.target == me and not p.attack and p.source and not Entity.IsSameTeam(me, p.source) and Entity.IsHero(p.source) then
+			if p and p.target == me and not p.attack and p.source and not Entity.IsSameTeam(me, p.source) and H.is_hero_threat_unit(p.source) then
 				incoming_spell = true
 				f.last_hero_dmg_at = now
 				if not closest_enemy then
@@ -8997,9 +9059,10 @@ function H.tick_smart_escape(me, now)
 	local dp = _G and _G["LIB_DAMAGE_PREDICTION"]
 	if type(dp) == "table" and type(dp.unit_attack) == "table" then
 		for att, sw in pairs(dp.unit_attack) do
-			if sw and sw.target == me and att and Entity.IsHero(att) and not Entity.IsSameTeam(me, att) then
+			if sw and sw.target == me and att and H.is_hero_threat_unit(att) and not Entity.IsSameTeam(me, att) then
 				immediate_threat = true
-				if K.PHYS_CORES[NPC.GetUnitName(att)] then
+				local un_att = NPC.GetUnitName(att) or ""
+				if K.PHYS_CORES[un_att] or un_att:sub(1, 24) == "npc_dota_lone_druid_bear" then
 					has_phys_threat = true
 					if not phys_target then phys_target = att end
 				end
@@ -18900,7 +18963,7 @@ function H.dodge_on_order(data)
 	if not state.is_hero_active or not data or not data.npc or not data.ability then return end
 	if not (ui.dodge_enable and ui.dodge_enable:Get()) then return end
 	local me = Heroes.GetLocal()
-	if not me or Entity.IsSameTeam(me, data.npc) or not Entity.IsHero(data.npc) then return end
+	if not me or Entity.IsSameTeam(me, data.npc) or not H.is_hero_threat_unit(data.npc) then return end
 	if H.is_enemy_neutralized(data.npc) then return end
 	local ab_name = H.dodge_ability_name(data.ability)
 	local info = ab_name and K.DODGE_THREATS[ab_name]
@@ -18977,7 +19040,7 @@ function H.dodge_on_projectile(data)
 	local me = Heroes.GetLocal()
 	if not me or data.target ~= me then return end
 	local src = data.source
-	if not src or Entity.IsSameTeam(me, src) or not Entity.IsHero(src) then return end
+	if not src or Entity.IsSameTeam(me, src) or not H.is_hero_threat_unit(src) then return end
 	local ab_name = H.dodge_ability_name(data.ability) or H.dodge_match_proj_name(data.fullName or data.name or "")
 	local info = ab_name and K.DODGE_THREATS[ab_name]
 	if not info then return end
@@ -19026,7 +19089,7 @@ function H.dodge_on_hurt(data)
 	if not state.is_hero_active or not data or not data.source or not data.ability then return end
 	if not (ui.dodge_enable and ui.dodge_enable:Get()) then return end
 	local me = Heroes.GetLocal()
-	if not me or data.target ~= me or Entity.IsSameTeam(me, data.source) or not Entity.IsHero(data.source) then return end
+	if not me or data.target ~= me or Entity.IsSameTeam(me, data.source) or not H.is_hero_threat_unit(data.source) then return end
 	local ab_name = H.dodge_ability_name(data.ability)
 	local info = ab_name and K.DODGE_THREATS[ab_name]
 	if not info or (info.cat ~= "ult" and info.cat ~= "blink") then return end
@@ -20163,9 +20226,161 @@ function H.combat_should_skip_hex(chk)
 	return hard_left > 0.35
 end
 
+function H.refresh_special_units(me, now)
+	local c = state.combat
+	if not c or not me then return {} end
+	local t = now or GameRules.GetGameTime() or 0
+	if c.special_units and (t - (c.special_at or -999)) < 0.15 and t >= (c.special_at or -999) then
+		return c.special_units
+	end
+	local list = {}
+	local kind_by_ent = {}
+	local seen = {}
+	local function add_sp(u, kind)
+		if u and not seen[u] and Entity.IsNPC(u) and Entity.IsAlive(u) and not Entity.IsDormant(u) and not Entity.IsSameTeam(me, u) then
+			seen[u] = true
+			kind_by_ent[u] = kind
+			list[#list + 1] = u
+		end
+	end
+	local has_brew = false
+	local has_ld = false
+	local has_bear_sp = false
+	if CustomEntities then
+		local my_team = Entity.GetTeamNum(me)
+		local heroes = Heroes.GetAll() or {}
+		for i = 1, #heroes do
+			local h = heroes[i]
+			if h and Entity.IsNPC(h) and Entity.GetTeamNum(h) ~= my_team then
+				local un_h = NPC.GetUnitName(h) or ""
+				if un_h == "npc_dota_hero_brewmaster" then has_brew = true end
+				if un_h == "npc_dota_hero_lone_druid" then has_ld = true end
+				if CustomEntities.GetTempestDouble then
+					local ab_td = NPC.GetAbility(h, "arc_warden_tempest_double")
+					if ab_td then
+						add_sp(CustomEntities.GetTempestDouble(ab_td), "tempest")
+					end
+				end
+				if CustomEntities.GetVengeIllusion then
+					local ab_vs = NPC.GetAbility(h, "vengefulspirit_command_aura")
+					if ab_vs then
+						add_sp(CustomEntities.GetVengeIllusion(ab_vs), "venge_aghs")
+					end
+				end
+				if CustomEntities.GetSpiritBear then
+					local ab_sb = NPC.GetAbility(h, "lone_druid_spirit_bear")
+					if ab_sb then
+						local sb_u = CustomEntities.GetSpiritBear(ab_sb)
+						if sb_u and Entity.IsNPC(sb_u) and Entity.IsAlive(sb_u) and not Entity.IsDormant(sb_u) then
+							has_bear_sp = true
+						end
+						add_sp(sb_u, "bear")
+					end
+				end
+			end
+		end
+	else
+		local my_team = Entity.GetTeamNum(me)
+		local heroes = Heroes.GetAll() or {}
+		for i = 1, #heroes do
+			local h = heroes[i]
+			if h and Entity.IsNPC(h) and Entity.GetTeamNum(h) ~= my_team then
+				local un_h = NPC.GetUnitName(h) or ""
+				if un_h == "npc_dota_hero_brewmaster" then has_brew = true end
+				if un_h == "npc_dota_hero_lone_druid" then has_ld = true end
+			end
+		end
+	end
+	c.special_units = list
+	c.special_kind = kind_by_ent
+	c.has_brew_enemy = has_brew
+	c.has_ld_enemy = has_ld
+	c.has_bear_sp = has_bear_sp
+	c.special_at = t
+	return list
+end
+
+function H.classify_combat_unit(u)
+	if not u or not Entity.IsNPC(u) then return nil end
+	local tag = state.combat and state.combat.special_kind and state.combat.special_kind[u]
+	if tag then return tag end
+	if NPC.HasModifier(u, "modifier_arc_warden_tempest_double") then return "tempest" end
+	if Enum and Enum.ModifierFunction and Enum.ModifierFunction.MODIFIER_PROPERTY_TEMPEST_DOUBLE and NPC.GetModifierProperty then
+		local td_p = NPC.GetModifierProperty(u, Enum.ModifierFunction.MODIFIER_PROPERTY_TEMPEST_DOUBLE)
+		if type(td_p) == "number" and td_p > 0 then return "tempest" end
+	end
+	if NPC.HasModifier(u, "modifier_vengefulspirit_command_aura_illusion") or NPC.HasModifier(u, "modifier_vengefulspirit_hybrid_special") then
+		return "venge_aghs"
+	end
+	if NPC.IsMeepoClone and NPC.IsMeepoClone(u) then return "meepo_clone" end
+	if NPC.IsIllusion and NPC.IsIllusion(u) then return "illusion" end
+	local un = NPC.GetUnitName(u) or ""
+	if un:sub(1, 24) == "npc_dota_lone_druid_bear" then return "bear" end
+	if un:sub(1, 20) == "npc_dota_brewmaster_" then return "brew" end
+	if un:sub(1, 22) == "npc_dota_warlock_golem" or un:sub(1, 24) == "npc_dota_visage_familiar" then return "summon" end
+	if Entity.IsHero(u) then return "hero" end
+	return nil
+end
+
+function H.combat_is_valid_target_kind(kind)
+	if kind == "hero" then return true end
+	if kind == "tempest" or kind == "meepo_clone" then
+		return (not ui.combat_extra_targets) or (ui.combat_extra_targets:Get("tnk_ct_clones") == true)
+	elseif kind == "venge_aghs" then
+		return (not ui.combat_extra_targets) or (ui.combat_extra_targets:Get("tnk_ct_venge") == true)
+	elseif kind == "bear" then
+		return (not ui.combat_extra_targets) or (ui.combat_extra_targets:Get("tnk_ct_bear") == true)
+	elseif kind == "brew" then
+		return (not ui.combat_extra_targets) or (ui.combat_extra_targets:Get("tnk_ct_brew") == true)
+	elseif kind == "summon" then
+		return (ui.combat_extra_targets ~= nil) and (ui.combat_extra_targets:Get("tnk_ct_summons") == true)
+	elseif kind == "illusion" then
+		return (ui.combat_extra_targets ~= nil) and (ui.combat_extra_targets:Get("tnk_ct_illusions") == true)
+	end
+	return false
+end
+
+function H.is_hero_threat_unit(u)
+	local k = H.classify_combat_unit(u)
+	return k == "hero" or k == "tempest" or k == "meepo_clone" or k == "venge_aghs" or k == "bear" or k == "brew"
+end
+
+function H.append_special_threats(me, pos, radius, now, out_list, seen_map, specials_opt)
+	if not me or not pos or not out_list then return out_list end
+	local seen = seen_map or {}
+	local specials = specials_opt or H.refresh_special_units(me, now)
+	for i = 1, #specials do
+		local sp = specials[i]
+		if sp and not seen[sp] and Entity.IsNPC(sp) and Entity.IsAlive(sp) and not Entity.IsDormant(sp) and not Entity.IsSameTeam(me, sp) and H.is_hero_threat_unit(sp) then
+			local spp = Entity.GetAbsOrigin(sp)
+			if spp and H.dist2d(pos, spp) <= radius then
+				seen[sp] = true
+				out_list[#out_list + 1] = sp
+			end
+		end
+	end
+	local c = state.combat
+	if c and (c.has_brew_enemy or (c.has_ld_enemy and not c.has_bear_sp)) and NPCs and NPCs.InRadius then
+		local my_team = Entity.GetTeamNum(me)
+		local near_u = NPCs.InRadius(pos, radius, my_team, Enum.TeamType.TEAM_ENEMY, false, true) or {}
+		for i = 1, #near_u do
+			local u = near_u[i]
+			if u and not seen[u] and Entity.IsNPC(u) and Entity.IsAlive(u) and not Entity.IsDormant(u) then
+				local uk = H.classify_combat_unit(u)
+				if uk == "brew" or uk == "bear" then
+					seen[u] = true
+					out_list[#out_list + 1] = u
+				end
+			end
+		end
+	end
+	return out_list
+end
+
 function H.combat_target_checks(me, target, now)
 	local res = {
 		valid = false,
+		unit_kind = nil,
 		invuln_timed = false,
 		unkillable = false,
 		linken = false,
@@ -20201,7 +20416,9 @@ function H.combat_target_checks(me, target, now)
 		return res
 	end
 	if me and Entity.IsSameTeam(me, target) then return res end
-	if NPC.IsIllusion and NPC.IsIllusion(target) then return res end
+	local ukind = H.classify_combat_unit(target)
+	if not ukind or not H.combat_is_valid_target_kind(ukind) then return res end
+	res.unit_kind = ukind
 	local pos = Entity.GetAbsOrigin(target)
 	if not pos then return res end
 	res.pos = pos
@@ -20272,6 +20489,7 @@ function H.combat_find_target(me, now)
 	local me_pos = Entity.GetAbsOrigin(me)
 	if not me_pos then return nil, nil end
 	local max_acquire = 2050
+	local specials = H.refresh_special_units(me, now)
 	if ui.combat_target_lock and ui.combat_target_lock:Get() and c.target then
 		local chk_l = H.combat_target_checks(me, c.target, now)
 		if chk_l.valid and H.dist2d(me_pos, chk_l.pos) <= max_acquire then
@@ -20282,10 +20500,43 @@ function H.combat_find_target(me, now)
 	local rad = (ui.combat_target_radius and ui.combat_target_radius:Get()) or 950
 	local tmode = (ui.combat_target_mode and ui.combat_target_mode:Get()) or 0
 	local my_team = Entity.GetTeamNum(me)
+	local cands = {}
+	local seen_c = {}
 	local heroes = Heroes.GetAll() or {}
-	local best_h, best_chk, best_sc = nil, nil, 1e18
 	for i = 1, #heroes do
 		local h = heroes[i]
+		if h and not seen_c[h] then
+			seen_c[h] = true
+			cands[#cands + 1] = h
+		end
+	end
+	for i = 1, #specials do
+		local sp = specials[i]
+		if sp and not seen_c[sp] and Entity.IsNPC(sp) then
+			seen_c[sp] = true
+			cands[#cands + 1] = sp
+		end
+	end
+	local scan_npcs = (not ui.combat_extra_targets)
+		or (ui.combat_extra_targets:Get("tnk_ct_bear") == true)
+		or (ui.combat_extra_targets:Get("tnk_ct_brew") == true)
+		or (ui.combat_extra_targets:Get("tnk_ct_summons") == true)
+	if scan_npcs and NPCs and NPCs.InRadius then
+		local near_u = NPCs.InRadius(cur_pos, math.min(rad, 1600), my_team, Enum.TeamType.TEAM_ENEMY, false, true) or {}
+		for i = 1, #near_u do
+			local u = near_u[i]
+			if u and not seen_c[u] then
+				local uk = H.classify_combat_unit(u)
+				if uk == "bear" or uk == "brew" or uk == "summon" then
+					seen_c[u] = true
+					cands[#cands + 1] = u
+				end
+			end
+		end
+	end
+	local best_h, best_chk, best_sc = nil, nil, 1e18
+	for i = 1, #cands do
+		local h = cands[i]
 		if h and Entity.GetTeamNum(h) ~= my_team then
 			local chk = H.combat_target_checks(me, h, now)
 			if chk.valid then
@@ -20297,8 +20548,15 @@ function H.combat_find_target(me, now)
 						sc = chk.hp + d_cur * 0.25
 					elseif tmode == 2 then
 						local un = NPC.GetUnitName(h) or ""
-						local prio = (K.PHYS_CORES[un] or K.HEAVY_MAGICS[un]) and -350 or 0
+						local prio = (K.PHYS_CORES[un] or K.HEAVY_MAGICS[un]) and -350 or ((chk.unit_kind == "bear" or chk.unit_kind == "tempest") and -220 or 0)
 						sc = d_me * 0.45 + d_cur * 0.55 + prio + chk.hp_pct * 220
+					end
+					if chk.unit_kind == "tempest" or chk.unit_kind == "meepo_clone" or chk.unit_kind == "venge_aghs" or chk.unit_kind == "bear" or chk.unit_kind == "brew" then
+						sc = sc + 90
+					elseif chk.unit_kind == "summon" then
+						sc = sc + 220
+					elseif chk.unit_kind == "illusion" then
+						sc = sc + 450
 					end
 					if chk.unkillable then
 						sc = sc + 900
@@ -21480,11 +21738,29 @@ function H.combat_try_starforge_precast(me, now)
 	local cur_pos = Input.GetWorldCursorPos() or me_pos
 	local rad = (ui.combat_target_radius and ui.combat_target_radius:Get()) or 950
 	local my_team = Entity.GetTeamNum(me)
+	local specials_sf = H.refresh_special_units(me, now)
 	local heroes = Heroes.GetAll() or {}
-	local best_wait = false
+	local cands_sf = {}
+	local seen_sf = {}
 	for i = 1, #heroes do
-		local h = heroes[i]
-		if h and Entity.IsAlive(h) and not Entity.IsDormant(h) and Entity.GetTeamNum(h) ~= my_team and not (NPC.IsIllusion and NPC.IsIllusion(h)) then
+		local hh = heroes[i]
+		if hh and not seen_sf[hh] then
+			seen_sf[hh] = true
+			cands_sf[#cands_sf + 1] = hh
+		end
+	end
+	for i = 1, #specials_sf do
+		local sp = specials_sf[i]
+		if sp and not seen_sf[sp] and Entity.IsNPC(sp) then
+			seen_sf[sp] = true
+			cands_sf[#cands_sf + 1] = sp
+		end
+	end
+	local best_wait = false
+	for i = 1, #cands_sf do
+		local h = cands_sf[i]
+		local ks = h and H.classify_combat_unit(h)
+		if h and ks and ks ~= "illusion" and H.combat_is_valid_target_kind(ks) and Entity.IsAlive(h) and not Entity.IsDormant(h) and Entity.GetTeamNum(h) ~= my_team then
 			local ep = Entity.GetAbsOrigin(h)
 			if ep and H.dist2d(me_pos, ep) <= (sf_rng + 20) and H.dist2d(cur_pos, ep) <= rad then
 				local _, _, _, inv_rem = H.get_target_cc_info(h, now)
@@ -22105,14 +22381,18 @@ function H.combat_cast_burst(me, target, chk, dist, now, dyn_opts)
 		elseif not want_march and mpol == 0 then
 			local en_m = dyn_opts and dyn_opts.en_in_march or nil
 			if en_m == nil then
-				local near_m = Heroes.InRadius(me_pos, 880, Entity.GetTeamNum(me), Enum.TeamType.TEAM_ENEMY) or {}
-				en_m = 0
-				for mi = 1, #near_m do
-					local mh = near_m[mi]
-					if mh and Entity.IsAlive(mh) and not (NPC.IsIllusion and NPC.IsIllusion(mh)) then
-						en_m = en_m + 1
+				local near_m_raw = Heroes.InRadius(me_pos, 880, Entity.GetTeamNum(me), Enum.TeamType.TEAM_ENEMY) or {}
+				local near_m = {}
+				local seen_m = {}
+				for mi = 1, #near_m_raw do
+					local mh = near_m_raw[mi]
+					if mh and not seen_m[mh] and Entity.IsAlive(mh) and H.is_hero_threat_unit(mh) then
+						seen_m[mh] = true
+						near_m[#near_m + 1] = mh
 					end
 				end
+				H.append_special_threats(me, me_pos, 880, now, near_m, seen_m)
+				en_m = #near_m
 			end
 			want_march = (en_m >= 2) or (rearm_lvl >= 2 and chk.controlled == true)
 		end
@@ -22461,14 +22741,19 @@ function H.combat_aim_heal_march(me, target, chk, now)
 	local enemies = Heroes.InRadius(me_pos, 1050, my_team, Enum.TeamType.TEAM_ENEMY) or {}
 	local allies = has_scep and (Heroes.InRadius(me_pos, 980, my_team, Enum.TeamType.TEAM_FRIEND) or {}) or {}
 	local pts = {}
+	local saw_tgt = false
 	for i = 1, #enemies do
 		local eh = enemies[i]
-		if eh and Entity.IsAlive(eh) and not (NPC.IsIllusion and NPC.IsIllusion(eh)) then
+		if eh and Entity.IsAlive(eh) and H.is_hero_threat_unit(eh) then
 			local p = Entity.GetAbsOrigin(eh)
 			if p then
+				if eh == target then saw_tgt = true end
 				pts[#pts + 1] = { pos = p, w = (eh == target) and 3.0 or 2.0 }
 			end
 		end
+	end
+	if (not saw_tgt) and target and chk and chk.pos and H.dist2d(me_pos, chk.pos) <= 1050 then
+		pts[#pts + 1] = { pos = chk.pos, w = 3.0 }
 	end
 	for i = 1, #allies do
 		local ah = allies[i]
@@ -22537,16 +22822,24 @@ function H.combat_cast_siege(me, target, chk, dist, now)
 	local my_team = Entity.GetTeamNum(me)
 	local zones = H.combat_danger_zones(me, now)
 
-	local near_en = Heroes.InRadius(me_pos, 640, my_team, Enum.TeamType.TEAM_ENEMY) or {}
+	local near_en_raw = Heroes.InRadius(me_pos, 640, my_team, Enum.TeamType.TEAM_ENEMY) or {}
+	local near_en = {}
+	local seen_sg = {}
+	for i = 1, #near_en_raw do
+		local eh = near_en_raw[i]
+		if eh and not seen_sg[eh] and Entity.IsAlive(eh) and H.is_hero_threat_unit(eh) then
+			seen_sg[eh] = true
+			near_en[#near_en + 1] = eh
+		end
+	end
+	H.append_special_threats(me, me_pos, 640, now, near_en, seen_sg)
 	local closest_e, closest_d = nil, 99999
 	for i = 1, #near_en do
 		local eh = near_en[i]
-		if eh and Entity.IsAlive(eh) and not (NPC.IsIllusion and NPC.IsIllusion(eh)) then
-			local p = Entity.GetAbsOrigin(eh)
-			if p then
-				local d = H.dist2d(me_pos, p)
-				if d < closest_d then closest_d = d; closest_e = eh end
-			end
+		local p = Entity.GetAbsOrigin(eh)
+		if p then
+			local d = H.dist2d(me_pos, p)
+			if d < closest_d then closest_d = d; closest_e = eh end
 		end
 	end
 	local in_dz = H.pos_in_danger_zone(me_pos, zones, 45)
@@ -22581,7 +22874,17 @@ function H.combat_cast_siege(me, target, chk, dist, now)
 		if ui.cmb_use_items:Get("tnk_ci_shiva") then
 			local shiva = NPC.GetItem(me, "item_shivas_guard", true)
 			if shiva and H.can_cast(shiva, me) and not H.combat_item_debounced("item_shivas_guard", now) then
-				local en_s = Heroes.InRadius(me_pos, 860, my_team, Enum.TeamType.TEAM_ENEMY) or {}
+				local en_s_raw = Heroes.InRadius(me_pos, 860, my_team, Enum.TeamType.TEAM_ENEMY) or {}
+				local en_s = {}
+				local seen_sh = {}
+				for i = 1, #en_s_raw do
+					local eh = en_s_raw[i]
+					if eh and not seen_sh[eh] and Entity.IsAlive(eh) and H.is_hero_threat_unit(eh) then
+						seen_sh[eh] = true
+						en_s[#en_s + 1] = eh
+					end
+				end
+				H.append_special_threats(me, me_pos, 860, now, en_s, seen_sh)
 				local cd_s_sh = Ability.GetCooldown(shiva) or 0
 				if #en_s > 0 and H.cast_no_target(me, shiva, true, "tnk_cmb") then
 					H.combat_mark_item_cast("item_shivas_guard", now)
@@ -22762,7 +23065,17 @@ function H.combat_eval_dynamic(me, target, chk, dist, now)
 	local my_has_shard = warp and (Ability.GetLevel(warp) or 0) > 0
 	local my_has_aghs = NPC.HasScepter and NPC.HasScepter(me) == true
 
-	local all_en = Heroes.InRadius(me_pos, 1150, my_team, Enum.TeamType.TEAM_ENEMY) or {}
+	local all_en_raw = Heroes.InRadius(me_pos, 1150, my_team, Enum.TeamType.TEAM_ENEMY) or {}
+	local all_en = {}
+	local seen_d = {}
+	for i = 1, #all_en_raw do
+		local eh = all_en_raw[i]
+		if eh and not seen_d[eh] and Entity.IsAlive(eh) and H.is_hero_threat_unit(eh) then
+			seen_d[eh] = true
+			all_en[#all_en + 1] = eh
+		end
+	end
+	H.append_special_threats(me, me_pos, 1150, now, all_en, seen_d)
 	local en_mid_near = 0
 	local en_near_tgt = 0
 	local en_in_march = 0
@@ -22770,7 +23083,7 @@ function H.combat_eval_dynamic(me, target, chk, dist, now)
 	local interrupt_threat = false
 	for i = 1, #all_en do
 		local eh = all_en[i]
-		if eh and Entity.IsAlive(eh) and not (NPC.IsIllusion and NPC.IsIllusion(eh)) then
+		do
 			local ep = Entity.GetAbsOrigin(eh)
 			if ep then
 				local dm = H.dist2d(me_pos, ep)
@@ -23496,18 +23809,38 @@ function H.tick_auto_blind(me, now)
 	local prot_self = ui.blind_self and ui.blind_self:Get()
 	local prot_allies = ui.blind_allies and ui.blind_allies:Get()
 	local ally_thr = ((ui.blind_ally_hp and ui.blind_ally_hp:Get()) or 65) / 100
-	local enemies = Heroes.InRadius(me_pos, l_rng + 15, my_team, Enum.TeamType.TEAM_ENEMY) or {}
+	local specials_b = H.refresh_special_units(me, now)
+	local enemies_raw_b = Heroes.InRadius(me_pos, l_rng + 15, my_team, Enum.TeamType.TEAM_ENEMY) or {}
+	local enemies = {}
+	local seen_b = {}
+	for i = 1, #enemies_raw_b do
+		local hb = enemies_raw_b[i]
+		if hb and not seen_b[hb] then
+			seen_b[hb] = true
+			enemies[#enemies + 1] = hb
+		end
+	end
+	for i = 1, #specials_b do
+		local spb = specials_b[i]
+		if spb and not seen_b[spb] and Entity.IsNPC(spb) and Entity.IsAlive(spb) and not Entity.IsDormant(spb) then
+			local spbp = Entity.GetAbsOrigin(spb)
+			if spbp and H.dist2d(me_pos, spbp) <= (l_rng + 15) then
+				seen_b[spb] = true
+				enemies[#enemies + 1] = spb
+			end
+		end
+	end
 	if #enemies == 0 then return false end
 	local allies = prot_allies and (Heroes.InRadius(me_pos, l_rng + 450, my_team, Enum.TeamType.TEAM_FRIEND) or {}) or {}
 
 	for i = 1, #enemies do
 		local eh = enemies[i]
 		local chk = H.combat_target_checks(me, eh, now)
-		if chk.valid and not chk.linken and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) then
+		if chk.valid and chk.unit_kind ~= "illusion" and chk.unit_kind ~= "summon" and not chk.linken and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) then
 			if NPC.IsAttacking(eh) and not NPC.HasModifier(eh, "modifier_tinker_laser_blind") then
 				local un = NPC.GetUnitName(eh) or ""
 				local dmg_est = (NPC.GetTrueDamage and NPC.GetTrueDamage(eh)) or 0
-				if K.PHYS_CORES[un] or dmg_est >= 90 then
+				if K.PHYS_CORES[un] or chk.unit_kind == "bear" or dmg_est >= 90 then
 					local trig = false
 					local d_me = H.dist2d(me_pos, chk.pos)
 					local pred_dp = _G and _G["LIB_DAMAGE_PREDICTION"]
@@ -24518,6 +24851,12 @@ function H.cfg_schema()
 		{ k = "ctm", w = "combat_target_mode", t = "i", def = 0 },
 		{ k = "ctl", w = "combat_target_lock", t = "b", def = true },
 		{ k = "ctr", w = "combat_target_radius", t = "i", def = 950 },
+		{ k = "ct_cl", w = "combat_extra_targets", item = "tnk_ct_clones", t = "b", def = true },
+		{ k = "ct_vn", w = "combat_extra_targets", item = "tnk_ct_venge", t = "b", def = true },
+		{ k = "ct_br", w = "combat_extra_targets", item = "tnk_ct_bear", t = "b", def = true },
+		{ k = "ct_bw", w = "combat_extra_targets", item = "tnk_ct_brew", t = "b", def = true },
+		{ k = "ct_sm", w = "combat_extra_targets", item = "tnk_ct_summons", t = "b", def = false },
+		{ k = "ct_il", w = "combat_extra_targets", item = "tnk_ct_illusions", t = "b", def = false },
 		{ k = "chr", w = "combat_hitrun", t = "b", def = true },
 		{ k = "ckd", w = "combat_keep_dist", t = "i", def = 68 },
 		{ k = "cmc", w = "combat_move_cursor", t = "b", def = true },

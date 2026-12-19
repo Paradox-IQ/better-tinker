@@ -2,6 +2,20 @@
 
 Русский | English - [README](README.md) | [Гайд (RU)](FEATURES.md) | [Feature Guide (EN)](FEATURES_EN.md) | [Direct Download](https://github.com/Paradox-IQ/better-tinker/releases/latest/download/tinker_pro.lua)
 
+## v1.2.6
+
+### Русский
+- Поддержка клонов, Аганим-копий и боевых саммонов (спасибо xakaer1007 за репорт по Arc Warden!):
+- Комбо теперь работает по клону Arc Warden (Tempest Double), клонам Meepo, Аганим-копии Vengeful Spirit, Мишке Lone Druid и пандам Brewmaster, а также опционально по Голему Warlock, птицам Visage и обычным иллюзиям
+- Добавлен мультиселект Доп. цели комбо в настройках боя (обычные герои всегда имеют приоритет при равной позиции у курсора)
+- Те же боевые копии, Мишка и панды теперь учитываются в Auto-Blind, Smart Escape, прицеливании Маршей и Доджере Турелями
+
+### English
+- Support for clones, Aghs copies, and hero-like summons (thanks to xakaer1007 for the Arc Warden report!):
+- Combo now works on Arc Warden Tempest Double, Meepo Clones, Vengeful Spirit Aghs Illusion, Lone Druid Spirit Bear, and Brewmaster Brewlings, plus optional Warlock Golem, Visage Familiars, and regular illusions
+- Added Extra Combo Targets selector in Combat settings (real heroes always take priority over nearby copies and summons)
+- Those combat copies, Spirit Bear, and Brewlings are now also recognized by Auto-Blind, Smart Escape, March aiming, and Turret Dodger
+
 ## v1.2.5
 
 ### Русский
