@@ -4,14 +4,26 @@
 
 ---
 
-## 1. Smart Auto-Farm (Jungle + Lanes + Stacking)
+## 1. Smart Auto-Farm (Jungle + Lanes + Stacking, updated in v1.2.13)
 
-- **Patch 7.42 Pattern Engine:** farms single camps, double spots, and the ancient triangle using exact `March of the Machines` damage simulation (accounting for creep HP regen, magic resistance, auras, and bulky ancients/centaurs/owls).
-- **Auto-Stacking:** pulls and stacks the triangle and double spots on exact minute timings with directional March casts and safe step-out so spawns are never blocked. Starting at `:58-:00`, Tinker transitions directly toward nearby lane waves or channels `Rearm` at the pull spot without idle waiting. Includes max stack count and stop-level controls.
-- **Incoming Wave Precast & TP WAVE:** predicts approaching lane waves, times `Keen Conveyance` teleports for incoming wave clashes (`TP WAVE`), avoids overspending Marches across consecutive waves, and aims toward the backline ranged creep.
-- **Smart Fountain & Channel Items:** casts `Bottle` during `Rearm` / `Keen Conveyance` channeling (including fountain buff abuse), leaves fountain early using adaptive regen projection, and automatically utilizes helpful neutral items.
+- **Unified Route Planner (Patch 7.42):** evaluates solo camps, double spots, the ancient triangle, lane waves, stacks, and Wisdom Shrines under a shared gold-per-second score factoring travel time, clear time, mana budget, creep HP regen, magic resistance, auras, and bulky ancients/centaurs/owls. Forced minute-end `:00` detours and mid-route target hijacks are gone.
+- **Strict Map Filter & TP Anchor Enforcement:**
+  - Farm Mode (`Balanced` / `Jungle Only` / `Lanes Only`) and individual camp/lane toggles on the interactive map are enforced at target selection, during travel, and for incidental Marches near lanes.
+  - Lane classification projects onto real lane paths instead of diagonal approximations (so side-lane waves near bases are no longer misclassified as Mid).
+  - Allied towers and lane creeps on disabled lanes are skipped as `Keen Conveyance` anchors (Outposts remain usable), and entity landing safety is re-checked right before casting.
+  - Changing menu filters mid-channel never aborts an active `TP` or `Rearm`; the new policy applies immediately once the channel finishes.
+- **Intelligent Auto-Stacking from :40:**
+  - Starting at `:40`, the planner weighs whether clearing now or stacking is better based on clear time, mana cost, ancient safety, pull-path risk, allied farmers, stack cap, and stop level.
+  - During early waits before `:47.5`, Tinker can still divert to a safe profitable nearby target without teleporting; from `:50-:53`, live triangle and double-spot stacks compete fairly against empty `pre_respawn` camps.
+  - Cleared camps stay protected from `:00` spawn body-blocking at all hero levels even when Auto-Stack is off (except in `Lanes Only` mode).
+  - On the interactive map, the Auto-Stack button now displays `ON` / `PAUSED` (when temporarily gated by stop level, late phase, or `Lanes Only`) / `OFF`.
+- **Mana, HP, Rearm, and Fountain Discipline:**
+  - Critically low HP overrides stacking and right-click finishing.
+  - Teleport selection checks real `Rearm` channel time and skips unnecessary `Rearm` when `Keen Conveyance` cooldown is shorter.
+  - `Bottle` casts automatically during `Rearm` / `Keen Conveyance` channeling and on fountain, while a Bottle holding a rune no longer breaks fountain readiness checks.
+- **Incoming Wave Precast & TP WAVE:** predicts approaching lane waves, meets wave clashes on time, aims toward the backline ranged creep, and avoids overspending Marches across consecutive waves.
 - **Tower Defense & Wisdom Runes:** teleports to defend allied towers under heavy creep pressure and picks up nearby Wisdom Runes.
-- **Interactive Route Map & Real Farm Tracker (HUD):** toggle individual camps and lanes directly on the minimap HUD and track real GPM, XPM, CS/min, and stack count in a draggable widget.
+- **Accurate Farm Tracker (GPM, CS/min, XPM, Stacks):** `Session` mode counts only active Auto-Farm time and excludes manual farming before activation, after stop, and during manual pauses. `Match` mode keeps overall game totals.
 
 ---
 
@@ -20,30 +32,37 @@
 Switch styles on the fly from the draggable Combat Slot Bar (click, mouse wheel, or hotkeys). All 4 core styles adapt to your items, talents, Aghanim's Shard, and Aghanim's Scepter.
 
 1. **`1: AUTO` (Adaptive Dynamic Brain):** reads the live fight every tick and switches automatically:
-   - Long range without safe Blink, close diver pressure, 3+ enemy clusters, or wounded Aghs allies -> switches to **`SIEGE`**.
-   - Target has an escape spell ready without instant Hex/Orchid -> safe poke without suicidal Blink.
-   - Isolated target with Shard and no BKB -> **`LOCK`**.
-   - Standard pickoff -> **`BURST`** (guards `Starforge` channeling against nearby interrupts).
-2. **`2: BURST` (Burst / Starforge):** full rotation `Blink (clear sight)` -> `Auto Linken Breaker` -> `Hex` -> `Starforge / Meteor Hammer` (with moving Hex-pig velocity prediction) -> `EBlade` -> `Dagon` -> `Laser` -> `Rearm (+Glimmer)`.
+   - Long range without safe Blink, close diver pressure, 3+ enemy clusters, or wounded Aghs allies: switches to **`SIEGE`**.
+   - Target has an escape spell ready without instant Hex/Orchid: safe poke without suicidal Blink.
+   - Isolated target with Shard and no BKB: **`LOCK`**.
+   - Standard pickoff: **`BURST`** (guards `Starforge` channeling against nearby interrupts).
+2. **`2: BURST` (Burst / Starforge):** full rotation `Blink (clear sight)` + `Auto Linken Breaker` + `Hex` + `Starforge / Meteor Hammer` (with moving target prediction) + `EBlade` + `Dagon` + `Laser` + `Rearm (+Glimmer)`.
    - **Allied CC Synergy:** when the target is already under an allied stun, root, Chrono, or Black Hole (`>= 1.05s`), Tinker casts `Starforge` immediately without wasting his own Hex first, saving Hex to chain-lock afterward.
-   - **Eul / Astral / Disruption Pre-Cast:** automatically starts channeling `Starforge` onto airborne/banished enemies so it lands on the exact drop frame.
-3. **`3: LOCK` (Perma-Lock Shard + Turrets):** chain-controls and drags targets with `Warp Flare` + `Deploy Turrets` + `Hex` + `EBlade -> Dagon` + `Rearm`.
-4. **`4: SIEGE` (March + Artillery / Heal):** holds the backline (`700-1450u`), disengages if approached (`< 600u`), aims `March of the Machines` via a 24-angle directional sweep through maximum enemies and wounded Aghs allies, drops max-range `Deploy Turrets` (`1150-1450u` missile reach), weaves `Shiva` / `Caduceus` ally heal, and cycles `Rearm (+Glimmer)` nonstop. Works blind toward cursor even with no visible target.
-5. **`5-7: Combo Constructor (C1 / C2 / C3)`:** visual icon builder for custom sequences (up to 16 steps) with per-slot Blink, Linken, Hit & Run, and Rearm loop toggles.
+   - **Eul / Astral / Disruption Pre-Cast:** starts channeling `Starforge` onto airborne/banished enemies so it lands on the exact drop frame.
+3. **`3: LOCK` (Perma-Lock Shard + Turrets):** chain-controls and drags targets with `Warp Flare` + `Deploy Turrets` + `Hex` + `EBlade` + `Dagon` + `Rearm`.
+4. **`4: SIEGE` (March + Artillery / Heal):** holds the backline (`700-1450u`), disengages if approached (`< 600u`), aims `March of the Machines` via a 24-angle directional sweep through maximum enemies and wounded Aghs allies, drops max-range `Deploy Turrets`, weaves `Shiva` / `Caduceus` ally heal, and cycles `Rearm (+Glimmer)` nonstop. Works blind toward cursor even with no visible target.
+5. **`5-7: Combo Constructor (C1 / C2 / C3)`:** visual icon builder for custom sequences (up to 16 steps) with `Bloodstone` support plus per-slot Blink, Linken, Hit & Run, and Rearm loop toggles.
+
+### Bloodstone Controls (v1.2.13)
+- **`Bloodstone below HP`** slider:
+  - `0%` keeps the automatic style thresholds (`55%` standard, `72%` in `SIEGE`).
+  - `1-100%` sets a single HP threshold across all styles (never triggers at full HP).
+- Requires **`Sustain`** enabled, no active `Bloodstone` buff already running, and real combat contact: active `March of the Machines` on target, ready `Laser` / `Warp Flare` / `Deploy Turrets` / `Dagon` / `EBlade` / `Shiva` in reach, or a non-immune enemy hero (including Arc Warden's Tempest Double, excluding regular illusions) within `780u`.
+- Supported in both standard styles and as an explicit step inside **`Combo Constructor`**, with `SKIP` / `ORDER` / `CD` / `UNCONFIRMED` lifecycle logging in **`Combat Trace`**.
 
 ### Combat Safety & Anti-Fail Protections
-- **Clear-Sight Combat Blink:** in `BURST` and `LOCK`, checks line of sight for trees and highground cliffs so Blink never drops vision behind a tree.
+- **Clear-Sight Combat Blink & True Cast Range:** checks line of sight for trees and highground cliffs, adds true unit hull-radius padding for all unit-targeted spells/items, and finishes out-of-Laser low-HP targets with `Warp Flare` from place using turn-aware cast locks.
 - **Enemy AoE Danger-Zone Avoidance:** never Blinks, Force-pushes, Turret-jumps, or walks into enemy `Chronosphere`, `Black Hole`, `Static Storm`, `Kinetic Field`, `Arena of Blood`, `Macropyre`, `Upheaval`, `Pit of Malice`, `Bramble Maze`, `Dream Coil`, `Freezing Field`, `Mystic Flare`, `Smoke Screen`, or `Phoenix` Supernova egg.
-- **Auto Linken Breaker & Draggable Item Priority:** pops Linken's Sphere using only valid unit-targeted items/spells, while combat items, Linken breakers, and all 27 active neutral items are configured via draggable MultiSelect icon grids.
-- **BKB / Lotus Orb / Blade Mail Awareness** + **Auto-Blind Laser** against enemy physical cores.
-- **Clickable Inventory ON/OFF Badges:** rendered over your 6 bottom-right inventory slots for instant 1-click item toggling in Combat.
-- **Non-Hero Bind Isolation:** hotkeys and HUD bars automatically disable when playing any hero other than Tinker.
+- **Extra Targets & Items:** supports `Tempest Double`, `Spirit Bear`, `Meepo` clones, `Vengeful Spirit Aghs`, and `Brewlings`, plus `Heaven's Halberd` and `Skypiercer`.
+- **Patch 7.42 Neutral Artifacts:** pruned strictly to the 18 active neutral items in Patch 7.42 (including `Brick`, `Metamorphic Mandible`, `Idol of Scree'Auk`, `Witchbane`, `Riftshadow Prism`, and `Demonicon`) across combat, farm, and escape.
+- **Inventory ON/OFF Badges (v1.2.13):** clickable badges appear only while viewing your own Tinker HUD (inspecting enemies or allies hides them cleanly without shifting layout on return). `Alt-click` always passes through to Dota 2 for item pings without resetting panel caches. Optional `Ctrl+Click` mode; `Bloodstone`, `Lotus Orb`, and `Eternal Shroud` share the `Sustain` toggle.
+- **BKB / Lotus Orb / Blade Mail Awareness** + **Auto-Blind Laser** against enemy physical cores + **non-hero bind isolation** (hotkeys and HUD bars hide automatically on other heroes).
 
 ---
 
 ## 3. Smart Escape & Turret Auto-Dodger
 
-- **Smart Escape (Auto + Manual Bind):** when danger approaches during Auto-Farm (or anytime via your manual escape key, even from fountain), executes an escape chain in your chosen direction (Cursor, Fountain, or Nearest Tower): `Blink` -> `Deploy Turrets` -> `Force / Caduceus / Wind Waker / Glimmer / Laser / Warp Flare` -> `TP home`.
+- **Smart Escape (Auto + Manual Bind):** when danger approaches during Auto-Farm (or anytime via your manual escape key, even from fountain), executes an escape chain in your chosen direction (Cursor, Fountain, or Nearest Tower): `Blink` + `Deploy Turrets` + `Force / Caduceus / Wind Waker / Glimmer / Laser / Warp Flare` + `TP home`.
 - **Turret Auto-Dodger:** instant `400u` recoil jump out of enemy Blinks, AoE ultimates, stuns, hooks, charges, and melee swings. Includes an interactive per-enemy visual threat matrix and anti-fail sync with built-in Auto-Disabler.
 
 ---
@@ -51,8 +70,8 @@ Switch styles on the fly from the draggable Combat Slot Bar (click, mouse wheel,
 ## 4. HUD, Config Sharing & Auto-Updater
 
 - **Live Theme, Blur Sync & Compact HUD:** syncs with `Menu.Style` theme colors and blur factor, hides cleanly under the menu, and supports mouse dragging (`Ctrl+Drag` option). Features a dedicated **Auto Farm** tab and Umbrella-style compact controls.
-- **Config Manager:** save, load, rename, and share configs using compact CRC16-verified codes.
-- **Built-in Auto-Updater:** checks 4 mirrors (GitHub + jsDelivr). Defaults to **Ask me** mode (top-right What's New card with scrollable version history and Update / Skip controls).
+- **Config Manager:** save, load, rename, and share configs using compact CRC16-verified codes (persisting `Bloodstone` HP threshold and `Combo Constructor` sequences with backwards compatibility for legacy profiles).
+- **Built-in Auto-Updater:** checks 6 fresh/fallback version sources (GitHub Raw, jsDelivr Data API, GitHub Releases API, and tagged CDN endpoints) and downloads from 4 mirrors, picking the highest version found. Defaults to **Ask me** mode (top-right What's New card with scrollable version history and Update / Skip controls).
 
 ---
 
@@ -60,7 +79,7 @@ Switch styles on the fly from the draggable Combat Slot Bar (click, mouse wheel,
 
 If you hit a bug in Auto-Farm or Combat, enable debug logging and attach the log along with a short clip:
 
-1. Open **Main Settings -> Debug** and enable **`Verbose Log`**.
+1. Open **Main Settings -> Debug** and enable **`Verbose Log`** (plus **`Combat Trace`** for combo and `Bloodstone` diagnostics).
 2. Reproduce the issue in a match or Demo Hero.
-3. **Method A (persistent in-match dump):** click **`Save debug log`** in the menu -> saves `tinker_pro_debug.log` in your Umbrella `scripts` folder (hero telemetry, active combat/farm state, and up to 500 recent lines).
-4. **Method B (full Umbrella log):** right after closing Dota 2 (before relaunching!), copy `debug.log` from your Umbrella folder - it gets overwritten on the next Dota 2 launch.
+3. **Method A (persistent in-match dump):** click **`Save debug log`** in the menu to save `tinker_pro_debug.log` in your Umbrella `scripts` folder (hero telemetry, active combat/farm state, and recent log lines).
+4. **Method B (full Umbrella log):** right after closing Dota 2 (before relaunching!), copy `debug.log` from your Umbrella folder because it gets overwritten on the next Dota 2 launch.
