@@ -1572,33 +1572,24 @@ local L = localization.Get
 
 local K = {
 	AUTO_NEUTRAL_ITEMS = {
-		item_mana_draught = { "Mana Draught", "ns" },
-		item_arcane_ring = { "Arcane Ring", "ns" },
-		item_essence_ring = { "Essence Ring", "ns" },
-		item_polliwog_charm = { "Polliwog Charm", "ns" },
-		item_seeds_of_serenity = { "Seeds of Serenity", "ns" },
-		item_gale_guard = { "Gale Guard", "ns", "ne" },
 		item_ash_legion_shield = { "Ash Legion Shield", "ns", "ne" },
-		item_trusty_shovel = { "Trusty Shovel", "ns" },
-		item_stonefeather_satchel = { "Stonefeather Satchel", "ns" },
 		item_kobold_cup = { "Kobold Cup", "nm", "ne" },
 		item_pogo_stick = { "Tumbler’s Toy", "nm", "ne" },
-		item_force_boots = { "Force Boots", "nm", "ne" },
-		item_fallen_sky = { "Fallen Sky", "nm", "ne" },
-		item_jidi_pollen_bag = { "Jidi Pollen Bag", "nf" },
-		item_havoc_hammer = { "Havoc Hammer", "nf" },
-		item_rippers_lash = { "Ripper’s Lash", "nf" },
+		item_polliwog_charm = { "Polliwog Charm", "ns" },
+		item_seeds_of_serenity = { "Seeds of Serenity", "ns" },
+		item_mana_draught = { "Mana Draught", "ns" },
+		item_brick = { "Brick", "nf" },
 		item_crippling_crossbow = { "Crippling Crossbow", "nf" },
-		item_ex_machina = { "Ex Machina", "nf", "ne" },
-		item_sisters_shroud = { "Sister’s Shroud", "ne" },
-		item_pyrrhic_cloak = { "Pyrrhic Cloak", "ne" },
-		item_minotaur_horn = { "Minotaur Horn", "ne" },
-		item_outworld_staff = { "Outworld Staff", "ne" },
-		item_book_of_shadows = { "Book of Shadows", "ne" },
-		item_trickster_cloak = { "Trickster Cloak", "ne" },
-		item_ninja_gear = { "Ninja Gear", "ne" },
-		item_flicker = { "Flicker", "ne" },
+		item_jidi_pollen_bag = { "Jidi Pollen Bag", "nf" },
+		item_metamorphic_mandible = { "Metamorphic Mandible", "ne" },
 		item_psychic_headband = { "Psychic Headband", "ne" },
+		item_idol_of_screeauk = { "Idol of Scree'Auk", "ne" },
+		item_demonicon = { "Demonicon", "nf" },
+		item_fallen_sky = { "Fallen Sky", "nm", "ne" },
+		item_flicker = { "Flicker", "ne" },
+		item_heavy_blade = { "Witchbane", "nf", "ne" },
+		item_minotaur_horn = { "Minotaur Horn", "ne" },
+		item_riftshadow_prism = { "Riftshadow Prism", "nf", "ne" },
 	},
 	HERO_NAME = "npc_dota_hero_tinker",
 	HERO_ICON = "panorama/images/heroes/icons/npc_dota_hero_tinker_png.vtex_c",
@@ -1606,23 +1597,38 @@ local K = {
 	SCRIPT_TITLE = "Tinker Pro",
 	DB_KEY = "tinker_pro",
 	FINGERPRINT_KEY = "tnk_group_main",
-	VERSION = "v1.2.11",
+	VERSION = "v1.2.12",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Фикс автоапдейтера: убрано залипание проверки обновлений на старом 12-часовом кэше jsDelivr (спасибо zivanov1 за репорт!):",
-			"Добавлены свежие источники проверки версии с коротким кэшем (GitHub Raw, jsDelivr Data API и GitHub Releases API) с запасным переходом на теговые зеркала CDN",
-			"Апдейтер больше не останавливается на первом зеркале со старой версией, а допроверяет остальные источники и берет самую свежую найденную версию",
-			"Усилена проверка списка изменений при обновлении, чтобы устаревший кэш зеркал не отдавал пустую карточку Что нового"
+			"Обновлен список нейтральных артефактов строго под патч 7.42 (спасибо lordthecharlie за репорт!):",
+			"Убраны 14 удаленных из игры нейтралок и пустышка Stonefeather Satchel; добавлена умная поддержка Brick, Metamorphic Mandible, Idol of Scree'Auk, Witchbane, Riftshadow Prism и Demonicon в бою, фарме и эскейпе",
+			"Psychic Headband в бою больше не отталкивает цель за пределы Лазера на дистанции и работает только как сейв-отталкивание вблизи",
+			"Фикс приоритета Шарда на дистанции при добивании (спасибо fazeee за репорт!): если лоу-ХП цель без контроля стоит дальше Лазера, но уже в ренже Шарда, Тинкер сначала дает Шард с места вместо подбега пешком, а сам каст Шарда защищен от срыва шагом на развороте"
 		},
 		en = {
-			"Auto-updater fix: eliminated stale 12-hour jsDelivr cache causing false up-to-date checks (thanks to zivanov1 for the report!):",
-			"Added fresh low-TTL version check endpoints (GitHub Raw, jsDelivr Data API, and GitHub Releases API) with tagged CDN mirrors as fallback",
-			"Updater no longer stops on the first mirror returning an older cached version; it continues probing remaining sources and picks the highest version found",
-			"Hardened remote changelog validation so stale CDN cache cannot return an empty What's New card"
+			"Updated neutral artifacts strictly for Patch 7.42 (thanks to lordthecharlie for the report!):",
+			"Removed 14 deprecated neutral items and no-op Stonefeather Satchel; added smart support for Brick, Metamorphic Mandible, Idol of Scree'Auk, Witchbane, Riftshadow Prism, and Demonicon across combat, farm, and escape",
+			"Psychic Headband in combat now only peels close divers instead of knocking targets out of Laser and Starforge range",
+			"Fixed ranged Shard priority on lethal execute (thanks to fazeee for the report!): when an uncontrolled low-HP target is outside Laser range but inside Shard range, Tinker casts Warp Flare from place instead of walking in, with turn-aware cast locks on all Warp Flare casts"
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.12",
+			ru = {
+				"Обновлен список нейтральных артефактов строго под патч 7.42 (спасибо lordthecharlie за репорт!):",
+				"Убраны 14 удаленных из игры нейтралок и пустышка Stonefeather Satchel; добавлена умная поддержка Brick, Metamorphic Mandible, Idol of Scree'Auk, Witchbane, Riftshadow Prism и Demonicon в бою, фарме и эскейпе",
+				"Psychic Headband в бою больше не отталкивает цель за пределы Лазера на дистанции и работает только как сейв-отталкивание вблизи",
+				"Фикс приоритета Шарда на дистанции при добивании (спасибо fazeee за репорт!): если лоу-ХП цель без контроля стоит дальше Лазера, но уже в ренже Шарда, Тинкер сначала дает Шард с места вместо подбега пешком, а сам каст Шарда защищен от срыва шагом на развороте"
+			},
+			en = {
+				"Updated neutral artifacts strictly for Patch 7.42 (thanks to lordthecharlie for the report!):",
+				"Removed 14 deprecated neutral items and no-op Stonefeather Satchel; added smart support for Brick, Metamorphic Mandible, Idol of Scree'Auk, Witchbane, Riftshadow Prism, and Demonicon across combat, farm, and escape",
+				"Psychic Headband in combat now only peels close divers instead of knocking targets out of Laser and Starforge range",
+				"Fixed ranged Shard priority on lethal execute (thanks to fazeee for the report!): when an uncontrolled low-HP target is outside Laser range but inside Shard range, Tinker casts Warp Flare from place instead of walking in, with turn-aware cast locks on all Warp Flare casts"
+			},
+		},
 		{
 			ver = "v1.2.11",
 			ru = {
@@ -3675,7 +3681,7 @@ do
 		{ "tnk_ci_caduceus", "panorama/images/items/caduceus_png.vtex_c", true },
 		{ "tnk_ci_force", "panorama/images/items/force_staff_png.vtex_c", true },
 		{ "tnk_ci_eul", "panorama/images/items/wind_waker_png.vtex_c", true },
-		{ "tnk_ci_neutrals", "panorama/images/items/rippers_lash_png.vtex_c", true },
+		{ "tnk_ci_neutrals", "panorama/images/items/heavy_blade_png.vtex_c", true },
 		{ "tnk_ci_starforge", "panorama/images/items/starforge_png.vtex_c", true },
 	}, false)
 	ui.cmb_use_items:Icon("\u{e196}")
@@ -9893,7 +9899,7 @@ function H.get_neutral_item(me)
 			if it then return it, nm end
 		end
 	end
-	local cmb_n = { "item_rippers_lash", "item_crippling_crossbow", "item_psychic_headband", "item_jidi_pollen_bag", "item_havoc_hammer", "item_ex_machina" }
+	local cmb_n = { "item_brick", "item_crippling_crossbow", "item_psychic_headband", "item_jidi_pollen_bag", "item_heavy_blade", "item_riftshadow_prism", "item_demonicon" }
 	for i = 1, #cmb_n do
 		local it = NPC.GetItem(me, cmb_n[i], true)
 		if it then return it, cmb_n[i] end
@@ -9903,7 +9909,6 @@ end
 
 function H.auto_neutral_selected(name)
 	local item = name and K.AUTO_NEUTRAL_ITEMS[name]
-	if not item and name and name:find("stonefeather", 1, true) then item = K.AUTO_NEUTRAL_ITEMS.item_stonefeather_satchel end
 	return item and ui.auto_neutrals:Get(item[1])
 end
 
@@ -9949,15 +9954,7 @@ function H.tick_neutrals(me, now)
 
 	if live_ch or H.is_channeling(me, now) or in_fnt then return end
 
-	if nm == "item_arcane_ring" then
-		if miss_mana >= 75 and H.cast_no_target(me, it) then
-			f.last_neut_at = now
-		end
-	elseif nm == "item_essence_ring" then
-		if hp_frac <= 0.65 and H.cast_no_target(me, it) then
-			f.last_neut_at = now
-		end
-	elseif nm == "item_polliwog_charm" then
+	if nm == "item_polliwog_charm" then
 		if hp_frac <= 0.78 and miss_hp >= 140 and H.cast_target(me, it, me) then
 			f.last_neut_at = now
 		end
@@ -9965,20 +9962,10 @@ function H.tick_neutrals(me, now)
 		if hp_frac <= 0.72 and miss_hp >= 180 and me_pos and H.cast_pos(me, it, me_pos) then
 			f.last_neut_at = now
 		end
-	elseif nm == "item_gale_guard" or nm == "item_ash_legion_shield" then
+	elseif nm == "item_ash_legion_shield" then
 		if (now - (f.last_neutral_dmg_at or -999)) < 1.5 and hp_frac <= 0.72 and H.cast_no_target(me, it) then
 			f.last_neut_at = now
 		end
-	elseif nm == "item_trusty_shovel" then
-		if state.farm_active and f.fsm == "IDLE" and hp_frac >= 0.70 and me_pos and H.eval_risk_at(me_pos, now) < 25 then
-			if H.cast_pos(me, it, me_pos) then
-				f.last_neut_at = now
-				f.cast_lock_until = now + 0.35
-				f.next_order_at = now + 1.25
-			end
-		end
-	elseif nm == "item_stonefeather_satchel" or nm:find("stonefeather", 1, true) then
-		return
 	end
 end
 
@@ -10048,26 +10035,6 @@ function H.try_neutral_mobility(me, me_pos, dest_pos, d_dest, now)
 				end
 			end
 		end
-	elseif nm == "item_force_boots" then
-		if d_dest >= 780 then
-			local dx, dy = H.norm2d(dest_pos.x - me_pos.x, dest_pos.y - me_pos.y)
-			local rot = Entity.GetRotation(me)
-			local fwd = rot and rot:GetForward() or nil
-			if fwd and (fwd.x * dx + fwd.y * dy) > 0.88 then
-				local land = me_pos:Extend2D(dest_pos, 750)
-				local box_blk = (sec >= 53.0 or sec <= 0.6) and H.is_inside_any_camp_box(land, 45)
-				if H.is_traversable_clean(land) and not box_blk and H.eval_risk_at(land, now) < 70 then
-					if H.cast_no_target(me, it, true, "tnk_farm") then
-						f.last_neut_at = now
-						f.mobility_lock_until = now + 1.15
-						f.cast_lock_until = now + 0.22
-						f.next_order_at = now + 0.26
-						f.farm_last_action_at = now
-						return true
-					end
-				end
-			end
-		end
 	elseif nm == "item_fallen_sky" then
 		if d_dest >= 650 then
 			local fs_rng = math.max(900, H.combat_cast_range(me, it, 1200) - 20)
@@ -10092,11 +10059,10 @@ function H.try_neutral_farm(me, me_pos, tgt, live_creeps, top_unit, now)
 	local f = state.farm
 	local it, nm = H.get_neutral_item(me)
 	if not it or not H.auto_neutral_selected(nm) or not H.can_cast(it, me) then return false end
-	if nm == "item_jidi_pollen_bag" or nm == "item_havoc_hammer" then
+	if nm == "item_jidi_pollen_bag" then
 		if live_creeps and #live_creeps >= 2 and top_unit and Entity.IsAlive(top_unit) then
 			local tp = Entity.GetAbsOrigin(top_unit)
-			local max_r = (nm == "item_havoc_hammer") and 380 or 650
-			if tp and H.dist2d(me_pos, tp) <= max_r then
+			if tp and H.dist2d(me_pos, tp) <= 650 then
 				if H.cast_no_target(me, it, true, "tnk_farm") then
 					f.last_neut_at = now
 					f.next_order_at = now + 0.16
@@ -10104,12 +10070,12 @@ function H.try_neutral_farm(me, me_pos, tgt, live_creeps, top_unit, now)
 				end
 			end
 		end
-	elseif nm == "item_rippers_lash" then
+	elseif nm == "item_brick" then
 		if top_unit and Entity.IsAlive(top_unit) and (Entity.GetHealth(top_unit) or 0) >= 480 then
 			local tp = Entity.GetAbsOrigin(top_unit)
-			local nr_rl = H.combat_cast_range(me, it, 850)
-			if tp and H.dist2d(me_pos, tp) <= nr_rl then
-				if H.cast_pos(me, it, tp, true, "tnk_farm") then
+			local nr_br = H.combat_cast_range(me, it, 600) + H.combat_hull_pad(me, top_unit)
+			if tp and H.dist2d(me_pos, tp) <= nr_br then
+				if H.cast_target(me, it, top_unit, true, "tnk_farm") then
 					f.last_neut_at = now
 					f.next_order_at = now + 0.16
 					return true
@@ -10119,23 +10085,13 @@ function H.try_neutral_farm(me, me_pos, tgt, live_creeps, top_unit, now)
 	elseif nm == "item_crippling_crossbow" then
 		if top_unit and Entity.IsAlive(top_unit) and (Entity.GetHealth(top_unit) or 0) >= 480 then
 			local tp = Entity.GetAbsOrigin(top_unit)
-			local nr_cb = H.combat_cast_range(me, it, 700)
+			local nr_cb = H.combat_cast_range(me, it, 700) + H.combat_hull_pad(me, top_unit)
 			if tp and H.dist2d(me_pos, tp) <= nr_cb then
 				if H.cast_target(me, it, top_unit, true, "tnk_farm") then
 					f.last_neut_at = now
 					f.next_order_at = now + 0.16
 					return true
 				end
-			end
-		end
-	elseif nm == "item_ex_machina" then
-		local shiva = NPC.GetItem(me, "item_shivas_guard", true)
-		local blink = H.find_blink(me)
-		if (shiva and (Ability.GetCooldown(shiva) or 0) > 6) or (blink and (Ability.GetCooldown(blink) or 0) > 4) then
-			if H.cast_no_target(me, it, true, "tnk_farm") then
-				f.last_neut_at = now
-				f.next_order_at = now + 0.14
-				return true
 			end
 		end
 	end
@@ -10149,7 +10105,7 @@ function H.try_neutral_escape(me, me_pos, threat_pos, closest_enemy, closest_dis
 	local it, nm = H.get_neutral_item(me)
 	if not it or not H.auto_neutral_selected(nm) or not H.can_cast(it, me) then return false end
 
-	if nm == "item_gale_guard" or nm == "item_ash_legion_shield" or nm == "item_sisters_shroud" or nm == "item_pyrrhic_cloak" then
+	if nm == "item_ash_legion_shield" then
 		if closest_dist < 900 or incoming_spell then
 			if H.cast_no_target(me, it, true, "tnk_esc") then
 				f.last_neut_at = now
@@ -10169,31 +10125,48 @@ function H.try_neutral_escape(me, me_pos, threat_pos, closest_enemy, closest_dis
 				return true
 			end
 		end
-	elseif nm == "item_outworld_staff" then
-		if incoming_spell or closest_dist < 480 then
+	elseif nm == "item_idol_of_screeauk" then
+		if closest_dist < 900 or incoming_spell or has_phys_threat then
 			if H.cast_no_target(me, it, true, "tnk_esc") then
 				f.last_neut_at = now
 				esc.next_order_at = now + 0.08
 				esc.phase = "NEUTRAL"
-				esc.status_text = "OUTWORLD"
+				esc.status_text = "IDOL"
 				return true
 			end
 		end
-	elseif nm == "item_book_of_shadows" then
-		if (incoming_spell or closest_dist < 620) and H.cast_target(me, it, me, true, "tnk_esc") then
-			f.last_neut_at = now
-			esc.next_order_at = now + 0.08
-			esc.phase = "NEUTRAL"
-			esc.status_text = "SHADOWS"
-			return true
-		end
-	elseif nm == "item_trickster_cloak" or nm == "item_ninja_gear" then
-		if not H.is_revealed_invis(me, me_pos, now) and (closest_dist < 950 or incoming_spell) then
+	elseif nm == "item_metamorphic_mandible" then
+		if (not has_phys_threat) and (incoming_spell or has_magic_threat or closest_dist < 820) then
 			if H.cast_no_target(me, it, true, "tnk_esc") then
 				f.last_neut_at = now
 				esc.next_order_at = now + 0.08
 				esc.phase = "NEUTRAL"
-				esc.status_text = "CLOAK"
+				esc.status_text = "MANDIBLE"
+				return true
+			end
+		end
+	elseif nm == "item_heavy_blade" then
+		local need_wb = NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_ROOTED)
+			or NPC.HasModifier(me, "modifier_bounty_hunter_track")
+			or NPC.HasModifier(me, "modifier_slardar_amplify_damage")
+			or NPC.HasModifier(me, "modifier_item_spirit_vessel_damage")
+			or NPC.HasModifier(me, "modifier_item_urn_damage")
+			or (closest_dist < 850 and NPC.GetMoveSpeed and NPC.GetBaseSpeed and (NPC.GetMoveSpeed(me) or 300) < math.max(240, (NPC.GetBaseSpeed(me) or 290) * 0.84))
+		if need_wb and H.cast_pos(me, it, me_pos, true, "tnk_esc") then
+			f.last_neut_at = now
+			esc.next_order_at = now + 0.08
+			esc.phase = "NEUTRAL"
+			esc.status_text = "WITCHBANE"
+			return true
+		end
+	elseif nm == "item_riftshadow_prism" then
+		local hp_f_e = (Entity.GetHealth(me) or 0) / math.max(1, Entity.GetMaxHealth(me) or 1)
+		if hp_f_e > 0.30 and (closest_dist < 850 or incoming_spell) then
+			if H.cast_no_target(me, it, true, "tnk_esc") then
+				f.last_neut_at = now
+				esc.next_order_at = now + 0.08
+				esc.phase = "NEUTRAL"
+				esc.status_text = "PRISM"
 				return true
 			end
 		end
@@ -10207,7 +10180,7 @@ function H.try_neutral_escape(me, me_pos, threat_pos, closest_enemy, closest_dis
 				return true
 			end
 		end
-	elseif nm == "item_pogo_stick" or nm == "item_force_boots" then
+	elseif nm == "item_pogo_stick" then
 		if now >= (f.mobility_lock_until or 0) then
 			local rot_e = Entity.GetRotation(me)
 			local fwd = rot_e and rot_e:GetForward() or nil
@@ -10217,7 +10190,7 @@ function H.try_neutral_escape(me, me_pos, threat_pos, closest_enemy, closest_dis
 					f.mobility_lock_until = now + 1.15
 					esc.next_order_at = now + 0.08
 					esc.phase = "NEUTRAL"
-					esc.status_text = (nm == "item_force_boots") and "FORCE BOOTS" or "TUMBLER"
+					esc.status_text = "TUMBLER"
 					return true
 				end
 			end
@@ -10232,7 +10205,7 @@ function H.try_neutral_escape(me, me_pos, threat_pos, closest_enemy, closest_dis
 			return true
 		end
 	elseif nm == "item_psychic_headband" then
-		if closest_enemy and closest_dist <= 580 and not NPC.HasState(closest_enemy, Enum.ModifierState.MODIFIER_STATE_DEBUFF_IMMUNE) then
+		if closest_enemy and closest_dist <= (H.combat_cast_range(me, it, 650) + H.combat_hull_pad(me, closest_enemy)) and not NPC.HasState(closest_enemy, Enum.ModifierState.MODIFIER_STATE_DEBUFF_IMMUNE) and not (NPC.IsLinkensProtected and NPC.IsLinkensProtected(closest_enemy)) then
 			if H.cast_target(me, it, closest_enemy, true, "tnk_esc") then
 				f.last_neut_at = now
 				esc.next_order_at = now + 0.08
@@ -10245,17 +10218,6 @@ function H.try_neutral_escape(me, me_pos, threat_pos, closest_enemy, closest_dis
 		if H.cast_no_target(me, it, true, "tnk_esc") then
 			f.last_neut_at = now
 			return true
-		end
-	elseif nm == "item_ex_machina" then
-		local blk = H.find_blink(me)
-		if blk and (Ability.GetCooldown(blk) or 0) > 1.0 then
-			if H.cast_no_target(me, it, true, "tnk_esc") then
-				f.last_neut_at = now
-				f.next_order_at = now + 0.10
-				esc.phase = "NEUTRAL"
-				esc.status_text = "EX MACHINA"
-				return true
-			end
 		end
 	end
 	return false
@@ -10392,9 +10354,7 @@ function H.get_avail_mana(me, extra_sec, plan_mode)
 	local neut_gain = 0
 	local nit, nnm = H.get_neutral_item(me)
 	if nit and nnm and H.auto_neutral_selected(nnm) and Ability.CanBeExecuted(nit) == -1 then
-		if nnm == "item_arcane_ring" then
-			neut_gain = 75
-		elseif nnm == "item_mana_draught" then
+		if nnm == "item_mana_draught" then
 			local md_tot = 90 + max_mana * 0.03
 			neut_gain = plan_mode and md_tot or (md_tot * math.min(1.0, math.max(sec_w, 1.5) / 6.0))
 		end
@@ -20932,7 +20892,8 @@ function H.combat_pop_linken(me, target, chk, dist, now)
 			state.combat.next_order_at = now + 0.14
 			local pnm_l = Ability.GetName(ab) or ""
 			if pnm_l == "tinker_warp_grenade" then
-				H.combat_lock_cast_move(ab, cd_p, now, 0.16, 0.24)
+				local w_lk = H.combat_turn_lock_time(me, chk.pos, 0.20)
+				H.combat_lock_cast_move(ab, cd_p, now, w_lk, math.max(0.26, w_lk))
 			elseif pnm_l ~= "tinker_laser" then
 				H.combat_lock_cast_move(ab, cd_p, now, (dist > r + hull_p - 25) and 0.12 or 0.06, 0.16)
 			end
@@ -21516,8 +21477,29 @@ function H.combat_try_instant_execute(me, target, chk, dist, now, allow_walk)
 		if l_ab and H.can_cast(l_ab, me) then
 			local l_r = H.combat_cast_range(me, l_ab, 600) + hull
 			local ok_l, gap_l = H.combat_can_lethal_walk_cast(me, me_pos, target, chk, dist, l_r, now, allow_walk)
-			if ok_l and H.combat_cast_laser(me, target, chk, dist, now, gap_l > 0 and 85 or 0) then
-				return true
+			if ok_l then
+				if gap_l > 0 and (not chk.controlled) and not (resp_lotus and chk.lotus) then
+					local w_c = NPC.GetAbility(me, "tinker_warp_grenade")
+					if w_c and (Ability.GetLevel(w_c) or 0) > 0 and H.can_cast(w_c, me) and not H.combat_should_skip_warp(me, chk, dist, now)
+						and ((NPC.GetMana(me) or 0) >= ((Ability.GetManaCost(l_ab) or 0) + (Ability.GetManaCost(w_c) or 0)))
+					then
+						local w_cr = H.combat_cast_range(me, w_c, 700) + hull
+						if dist <= w_cr then
+							local cd_wc = Ability.GetCooldown(w_c) or 0
+							if H.cast_target(me, w_c, target, true, "tnk_cmb") then
+								local wc_lock = H.combat_turn_lock_time(me, chk.pos, 0.20)
+								state.combat.last_cast_at = now
+								state.combat.next_order_at = now + 0.04
+								H.combat_lock_cast_move(w_c, cd_wc, now, wc_lock, math.max(0.26, wc_lock))
+								H.trace_combat(now, "execute_warp_catch", target, "CAST", "ranged_slow")
+								return true
+							end
+						end
+					end
+				end
+				if H.combat_cast_laser(me, target, chk, dist, now, gap_l > 0 and 85 or 0) then
+					return true
+				end
 			end
 		end
 	end
@@ -21832,26 +21814,45 @@ function H.combat_cast_items(me, target, chk, style, dist, now)
 			if neut and H.can_cast(neut, me) then
 				local nn = Ability.GetName(neut) or ""
 				local cd_n = Ability.GetCooldown(neut) or 0
+				local me_pos_n = Entity.GetAbsOrigin(me)
 				if not H.combat_item_debounced(nn, now) then
-					if nn == "item_rippers_lash" and not (resp_bkb and chk.bkb) then
-						local nr_r = H.combat_cast_range(me, neut, 850)
-						if dist <= nr_r + 15 and H.cast_pos(me, neut, chk.pos, true, "tnk_cmb") then
+					if nn == "item_brick" and not chk.ethereal and not chk.linken and not bm_block and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) then
+						local nr_b = H.combat_cast_range(me, neut, 600) + hull_i
+						if dist <= nr_b and H.cast_target(me, neut, target, true, "tnk_cmb") then
 							H.combat_mark_item_cast(nn, now)
 							state.combat.last_cast_at = now
 							local lock_t = H.combat_turn_lock_time(me, chk.pos, 0.16)
 							state.combat.next_order_at = now + 0.03
 							H.combat_lock_cast_move(neut, cd_n, now, lock_t, math.min(lock_t, 0.18))
+							H.trace_combat(now, nn, target, "CAST", style)
 							return true
 						end
-					elseif (nn == "item_crippling_crossbow" or nn == "item_psychic_headband") and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) then
-						local nr = H.combat_cast_range(me, neut, (nn == "item_crippling_crossbow") and 700 or 750)
-						if dist <= nr + 15 and H.cast_target(me, neut, target, true, "tnk_cmb") then
+					elseif nn == "item_crippling_crossbow" and not chk.linken and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) then
+						local nr_c = H.combat_cast_range(me, neut, 700) + hull_i
+						if dist <= nr_c and H.cast_target(me, neut, target, true, "tnk_cmb") then
 							H.combat_mark_item_cast(nn, now)
 							state.combat.last_cast_at = now
 							local lock_t = H.combat_turn_lock_time(me, chk.pos, 0.16)
 							state.combat.next_order_at = now + 0.03
 							H.combat_lock_cast_move(neut, cd_n, now, lock_t, math.min(lock_t, 0.18))
+							H.trace_combat(now, nn, target, "CAST", style)
 							return true
+						end
+					elseif nn == "item_psychic_headband" and not chk.linken and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) then
+						local sf_it_n = ui.cmb_use_items:Get("tnk_ci_starforge")
+							and (NPC.GetItem(me, "item_starforge", true) or NPC.GetItem(me, "item_meteor_hammer", true)) or nil
+						local sf_pend_n = (sf_it_n and H.can_cast(sf_it_n, me) and dist <= H.combat_cast_range(me, sf_it_n, 600) + 25) or (now < (state.combat.sf_impact_until or 0))
+						if not chk.controlled and not chk.hexed and not chk.ally_cc_active and not chk.is_combo_lethal and not sf_pend_n and (dist < 310 or (my_hp_pct < 0.55 and dist < 400)) then
+							local nr_p = H.combat_cast_range(me, neut, 650) + hull_i
+							if dist <= nr_p and H.cast_target(me, neut, target, true, "tnk_cmb") then
+								H.combat_mark_item_cast(nn, now)
+								state.combat.last_cast_at = now
+								local lock_t = H.combat_turn_lock_time(me, chk.pos, 0.16)
+								state.combat.next_order_at = now + 0.03
+								H.combat_lock_cast_move(neut, cd_n, now, lock_t, math.min(lock_t, 0.18))
+								H.trace_combat(now, nn, target, "CAST", "peel")
+								return true
+							end
 						end
 					elseif nn == "item_jidi_pollen_bag" and dist <= 880 and not (resp_bkb and chk.bkb) then
 						if H.cast_no_target(me, neut, true, "tnk_cmb") then
@@ -21859,32 +21860,48 @@ function H.combat_cast_items(me, target, chk, style, dist, now)
 							state.combat.last_cast_at = now
 							state.combat.next_order_at = now + 0.03
 							H.combat_lock_cast_move(neut, cd_n, now, 0.12, 0)
+							H.trace_combat(now, nn, target, "CAST", style)
 							return true
 						end
-					elseif nn == "item_havoc_hammer" and dist <= 380 and not (resp_bkb and chk.bkb) then
+					elseif nn == "item_heavy_blade" and not (resp_bkb and chk.bkb) then
+						local has_wb_buff = NPC.HasModifier(target, "modifier_item_glimmer_cape_fade")
+							or NPC.HasModifier(target, "modifier_windrunner_windrun")
+							or NPC.HasModifier(target, "modifier_item_aeon_disk_buff")
+							or NPC.HasModifier(target, "modifier_item_satanic_unholy")
+							or NPC.HasModifier(target, "modifier_ember_spirit_flame_guard")
+							or NPC.HasModifier(target, "modifier_abaddon_aphotic_shield")
+							or NPC.HasModifier(target, "modifier_pipe_barrier")
+							or NPC.HasModifier(target, "modifier_item_crimson_guard_extra")
+							or NPC.HasModifier(target, "modifier_omniknight_martyr")
+						local wb_r = H.combat_cast_range(me, neut, 700)
+						if has_wb_buff and me_pos_n and dist <= wb_r + 120 then
+							local wb_pos = (dist <= wb_r) and chk.pos or me_pos_n:Extend2D(chk.pos, math.max(100, wb_r - 10))
+							if wb_pos and H.cast_pos(me, neut, wb_pos, true, "tnk_cmb") then
+								H.combat_mark_item_cast(nn, now)
+								state.combat.last_cast_at = now
+								local lock_t = H.combat_turn_lock_time(me, wb_pos, 0.16)
+								state.combat.next_order_at = now + 0.03
+								H.combat_lock_cast_move(neut, cd_n, now, lock_t, math.min(lock_t, 0.18))
+								H.trace_combat(now, nn, target, "CAST", "dispel")
+								return true
+							end
+						end
+					elseif nn == "item_riftshadow_prism" and dist <= 950 and my_hp_pct > 0.30 then
 						if H.cast_no_target(me, neut, true, "tnk_cmb") then
 							H.combat_mark_item_cast(nn, now)
 							state.combat.last_cast_at = now
 							state.combat.next_order_at = now + 0.03
 							H.combat_lock_cast_move(neut, cd_n, now, 0.12, 0)
+							H.trace_combat(now, nn, target, "CAST", style)
 							return true
 						end
-					elseif nn == "item_ex_machina" then
-						local hex = NPC.GetItem(me, "item_sheepstick", true)
-						local dg = H.combat_find_dagon(me)
-						local eb = NPC.GetItem(me, "item_ethereal_blade", true)
-						local hlb_em = H.combat_get_item(me, { "item_skypiercer", "item_heavens_halberd" })
-						local blk = H.find_blink(me)
-						local need_ref = (hex and (Ability.GetCooldown(hex) or 0) > 2.0)
-							or (dg and (Ability.GetCooldown(dg) or 0) > 2.0)
-							or (eb and (Ability.GetCooldown(eb) or 0) > 2.0)
-							or (hlb_em and (Ability.GetCooldown(hlb_em) or 0) > 2.0)
-							or (blk and (Ability.GetCooldown(blk) or 0) > 2.0)
-						if need_ref and H.cast_no_target(me, neut, true, "tnk_cmb") then
+					elseif nn == "item_demonicon" and dist <= ((style == "siege") and 750 or 950) then
+						if H.cast_no_target(me, neut, true, "tnk_cmb") then
 							H.combat_mark_item_cast(nn, now)
 							state.combat.last_cast_at = now
 							state.combat.next_order_at = now + 0.03
 							H.combat_lock_cast_move(neut, cd_n, now, 0.12, 0)
+							H.trace_combat(now, nn, target, "CAST", style)
 							return true
 						end
 					end
@@ -22861,9 +22878,10 @@ function H.combat_cast_burst(me, target, chk, dist, now, dyn_opts)
 	if warp_ready_b and dist > l_real then
 		local cd_wb = Ability.GetCooldown(warp) or 0
 		if H.cast_target(me, warp, target, true, "tnk_cmb") then
+			local w_lk = H.combat_turn_lock_time(me, chk.pos, 0.20)
 			state.combat.last_cast_at = now
 			state.combat.next_order_at = now + 0.04
-			H.combat_lock_cast_move(warp, cd_wb, now, 0.16, 0.26)
+			H.combat_lock_cast_move(warp, cd_wb, now, w_lk, math.max(0.26, w_lk))
 			H.trace_combat(now, "warp", target, "CAST", "burst_catch")
 			return true
 		end
@@ -22900,9 +22918,10 @@ function H.combat_cast_burst(me, target, chk, dist, now, dyn_opts)
 	if warp_ready_b then
 		local cd_wb = Ability.GetCooldown(warp) or 0
 		if H.cast_target(me, warp, target, true, "tnk_cmb") then
+			local w_lk = H.combat_turn_lock_time(me, chk.pos, 0.20)
 			state.combat.last_cast_at = now
 			state.combat.next_order_at = now + 0.04
-			H.combat_lock_cast_move(warp, cd_wb, now, 0.16, 0.26)
+			H.combat_lock_cast_move(warp, cd_wb, now, w_lk, math.max(0.26, w_lk))
 			H.trace_combat(now, "warp", target, "CAST", chk.is_warp_lethal and "lethal" or "ok")
 			return true
 		end
@@ -23087,9 +23106,10 @@ function H.combat_cast_lock(me, target, chk, dist, now)
 	if warp_ready and dist > l_real_l then
 		local cd_wl = Ability.GetCooldown(warp) or 0
 		if H.cast_target(me, warp, target, true, "tnk_cmb") then
+			local w_lk = H.combat_turn_lock_time(me, chk.pos, 0.20)
 			state.combat.last_cast_at = now
 			state.combat.next_order_at = now + 0.04
-			H.combat_lock_cast_move(warp, cd_wl, now, 0.16, 0.26)
+			H.combat_lock_cast_move(warp, cd_wl, now, w_lk, math.max(0.26, w_lk))
 			H.trace_combat(now, "warp", target, "CAST", "lock_catch")
 			return true
 		end
@@ -23120,9 +23140,10 @@ function H.combat_cast_lock(me, target, chk, dist, now)
 	if warp_ready then
 		local cd_wl = Ability.GetCooldown(warp) or 0
 		if H.cast_target(me, warp, target, true, "tnk_cmb") then
+			local w_lk = H.combat_turn_lock_time(me, chk.pos, 0.20)
 			state.combat.last_cast_at = now
 			state.combat.next_order_at = now + 0.04
-			H.combat_lock_cast_move(warp, cd_wl, now, 0.16, 0.26)
+			H.combat_lock_cast_move(warp, cd_wl, now, w_lk, math.max(0.26, w_lk))
 			H.trace_combat(now, "warp", target, "CAST", "lock")
 			return true
 		end
@@ -23575,9 +23596,10 @@ function H.combat_cast_siege(me, target, chk, dist, now)
 		then
 			local cd_ws = Ability.GetCooldown(warp_s) or 0
 			if H.cast_target(me, warp_s, target, true, "tnk_cmb") then
+				local w_lk = H.combat_turn_lock_time(me, chk.pos, 0.20)
 				state.combat.last_cast_at = now
 				state.combat.next_order_at = now + 0.04
-				H.combat_lock_cast_move(warp_s, cd_ws, now, 0.16, 0.26)
+				H.combat_lock_cast_move(warp_s, cd_ws, now, w_lk, math.max(0.26, w_lk))
 				H.trace_combat(now, "warp", target, "CAST", "siege")
 				return true
 			end
@@ -24265,7 +24287,8 @@ function H.combat_exec_action(me, target, chk, dist, act_id, now, req_r)
 		local w_ab_c = NPC.GetAbility(me, "tinker_warp_grenade")
 		local cd_wc = w_ab_c and (Ability.GetCooldown(w_ab_c) or 0) or 0
 		if try_t(w_ab_c, 700, true, true, false, 0.04) then
-			H.combat_lock_cast_move(w_ab_c, cd_wc, now, 0.16, 0.26)
+			local w_lk = H.combat_turn_lock_time(me, chk.pos, 0.20)
+			H.combat_lock_cast_move(w_ab_c, cd_wc, now, w_lk, math.max(0.26, w_lk))
 			return true
 		end
 		return false
