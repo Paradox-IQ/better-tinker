@@ -4,13 +4,13 @@
 
 ---
 
-## 1. Smart Auto-Farm (Jungle + Lanes + Stacking, updated in v1.2.14)
+## 1. Smart Auto-Farm (Jungle + Lanes + Stacking, updated in v1.2.15)
 
 - **Unified Route Planner (Patch 7.42):** evaluates solo camps, double spots, the ancient triangle, lane waves, stacks, and Wisdom Shrines under a shared gold-per-second score factoring travel time, clear time, mana budget, creep HP regen, magic resistance, auras, and bulky ancients/centaurs/owls. Forced minute-end `:00` detours and mid-route target hijacks are gone.
 - **Strict Map Filter & TP Anchor Enforcement:**
   - Farm Mode (`Balanced` / `Jungle Only` / `Lanes Only`) and individual camp/lane toggles on the interactive map are enforced at target selection, during travel, and for incidental Marches near lanes.
   - Lane classification projects onto real lane paths instead of diagonal approximations (so side-lane waves near bases are no longer misclassified as Mid).
-  - Auto-Farm skips allied towers and lane creeps on disabled lanes for `Keen Conveyance`. It rechecks landing safety before casting.
+  - With one or two lanes disabled, Auto-Farm skips their towers and creeps for TP. With all three lanes disabled, it can use an allied tower to reach an enabled single or double camp when a direct walk exceeds the limit. Lane farming stays off and lane creeps remain excluded as TP targets. The script checks the landing, the midpoint of the walk and the camp before casting.
   - To prevent TP through a triangle, disable both camps on the map or select Lanes Only. Auto-Farm skips the outpost, towers and creeps if either the anchor or the landing point is within 1500 units of the pair's midpoint. Auto-Stack has no effect on this filter. Walking routes may still cross the triangle.
   - Hover over the dot between the camps to see the enabled camp count. The tooltip shows `TP OFF` when the map or mode blocks landing. An amber dot means `1/2`. One camp is still enabled and TP remains available in modes that include jungle farming.
   - Once `Keen Conveyance` is learned, Auto-Farm allows up to 10 estimated seconds of walking to single and double camps, capped at 3000 units of travel (before level 6 without Keen Teleport, the cap is disabled so fountain exits never stall). This includes the walk after TP. A ready, enabled Blink can cover up to 1100 extra units with alternate clean-angle fallback around trees and cliffs. If the jump fails, Auto-Farm will not walk the extra distance.
@@ -55,6 +55,7 @@ Switch styles on the fly from the draggable Combat Slot Bar (click, mouse wheel,
 - Supported in both standard styles and as an explicit step inside **`Combo Constructor`**, with `SKIP` / `ORDER` / `CD` / `UNCONFIRMED` lifecycle logging in **`Combat Trace`**.
 
 ### Combat Safety & Anti-Fail Protections
+- **Cancelling Rearm.** Open `Main Settings -> Auto Helpers -> Anti-Fail Rearm & TP -> Settings -> Manual Stop Behavior`. Select `Single Stop (S)` to cancel with one press. The default requires two Stop or Hold orders within 0.45 seconds. After accepting a manual cancellation of a protected Rearm (or cancelling Rearm directly while Anti-Fail Rearm is off), the script pauses automatic recasts for 0.45 seconds. Manual casts and emergency escape remain available.
 - **Clear-Sight Combat Blink & True Cast Range:** checks line of sight for trees and highground cliffs, adds true unit hull-radius padding for all unit-targeted spells/items, and finishes out-of-Laser low-HP targets with `Warp Flare` from place using turn-aware cast locks.
 - **Enemy AoE Danger-Zone Avoidance:** never Blinks, Force-pushes, Turret-jumps, or walks into enemy `Chronosphere`, `Black Hole`, `Static Storm`, `Kinetic Field`, `Arena of Blood`, `Macropyre`, `Upheaval`, `Pit of Malice`, `Bramble Maze`, `Dream Coil`, `Freezing Field`, `Mystic Flare`, `Smoke Screen`, or `Phoenix` Supernova egg.
 - **Extra Targets & Items:** supports `Tempest Double`, `Spirit Bear`, `Meepo` clones, `Vengeful Spirit Aghs`, and `Brewlings`, plus `Heaven's Halberd` and `Skypiercer`.

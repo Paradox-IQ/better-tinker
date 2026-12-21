@@ -2,6 +2,16 @@
 
 Русский | English - [README](README.md) | [Гайд (RU)](FEATURES.md) | [Feature Guide (EN)](FEATURES_EN.md) | [Direct Download](https://github.com/Paradox-IQ/better-tinker/releases/latest/download/tinker_pro.lua)
 
+## v1.2.15
+
+### Русский
+- Когда все три линии выключены и до выбранного кемпа слишком далеко пешком, автофарм может телепортироваться к безопасной союзной вышке рядом с ним. Фарм линий остаётся выключенным. Запрет на TP через отключённую тройку сохранён.
+- После ручной отмены Rearm скрипт ждёт 0,45 секунды перед повторным автоматическим Rearm. Для мгновенной отмены одним нажатием выберите Одиночный Стоп в настройках анти-фейла.
+
+### English
+- With all lanes disabled, Auto-Farm can teleport to a safe allied tower near an enabled camp when walking there would take too long. Lane farming stays off. Disabled triangles still block TP.
+- After you cancel Rearm, the script waits 0.45 seconds before automatically casting it again. Select Single Stop in Anti-Fail Settings to cancel with one press.
+
 ## v1.2.14
 
 ### Русский

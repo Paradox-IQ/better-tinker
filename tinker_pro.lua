@@ -895,7 +895,7 @@ local localization = qLocalization.new({
 		tnk_antifail_queue = "Pre-Queue Next Action",
 		tnk_antifail_queue_tip = "Buffers a spell, item, or move pressed during TP/Rearm and executes it right after the channel finishes.",
 		tnk_antifail_stop_mode = "Manual Stop Behavior",
-		tnk_antifail_stop_mode_tip = "Controls how your Stop (S) / Hold key cancels a protected channel. External LastHit Stop orders are always blocked.",
+		tnk_antifail_stop_mode_tip = "Double-tap requires two Stop or Hold orders within 0.45 seconds. Select Single Stop to cancel immediately. External Stop orders stay blocked.",
 		tnk_af_stop_dbl = "Double-tap Stop (S)",
 		tnk_af_stop_single = "Single Stop (S)",
 		tnk_af_stop_block = "Block Stop (Escape Only)",
@@ -1528,7 +1528,7 @@ local localization = qLocalization.new({
 		tnk_antifail_queue = "Буфер следующей кнопки",
 		tnk_antifail_queue_tip = "Запоминает нажатый во время ТП/Rearm скилл, предмет или ход и мгновенно применяет его сразу после конца канала.",
 		tnk_antifail_stop_mode = "Отмена клавишей Стоп (S)",
-		tnk_antifail_stop_mode_tip = "Как ваша клавиша Стоп (S) отменяет защищенный канал. Автоматический Стоп от ластхит-скриптов блокируется всегда.",
+		tnk_antifail_stop_mode_tip = "Двойной Стоп требует двух команд Стоп или Удерживать позицию за 0,45 секунды. Для мгновенной отмены выберите Одиночный Стоп. Стоп от сторонних скриптов блокируется.",
 		tnk_af_stop_dbl = "Двойной Стоп (S)",
 		tnk_af_stop_single = "Одиночный Стоп (S)",
 		tnk_af_stop_block = "Блокировать Стоп",
@@ -1607,21 +1607,30 @@ local K = {
 	SCRIPT_TITLE = "Tinker Pro",
 	DB_KEY = "tinker_pro",
 	FINGERPRINT_KEY = "tnk_group_main",
-	VERSION = "v1.2.14",
+	VERSION = "v1.2.15",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Автофарм больше не телепортируется через отключенную тройку к другой цели. Если оба кемпа выключены или выбран фарм только линий, скрипт пропустит аванпост, вышку и крипов в этой зоне.",
-			"При выборе одиночных и двойных кемпов автофарм проверяет пеший путь, в том числе после TP. Если путь слишком длинный, он ищет другую цель. После сорванного TP на стак заново проверяет время подхода.",
-			"На интерактивной карте добавлена индикация доступности тройки (цвет точки 2/2, 1/2, 0/2 и статус TP в подсказке), а пеший лимит и блинк в пути защищены от зависаний на деревьях и до получения телепорта на 6-м уровне."
+			"Когда все три линии выключены и до выбранного кемпа слишком далеко пешком, автофарм может телепортироваться к безопасной союзной вышке рядом с ним. Фарм линий остаётся выключенным. Запрет на TP через отключённую тройку сохранён.",
+			"После ручной отмены Rearm скрипт ждёт 0,45 секунды перед повторным автоматическим Rearm. Для мгновенной отмены одним нажатием выберите Одиночный Стоп в настройках анти-фейла."
 		},
 		en = {
-			"Auto-Farm no longer teleports through a disabled triangle to reach another target. With both camps disabled or Lanes Only selected, it skips the outpost, towers and creeps in that area.",
-			"Auto-Farm checks walking distance to single and double camps, including the walk after TP. It looks for another target if the route is too long and rechecks the timing after a failed TP for a stack.",
-			"Added triangle availability indicators on the interactive map (2/2, 1/2, 0/2 dot colors and TP status in tooltip), plus obstacle-aware travel Blink fallback and pre-level-6 walk safety so Auto-Farm does not stall."
+			"With all lanes disabled, Auto-Farm can teleport to a safe allied tower near an enabled camp when walking there would take too long. Lane farming stays off. Disabled triangles still block TP.",
+			"After you cancel Rearm, the script waits 0.45 seconds before automatically casting it again. Select Single Stop in Anti-Fail Settings to cancel with one press."
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.15",
+			ru = {
+				"Когда все три линии выключены и до выбранного кемпа слишком далеко пешком, автофарм может телепортироваться к безопасной союзной вышке рядом с ним. Фарм линий остаётся выключенным. Запрет на TP через отключённую тройку сохранён.",
+				"После ручной отмены Rearm скрипт ждёт 0,45 секунды перед повторным автоматическим Rearm. Для мгновенной отмены одним нажатием выберите Одиночный Стоп в настройках анти-фейла."
+			},
+			en = {
+				"With all lanes disabled, Auto-Farm can teleport to a safe allied tower near an enabled camp when walking there would take too long. Lane farming stays off. Disabled triangles still block TP.",
+				"After you cancel Rearm, the script waits 0.45 seconds before automatically casting it again. Select Single Stop in Anti-Fail Settings to cancel with one press."
+			},
+		},
 		{
 			ver = "v1.2.14",
 			ru = {
@@ -5278,6 +5287,8 @@ function H.reset_match_state()
 	state.last_no_target_ab = nil
 	state.chan_queue = nil
 	state.af_stop_at = 0
+	state.af_stop_kind = nil
+	state.manual_rearm_stop_until = 0
 	if state.mspam then
 		state.mspam.active = false
 		state.mspam.next_order_at = 0
@@ -5286,6 +5297,7 @@ function H.reset_match_state()
 	f.mobility_lock_until = 0
 	f.camp_blink_retry_at = 0
 	f.camp_route_blocked = false
+	f.next_route_log_at = 0
 	if state.escape then
 		state.escape.active = false
 		state.escape.manual = false
@@ -5670,6 +5682,7 @@ end
 
 function H.start_rearm_cast(me, rearm, now, ident)
 	if not me or not rearm or not H.can_cast(rearm, me) then return false end
+	if ident ~= "tnk_esc" and now < (state.manual_rearm_stop_until or 0) then return false end
 	local cd_b = Ability.GetCooldown(rearm) or 0
 	if H.cast_no_target(me, rearm, true, ident) then
 		state.farm.last_rearm_at = now
@@ -10801,6 +10814,17 @@ function H.resolve_farm_landing(origin, dest_pos, key, now, limit)
 	return landing
 end
 
+function H.camp_tower_transit(must_tp)
+	local mask = state.farm.lane_disabled
+	return must_tp and mask[1] and mask[2] and mask[3] and (not ui.farm_mode or ui.farm_mode:Get() ~= 2)
+end
+
+function H.camp_transfer_safe(me, landing, dest, now)
+	if H.dist2d(landing, dest) < 600 then return true end
+	local mid = Vector((landing.x + dest.x) * 0.5, (landing.y + dest.y) * 0.5, landing.z)
+	return H.is_tp_dest_safe(me, mid, now, false)
+end
+
 function H.cast_keen_smart(me, keen, anchor_pos, anchor_key, anchor_ent, now)
 	if not me or not keen or not anchor_pos or not H.can_cast(keen, me) then return false end
 	local f = state.farm
@@ -10814,6 +10838,22 @@ function H.cast_keen_smart(me, keen, anchor_pos, anchor_key, anchor_ent, now)
 	if not H.farm_tp_route_allowed(origin, landing) or not H.is_tp_dest_safe(me, landing, now, false) then return false end
 	local limit = H.camp_route_limit(me, f.target, now)
 	if limit and not H.camp_leg_distance(landing, f.target.stand_pos, limit) then return false end
+	local transfer = false
+	if anchor_key and anchor_key:sub(1, 3) == "tw_" then
+		if not origin or Entity.GetTeamNum(anchor_ent) ~= Entity.GetTeamNum(me) then return false end
+		local tower
+		for _, tw in ipairs(H.update_towers(me, now)) do
+			if tw.ent == anchor_ent then tower = tw break end
+		end
+		if not tower or not tower.is_ally then return false end
+		if not H.farm_anchor_allowed(me, origin, tower.lane) then
+			local me_pos_ck = Entity.GetAbsOrigin(me)
+			if not limit or not me_pos_ck or not H.camp_tower_transit(not H.camp_leg_distance(me_pos_ck, f.target.stand_pos, limit)) then return false end
+			if not H.is_tp_dest_safe(me, f.target.stand_pos, now, false)
+				or not H.camp_transfer_safe(me, landing, f.target.stand_pos, now) then return false end
+			transfer = true
+		end
+	end
 	local ok_tp
 	if use_ent then
 		ok_tp = H.cast_target(me, keen, anchor_ent, true, "tnk_farm")
@@ -10828,6 +10868,7 @@ function H.cast_keen_smart(me, keen, anchor_pos, anchor_key, anchor_ent, now)
 			local trace = string.format("[FARM TP] target=%s anchor=%s landing=%.0f,%.0f version=%s mode=%s",
 				tostring(f.target and f.target.id), tostring(anchor_key), landing.x, landing.y, K.VERSION, tostring(ui.farm_mode and ui.farm_mode:Get()))
 			if origin then trace = trace .. string.format(" origin=%.0f,%.0f", origin.x, origin.y) end
+			if transfer then trace = trace .. " transit=jungle_tower" end
 			for _, z in ipairs(f.tp_triangles or {}) do
 				trace = trace .. string.format(" tri=%s+%s enabled=%d dist=%.0f", z.c1.id, z.c2 and z.c2.id or "-",
 					H.farm_enabled_camps(z), H.dist2d(landing, z.pos))
@@ -10995,6 +11036,7 @@ function H.select_keen_anchor(me, dest_pos, now, allow_rearm, camp_limit)
 	end
 
 	local me_pos = Entity.GetAbsOrigin(me)
+	if not me_pos then return nil end
 	local ms = math.max(1, NPC.GetMoveSpeed(me) or 310)
 	local d_walk = H.path_dist(me_pos, dest_pos)
 	local blink = H.farm_blink_ready(me, now)
@@ -11003,7 +11045,8 @@ function H.select_keen_anchor(me, dest_pos, now, allow_rearm, camp_limit)
 	local bad = state.farm.keen_bad_anchors or {}
 
 	local best_pos = nil
-	local must_tp = camp_limit and d_walk > camp_limit
+	local must_tp = camp_limit ~= nil and not H.camp_leg_distance(me_pos, dest_pos, camp_limit)
+	local tower_transfer = H.camp_tower_transit(must_tp)
 	local best_eta = must_tp and math.huge or (walk_eta - 1.2)
 	local best_score = best_eta
 	local best_key = nil
@@ -11014,10 +11057,10 @@ function H.select_keen_anchor(me, dest_pos, now, allow_rearm, camp_limit)
 	for i = 1, #towers do
 		local tw = towers[i]
 		local key = "tw_" .. tostring(Entity.GetIndex(tw.ent) or i)
-		if tw.is_ally and tw.pos and (not bad[key] or now >= bad[key]) and H.farm_anchor_allowed(me, tw.pos, tw.lane) then
+		if tw.is_ally and tw.pos and tw.ent and Entity.IsAlive(tw.ent) and (not bad[key] or now >= bad[key]) and (tower_transfer or H.farm_anchor_allowed(me, tw.pos, tw.lane)) then
 			local skip_far_tier = false
 			local is_back_tier = tw.name and (tw.name:find("tower2", 1, true) ~= nil or tw.name:find("tower3", 1, true) ~= nil or tw.name:find("tower4", 1, true) ~= nil)
-			if is_back_tier then
+			if is_back_tier and not tower_transfer then
 				local d_cur_raw = H.dist2d(tw.pos, dest_pos)
 				for oi = 1, #towers do
 					local otw = towers[oi]
@@ -11037,7 +11080,7 @@ function H.select_keen_anchor(me, dest_pos, now, allow_rearm, camp_limit)
 			end
 			if not skip_far_tier then
 				local land = H.resolve_farm_landing(tw.pos, dest_pos, key, now, camp_limit)
-				if land then
+				if land and (not tower_transfer or H.camp_transfer_safe(me, land, dest_pos, now)) then
 					local d_tw_raw = H.dist2d(land, dest_pos)
 					local d_tw_dest = H.path_dist(land, dest_pos)
 					if not camp_limit and d_tw_raw <= 1500 and d_tw_dest > d_tw_raw * 1.35 then
@@ -12813,6 +12856,19 @@ function H.pick_best_target(me, now)
 	end
 
 	if best and H.farm_plan_allowed(me, best, now) then return best end
+	if state.farm_active and f.camp_route_blocked and ui.debug and ui.debug:Get() and now >= (f.next_route_log_at or 0) then
+		f.next_route_log_at = now + 5
+		local count, towers = 0, 0
+		for _, camp in ipairs(f.camps) do
+			if not f.camp_disabled[camp.id] then count = count + 1 end
+		end
+		for _, tw in ipairs(f.towers_cache or {}) do
+			if tw.is_ally and tw.ent and Entity.IsAlive(tw.ent) then towers = towers + 1 end
+		end
+		H.log_dbg(string.format("[FARM ROUTE] no short route mode=%d camps=%d towers=%d tower_transit=%s keen=%d ready=%s castable=%s mana=%d walk=%s",
+			mode, count, towers, tostring(H.camp_tower_transit(true) == true), keen and Ability.GetLevel(keen) or 0,
+			tostring(keen_ready), tostring(has_keen and H.can_cast(keen, me) or false), math.floor(mana), tostring(camp_limit)))
+	end
 	return nil
 end
 
@@ -21408,6 +21464,7 @@ end
 
 function H.combat_try_reposition_blink(me, target, chk, style, dist, now, allow_blink, no_closer)
 	if not allow_blink or not me or not target or not chk or not chk.valid then return false end
+	if now < (state.manual_rearm_stop_until or 0) then return false end
 	local bmode = ui.combat_blink_mode and ui.combat_blink_mode:Get() or 0
 	if bmode == 2 then return false end
 	if now < (state.farm.mobility_lock_until or 0) - 0.55 then return false end
@@ -28004,29 +28061,23 @@ function script.OnPrepareUnitOrders(data)
 				return false
 			end
 			local stop_mode = (ui.antifail_stop_mode and ui.antifail_stop_mode:Get()) or 0
-			if stop_mode == 1 then
-				state.af_stop_at = 0
-				state.chan_queue = nil
-				state.rearm_pending = nil
-				if state.farm then
-					state.farm.tp_auto_active = false
-					state.farm.tp_dest_pos = nil
-					state.farm.tp_dest_key = nil
-				end
-				return true
-			elseif stop_mode == 0 and (now - (state.af_stop_at or 0)) <= 0.45 then
-				state.af_stop_at = 0
-				state.chan_queue = nil
-				state.rearm_pending = nil
-				if state.farm then
-					state.farm.tp_auto_active = false
-					state.farm.tp_dest_pos = nil
-					state.farm.tp_dest_key = nil
-				end
-				return true
+			local elapsed = now - (state.af_stop_at or 0)
+			local second = state.af_stop_kind == af_kind and elapsed >= 0 and elapsed <= 0.45
+			if stop_mode == 0 and not second then
+				state.af_stop_at, state.af_stop_kind = now, af_kind
+				return false
 			end
-			state.af_stop_at = now
-			return false
+			state.af_stop_at, state.af_stop_kind = 0, nil
+			if stop_mode ~= 0 and stop_mode ~= 1 then return false end
+			state.chan_queue = nil
+			state.rearm_pending = nil
+			if af_kind == "rearm" then state.manual_rearm_stop_until = now + 0.45 end
+			if state.farm then
+				state.farm.tp_auto_active = false
+				state.farm.tp_dest_pos = nil
+				state.farm.tp_dest_key = nil
+			end
+			return true
 		end
 		if is_manual_in_af and ui.antifail_queue and ui.antifail_queue:Get() and not state.farm_active then
 			local can_buf = (data.order == Enum.UnitOrder.DOTA_UNIT_ORDER_CAST_NO_TARGET
@@ -28083,6 +28134,11 @@ function script.OnPrepareUnitOrders(data)
 			end
 		end
 		return false
+	end
+
+	if is_stop_ord and is_manual_in_af and not data.queue and (NPC.HasModifier(me, "modifier_tinker_rearm") or (state.rearm_pending and now < (state.rearm_pending.until_at or 0))) then
+		state.rearm_pending = nil
+		state.manual_rearm_stop_until = now + 0.45
 	end
 
 	if (state.escape.active or state.escape.manual or (state.combat and state.combat.active)) and H.is_channeling(me, now) then
