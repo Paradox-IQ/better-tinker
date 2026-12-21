@@ -4,7 +4,7 @@ Better Tinker (Патч 7.42) для Umbrella (Dota 2): умный автофа�
 
 Better Tinker (Patch 7.42) for Umbrella Dota 2: smart Auto-Farm, 4 Combat styles + Combo Constructor, Siege (March + Turrets), predicted Starforge, Smart Escape, Turret Auto-Dodger, and built-in auto-updater.
 
-Latest Version: **v1.2.15** (`1196736` bytes, SHA-256 `3844BC84265D`)
+Latest Version: **v1.2.16** (`1201670` bytes, SHA-256 `1B8674313244`)
 
 ## Download / Скачать
 
@@ -15,12 +15,12 @@ Latest Version: **v1.2.15** (`1196736` bytes, SHA-256 `3844BC84265D`)
 
 ---
 
-## What's New in v1.2.15 / Что нового в v1.2.15
+## What's New in v1.2.16 / Что нового в v1.2.16
 
 ### Русский
-- Когда все три линии выключены и до выбранного кемпа слишком далеко пешком, автофарм может телепортироваться к безопасной союзной вышке рядом с ним. Фарм линий остаётся выключенным. Запрет на TP через отключённую тройку сохранён.
-- После ручной отмены Rearm скрипт ждёт 0,45 секунды перед повторным автоматическим Rearm. Для мгновенной отмены одним нажатием выберите Одиночный Стоп в настройках анти-фейла.
+- Комбо бережёт Ethereal Blade, если опасный физический керри успеет включить БКБ до попадания. Если контроля хватает на разворот и полёт, Тинкер применяет предмет по врагу.
+- При удержании Ethereal комбо продолжается без ожидания снаряда. Опцию можно отключить в настройках предметов комбо.
 
 ### English
-- With all lanes disabled, Auto-Farm can teleport to a safe allied tower near an enabled camp when walking there would take too long. Lane farming stays off. Disabled triangles still block TP.
-- After you cancel Rearm, the script waits 0.45 seconds before automatically casting it again. Select Single Stop in Anti-Fail Settings to cancel with one press.
+- Combos hold Ethereal Blade if a nearby physical threat can activate BKB before impact. Tinker can still cast it on the enemy if a disable covers the turn and projectile travel.
+- While Ethereal is held, the combo continues without waiting for a projectile. You can turn this off in combo item settings.

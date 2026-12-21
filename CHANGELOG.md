@@ -2,6 +2,16 @@
 
 Русский | English - [README](README.md) | [Гайд (RU)](FEATURES.md) | [Feature Guide (EN)](FEATURES_EN.md) | [Direct Download](https://github.com/Paradox-IQ/better-tinker/releases/latest/download/tinker_pro.lua)
 
+## v1.2.16
+
+### Русский
+- Комбо бережёт Ethereal Blade, если опасный физический керри успеет включить БКБ до попадания. Если контроля хватает на разворот и полёт, Тинкер применяет предмет по врагу.
+- При удержании Ethereal комбо продолжается без ожидания снаряда. Опцию можно отключить в настройках предметов комбо.
+
+### English
+- Combos hold Ethereal Blade if a nearby physical threat can activate BKB before impact. Tinker can still cast it on the enemy if a disable covers the turn and projectile travel.
+- While Ethereal is held, the combo continues without waiting for a projectile. You can turn this off in combo item settings.
+
 ## v1.2.15
 
 ### Русский

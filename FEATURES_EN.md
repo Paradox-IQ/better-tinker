@@ -62,6 +62,10 @@ Switch styles on the fly from the draggable Combat Slot Bar (click, mouse wheel,
 - **Patch 7.42 Neutral Artifacts:** pruned strictly to the 18 active neutral items in Patch 7.42 (including `Brick`, `Metamorphic Mandible`, `Idol of Scree'Auk`, `Witchbane`, `Riftshadow Prism`, and `Demonicon`) across combat, farm, and escape.
 - **Inventory ON/OFF Badges (v1.2.13):** clickable badges appear only while viewing your own Tinker HUD (inspecting enemies or allies hides them cleanly without shifting layout on return). `Alt-click` always passes through to Dota 2 for item pings without resetting panel caches. Optional `Ctrl+Click` mode; `Bloodstone`, `Lotus Orb`, and `Eternal Shroud` share the `Sustain` toggle.
 - **BKB / Lotus Orb / Blade Mail Awareness** + **Auto-Blind Laser** against enemy physical cores + **non-hero bind isolation** (hotkeys and HUD bars hide automatically on other heroes).
+- **Save Ethereal Blade vs ready BKB (v1.2.16)** is on by default in Items & Protections. It works while the combo key is held. Custom slots require Ethereal Blade in the sequence.
+  - Tinker saves E-Blade if a nearby physical threat can activate BKB before impact. The check accounts for active inventory slots, mana and cooldown. Dagon and the rest of the combo continue. Linken's Sphere uses the next permitted breaker if available.
+  - E-Blade is available for offense when BKB is unavailable or a stun, Hex, taunt or mute covers the turn and projectile travel with a safety margin. Silence and roots alone are insufficient. An immediate Dagon kill retains priority in AUTO, BURST and LOCK.
+  - Auto and custom combos only cast Ethereal Blade on enemies. Smart Escape can still cast it on Tinker.
 
 ---
 

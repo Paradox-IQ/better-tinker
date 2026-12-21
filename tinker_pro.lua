@@ -781,6 +781,8 @@ local localization = qLocalization.new({
 		tnk_lnk_hex = "Hex",
 		tnk_combat_respect_bkb = "Respect BKB / Debuff Immunity",
 		tnk_combat_respect_bkb_tip = "Skips magic-blocked items/spells into BKB while still using valid Pure Laser, March, or saves.",
+		tnk_combat_smart_eblade = "Save Ethereal Blade vs ready BKB",
+		tnk_combat_smart_eblade_tip = "Hold E-Blade if a nearby physical threat can activate BKB before impact. The rest of the combo continues. Combos only cast E-Blade on enemies.",
 		tnk_combat_respect_lotus = "Respect Lotus Orb",
 		tnk_combat_respect_lotus_tip = "Avoids reflecting Hex, Dagon, or Ethereal into active Lotus Orb (except lethal kills).",
 		tnk_combat_respect_bm = "Respect Blade Mail",
@@ -1414,6 +1416,8 @@ local localization = qLocalization.new({
 		tnk_lnk_hex = "Хекс",
 		tnk_combat_respect_bkb = "Учитывать БКБ / Иммун к эффектам",
 		tnk_combat_respect_bkb_tip = "Не тратит заблокированные магические предметы в БКБ, продолжая бить чистым Лазером, Маршами и сейвами.",
+		tnk_combat_smart_eblade = "Беречь Ethereal Blade против готового БКБ",
+		tnk_combat_smart_eblade_tip = "Если опасный физический керри успеет включить БКБ до попадания, комбо продолжится без Ethereal. В комбо предмет применяется только по врагам.",
 		tnk_combat_respect_lotus = "Учитывать Lotus Orb",
 		tnk_combat_respect_lotus_tip = "Не отражает в себя Хекс, Дагон и Етерил в активный Лотус (кроме летального добивания).",
 		tnk_combat_respect_bm = "Учитывать Blade Mail",
@@ -1607,19 +1611,30 @@ local K = {
 	SCRIPT_TITLE = "Tinker Pro",
 	DB_KEY = "tinker_pro",
 	FINGERPRINT_KEY = "tnk_group_main",
-	VERSION = "v1.2.15",
+	VERSION = "v1.2.16",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Когда все три линии выключены и до выбранного кемпа слишком далеко пешком, автофарм может телепортироваться к безопасной союзной вышке рядом с ним. Фарм линий остаётся выключенным. Запрет на TP через отключённую тройку сохранён.",
-			"После ручной отмены Rearm скрипт ждёт 0,45 секунды перед повторным автоматическим Rearm. Для мгновенной отмены одним нажатием выберите Одиночный Стоп в настройках анти-фейла."
+			"Комбо бережёт Ethereal Blade, если опасный физический керри успеет включить БКБ до попадания. Если контроля хватает на разворот и полёт, Тинкер применяет предмет по врагу.",
+			"При удержании Ethereal комбо продолжается без ожидания снаряда. Опцию можно отключить в настройках предметов комбо."
 		},
 		en = {
-			"With all lanes disabled, Auto-Farm can teleport to a safe allied tower near an enabled camp when walking there would take too long. Lane farming stays off. Disabled triangles still block TP.",
-			"After you cancel Rearm, the script waits 0.45 seconds before automatically casting it again. Select Single Stop in Anti-Fail Settings to cancel with one press."
+			"Combos hold Ethereal Blade if a nearby physical threat can activate BKB before impact. Tinker can still cast it on the enemy if a disable covers the turn and projectile travel.",
+			"While Ethereal is held, the combo continues without waiting for a projectile. You can turn this off in combo item settings."
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.16",
+			ru = {
+				"Комбо бережёт Ethereal Blade, если опасный физический керри успеет включить БКБ до попадания. Если контроля хватает на разворот и полёт, Тинкер применяет предмет по врагу.",
+				"При удержании Ethereal комбо продолжается без ожидания снаряда. Опцию можно отключить в настройках предметов комбо."
+			},
+			en = {
+				"Combos hold Ethereal Blade if a nearby physical threat can activate BKB before impact. Tinker can still cast it on the enemy if a disable covers the turn and projectile travel.",
+				"While Ethereal is held, the combo continues without waiting for a projectile. You can turn this off in combo item settings."
+			},
+		},
 		{
 			ver = "v1.2.15",
 			ru = {
@@ -2246,6 +2261,7 @@ local K = {
 		[Enum.ModifierState.MODIFIER_STATE_ROOTED] = true,
 		[Enum.ModifierState.MODIFIER_STATE_HEXED] = true,
 		[Enum.ModifierState.MODIFIER_STATE_TAUNTED] = true,
+		[Enum.ModifierState.MODIFIER_STATE_MUTED] = true,
 		[Enum.ModifierState.MODIFIER_STATE_DISARMED] = true,
 	},
 	AURA_CC_MODS = {
@@ -3714,6 +3730,8 @@ do
 	ui.combat_linken_pop:ToolTip("tnk_combat_linken_pop_tip")
 	ui.combat_respect_bkb = g_cmb_items:Switch("tnk_combat_respect_bkb", true, "\u{f3ed}")
 	ui.combat_respect_bkb:ToolTip("tnk_combat_respect_bkb_tip")
+	ui.combat_smart_eblade = g_cmb_items:Switch("tnk_combat_smart_eblade", true, "\u{f3ed}")
+	ui.combat_smart_eblade:ToolTip("tnk_combat_smart_eblade_tip")
 	ui.combat_respect_lotus = g_cmb_items:Switch("tnk_combat_respect_lotus", true, "\u{f079}")
 	ui.combat_respect_lotus:ToolTip("tnk_combat_respect_lotus_tip")
 	ui.combat_respect_bm = g_cmb_items:Switch("tnk_combat_respect_bm", true, "\u{f06a}")
@@ -4371,6 +4389,7 @@ local function refresh_disabled()
 	ui.combat_world_vis:Disabled(not cmb_on)
 	ui.combat_linken_pop:Disabled(not cmb_on)
 	ui.combat_respect_bkb:Disabled(not cmb_on)
+	ui.combat_smart_eblade:Disabled(not cmb_on)
 	ui.combat_respect_lotus:Disabled(not cmb_on)
 	ui.combat_respect_bm:Disabled(not cmb_on)
 	ui.cmb_use_items:Disabled(not cmb_on)
@@ -20393,7 +20412,8 @@ end
 
 function H.get_target_cc_info(target, now)
 	local imm_rem, hex_rem, inv_rem, stun_rem, warp_rem, disarm_rem, halberd_rem = 0, 0, 0, 0, 0, 0, 0
-	if not target then return 0, 0, 0, 0, 0, 0, false, 0, 0 end
+	local item_lock = 0
+	if not target then return 0, 0, 0, 0, 0, 0, false, 0, 0, 0 end
 	local t = now or GameRules.GetGameTime()
 	if NPC.GetStatesDuration then
 		local st = NPC.GetStatesDuration(target, K.CC_STATE_MAP, true)
@@ -20403,6 +20423,7 @@ function H.get_target_cc_info(target, now)
 			local hr = tonumber(st[Enum.ModifierState.MODIFIER_STATE_HEXED]) or 0
 			local tr = tonumber(st[Enum.ModifierState.MODIFIER_STATE_TAUNTED]) or 0
 			local dr = tonumber(st[Enum.ModifierState.MODIFIER_STATE_DISARMED]) or 0
+			item_lock = math.max(sr, hr, tr, tonumber(st[Enum.ModifierState.MODIFIER_STATE_MUTED]) or 0)
 			if sr > stun_rem then stun_rem = sr end
 			if tr > stun_rem then stun_rem = tr end
 			if sr > imm_rem then imm_rem = sr end
@@ -20421,6 +20442,7 @@ function H.get_target_cc_info(target, now)
 			local rem = (dt > t) and (dt - t) or 1.45
 			if rem > stun_rem then stun_rem = rem end
 			if rem > imm_rem then imm_rem = rem end
+			if K.AURA_CC_MODS[i] ~= "modifier_mars_arena_of_blood" and rem > item_lock then item_lock = rem end
 		end
 	end
 	local wm = NPC.GetModifier(target, "modifier_tinker_warp_grenade")
@@ -20448,7 +20470,7 @@ function H.get_target_cc_info(target, now)
 			end
 		end
 	end
-	return imm_rem, hex_rem, math.max(imm_rem, hex_rem), inv_rem, stun_rem, warp_rem, ally_cc_active, disarm_rem, halberd_rem
+	return imm_rem, hex_rem, math.max(imm_rem, hex_rem), inv_rem, stun_rem, warp_rem, ally_cc_active, disarm_rem, halberd_rem, item_lock
 end
 
 function H.get_hero_barriers(target)
@@ -20588,7 +20610,7 @@ function H.calc_hero_combo_burst(me, target, chk)
 			end
 		end
 	end
-	if tgt_ok and (not lotus_block) and (not bm_block) and use_it and use_it:Get("tnk_ci_eblade") then
+	if not chk.eb_hold and tgt_ok and (not lotus_block) and (not bm_block) and use_it and use_it:Get("tnk_ci_eblade") then
 		local eb = NPC.GetItem(me, "item_ethereal_blade", true)
 		if eb and H.can_cast(eb, me) and dist <= H.combat_cast_range(me, eb, 800) + hull_b then
 			local mc_eb = (Ability.GetManaCost and Ability.GetManaCost(eb)) or 0
@@ -20801,6 +20823,44 @@ function H.append_special_threats(me, pos, radius, now, out_list, seen_map, spec
 	return out_list
 end
 
+function H.eblade_flight(me, eb, pos, dist)
+	local speed = tonumber(Ability.GetLevelSpecialValueFor(eb, "projectile_speed")) or 0
+	if speed <= 0 then speed = 1400 end
+	return H.combat_turn_lock_time(me, pos, 0.08) + math.max(0.12, dist / speed)
+end
+
+function H.eblade_physical_threat(me, enemy)
+	local name = NPC.GetUnitName(enemy) or ""
+	if name == "npc_dota_hero_muerta" and (NPC.HasState(enemy, Enum.ModifierState.MODIFIER_STATE_ATTACK_IMMUNE)
+		or NPC.HasModifier(enemy, "modifier_muerta_pierce_the_veil_buff")) then return false end
+	if K.PHYS_CORES[name] then return true end
+	local hit = NPC.GetTrueDamage(enemy) or 0
+	local interval = math.max(0.25, NPC.GetAttackTime(enemy) or 1)
+	local hp = math.max(1, Entity.GetHealth(me) or 1)
+	return hit >= hp * 0.16 or hit / interval >= hp * 0.20
+end
+
+function H.eblade_reserve(me, target, chk, item_lock)
+	if not (ui.combat_smart_eblade and ui.combat_smart_eblade:Get()) then return false end
+	if chk.bkb then return true end
+	if chk.unit_kind == "illusion" or chk.unit_kind == "venge_aghs" or not Entity.IsHero(target) then return false end
+	local eb = NPC.GetItem(me, "item_ethereal_blade", true)
+	if not eb or not Ability.IsReady(eb) then return false end
+	local bkb = NPC.GetItem(target, "item_black_king_bar", true)
+	if not bkb or not Item.IsItemEnabled(bkb) then return false end
+	local mp = Entity.GetAbsOrigin(me)
+	if not mp then return false end
+	local dist = H.dist2d(mp, chk.pos)
+	if dist > H.get_attack_range(target) + 650 or not H.eblade_physical_threat(me, target) then return false end
+	local window = H.eblade_flight(me, eb, chk.pos, dist) + 0.12
+	if item_lock >= window or (Ability.GetCooldown(bkb) or 0) > window then return false end
+	if (NPC.GetMana(target) or 0) < (Ability.GetManaCost(bkb) or 0) then return false end
+	for i = 0, 5 do
+		if NPC.GetItemByIndex(target, i) == bkb then return true end
+	end
+	return false
+end
+
 function H.combat_target_checks(me, target, now)
 	local res = {
 		valid = false,
@@ -20853,7 +20913,7 @@ function H.combat_target_checks(me, target, now)
 	res.max_hp = math.max(1, Entity.GetMaxHealth(target) or 1)
 	res.hp_pct = res.hp / res.max_hp
 
-	local imm_rem, hex_rem, cc_rem, inv_rem, stun_rem, warp_rem, ally_cc_act, disarm_rem, halberd_rem = H.get_target_cc_info(target, now)
+	local imm_rem, hex_rem, cc_rem, inv_rem, stun_rem, warp_rem, ally_cc_act, disarm_rem, halberd_rem, item_lock = H.get_target_cc_info(target, now)
 	res.cc_immobile_rem = imm_rem
 	res.cc_hex_rem = hex_rem
 	res.cc_stun_rem = stun_rem
@@ -20910,6 +20970,7 @@ function H.combat_target_checks(me, target, now)
 	if me then
 		res.laser_dmg, res.is_laser_lethal = H.calc_laser_hero_dmg(me, target, res)
 		res.warp_dmg, res.is_warp_lethal = H.calc_warp_hero_dmg(me, target, res)
+		res.eb_hold = H.eblade_reserve(me, target, res, item_lock)
 		res.combo_dmg, res.is_combo_lethal = H.calc_hero_combo_burst(me, target, res)
 	end
 	res.valid = true
@@ -21058,9 +21119,13 @@ function H.combat_pop_linken(me, target, chk, dist, now)
 		elseif choice == "tnk_lnk_warp" then
 			local ab = NPC.GetAbility(me, "tinker_warp_grenade")
 			if try_pop(ab, 700, true) then return true end
-		elseif choice == "tnk_lnk_eblade" and not (resp_lotus and chk.lotus) then
+		elseif choice == "tnk_lnk_eblade" and not chk.eb_hold and not (resp_lotus and chk.lotus)
+			and not H.combat_item_debounced("item_ethereal_blade", now) then
 			local it = NPC.GetItem(me, "item_ethereal_blade", true)
-			if try_pop(it, 800, true) then return true end
+			if try_pop(it, 800, true) then
+				H.combat_mark_item_cast("item_ethereal_blade", now)
+				return true
+			end
 		elseif choice == "tnk_lnk_orchid" and not (resp_lotus and chk.lotus) then
 			local it = H.combat_get_item(me, { "item_bloodthorn", "item_orchid" })
 			if try_pop(it, 900, true) then return true end
@@ -21671,7 +21736,7 @@ function H.bloodstone_ready(me, target, chk, dist, style, now)
 		local dagon = ui.cmb_use_items:Get("tnk_ci_dagon") and H.combat_find_dagon(me) or nil
 		if dagon and H.can_cast(dagon, me) and not chk.linken and not chk.block_reflect and not lot_blk
 			and dist <= H.combat_cast_range(me, dagon, 700) + pad then return bs, "dagon" end
-		local eblade = ui.cmb_use_items:Get("tnk_ci_eblade") and NPC.GetItem(me, "item_ethereal_blade", true) or nil
+		local eblade = not chk.eb_hold and ui.cmb_use_items:Get("tnk_ci_eblade") and NPC.GetItem(me, "item_ethereal_blade", true) or nil
 		if eblade and H.can_cast(eblade, me) and not chk.linken and not chk.block_reflect and not lot_blk
 			and dist <= H.combat_cast_range(me, eblade, 800) + pad then return bs, "eblade" end
 		local turrets = NPC.GetAbility(me, "tinker_deploy_turrets")
@@ -21907,16 +21972,16 @@ function H.combat_cast_items(me, target, chk, style, dist, now)
 					return true
 				end
 			end
-		elseif choice == "tnk_ci_eblade" and not chk.ethereal then
+		elseif choice == "tnk_ci_eblade" and not chk.eb_hold and not chk.ethereal then
 			local eb = NPC.GetItem(me, "item_ethereal_blade", true)
 			if try_tgt(eb, 800, true, true, true) then
-				local fl_t = H.clamp(dist / 1400, 0.12, 0.90) + H.combat_turn_lock_time(me, chk.pos, 0.08)
+				local fl_t = H.eblade_flight(me, eb, chk.pos, dist)
 				state.combat.eblade_flight_until = now + fl_t
 				state.combat.eblade_tgt = target
 				return true
 			end
 		elseif choice == "tnk_ci_dagon" and not chk.unkillable then
-			local eb_ready = (ui.cmb_use_items:Get("tnk_ci_eblade")) and NPC.GetItem(me, "item_ethereal_blade", true) or nil
+			local eb_ready = not chk.eb_hold and (ui.cmb_use_items:Get("tnk_ci_eblade")) and NPC.GetItem(me, "item_ethereal_blade", true) or nil
 			local wait_eb_cast = eb_ready and H.can_cast(eb_ready, me) and not H.combat_item_debounced("item_ethereal_blade", now) and not chk.ethereal and not chk.linken and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) and not bm_block and dist <= H.combat_cast_range(me, eb_ready, 800) + hull_i
 			local wait_eb_fly = (state.combat.eblade_tgt == target) and (now < (state.combat.eblade_flight_until or 0)) and (not chk.ethereal)
 			if not wait_eb_cast and not wait_eb_fly then
@@ -22134,9 +22199,12 @@ function H.combat_try_rearm(me, now)
 	end
 	do
 		local eb_t = state.combat.eblade_tgt
-		if eb_t and now < (state.combat.eblade_flight_until or 0) and Entity.IsAlive(eb_t) and not Entity.IsDormant(eb_t)
+		if eb_t and Entity.IsNPC(eb_t) and now < (state.combat.eblade_flight_until or 0) and Entity.IsAlive(eb_t) and not Entity.IsDormant(eb_t)
 			and not NPC.HasModifier(eb_t, "modifier_item_ethereal_blade_ethereal")
 			and not NPC.HasState(eb_t, Enum.ModifierState.MODIFIER_STATE_ATTACK_IMMUNE)
+			and not NPC.HasState(eb_t, Enum.ModifierState.MODIFIER_STATE_INVULNERABLE)
+			and not NPC.HasState(eb_t, Enum.ModifierState.MODIFIER_STATE_OUT_OF_GAME)
+			and not H.me_has_debuff_immune(eb_t)
 		then
 			local dg_f = H.combat_find_dagon(me)
 			local mp_r = Entity.GetAbsOrigin(me)
@@ -23052,7 +23120,7 @@ function H.combat_cast_burst(me, target, chk, dist, now, dyn_opts)
 			add_pend(H.combat_cast_range(me, nu_p, 900) + hull_b)
 		end
 	end
-	if ui.cmb_use_items:Get("tnk_ci_eblade") and not chk.ethereal and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) and not bm_block then
+	if ui.cmb_use_items:Get("tnk_ci_eblade") and not chk.eb_hold and not chk.ethereal and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) and not bm_block then
 		local eb_p = NPC.GetItem(me, "item_ethereal_blade", true)
 		if eb_p and H.can_cast(eb_p, me) then
 			add_pend(H.combat_cast_range(me, eb_p, 800) + hull_b)
@@ -23387,7 +23455,7 @@ function H.combat_cast_lock(me, target, chk, dist, now)
 			add_pend_l(H.combat_cast_range(me, hx_l, 800) + hull_l)
 		end
 	end
-	if use_it and ui.cmb_use_items:Get("tnk_ci_eblade") and not chk.ethereal and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) and not bm_block then
+	if use_it and ui.cmb_use_items:Get("tnk_ci_eblade") and not chk.eb_hold and not chk.ethereal and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) and not bm_block then
 		local eb_l = NPC.GetItem(me, "item_ethereal_blade", true)
 		if eb_l and H.can_cast(eb_l, me) then
 			add_pend_l(H.combat_cast_range(me, eb_l, 800) + hull_l)
@@ -23869,7 +23937,7 @@ function H.combat_eval_dynamic(me, target, chk, dist, now)
 	local hex = (use_it and ui.cmb_use_items:Get("tnk_ci_hex")) and NPC.GetItem(me, "item_sheepstick", true) or nil
 	local orc = (use_it and ui.cmb_use_items:Get("tnk_ci_orchid")) and H.combat_get_item(me, { "item_bloodthorn", "item_orchid" }) or nil
 	local sf = (use_it and ui.cmb_use_items:Get("tnk_ci_starforge")) and (NPC.GetItem(me, "item_starforge", true) or NPC.GetItem(me, "item_meteor_hammer", true)) or nil
-	local eb = (use_it and ui.cmb_use_items:Get("tnk_ci_eblade")) and NPC.GetItem(me, "item_ethereal_blade", true) or nil
+	local eb = (not chk.eb_hold and use_it and ui.cmb_use_items:Get("tnk_ci_eblade")) and NPC.GetItem(me, "item_ethereal_blade", true) or nil
 	local dg = (use_it and ui.cmb_use_items:Get("tnk_ci_dagon")) and H.combat_find_dagon(me) or nil
 	local warp = NPC.GetAbility(me, "tinker_warp_grenade")
 	local turrets = NPC.GetAbility(me, "tinker_deploy_turrets")
@@ -24254,7 +24322,7 @@ function H.combat_action_status(me, target, chk, dist, act_id, now, next_req_r)
 		if chk.hexed then return "skip", 0 end
 		return chk_tgt(NPC.GetItem(me, "item_sheepstick", true), 800, true, true, false)
 	elseif act_id == "eblade" then
-		if chk.ethereal then return "skip", 0 end
+		if chk.eb_hold or chk.ethereal then return "skip", 0 end
 		return chk_tgt(NPC.GetItem(me, "item_ethereal_blade", true), 800, true, true, true)
 	elseif act_id == "dagon" then
 		local dg = H.combat_find_dagon(me)
@@ -24407,8 +24475,9 @@ function H.combat_exec_action(me, target, chk, dist, act_id, now, req_r)
 	elseif act_id == "hex" then
 		return (not chk.hexed) and try_t(NPC.GetItem(me, "item_sheepstick", true), 800, true, true, false, 0.03)
 	elseif act_id == "eblade" then
-		if (not chk.ethereal) and try_t(NPC.GetItem(me, "item_ethereal_blade", true), 800, true, true, true, 0.03) then
-			state.combat.eblade_flight_until = now + H.clamp(dist / 1400, 0.12, 0.90) + H.combat_turn_lock_time(me, chk.pos, 0.08)
+		local eb = not chk.eb_hold and NPC.GetItem(me, "item_ethereal_blade", true) or nil
+		if (not chk.ethereal) and try_t(eb, 800, true, true, true, 0.03) then
+			state.combat.eblade_flight_until = now + H.eblade_flight(me, eb, chk.pos, dist)
 			state.combat.eblade_tgt = target
 			return true
 		end
@@ -25843,6 +25912,7 @@ function H.cfg_schema()
 		{ k = "ld", w = "combat_linken_pop", item = "tnk_lnk_dagon", master = "clp", t = "b", def = false },
 		{ k = "lh", w = "combat_linken_pop", item = "tnk_lnk_hex", master = "clp", t = "b", def = false },
 		{ k = "crb", w = "combat_respect_bkb", t = "b", def = true },
+		{ k = "esb", w = "combat_smart_eblade", t = "b", def = true },
 		{ k = "crl", w = "combat_respect_lotus", t = "b", def = true },
 		{ k = "crm", w = "combat_respect_bm", t = "b", def = true },
 		{ k = "cui", w = "cmb_use_items", t = "b", def = true },
@@ -26700,6 +26770,23 @@ function H.tick_combat(me, now)
 	local style = slot_info.kind
 	c.resolved_style = style
 	c.status_text = L(slot_info.short)
+	if chk and chk.bkb and c.eblade_tgt == target then
+		c.eblade_tgt, c.eblade_flight_until = nil, 0
+	end
+	if chk and chk.eb_hold and not chk.bkb and ui.combat_trace and ui.combat_trace:Get()
+		and (now < (c.eb_trace_at or 0) or now - (c.eb_trace_at or -999) >= 1) then
+		local enabled = ui.cmb_use_items and ui.cmb_use_items:Get("tnk_ci_eblade")
+		if style == "custom" then
+			enabled = false
+			for _, act in ipairs(H.combat_get_custom_slot(c.slot).actions or {}) do
+				if act == "eblade" then enabled = true break end
+			end
+		end
+		if enabled then
+			H.trace_combat(now, "item_ethereal_blade", target, "SKIP", "reserve_bkb")
+			c.eb_trace_at = now
+		end
+	end
 
 	local cur_blk_on = (ui.combat_blink_cursor and ui.combat_blink_cursor:Get() == true)
 	local bmode = ui.combat_blink_mode and ui.combat_blink_mode:Get() or 0
@@ -26746,7 +26833,7 @@ function H.tick_combat(me, now)
 			local hx_cb = ui.cmb_use_items:Get("tnk_ci_hex") and (not H.combat_should_skip_hex(chk)) and NPC.GetItem(me, "item_sheepstick", true) or nil
 			local or_cb = ui.cmb_use_items:Get("tnk_ci_orchid") and (not chk.silenced) and H.combat_get_item(me, { "item_bloodthorn", "item_orchid" }) or nil
 			local hlb_cb = ui.cmb_use_items:Get("tnk_ci_halberd") and (not H.combat_should_skip_halberd(chk)) and H.combat_get_item(me, { "item_skypiercer", "item_heavens_halberd" }) or nil
-			local eb_cb = ui.cmb_use_items:Get("tnk_ci_eblade") and (not chk.ethereal) and NPC.GetItem(me, "item_ethereal_blade", true) or nil
+			local eb_cb = not chk.eb_hold and ui.cmb_use_items:Get("tnk_ci_eblade") and (not chk.ethereal) and NPC.GetItem(me, "item_ethereal_blade", true) or nil
 			local dg_cb = ui.cmb_use_items:Get("tnk_ci_dagon") and (not chk.unkillable) and H.combat_find_dagon(me) or nil
 			local sh_cb = ui.cmb_use_items:Get("tnk_ci_shiva") and NPC.GetItem(me, "item_shivas_guard", true) or nil
 			if (hx_cb and H.can_cast(hx_cb, me) and tgt_dist <= H.combat_cast_range(me, hx_cb, 800) + hull_cb)
