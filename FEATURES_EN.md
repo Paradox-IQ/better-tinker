@@ -4,13 +4,17 @@
 
 ---
 
-## 1. Smart Auto-Farm (Jungle + Lanes + Stacking, updated in v1.2.13)
+## 1. Smart Auto-Farm (Jungle + Lanes + Stacking, updated in v1.2.14)
 
 - **Unified Route Planner (Patch 7.42):** evaluates solo camps, double spots, the ancient triangle, lane waves, stacks, and Wisdom Shrines under a shared gold-per-second score factoring travel time, clear time, mana budget, creep HP regen, magic resistance, auras, and bulky ancients/centaurs/owls. Forced minute-end `:00` detours and mid-route target hijacks are gone.
 - **Strict Map Filter & TP Anchor Enforcement:**
   - Farm Mode (`Balanced` / `Jungle Only` / `Lanes Only`) and individual camp/lane toggles on the interactive map are enforced at target selection, during travel, and for incidental Marches near lanes.
   - Lane classification projects onto real lane paths instead of diagonal approximations (so side-lane waves near bases are no longer misclassified as Mid).
-  - Allied towers and lane creeps on disabled lanes are skipped as `Keen Conveyance` anchors (Outposts remain usable), and entity landing safety is re-checked right before casting.
+  - Auto-Farm skips allied towers and lane creeps on disabled lanes for `Keen Conveyance`. It rechecks landing safety before casting.
+  - To prevent TP through a triangle, disable both camps on the map or select Lanes Only. Auto-Farm skips the outpost, towers and creeps if either the anchor or the landing point is within 1500 units of the pair's midpoint. Auto-Stack has no effect on this filter. Walking routes may still cross the triangle.
+  - Hover over the dot between the camps to see the enabled camp count. The tooltip shows `TP OFF` when the map or mode blocks landing. An amber dot means `1/2`. One camp is still enabled and TP remains available in modes that include jungle farming.
+  - Once `Keen Conveyance` is learned, Auto-Farm allows up to 10 estimated seconds of walking to single and double camps, capped at 3000 units of travel (before level 6 without Keen Teleport, the cap is disabled so fountain exits never stall). This includes the walk after TP. A ready, enabled Blink can cover up to 1100 extra units with alternate clean-angle fallback around trees and cliffs. If the jump fails, Auto-Farm will not walk the extra distance.
+  - An enabled camp stays eligible. When walking there would exceed the limit, Auto-Farm can take a safe TP even if the time saving is small. If no suitable route is available, the HUD shows `No short route` while scanning for alternatives. If the message persists, check whether you have enabled lanes or camps close to friendly TP destinations.
   - Changing menu filters mid-channel never aborts an active `TP` or `Rearm`; the new policy applies immediately once the channel finishes.
 - **Intelligent Auto-Stacking from :40:**
   - Starting at `:40`, the planner weighs whether clearing now or stacking is better based on clear time, mana cost, ancient safety, pull-path risk, allied farmers, stack cap, and stop level.

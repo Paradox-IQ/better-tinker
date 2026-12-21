@@ -483,6 +483,7 @@ local localization = qLocalization.new({
 		tnk_pill_fountain = "Fountain",
 		tnk_pill_escape = "Escaping!",
 		tnk_pill_wait = "Waiting Creeps",
+		tnk_pill_no_route = "No short route",
 		tnk_pill_pause = "Manual Pause",
 		tnk_pill_map_btn = "Map",
 		tnk_map_safe = "Safe",
@@ -1115,6 +1116,7 @@ local localization = qLocalization.new({
 		tnk_pill_fountain = "Фонтан",
 		tnk_pill_escape = "Эскейп!",
 		tnk_pill_wait = "Ждем крипов",
+		tnk_pill_no_route = "Нет короткого пути",
 		tnk_pill_pause = "Пауза",
 		tnk_pill_map_btn = "Карта",
 		tnk_map_safe = "Чисто",
@@ -1605,27 +1607,34 @@ local K = {
 	SCRIPT_TITLE = "Tinker Pro",
 	DB_KEY = "tinker_pro",
 	FINGERPRINT_KEY = "tnk_group_main",
-	VERSION = "v1.2.13",
+	VERSION = "v1.2.14",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Переработан планировщик маршрутов Автофарма: скрипт строго соблюдает отключенные линии, кемпы, режим фарма и якоря телепорта (вышки и крипы на выключенных линиях не используются), убраны лишние перелеты к :00 и хаотичные переключения целей в пути",
-			"Улучшено принятие решений по автостакам начиная с 40-й секунды: учитываются время зачистки, расход маны, безопасность древних, риск пути отвода, занятые союзниками кемпы, лимит стаков и стоп-уровень; при этом зачищенные кемпы защищены от блокировки респавна в :00 на любом уровне, а на интерактивной карте кнопка автостака теперь показывает статус ПАУЗА при временном ограничении",
-			"Улучшена дисциплина возврата на фонтан, расхода маны и Rearm: критически низкий HP приоритетнее стаков и добивания с руки, Bottle с руной не сбивает тайминг ухода, а выбор телепорта учитывает реальное время Rearm",
-			"Исправлен подсчет GPM, CS/мин и XPM в режиме Сессия: ручной фарм до включения, после выключения и во время ручной паузы больше не искажает статистику автофарма",
-			"Доработан Bloodstone: добавлен ползунок порога HP (0% оставляет пороги стилей 55% и 72% для Осады, 1-100% задает общий порог), поддержка Bloodstone в Конструкторе комбо, расширенная проверка боевого контакта на дальности умений и предметов, защита от повторного нажатия при активном баффе и диагностика в Combat Trace",
-			"Исправлены переключатели предметов в инвентаре: при выборе врага или союзника бейджи Тинкера больше не накладываются на чужой инвентарь и не сбиваются при возврате, а Alt-клик всегда уходит в игру для пинга предметов"
+			"Автофарм больше не телепортируется через отключенную тройку к другой цели. Если оба кемпа выключены или выбран фарм только линий, скрипт пропустит аванпост, вышку и крипов в этой зоне.",
+			"При выборе одиночных и двойных кемпов автофарм проверяет пеший путь, в том числе после TP. Если путь слишком длинный, он ищет другую цель. После сорванного TP на стак заново проверяет время подхода.",
+			"На интерактивной карте добавлена индикация доступности тройки (цвет точки 2/2, 1/2, 0/2 и статус TP в подсказке), а пеший лимит и блинк в пути защищены от зависаний на деревьях и до получения телепорта на 6-м уровне."
 		},
 		en = {
-			"Reworked Auto-Farm route planner: strict enforcement of disabled lanes, camps, farm mode, and Keen Teleport anchors (towers and creeps on disabled lanes are skipped), with forced minute-end detours and mid-route target thrashing removed",
-			"Upgraded Auto-Stack decision making starting at :40: weighs clear time, mana budget, ancient safety, pull-path risk, allied farmers, stack cap, and stop level; cleared camps stay protected from :00 spawn body-blocking at all levels, and the interactive map Auto-Stack button now displays PAUSED when temporarily inactive",
-			"Improved fountain retreat, mana, and Rearm discipline: critically low HP overrides stacking and right-click finishing, a Bottle holding a rune no longer breaks fountain readiness, and Keen Teleport checks real Rearm channel time",
-			"Fixed Session GPM, CS/min, and XPM tracking: manual farming before start, after stop, and during manual pauses is excluded from Auto-Farm session stats",
-			"Upgraded Bloodstone: added HP threshold slider (0% uses style defaults 55% and Siege 72%, 1-100% overrides all styles), Custom Combo Constructor support, expanded ranged combat contact checks across spells and items, active-buff double-cast guard, and Combat Trace diagnostics",
-			"Fixed Inventory ON/OFF Badges: inspecting an enemy or ally hero no longer leaves Tinker badges over their inventory or shifts layout when returning, and Alt-click always passes through to the game for item pings"
+			"Auto-Farm no longer teleports through a disabled triangle to reach another target. With both camps disabled or Lanes Only selected, it skips the outpost, towers and creeps in that area.",
+			"Auto-Farm checks walking distance to single and double camps, including the walk after TP. It looks for another target if the route is too long and rechecks the timing after a failed TP for a stack.",
+			"Added triangle availability indicators on the interactive map (2/2, 1/2, 0/2 dot colors and TP status in tooltip), plus obstacle-aware travel Blink fallback and pre-level-6 walk safety so Auto-Farm does not stall."
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.14",
+			ru = {
+				"Автофарм больше не телепортируется через отключенную тройку к другой цели. Если оба кемпа выключены или выбран фарм только линий, скрипт пропустит аванпост, вышку и крипов в этой зоне.",
+				"При выборе одиночных и двойных кемпов автофарм проверяет пеший путь, в том числе после TP. Если путь слишком длинный, он ищет другую цель. После сорванного TP на стак заново проверяет время подхода.",
+				"На интерактивной карте добавлена индикация доступности тройки (цвет точки 2/2, 1/2, 0/2 и статус TP в подсказке), а пеший лимит и блинк в пути защищены от зависаний на деревьях и до получения телепорта на 6-м уровне."
+			},
+			en = {
+				"Auto-Farm no longer teleports through a disabled triangle to reach another target. With both camps disabled or Lanes Only selected, it skips the outpost, towers and creeps in that area.",
+				"Auto-Farm checks walking distance to single and double camps, including the walk after TP. It looks for another target if the route is too long and rechecks the timing after a failed TP for a stack.",
+				"Added triangle availability indicators on the interactive map (2/2, 1/2, 0/2 dot colors and TP status in tooltip), plus obstacle-aware travel Blink fallback and pre-level-6 walk safety so Auto-Farm does not stall."
+			},
+		},
 		{
 			ver = "v1.2.13",
 			ru = {
@@ -2252,6 +2261,7 @@ local K = {
 	},
 	MUD_SPLIT_EHP = 373,
 	PAIR_MAX_DIST = 2180,
+	TRIANGLE_TP_RADIUS = 1500,
 	MARCH_PAIR_CAST_OFFSET = 38,
 	TURRET_DODGE_OFFSET = 185,
 	LANE_PATHS = {
@@ -5074,6 +5084,7 @@ function H.reset_match_state()
 	f.fsm = "IDLE"
 	f.camps = {}
 	f.pairs = {}
+	f.tp_triangles = nil
 	f.camp_by_id = {}
 	f.camps_init = false
 	f._init_job = nil
@@ -5273,6 +5284,8 @@ function H.reset_match_state()
 		state.mspam.last_blink_at = -999
 	end
 	f.mobility_lock_until = 0
+	f.camp_blink_retry_at = 0
+	f.camp_route_blocked = false
 	if state.escape then
 		state.escape.active = false
 		state.escape.manual = false
@@ -6505,7 +6518,7 @@ function H.step_double_pair_cand(job, ci)
 						tx, ty = -tx, -ty
 					end
 					local op_pos = nil
-					local op_best_d = 1500
+					local op_best_d = K.TRIANGLE_TP_RADIUS
 					for wi = 1, #watch_towers do
 						local dw = H.dist2d(watch_towers[wi], Vector(mx, my, mz))
 						if dw < op_best_d then
@@ -6829,6 +6842,31 @@ function H.finish_double_pairs_job(job)
 	end
 	f.pairs = pairs_out
 	f.camp_to_pair = camp_to_pair
+	local zones = {}
+	for i = 1, #f.camps do
+		local c = f.camps[i]
+		if c.tier == 3 then
+			local pair = camp_to_pair[c.id]
+			if pair then
+				zones[#zones + 1] = pair
+			else
+				local other, nearest = nil, K.PAIR_MAX_DIST
+				for j = 1, #f.camps do
+					local b = f.camps[j]
+					if b ~= c and b.team == c.team then
+						local d = H.dist2d(c.pos, b.pos)
+						if d <= nearest then other, nearest = b, d end
+					end
+				end
+				local center = c.pos
+				if other then
+					center = Vector((c.pos.x + other.pos.x) * 0.5, (c.pos.y + other.pos.y) * 0.5, c.pos.z)
+				end
+				zones[#zones + 1] = { c1 = c, c2 = other, pos = center }
+			end
+		end
+	end
+	f.tp_triangles = zones
 end
 
 function H.init_camps(me)
@@ -6919,6 +6957,7 @@ function H.init_camps(me)
 		f.camp_by_id = {}
 		f.pairs = {}
 		f.camp_to_pair = {}
+		f.tp_triangles = nil
 		job = {
 			phase = 1,
 			raw = raw,
@@ -10708,23 +10747,73 @@ function H.resolve_keen_landing(apos, dest_pos)
 	return apos:Extend2D(dest_pos, 140)
 end
 
+function H.farm_enabled_camps(pair)
+	if not pair or not pair.c1 then return 0 end
+	local off = state.farm.camp_disabled or {}
+	return (off[pair.c1.id] and 0 or 1) + ((pair.c2 and not off[pair.c2.id]) and 1 or 0)
+end
+
+function H.farm_tp_route_allowed(origin, landing)
+	if not landing then return false end
+	local f = state.farm
+	local zones = f.tp_triangles
+	if not zones or #zones == 0 then return true end
+	local lanes_only = ui.farm_mode and ui.farm_mode:Get() == 2
+	for i = 1, #zones do
+		local z = zones[i]
+		if lanes_only or H.farm_enabled_camps(z) == 0 then
+			if (origin and H.dist2d(origin, z.pos) <= K.TRIANGLE_TP_RADIUS)
+				or H.dist2d(landing, z.pos) <= K.TRIANGLE_TP_RADIUS then return false end
+		end
+	end
+	return true
+end
+
+function H.camp_walk_limit(ms, blink)
+	return math.min(3000, 10 * ms) + (blink and 1100 or 0)
+end
+
+function H.camp_route_limit(me, target, now)
+	if not target or (target.kind ~= "camp" and target.kind ~= "pair") then return nil end
+	local keen = NPC.GetAbility(me, "tinker_keen_teleport")
+	if not keen or Ability.GetLevel(keen) < 1 then return nil end
+	local blink = now >= (state.farm.camp_blink_retry_at or 0) and H.farm_blink_ready(me, now)
+	return H.camp_walk_limit(math.max(1, NPC.GetMoveSpeed(me) or 310), blink)
+end
+
+function H.camp_leg_distance(a, b, limit)
+	local d = H.dist2d(a, b)
+	if d > limit then return nil end
+	d = math.max(d, H.path_dist(a, b))
+	if d <= limit then return d end
+	return nil
+end
+
+function H.resolve_farm_landing(origin, dest_pos, key, now, limit)
+	local landing = H.resolve_keen_landing(origin, dest_pos)
+	if not landing then return nil end
+	local direct = state.farm.keen_direct_ent
+	if limit and ((direct and direct[key] and now < direct[key]) or H.dist2d(origin, landing) <= 95) then
+		landing = origin
+	end
+	if not H.farm_tp_route_allowed(origin, landing) then return nil end
+	if limit and not H.camp_leg_distance(landing, dest_pos, limit) then return nil end
+	return landing
+end
+
 function H.cast_keen_smart(me, keen, anchor_pos, anchor_key, anchor_ent, now)
 	if not me or not keen or not anchor_pos or not H.can_cast(keen, me) then return false end
 	local f = state.farm
-	local dir_map = f.keen_direct_ent or {}
-	local use_ent = false
-	if anchor_ent and Entity.IsAlive(anchor_ent) then
-		if anchor_key and dir_map[anchor_key] and now < dir_map[anchor_key] then
-			use_ent = true
-		else
-			local ep = Entity.GetAbsOrigin(anchor_ent)
-			if ep and H.dist2d(anchor_pos, ep) <= 95 then
-				use_ent = true
-			end
-		end
-	end
-	local landing = use_ent and Entity.GetAbsOrigin(anchor_ent) or anchor_pos
-	if not landing or not H.is_tp_dest_safe(me, landing, now, false) then return false end
+	if f.target and not H.farm_plan_allowed(me, f.target, now) then return false end
+	if anchor_ent and not Entity.IsAlive(anchor_ent) then return false end
+	local origin = anchor_ent and Entity.GetAbsOrigin(anchor_ent)
+	if anchor_ent and not origin then return false end
+	local retry_until = anchor_key and f.keen_direct_ent and f.keen_direct_ent[anchor_key]
+	local use_ent = origin and ((retry_until and now < retry_until) or H.dist2d(anchor_pos, origin) <= 95)
+	local landing = use_ent and origin or anchor_pos
+	if not H.farm_tp_route_allowed(origin, landing) or not H.is_tp_dest_safe(me, landing, now, false) then return false end
+	local limit = H.camp_route_limit(me, f.target, now)
+	if limit and not H.camp_leg_distance(landing, f.target.stand_pos, limit) then return false end
 	local ok_tp
 	if use_ent then
 		ok_tp = H.cast_target(me, keen, anchor_ent, true, "tnk_farm")
@@ -10736,9 +10825,19 @@ function H.cast_keen_smart(me, keen, anchor_pos, anchor_key, anchor_ent, now)
 		f.tp_is_home = false
 		f.tp_dest_pos = Vector(landing.x, landing.y, landing.z or 128)
 		if ui.debug and ui.debug:Get() then
-			H.log_dbg(string.format("[FARM TP] target=%s anchor=%s landing=%.0f,%.0f", tostring(f.target and f.target.id), tostring(anchor_key), landing.x, landing.y))
+			local trace = string.format("[FARM TP] target=%s anchor=%s landing=%.0f,%.0f version=%s mode=%s",
+				tostring(f.target and f.target.id), tostring(anchor_key), landing.x, landing.y, K.VERSION, tostring(ui.farm_mode and ui.farm_mode:Get()))
+			if origin then trace = trace .. string.format(" origin=%.0f,%.0f", origin.x, origin.y) end
+			for _, z in ipairs(f.tp_triangles or {}) do
+				trace = trace .. string.format(" tri=%s+%s enabled=%d dist=%.0f", z.c1.id, z.c2 and z.c2.id or "-",
+					H.farm_enabled_camps(z), H.dist2d(landing, z.pos))
+			end
+			H.log_dbg(trace)
 		end
 		f.tp_dest_key = anchor_key
+	elseif anchor_key and (limit or (f.target and f.target.kind == "stack")) then
+		f.keen_bad_anchors = f.keen_bad_anchors or {}
+		f.keen_bad_anchors[anchor_key] = now + 1.15
 	end
 	return ok_tp
 end
@@ -10875,7 +10974,7 @@ function H.check_tp_channel_safety(me, now)
 	return false
 end
 
-function H.select_keen_anchor(me, dest_pos, now, allow_rearm)
+function H.select_keen_anchor(me, dest_pos, now, allow_rearm, camp_limit)
 	if not H.is_tp_dest_safe(me, dest_pos, now, false) then return nil end
 	local keen = NPC.GetAbility(me, "tinker_keen_teleport")
 	if not keen or Ability.GetLevel(keen) < 1 then return nil end
@@ -10889,6 +10988,7 @@ function H.select_keen_anchor(me, dest_pos, now, allow_rearm)
 		if not rearm or Ability.GetLevel(rearm) < 1 then return nil end
 		local rch = H.get_rearm_channel_time(me, rearm)
 		local rcd = Ability.GetCooldown(rearm) or 0
+		if camp_limit and rcd > 5.5 then return nil end
 		rearm_extra = rcd + rch
 		if (Ability.GetCooldown(keen) or 0) <= rearm_extra then return nil end
 		needs_rearm = true
@@ -10903,7 +11003,8 @@ function H.select_keen_anchor(me, dest_pos, now, allow_rearm)
 	local bad = state.farm.keen_bad_anchors or {}
 
 	local best_pos = nil
-	local best_eta = walk_eta - 1.2
+	local must_tp = camp_limit and d_walk > camp_limit
+	local best_eta = must_tp and math.huge or (walk_eta - 1.2)
 	local best_score = best_eta
 	local best_key = nil
 	local best_ent = nil
@@ -10913,7 +11014,7 @@ function H.select_keen_anchor(me, dest_pos, now, allow_rearm)
 	for i = 1, #towers do
 		local tw = towers[i]
 		local key = "tw_" .. tostring(Entity.GetIndex(tw.ent) or i)
-		if tw.is_ally and tw.pos and H.farm_anchor_allowed(me, tw.pos, tw.lane) then
+		if tw.is_ally and tw.pos and (not bad[key] or now >= bad[key]) and H.farm_anchor_allowed(me, tw.pos, tw.lane) then
 			local skip_far_tier = false
 			local is_back_tier = tw.name and (tw.name:find("tower2", 1, true) ~= nil or tw.name:find("tower3", 1, true) ~= nil or tw.name:find("tower4", 1, true) ~= nil)
 			if is_back_tier then
@@ -10922,26 +11023,31 @@ function H.select_keen_anchor(me, dest_pos, now, allow_rearm)
 					local otw = towers[oi]
 					if oi ~= i and otw.is_ally and otw.pos and otw.lane == tw.lane then
 						local d_o_raw = H.dist2d(otw.pos, dest_pos)
-						if (d_o_raw + 400) < d_cur_raw and H.dist2d(me_pos, otw.pos) > 950 and H.eval_risk_at(otw.pos, now) < 75 then
-							skip_far_tier = true
-							break
+						local other_key = "tw_" .. tostring(Entity.GetIndex(otw.ent) or oi)
+						if (d_o_raw + 400) < d_cur_raw and H.dist2d(me_pos, otw.pos) > 950
+							and (not bad[other_key] or now >= bad[other_key]) and H.eval_risk_at(otw.pos, now) < 75 then
+							local oland = H.resolve_farm_landing(otw.pos, dest_pos, other_key, now, camp_limit)
+							if oland and H.dist2d(me_pos, oland) > 950 and H.eval_risk_at(oland, now) < 75 and H.is_tp_dest_safe(me, oland, now, false) then
+								skip_far_tier = true
+								break
+							end
 						end
 					end
 				end
 			end
 			if not skip_far_tier then
-				local land = H.resolve_keen_landing(tw.pos, dest_pos)
+				local land = H.resolve_farm_landing(tw.pos, dest_pos, key, now, camp_limit)
 				if land then
 					local d_tw_raw = H.dist2d(land, dest_pos)
 					local d_tw_dest = H.path_dist(land, dest_pos)
-					if d_tw_raw <= 1500 and d_tw_dest > d_tw_raw * 1.35 then
+					if not camp_limit and d_tw_raw <= 1500 and d_tw_dest > d_tw_raw * 1.35 then
 						d_tw_dest = d_tw_raw * 1.20
 					end
 					if H.eval_risk_at(land, now) < 75 and d_tw_dest < best_tw_d_land then
 						best_tw_d_land = d_tw_dest
 					end
 					if H.dist2d(me_pos, land) > 950 and H.eval_risk_at(land, now) < 75 and H.is_tp_dest_safe(me, land, now, false) then
-						if (d_tw_dest + 850) < d_walk then
+						if must_tp or (d_tw_dest + 850) < d_walk then
 							local tw_blk = (blink and d_tw_dest > 550) and math.min(2.2, (d_tw_dest - 400) / ms) or 0
 							local eta = rearm_extra + 3.0 + math.max(0, d_tw_dest / ms - tw_blk)
 							if eta < best_eta and eta < best_score then
@@ -10962,11 +11068,11 @@ function H.select_keen_anchor(me, dest_pos, now, allow_rearm)
 	for i = 1, #outposts do
 		local op = outposts[i]
 		local key = "op_" .. tostring(Entity.GetIndex(op.ent) or i)
-		if op.is_ally and op.pos then
-			local land = H.resolve_keen_landing(op.pos, dest_pos)
+		if op.is_ally and op.pos and (not bad[key] or now >= bad[key]) then
+			local land = H.resolve_farm_landing(op.pos, dest_pos, key, now, camp_limit)
 			if land and H.dist2d(me_pos, land) > 950 and H.eval_risk_at(land, now) < 75 and H.is_tp_dest_safe(me, land, now, false) then
 				local d_land = H.path_dist(land, dest_pos)
-				if (d_land + 850) < d_walk then
+				if must_tp or (d_land + 850) < d_walk then
 					local op_blk = (blink and d_land > 550) and math.min(2.2, (d_land - 400) / ms) or 0
 					local eta = rearm_extra + 4.0 + math.max(0, d_land / ms - op_blk)
 					if eta < best_eta and eta < best_score then
@@ -11007,7 +11113,7 @@ function H.select_keen_anchor(me, dest_pos, now, allow_rearm)
 				local hp_ok = is_sg and (hp_f >= 0.55 and hp_c >= 480) or (is_rng and (hp_f >= 0.65 and hp_c >= 200) or (hp_f >= 0.72 and hp_c >= 360))
 				if hp_ok then
 					local cpos = Entity.GetAbsOrigin(cr)
-					local land = cpos and H.farm_anchor_allowed(me, cpos) and H.resolve_keen_landing(cpos, dest_pos) or nil
+					local land = cpos and H.farm_anchor_allowed(me, cpos) and H.resolve_farm_landing(cpos, dest_pos, key, now, camp_limit) or nil
 					local mid_river = land and ((math.min(land.z or 128, cpos.z or 128) < 70) and math.abs(land.x - land.y) < 2200) or false
 					local land_diag = land and ((land.x + land.y) * sign_tp) or 9999
 					local near_al_tw_tp = false
@@ -11077,7 +11183,7 @@ function H.select_keen_anchor(me, dest_pos, now, allow_rearm)
 						end
 						if not near_etw and not under_fire then
 							local d_land = H.path_dist(land, dest_pos)
-							if (d_land + 850) < d_walk then
+							if must_tp or (d_land + 850) < d_walk then
 								local cr_blk = (blink and d_land > 550) and math.min(2.2, (d_land - 400) / ms) or 0
 								local real_eta = rearm_extra + 3.0 + math.max(0, d_land / ms - cr_blk)
 								local sg_bonus = is_sg and -0.6 or 0
@@ -11103,7 +11209,7 @@ function H.select_keen_anchor(me, dest_pos, now, allow_rearm)
 			end
 		end
 		local chosen_cr = back_c or melee_c or melee_cbt
-		local cr_beats_walk = chosen_cr and (chosen_cr.eta < (walk_eta - 1.2))
+		local cr_beats_walk = chosen_cr and (must_tp or (chosen_cr.eta < (walk_eta - 1.2)))
 		local cr_beats_prev = chosen_cr and ((best_pos == nil) or (chosen_cr.rank < best_score))
 		if cr_beats_walk and cr_beats_prev then
 			best_eta = chosen_cr.eta
@@ -12039,6 +12145,40 @@ function H.farm_stack_safe(me, stand, pull, use_tp, now, max_risk)
 	return true
 end
 
+function H.camp_route(me, start, dest, now, can_tp, limit, ms, blink, risk, max_risk)
+	if can_tp then
+		local anchor, eta = H.select_keen_anchor(me, dest, now, true, limit)
+		if anchor then return anchor, eta, risk end
+	end
+	local d
+	if limit then
+		d = H.camp_leg_distance(start, dest, limit)
+	else
+		d = H.dist2d(start, dest)
+	end
+	if not d then
+		state.farm.camp_route_blocked = true
+		return nil
+	end
+	if d >= 600 then
+		local mid = Vector((start.x + dest.x) * 0.5, (start.y + dest.y) * 0.5, start.z)
+		risk = math.max(risk, H.eval_risk_at(mid, now) * 0.90)
+		if risk > max_risk then return nil end
+	end
+	local walk = d / ms
+	if blink and d > 550 then walk = math.max(0.4, (d - 1100) / ms) end
+	return nil, walk, risk
+end
+
+function H.drop_camp_route(tgt, now)
+	local f = state.farm
+	H.log_dbg("[FARM ROUTE] lost route to " .. tostring(tgt.id))
+	H.set_farm_target(nil, now)
+	f.next_decide_at = now + 0.18
+	f.status_text = L("tnk_pill_no_route")
+	f.target_badge = ""
+end
+
 function H.pick_best_target(me, now)
 	local f = state.farm
 	local me_pos = Entity.GetAbsOrigin(me)
@@ -12059,6 +12199,10 @@ function H.pick_best_target(me, now)
 	local home_res = has_keen and (keen_ready and k_cost or (k_cost + r_cost)) or 0
 	local blink = H.farm_blink_ready(me, now)
 	local ms = math.max(1, NPC.GetMoveSpeed(me) or 310)
+	local camp_blink = now >= (f.camp_blink_retry_at or 0) and blink
+	local camp_limit = has_keen and H.camp_walk_limit(ms, camp_blink) or nil
+	local camp_tp = has_keen and (not keen_ready or H.can_cast(keen, me))
+	f.camp_route_blocked = false
 	local mana = NPC.GetMana(me) or 0
 	local max_mana = math.max(1, NPC.GetMaxMana(me) or 1)
 	local mana_pct = mana / max_mana * 100
@@ -12212,23 +12356,9 @@ function H.pick_best_target(me, now)
 				local risk = H.eval_risk_at(p_stand, now)
 				if risk <= max_risk then
 					local d = H.dist2d(me_pos, p_stand)
-					local anc, tp_eta = nil, 999
-					if has_keen then
-						anc, tp_eta = H.select_keen_anchor(me, p_stand, now, true)
-					end
-					local use_tp = (anc ~= nil)
-					local walk_risk_ok = true
-					local eff_risk = risk
-					if not use_tp and d >= 600 then
-						local mid_p = Vector((me_pos.x + p_stand.x) * 0.5, (me_pos.y + p_stand.y) * 0.5, me_pos.z)
-						local mr = H.eval_risk_at(mid_p, now) * 0.90
-						if mr > max_risk then walk_risk_ok = false end
-						if mr > eff_risk then eff_risk = mr end
-					end
-					if walk_risk_ok then
-					local walk_t = d / ms
-					if blink and d > 550 and d <= 1600 then walk_t = math.max(0.4, (d - 1100) / ms) end
-					local travel_t = use_tp and tp_eta or walk_t
+					local anc, travel_t, eff_risk = H.camp_route(me, me_pos, p_stand, now, camp_tp, camp_limit, ms, camp_blink, risk, max_risk)
+					if travel_t then
+						local use_tp = anc ~= nil
 					local pre_respawn = (dt >= 50 and sec >= 50.5 and (sec + travel_t) >= 56.8 and (not use_tp or is_full_mana))
 					local pre_stage = (dt >= 52 and sec >= 53.5 and not use_tp and d <= 1550)
 					local cl1_raw = cl1_r
@@ -12316,23 +12446,9 @@ function H.pick_best_target(me, now)
 				local risk = H.eval_risk_at(c.stand_pos, now)
 				if risk <= max_risk and not H.ally_farming_camp(me, c) then
 					local d = H.dist2d(me_pos, c.stand_pos)
-					local anc, tp_eta = nil, 999
-					if has_keen then
-						anc, tp_eta = H.select_keen_anchor(me, c.stand_pos, now, true)
-					end
-					local use_tp = (anc ~= nil)
-					local walk_risk_ok = true
-					local eff_risk = risk
-					if not use_tp and d >= 600 then
-						local mid_p = Vector((me_pos.x + c.stand_pos.x) * 0.5, (me_pos.y + c.stand_pos.y) * 0.5, me_pos.z)
-						local mr = H.eval_risk_at(mid_p, now) * 0.90
-						if mr > max_risk then walk_risk_ok = false end
-						if mr > eff_risk then eff_risk = mr end
-					end
-					if walk_risk_ok then
-					local walk_t = d / ms
-					if blink and d > 550 and d <= 1600 then walk_t = math.max(0.4, (d - 1100) / ms) end
-					local travel_t = use_tp and tp_eta or walk_t
+					local anc, travel_t, eff_risk = H.camp_route(me, me_pos, c.stand_pos, now, camp_tp, camp_limit, ms, camp_blink, risk, max_risk)
+					if travel_t then
+						local use_tp = anc ~= nil
 					local pre_respawn = (dt >= 50 and sec >= 50.5 and (sec + travel_t) >= 56.8 and (not use_tp or is_full_mana))
 					local pre_stage = (dt >= 52 and sec >= 53.5 and not use_tp and d <= 1550)
 					local cl_raw = H.is_camp_cleared(c, now)
@@ -13345,7 +13461,7 @@ function H.tick_fountain(me, now)
 		local nxt = H.pick_best_target(me, now)
 		if nxt then
 			H.set_farm_target(nxt, now)
-			local dest, _, akey, _, aent = H.select_keen_anchor(me, nxt.stand_pos, now, true)
+			local dest, _, akey, _, aent = H.select_keen_anchor(me, nxt.stand_pos, now, true, H.camp_route_limit(me, nxt, now))
 			if dest and keen and H.can_cast(keen, me) then
 				if H.cast_keen_smart(me, keen, dest, akey, aent, now) then
 					f.keen_try = { key = akey, at = now }
@@ -13357,6 +13473,9 @@ function H.tick_fountain(me, now)
 				end
 			end
 			f.fsm = "TRAVEL"
+		elseif f.camp_route_blocked then
+			H.set_farm_target(nil, now)
+			f.status_text = L("tnk_pill_no_route")
 		end
 	end
 end
@@ -14605,7 +14724,7 @@ function H.tick_autofarm(me, now)
 			end
 		end
 		f.fsm = "IDLE"
-		f.status_text = L("tnk_pill_wait")
+		f.status_text = f.camp_route_blocked and L("tnk_pill_no_route") or L("tnk_pill_wait")
 		f.target_badge = ""
 		return
 	end
@@ -14717,11 +14836,9 @@ function H.tick_autofarm(me, now)
 				end
 				f.target_badge = "STACK :51"
 				if d_stand > 125 then
-					local can_tp_st = false
 					if (tgt.use_tp or d_stand > 1750) and sec < 50.2 and keen and Ability.GetLevel(keen) >= 1 then
 						local anchor, _, anchor_key, need_rearm, anchor_ent = H.select_keen_anchor(me, tgt.stand_pos, now, true)
 						if anchor then
-							can_tp_st = true
 							local mana_req_s = H.calc_clear_mana(me, 1, true)
 							local r_cost_s = (rearm and Ability.GetLevel(rearm) >= 1) and (Ability.GetManaCost(rearm) or 100) or 100
 							local k_cost_s = Ability.GetManaCost(keen) or 75
@@ -14739,14 +14856,24 @@ function H.tick_autofarm(me, now)
 									f.target_badge = "TP STACK"
 									return
 								end
-							elseif need_rearm and rearm and H.can_cast(rearm, me) then
+							elseif need_rearm and rearm and Ability.GetLevel(rearm) >= 1 then
 								local rch_sr = H.get_rearm_channel_time(me, rearm)
-								if H.get_avail_mana(me, rch_sr + 0.8) >= (r_cost_s + k_cost_s) then
-									if H.step_safe_for_tp(me, now) then return end
-									if H.start_rearm_cast(me, rearm, now, "tnk_farm") then
-										f.cast_lock_until = now + 0.30
-										f.next_order_at = now + 0.42
-										f.target_badge = "Rearm->TP"
+								if H.can_cast(rearm, me) then
+									if H.get_avail_mana(me, rch_sr + 0.8) >= (r_cost_s + k_cost_s) then
+										if H.step_safe_for_tp(me, now) then return end
+										if H.start_rearm_cast(me, rearm, now, "tnk_farm") then
+											f.cast_lock_until = now + 0.30
+											f.next_order_at = now + 0.42
+											f.target_badge = "Rearm->TP"
+											return
+										end
+									end
+								else
+									local rcd_sr = Ability.GetCooldown(rearm) or 0
+									if rcd_sr > 0 and rcd_sr <= 5.5 and (sec + rcd_sr + rch_sr + 3.0) < 51.2 then
+										H.step_safe_for_tp(me, now)
+										f.farm_last_action_at = now
+										f.target_badge = "CD->TP"
 										return
 									end
 								end
@@ -14756,8 +14883,8 @@ function H.tick_autofarm(me, now)
 					local blink_s = H.farm_blink_ready(me, now)
 					local ms_st = math.max(1, NPC.GetMoveSpeed(me) or 310)
 					local blk_save_st = (blink_s and H.can_cast(blink_s, me)) and 1100 or 0
-					local walk_eta_st = math.max(0, d_stand - blk_save_st) / ms_st
-					if (not can_tp_st) and (sec + walk_eta_st) > 53.4 then
+					local walk_st = H.camp_leg_distance(me_pos, tgt.stand_pos, blink_s and 2800 or 2450)
+					if not walk_st or sec + math.max(0, walk_st - blk_save_st) / ms_st > 53.4 then
 						H.set_farm_target(nil, now)
 						f.next_decide_at = 0
 						return
@@ -14945,9 +15072,11 @@ function H.tick_autofarm(me, now)
 
 		local real_m_tr = H.get_avail_mana(me, 8.0, true)
 
+		local camp_limit = H.camp_route_limit(me, tgt, now)
+		local must_tp_walk = camp_limit ~= nil and not H.camp_leg_distance(me_pos, tgt.stand_pos, camp_limit)
 		local tp_rearm_min = (tgt.kind == "lane" and tgt.use_tp) and 1450 or 1850
-		local allow_rearm_tp = (d_stand > tp_rearm_min) and not (tgt.kind == "lane" and (now - (f.tp_started_at or -999)) < 7.5 and d_stand <= 2250)
-		local anchor, _, anchor_key, need_rearm, anchor_ent = H.select_keen_anchor(me, tgt.stand_pos, now, allow_rearm_tp)
+		local allow_rearm_tp = must_tp_walk or ((d_stand > tp_rearm_min) and not (tgt.kind == "lane" and (now - (f.tp_started_at or -999)) < 7.5 and d_stand <= 2250))
+		local anchor, _, anchor_key, need_rearm, anchor_ent = H.select_keen_anchor(me, tgt.stand_pos, now, allow_rearm_tp, camp_limit)
 		if anchor then
 			local m_plan = math.max(1, tgt.marches_needed or 1)
 			local mana_req = tgt.multi_trip and H.calc_clear_mana(me, math.min(2, m_plan), true) or H.calc_clear_mana(me, m_plan, true)
@@ -15030,10 +15159,20 @@ function H.tick_autofarm(me, now)
 						f.target_badge = "CD->TP"
 						return
 					end
+				elseif must_tp_walk and real_m_tr >= mana_req then
+					H.step_safe_for_tp(me, now)
+					f.farm_last_action_at = now
+					f.target_badge = "MANA->TP"
+					return
 				end
 			end
 		end
 
+		local camp_walk = camp_limit and H.camp_leg_distance(me_pos, tgt.stand_pos, camp_limit)
+		if camp_limit and not camp_walk then
+			H.drop_camp_route(tgt, now)
+			return
+		end
 		local blink = H.find_blink(me)
 		local caut_b = ui.caution_level and ui.caution_level:Get() or 1
 		local my_sign_b = (Entity.GetTeamNum(me) == Enum.TeamNum.TEAM_RADIANT) and 1 or -1
@@ -15049,9 +15188,12 @@ function H.tick_autofarm(me, now)
 			local sec_b = H.dota_time(now) % 60
 			local guard_box = (sec_b >= 52.0 or sec_b <= 0.8)
 			local bpos = (d_stand <= 1150) and tgt.stand_pos or me_pos:Extend2D(tgt.stand_pos, 1120)
-			if guard_box and H.is_inside_any_camp_box(bpos, 55) then
+			if (not H.is_traversable_clean(bpos)) or (guard_box and H.is_inside_any_camp_box(bpos, 55)) or H.eval_risk_at(bpos, now) >= max_blk_risk then
 				local bx_b, by_b = H.norm2d(tgt.stand_pos.x - me_pos.x, tgt.stand_pos.y - me_pos.y)
-				local try_d = { math.min(d_stand, 1120), 940, 760, 580 }
+				local try_d = { math.min(d_stand, 1120) }
+				for _, rd in ipairs({ 940, 760, 580 }) do
+					if rd < d_stand and rd >= 320 then try_d[#try_d + 1] = rd end
+				end
 				local try_a = { 0, 0.30, -0.30, 0.60, -0.60 }
 				local safe_b = nil
 				for di = 1, #try_d do
@@ -15059,7 +15201,7 @@ function H.tick_autofarm(me, now)
 					for ai = 1, #try_a do
 						local ca, sa = math.cos(try_a[ai]), math.sin(try_a[ai])
 						local cand_b = H.vec_ground(me_pos.x + (bx_b * ca - by_b * sa) * try_d[di], me_pos.y + (bx_b * sa + by_b * ca) * try_d[di], me_pos.z)
-						if H.is_traversable_clean(cand_b) and not H.is_inside_any_camp_box(cand_b, 55) and H.eval_risk_at(cand_b, now) < max_blk_risk then
+						if H.is_traversable_clean(cand_b) and (not guard_box or not H.is_inside_any_camp_box(cand_b, 55)) and H.eval_risk_at(cand_b, now) < max_blk_risk then
 							safe_b = cand_b
 							break
 						end
@@ -15079,6 +15221,11 @@ function H.tick_autofarm(me, now)
 			end
 		end
 
+		if camp_walk and camp_walk > H.camp_walk_limit(math.max(1, NPC.GetMoveSpeed(me) or 310), nil) then
+			f.camp_blink_retry_at = now + 1.15
+			H.drop_camp_route(tgt, now)
+			return
+		end
 		if H.try_neutral_mobility(me, me_pos, tgt.stand_pos, d_stand, now) then return end
 		if H.try_turret_travel_jump(me, me_pos, tgt, d_stand, avail_m, now) then return end
 
@@ -16605,6 +16752,16 @@ function H.map_pair_center(pair, paths)
 	return H.map_w2s((a.x + b.x) * 0.5, (a.y + b.y) * 0.5, paths.x, paths.y, paths.w, paths.h)
 end
 
+function H.map_pair_tooltip(p)
+	local title = string.format("%s #%d + #%d", L("tnk_map_pair_lbl"), p.c1.num, p.c2.num)
+	local hint = L("tnk_map_pair_hint")
+	if p.c1.tier == 3 or p.c2.tier == 3 then
+		title = title .. string.format("  %d/2", H.farm_enabled_camps(p))
+		if not H.farm_tp_route_allowed(nil, p.pos) then hint = hint .. "  |  TP " .. L("tnk_hud_off") end
+	end
+	return title, hint
+end
+
 function H.map_hit(x, y)
 	local h, f = state.hud, state.farm
 	local paths = h.map_paths
@@ -16759,11 +16916,14 @@ function H.draw_farm_map_content(now, opacity)
 		local p1x, p1y = H.map_w2s(p.c1.pos.x, p.c1.pos.y, mx, my, mw, mh)
 		local p2x, p2y = H.map_w2s(p.c2.pos.x, p.c2.pos.y, mx, my, mw, mh)
 		local psx, psy = H.map_pair_center(p, paths)
-		local both_on = (not f.camp_disabled[p.c1.id]) and (not f.camp_disabled[p.c2.id])
+		local enabled = H.farm_enabled_camps(p)
+		local both_on = enabled == 2
+		local partial = enabled == 1 and (p.c1.tier == 3 or p.c2.tier == 3)
 		local beam_col = both_on and Color(90, 205, 255, 160) or Color(110, 115, 125, 60)
 		Render.Line(Vec2(p1x - 0.5, p1y - 0.5), Vec2(p2x - 0.5, p2y - 0.5), beam_col, both_on and 2.2 or 1.2)
 		Render.FilledCircle(Vec2(psx, psy), 4.2, Color(12, 14, 18, 230), 0, 1, 12)
-		Render.FilledCircle(Vec2(psx, psy), 2.8, both_on and Color(90, 215, 255, 245) or Color(110, 115, 125, 160), 0, 1, 12)
+		local dot = both_on and Color(90, 215, 255, 245) or (partial and Color(244, 186, 73, 245) or Color(110, 115, 125, 160))
+		Render.FilledCircle(Vec2(psx, psy), 2.8, dot, 0, 1, 12)
 		if hot == p then
 			h.hover_pair = { pair = p, sx = psx, sy = psy }
 			Render.Circle(Vec2(psx, psy), 6.0, Color(255, 255, 255, 235), 1.5, 0, 1, false, 16)
@@ -17093,8 +17253,7 @@ function H.draw_farm_map_content(now, opacity)
 		local hp = h.hover_pair
 		local p = hp.pair
 		local both_on = (not f.camp_disabled[p.c1.id]) and (not f.camp_disabled[p.c2.id])
-		local l1 = string.format("%s #%d + #%d", L("tnk_map_pair_lbl"), p.c1.num, p.c2.num)
-		local l2 = L("tnk_map_pair_hint")
+		local l1, l2 = H.map_pair_tooltip(p)
 		local tw = math.max(H.text_size(R.font_b, 11, l1).x, H.text_size(R.font_n, 10, l2).x) + 16
 		local tx = H.clamp(hp.sx + 12, mx, mx + mw - tw - 4)
 		local ty = H.clamp(hp.sy - 42, my, my + mh - 42)
