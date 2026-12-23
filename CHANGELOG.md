@@ -2,6 +2,18 @@
 
 Русский | English - [README](README.md) | [Гайд (RU)](FEATURES.md) | [Feature Guide (EN)](FEATURES_EN.md) | [Direct Download](https://github.com/Paradox-IQ/better-tinker/releases/latest/download/tinker_pro.lua)
 
+## v1.2.17
+
+### Русский
+- Переработан Смарт-Эскейп по ручному бинду и в автофарме: теперь уважаются порядок побега (сначала сейв или Блинк) и все галочки инструментов побега, а Glimmer, Wind Waker и Eul срабатывают и без видимого врага поблизости.
+- Умная синхронизация Eul и Wind Waker с откатом Блинка: герой поднимает себя в ветерок только когда Блинк успеет откатиться до приземления, заранее буферизирует мгновенный Блинк на выходе (а при близкой угрозе выбирает быстрый вектор без лишнего разворота), а когда Блинк далеко в откате при близком враге подкидывает одиночного преследователя.
+- Сохранение инвиза Glimmer и усиленные сейвы: ручной побег больше не сбивает собственный нераскрытый Glimmer турелями или Реармом, добавлен безопасный каст Glimmer внутри каналов Rearm и Keen Teleport, а также добавлены Lotus Orb для снятия рута/отражения и Shiva's Guard для замедления погони.
+
+### English
+- Overhauled manual and Auto-Farm Smart Escape: respects your escape item sequence (save first or Blink first) and all escape tool toggles, and casts Glimmer, Wind Waker, and Eul even when no enemy is currently visible nearby.
+- Smart Eul and Wind Waker Blink-CD sync: self-cyclones only when Blink will be ready before landing, buffers an instant post-cyclone Blink (picking a fast zero-turn cone when danger is close), and defensively cyclones a solo nearby chaser when Blink is on long cooldown.
+- Glimmer invisibility hold and extra saves: manual escape no longer breaks unrevealed Glimmer with Turrets or Rearm, casts Glimmer safely inside Rearm and Keen Teleport channels, and adds Lotus Orb dispel/reflect plus Shiva's Guard slow against close chasers.
+
 ## v1.2.16
 
 ### Русский

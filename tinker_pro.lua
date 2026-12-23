@@ -384,7 +384,7 @@ local localization = qLocalization.new({
 		tnk_esc_farm_only = "Only During Auto-Farm",
 		tnk_esc_farm_only_tip = "Automatic Smart Escape only triggers while Auto-Farm is active. Manual Escape Key always works anytime.",
 		tnk_escape_key = "Manual Escape Key",
-		tnk_escape_key_tip = "Hold to force Smart Escape toward your cursor (Wind Waker, Glimmer, Blink, Ethereal, Turrets Rearm loop).",
+		tnk_escape_key_tip = "Hold to force Smart Escape toward your cursor (Wind Waker, Eul Blink-sync, Glimmer invis hold, Lotus, Shiva, Blink, Turrets cycle).",
 		tnk_bind_escape_name = "Tinker Pro: Smart Escape",
 		tnk_esc_seq = "Escape Item Sequence",
 		tnk_esc_seq_tip = "Priority order between Blink Dagger and defensive items during escape.",
@@ -1019,7 +1019,7 @@ local localization = qLocalization.new({
 		tnk_esc_farm_only = "Только во время Автофарма",
 		tnk_esc_farm_only_tip = "Автоматический Смарт-Эскейп срабатывает только при включенном Автофарме. Клавиша ручного побега работает всегда.",
 		tnk_escape_key = "Клавиша ручного побега",
-		tnk_escape_key_tip = "Зажми для побега к курсору (Wind Waker, Glimmer, Blink, Ethereal и цикл Турели -> Rearm).",
+		tnk_escape_key_tip = "Зажми для побега к курсору (Wind Waker, Eul под откат Блинка, удержание инвиза Glimmer, Lotus, Shiva, Blink и цикл Турелей).",
 		tnk_bind_escape_name = "Tinker Pro: Смарт-Эскейп",
 		tnk_esc_seq = "Порядок побега",
 		tnk_esc_seq_tip = "Приоритет между Блинком и защитными предметами при побеге.",
@@ -1611,19 +1611,34 @@ local K = {
 	SCRIPT_TITLE = "Tinker Pro",
 	DB_KEY = "tinker_pro",
 	FINGERPRINT_KEY = "tnk_group_main",
-	VERSION = "v1.2.16",
+	VERSION = "v1.2.17",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Комбо бережёт Ethereal Blade, если опасный физический керри успеет включить БКБ до попадания. Если контроля хватает на разворот и полёт, Тинкер применяет предмет по врагу.",
-			"При удержании Ethereal комбо продолжается без ожидания снаряда. Опцию можно отключить в настройках предметов комбо."
+			"Переработан Смарт-Эскейп по ручному бинду и в автофарме: теперь уважаются порядок побега (сначала сейв или Блинк) и все галочки инструментов побега, а Glimmer, Wind Waker и Eul срабатывают и без видимого врага поблизости.",
+			"Умная синхронизация Eul и Wind Waker с откатом Блинка: герой поднимает себя в ветерок только когда Блинк успеет откатиться до приземления, заранее буферизирует мгновенный Блинк на выходе (а при близкой угрозе выбирает быстрый вектор без лишнего разворота), а когда Блинк далеко в откате при близком враге подкидывает одиночного преследователя.",
+			"Сохранение инвиза Glimmer и усиленные сейвы: ручной побег больше не сбивает собственный нераскрытый Glimmer турелями или Реармом, добавлен безопасный каст Glimmer внутри каналов Rearm и Keen Teleport, а также добавлены Lotus Orb для снятия рута/отражения и Shiva's Guard для замедления погони."
 		},
 		en = {
-			"Combos hold Ethereal Blade if a nearby physical threat can activate BKB before impact. Tinker can still cast it on the enemy if a disable covers the turn and projectile travel.",
-			"While Ethereal is held, the combo continues without waiting for a projectile. You can turn this off in combo item settings."
+			"Overhauled manual and Auto-Farm Smart Escape: respects your escape item sequence (save first or Blink first) and all escape tool toggles, and casts Glimmer, Wind Waker, and Eul even when no enemy is currently visible nearby.",
+			"Smart Eul and Wind Waker Blink-CD sync: self-cyclones only when Blink will be ready before landing, buffers an instant post-cyclone Blink (picking a fast zero-turn cone when danger is close), and defensively cyclones a solo nearby chaser when Blink is on long cooldown.",
+			"Glimmer invisibility hold and extra saves: manual escape no longer breaks unrevealed Glimmer with Turrets or Rearm, casts Glimmer safely inside Rearm and Keen Teleport channels, and adds Lotus Orb dispel/reflect plus Shiva's Guard slow against close chasers."
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.17",
+			ru = {
+				"Переработан Смарт-Эскейп по ручному бинду и в автофарме: теперь уважаются порядок побега (сначала сейв или Блинк) и все галочки инструментов побега, а Glimmer, Wind Waker и Eul срабатывают и без видимого врага поблизости.",
+				"Умная синхронизация Eul и Wind Waker с откатом Блинка: герой поднимает себя в ветерок только когда Блинк успеет откатиться до приземления, заранее буферизирует мгновенный Блинк на выходе (а при близкой угрозе выбирает быстрый вектор без лишнего разворота), а когда Блинк далеко в откате при близком враге подкидывает одиночного преследователя.",
+				"Сохранение инвиза Glimmer и усиленные сейвы: ручной побег больше не сбивает собственный нераскрытый Glimmer турелями или Реармом, добавлен безопасный каст Glimmer внутри каналов Rearm и Keen Teleport, а также добавлены Lotus Orb для снятия рута/отражения и Shiva's Guard для замедления погони."
+			},
+			en = {
+				"Overhauled manual and Auto-Farm Smart Escape: respects your escape item sequence (save first or Blink first) and all escape tool toggles, and casts Glimmer, Wind Waker, and Eul even when no enemy is currently visible nearby.",
+				"Smart Eul and Wind Waker Blink-CD sync: self-cyclones only when Blink will be ready before landing, buffers an instant post-cyclone Blink (picking a fast zero-turn cone when danger is close), and defensively cyclones a solo nearby chaser when Blink is on long cooldown.",
+				"Glimmer invisibility hold and extra saves: manual escape no longer breaks unrevealed Glimmer with Turrets or Rearm, casts Glimmer safely inside Rearm and Keen Teleport channels, and adds Lotus Orb dispel/reflect plus Shiva's Guard slow against close chasers."
+			},
+		},
 		{
 			ver = "v1.2.16",
 			ru = {
@@ -4042,6 +4057,9 @@ local state = {
 		rearm_ch_started = false,
 		turrets_cast_at = 0,
 		glim_cast_at = -999,
+		cyclone_blink_queued = false,
+		cyclone_blink_sent = false,
+		ww_move_at = 0,
 		status_text = "",
 		last_toast_at = -999,
 	},
@@ -4290,19 +4308,19 @@ local function refresh_disabled()
 	ui.blink_before_tp:Disabled(not blk_on)
 	ui.smart_escape:Disabled(not on)
 	ui.escape_key:Disabled(false)
-	ui.esc_blink:Disabled(not esc_on)
-	ui.esc_turret_jump:Disabled(not esc_on)
-	ui.esc_warp:Disabled(not esc_on)
-	ui.esc_laser:Disabled(not esc_on)
-	ui.esc_items:Disabled(not esc_on)
+	local esc_dir_en = esc_on or (ui.escape_key and ui.escape_key:Get() ~= Enum.ButtonCode.KEY_NONE)
+	ui.esc_blink:Disabled(not esc_dir_en)
+	ui.esc_turret_jump:Disabled(not esc_dir_en)
+	ui.esc_warp:Disabled(not esc_dir_en)
+	ui.esc_laser:Disabled(not esc_dir_en)
+	ui.esc_items:Disabled(not esc_dir_en)
 	ui.esc_vis_warn:Disabled(not esc_on)
 	ui.esc_invis_warn:Disabled(not esc_on)
 	ui.esc_farm_only:Disabled(not esc_on)
-	ui.esc_seq:Disabled(not esc_on)
-	local esc_dir_en = esc_on or (ui.escape_key and ui.escape_key:Get() ~= Enum.ButtonCode.KEY_NONE)
+	ui.esc_seq:Disabled(not esc_dir_en)
 	ui.esc_dir_mode:Disabled(not esc_dir_en)
-	ui.esc_rearm_turrets:Disabled(not esc_on)
-	ui.esc_glimmer_break:Disabled(not esc_on)
+	ui.esc_rearm_turrets:Disabled(not esc_dir_en)
+	ui.esc_glimmer_break:Disabled(not esc_dir_en)
 	ui.caution_level:Disabled(not on)
 	ui.enemy_mem_sec:Disabled(not on)
 	ui.danger_radius:Disabled(not on)
@@ -4425,6 +4443,7 @@ ui.side_lanes_auto:SetCallback(refresh_disabled)
 ui.ally_lane_policy:SetCallback(refresh_disabled)
 ui.grab_wisdom:SetCallback(refresh_disabled)
 ui.smart_escape:SetCallback(refresh_disabled)
+ui.escape_key:SetCallback(refresh_disabled)
 ui.blink_travel:SetCallback(refresh_disabled)
 ui.pause_manual:SetCallback(refresh_disabled)
 ui.farm_strict_lock:SetCallback(refresh_disabled)
@@ -5011,12 +5030,14 @@ function H.sync_hero_binds(me)
 	local show_ddg = is_hero and ddg_on
 	local show_cmb = is_hero and cmb_on
 	local allow_bind = on and (me == nil or is_hero)
+	local allow_esc = (me == nil or is_hero)
+	local show_esc_isl = is_hero and (on or (ui.escape_key and ui.escape_key:Get() ~= Enum.ButtonCode.KEY_NONE))
 	local allow_ddg = ddg_on and (me == nil or is_hero)
 	local allow_cmb = cmb_on and (me == nil or is_hero)
-	local sig = (show_island and 1 or 0) + (allow_bind and 2 or 0) + (show_cmb and 4 or 0) + (allow_cmb and 8 or 0) + (show_ddg and 16 or 0) + (allow_ddg and 32 or 0)
+	local sig = (show_island and 1 or 0) + (allow_bind and 2 or 0) + (show_cmb and 4 or 0) + (allow_cmb and 8 or 0) + (show_ddg and 16 or 0) + (allow_ddg and 32 or 0) + (allow_esc and 64 or 0) + (show_esc_isl and 128 or 0)
 	if state.binds_hero_sig == sig then return end
 	state.binds_hero_sig = sig
-	local binds = { ui.farm_key, ui.map_key, ui.escape_key }
+	local binds = { ui.farm_key, ui.map_key }
 	for i = 1, #binds do
 		local b = binds[i]
 		if b then
@@ -5025,6 +5046,13 @@ function H.sync_hero_binds(me)
 			if not is_hero and type(b.SetToggled) == "function" then
 				b:SetToggled(false)
 			end
+		end
+	end
+	if ui.escape_key then
+		ui.escape_key:ShowInBindIsland(show_esc_isl)
+		ui.escape_key:Disabled(not allow_esc)
+		if not is_hero and type(ui.escape_key.SetToggled) == "function" then
+			ui.escape_key:SetToggled(false)
 		end
 	end
 	if ui.dodge_panel_key then
@@ -5323,6 +5351,9 @@ function H.reset_match_state()
 		state.escape.next_order_at = 0
 		state.escape.phase = "IDLE"
 		state.escape.status_text = ""
+		state.escape.cyclone_blink_queued = false
+		state.escape.cyclone_blink_sent = false
+		state.escape.ww_move_at = 0
 	end
 	state.rearm_pending = nil
 	local esc = state.escape
@@ -5334,6 +5365,9 @@ function H.reset_match_state()
 	esc.rearm_ch_started = false
 	esc.turrets_cast_at = 0
 	esc.glim_cast_at = -999
+	esc.cyclone_blink_queued = false
+	esc.cyclone_blink_sent = false
+	esc.ww_move_at = 0
 	esc.abort_sent_at = -999
 	esc.rearm_abort_at = -999
 	state.last_self_invis_at = -999
@@ -8885,6 +8919,88 @@ function H.get_cyclone_mod(me, now)
 	return nil, 0, false
 end
 
+function H.is_escape_targetable_enemy(eh)
+	if not eh or not Entity.IsAlive(eh) then return false end
+	if NPC.HasState(eh, Enum.ModifierState.MODIFIER_STATE_INVULNERABLE)
+		or NPC.HasState(eh, Enum.ModifierState.MODIFIER_STATE_OUT_OF_GAME)
+		or NPC.HasState(eh, Enum.ModifierState.MODIFIER_STATE_UNTARGETABLE_ENEMY)
+	then
+		return false
+	end
+	if H.is_enemy_neutralized(eh) then return false end
+	return true
+end
+
+function H.is_item_enabled_safe(it)
+	return it ~= nil and (not (Item and type(Item.IsItemEnabled) == "function") or Item.IsItemEnabled(it) == true)
+end
+
+function H.get_cyclone_duration(it)
+	if it and Ability and type(Ability.GetLevelSpecialValueFor) == "function" then
+		local d = Ability.GetLevelSpecialValueFor(it, "cyclone_duration")
+		if type(d) == "number" and d > 0.5 then
+			return d
+		end
+	end
+	return 2.5
+end
+
+function H.find_post_cyclone_blink_pos(me, me_pos, threat_pos, max_range, prefer_pos, is_ww, closest_enemy, closest_dist, zone_danger, incoming_spell, now)
+	local esc_pos = H.find_escape_dir_pos(me, me_pos, threat_pos, max_range, prefer_pos, now)
+	if is_ww or not esc_pos then
+		return esc_pos
+	end
+	local rot = Entity.GetRotation and Entity.GetRotation(me) or nil
+	local fwd = (rot and type(rot.GetForward) == "function") and rot:GetForward() or nil
+	if not fwd then
+		return esc_pos
+	end
+	local dx, dy = H.norm2d(esc_pos.x - me_pos.x, esc_pos.y - me_pos.y)
+	local dot = fwd.x * dx + fwd.y * dy
+	if dot >= 0.90 then
+		return esc_pos
+	end
+	local urgent_turn = zone_danger or incoming_spell or (closest_enemy ~= nil and closest_dist < 680)
+	if not urgent_turn then
+		return esc_pos
+	end
+	local fx, fy = H.norm2d(fwd.x, fwd.y)
+	local angles = { 0, 0.14, -0.14, 0.26, -0.26 }
+	local scales = { 0.96, 0.78, 0.58 }
+	local zones = H.combat_danger_zones(me, now)
+	local cur_sep = threat_pos and H.dist2d(me_pos, threat_pos) or 0
+	local tx, ty = 0, 0
+	if threat_pos then
+		tx, ty = H.norm2d(threat_pos.x - me_pos.x, threat_pos.y - me_pos.y)
+	end
+	local best_fwd = nil
+	local best_sc = -999999
+	for si = 1, #scales do
+		local dist = max_range * scales[si]
+		for ai = 1, #angles do
+			local a = angles[ai]
+			local ca, sa = math.cos(a), math.sin(a)
+			local vx = fx * ca - fy * sa
+			local vy = fx * sa + fy * ca
+			local not_into_threat = zone_danger or (not threat_pos) or ((vx * tx + vy * ty) <= 0.35)
+			local cand = H.vec_ground(me_pos.x + vx * dist, me_pos.y + vy * dist, me_pos.z)
+			if not_into_threat and H.is_traversable_clean(cand) and not H.pos_in_danger_zone(cand, zones, 85) then
+				local sep_cand = threat_pos and H.dist2d(cand, threat_pos) or 0
+				if zone_danger or sep_cand >= cur_sep + 120 then
+					local tr = Trees.InRadius(cand, 230, true)
+					local tree_bonus = (tr and #tr >= 2) and 28 or 0
+					local sc = sep_cand * 0.06 + tree_bonus - H.eval_risk_at(cand, now, true) - math.abs(a) * 45
+					if sc > best_sc then
+						best_sc = sc
+						best_fwd = cand
+					end
+				end
+			end
+		end
+	end
+	return best_fwd or esc_pos
+end
+
 function H.is_revealed_invis(me, me_pos, now)
 	if not me then return false end
 	if NPC.HasModifier(me, "modifier_truesight")
@@ -9178,6 +9294,8 @@ function H.tick_smart_escape(me, now)
 		state.threat.escape_until = 0
 		esc.active = false
 		esc.manual = false
+		esc.cyclone_blink_queued = false
+		esc.cyclone_blink_sent = false
 		esc.phase = "IDLE"
 		esc.status_text = ""
 		return false
@@ -9205,36 +9323,27 @@ function H.tick_smart_escape(me, now)
 	f.last_hp_at = now
 
 	local cyc_mod, cyc_rem, is_ww = H.get_cyclone_mod(me, now)
-	if cyc_mod then
-		esc.active = manual or (now <= (th.escape_until or 0))
-		esc.manual = manual
-		if esc.active then
-			esc.phase = "CYCLONE"
-			esc.status_text = string.format("%s %.1fs", is_ww and "WW" or "EUL", math.max(0, cyc_rem))
-			if is_ww and now >= (f.next_order_at or 0) then
-				local prefer = manual and Input.GetWorldCursorPos() or H.get_fountains(me)
-				local wpos = prefer or me_pos
-				H.move_to(me, wpos, true, "tnk_esc")
-				f.next_order_at = now + 0.14
-			end
-			return true
+	if not cyc_mod then
+		esc.cyclone_blink_queued = false
+		esc.cyclone_blink_sent = false
+		if H.is_disabled_self(me) then
+			state.threat.danger_now = false
+			esc.active = false
+			esc.manual = false
+			esc.phase = "DISABLED"
+			return false
 		end
-	end
-
-	if H.is_disabled_self(me) then
-		state.threat.danger_now = false
-		esc.active = false
-		esc.manual = false
-		esc.phase = "DISABLED"
-		return false
 	end
 
 	local closest_enemy = nil
 	local closest_dist = 99999
+	local action_enemy = nil
+	local action_dist = 99999
 	local immediate_threat = false
 	local has_phys_threat = false
 	local has_magic_threat = false
 	local phys_target = nil
+	local action_phys = nil
 	local my_team = Entity.GetTeamNum(me)
 	local specials_e = H.refresh_special_units(me, now)
 	local enemies_raw = Heroes.InRadius(me_pos, 1550, my_team, Enum.TeamType.TEAM_ENEMY, false, true) or {}
@@ -9254,15 +9363,21 @@ function H.tick_smart_escape(me, now)
 		if eh and Entity.IsAlive(eh) and (manual or (not ext_dis and not H.is_enemy_neutralized(eh))) then
 			local d = H.dist2d(me_pos, Entity.GetAbsOrigin(eh))
 			local un = NPC.GetUnitName(eh) or ""
+			local targetable_e = H.is_escape_targetable_enemy(eh)
 			if d < closest_dist then
 				closest_dist = d
 				closest_enemy = eh
 			end
-			if d < 850 and (K.PHYS_CORES[un] or un:sub(1, 24) == "npc_dota_lone_druid_bear" or (d < 500 and NPC.IsRanged and not NPC.IsRanged(eh))) then
+			if targetable_e and d < action_dist then
+				action_dist = d
+				action_enemy = eh
+			end
+			if targetable_e and d < 850 and (K.PHYS_CORES[un] or un:sub(1, 24) == "npc_dota_lone_druid_bear" or (d < 500 and NPC.IsRanged and not NPC.IsRanged(eh))) then
 				has_phys_threat = true
 				if not phys_target or d < H.dist2d(me_pos, Entity.GetAbsOrigin(phys_target)) then phys_target = eh end
+				if not action_phys or d < H.dist2d(me_pos, Entity.GetAbsOrigin(action_phys)) then action_phys = eh end
 			end
-			if d < 950 and K.HEAVY_MAGICS[un] then
+			if targetable_e and d < 950 and K.HEAVY_MAGICS[un] then
 				has_magic_threat = true
 			end
 			local rec = th.enemies[Entity.GetIndex(eh)]
@@ -9348,12 +9463,12 @@ function H.tick_smart_escape(me, now)
 	end
 
 	local invis_danger, fog_threat_pos, invis_reason = false, nil, nil
-	if auto_on then
+	if manual or auto_on then
 		invis_danger, fog_threat_pos, invis_reason = H.eval_invis_vbe_threat(me, me_pos, now)
 	end
 
 	local zone_exit = nil
-	if auto_on then
+	if manual or auto_on then
 		local dz_esc = H.combat_danger_zones(me, now)
 		if dz_esc and #dz_esc > 0 then
 			zone_exit = H.find_danger_exit_pos(me, me_pos, dz_esc, H.get_fountains(me), true)
@@ -9375,6 +9490,8 @@ function H.tick_smart_escape(me, now)
 			th.danger_now = false
 			esc.active = false
 			esc.manual = false
+			esc.cyclone_blink_queued = false
+			esc.cyclone_blink_sent = false
 			esc.rearm_cast_at = -999
 			esc.phase = "IDLE"
 			esc.status_text = ""
@@ -9461,20 +9578,101 @@ function H.tick_smart_escape(me, now)
 		esc_dir_x, esc_dir_y = 1, 0
 	end
 
-	local glim_mod, glim_rem = H.get_glimmer_mod(me, now)
-	local glim_revealed = glim_mod and H.is_revealed_invis(me, me_pos, now) or false
-	local break_win = ui.esc_glimmer_break and ui.esc_glimmer_break:Get() or 0.4
-	local hold_invis = (glim_mod ~= nil) and (not glim_revealed) and (glim_rem > break_win) and not manual
-
+	local use_blink = (not ui.esc_blink) or (ui.esc_blink:Get() == true)
+	local use_turrets = (not ui.esc_turret_jump) or (ui.esc_turret_jump:Get() == true)
+	local use_items = (not ui.esc_items) or (ui.esc_items:Get() == true)
+	local use_rearm_turrets = (not ui.esc_rearm_turrets) or (ui.esc_rearm_turrets:Get() == true)
+	local use_warp = (not ui.esc_warp) or (ui.esc_warp:Get() == true)
+	local use_laser = (not ui.esc_laser) or (ui.esc_laser:Get() == true)
+	local blink_first = (ui.esc_seq and ui.esc_seq:Get() == 1) == true
 	local blink = H.find_blink(me)
-	local blink_ready = (manual or ui.esc_blink:Get()) and blink and H.can_cast(blink, me)
-	local blink_first = manual or (ui.esc_seq and ui.esc_seq:Get() == 1)
+
+	if cyc_mod then
+		esc.phase = "CYCLONE"
+		esc.status_text = string.format("%s %.1fs", is_ww and "WW" or "EUL", math.max(0, cyc_rem))
+		if is_ww and cyc_rem > 0.24 and now >= (esc.ww_move_at or 0) then
+			local ww_dest
+			if zone_exit and not manual then
+				ww_dest = zone_exit
+			elseif cursor_pos then
+				local dz_ww = H.combat_danger_zones(me, now)
+				if dz_ww and #dz_ww > 0 and H.pos_in_danger_zone(cursor_pos, dz_ww, 85) then
+					ww_dest = H.find_escape_dir_pos(me, me_pos, threat_pos, 550, cursor_pos, now) or cursor_pos
+				else
+					ww_dest = cursor_pos
+				end
+			else
+				ww_dest = H.find_escape_dir_pos(me, me_pos, threat_pos, 550, nil, now) or fpos or me_pos
+			end
+			H.move_to(me, ww_dest, true, "tnk_esc")
+			esc.ww_move_at = now + 0.10
+		end
+		if use_blink and blink and H.is_item_enabled_safe(blink) and (not NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_MUTED)) and (not NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_ROOTED)) and (not NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_TETHERED)) and (NPC.GetMana(me) or 0) >= (Ability.GetManaCost(blink) or 0) then
+			local blink_cd_c = Ability.GetCooldown(blink) or 0
+			if cyc_rem <= 0.24 and blink_cd_c <= cyc_rem + 0.02 then
+				local b_max = Ability.GetCastRange(blink) or 1200
+				local b_range = math.min(1150, math.max(950, b_max > 0 and b_max or 1150))
+				local land_pos = H.find_post_cyclone_blink_pos(me, me_pos, threat_pos, b_range, cursor_pos, is_ww, closest_enemy, closest_dist, zone_danger, incoming_spell, now)
+				local lat = (NetChannel and type(NetChannel.GetLatency) == "function") and (NetChannel.GetLatency() or 0.04) or 0.04
+				if land_pos then
+					if (not is_ww) and Ability.IsReady(blink) and blink_cd_c <= 0.01 and not esc.cyclone_blink_queued then
+						if H.issue_order(me, Enum.UnitOrder.DOTA_UNIT_ORDER_CAST_POSITION, nil, land_pos, blink, true, true, "tnk_esc") then
+							esc.cyclone_blink_queued = true
+							esc.status_text = "BLINK QUEUED"
+						end
+					elseif not esc.cyclone_blink_queued and not esc.cyclone_blink_sent and cyc_rem <= math.max(0.055, lat + 0.04) and blink_cd_c <= lat + 0.01 then
+						if H.issue_order(me, Enum.UnitOrder.DOTA_UNIT_ORDER_CAST_POSITION, nil, land_pos, blink, false, true, "tnk_esc") then
+							esc.cyclone_blink_sent = true
+							esc.status_text = "BLINK LAND"
+						end
+					end
+				end
+			end
+			if cyc_rem <= 0.12 then
+				esc.next_order_at = 0
+			end
+		end
+		return true
+	end
+
+	local esc_lat = (NetChannel and type(NetChannel.GetLatency) == "function") and (NetChannel.GetLatency() or 0.04) or 0.04
+	if (esc.glim_cast_at or -999) > now + 1.0 then
+		esc.glim_cast_at = -999
+	end
+	local glim_mod, glim_rem = H.get_glimmer_mod(me, now)
+	local glim_pending_invis = (now - (esc.glim_cast_at or -999)) < math.max(0.18, esc_lat + 0.08)
+	local glim_revealed = (glim_mod ~= nil or glim_pending_invis) and H.is_revealed_invis(me, me_pos, now) or false
+	local break_win = ui.esc_glimmer_break and ui.esc_glimmer_break:Get() or 0.4
+	local hold_invis = (not glim_revealed) and (not zone_danger) and (((glim_mod ~= nil) and (glim_rem > break_win)) or glim_pending_invis)
+
+	local is_rooted = NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_ROOTED) or NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_TETHERED)
+	local is_silenced = NPC.IsSilenced(me)
+	local has_reveal_debuff = NPC.HasModifier(me, "modifier_item_dustofappearance")
+		or NPC.HasModifier(me, "modifier_bounty_hunter_track")
+		or NPC.HasModifier(me, "modifier_slardar_amplify_damage")
+	local blink_enabled = use_blink and (blink ~= nil) and H.is_item_enabled_safe(blink) and ((NPC.GetMana(me) or 0) >= (Ability.GetManaCost(blink) or 0))
+	local blink_cd = blink_enabled and (Ability.GetCooldown(blink) or 0) or 999
+	local blink_ready = use_blink and blink and H.can_cast(blink, me)
+	local need_mobility_dispel = is_rooted
+	local need_cast_dispel = is_silenced and (not blink_ready)
+	local has_live_threat = (closest_enemy ~= nil) or incoming_spell or invis_danger or zone_danger or tp_near or ((now - (f.last_hero_dmg_at or -999)) < 3.2)
+
+	local ww = NPC.GetItem(me, "item_wind_waker", true)
+	local eul = NPC.GetItem(me, "item_cyclone", true)
+	local glim = NPC.GetItem(me, "item_glimmer_cape", true)
+	local lotus = NPC.GetItem(me, "item_lotus_orb", true)
+	local shiva = NPC.GetItem(me, "item_shivas_guard", true)
+	local fs = NPC.GetItem(me, "item_caduceus", true) or NPC.GetItem(me, "item_hurricane_pike", true) or NPC.GetItem(me, "item_force_staff", true)
+	local ww_dur = H.get_cyclone_duration(ww)
+	local eul_dur = H.get_cyclone_duration(eul)
+	local ww_sync_blink = blink_enabled and (blink_cd > 0.12) and (blink_cd <= ww_dur - 0.12)
+	local eul_sync_blink = blink_enabled and (blink_cd > 0.12) and (blink_cd <= eul_dur - 0.12)
 
 	local rearm = NPC.GetAbility(me, "tinker_rearm")
 	local turrets = NPC.GetAbility(me, "tinker_deploy_turrets")
 	local laser_ch = NPC.GetAbility(me, "tinker_laser")
 	local is_rearm_now = NPC.HasModifier(me, "modifier_tinker_rearm") or (rearm and (Ability.IsInAbilityPhase(rearm) or Ability.IsChannelling(rearm)))
-	local turrets_ready = (manual or (ui.esc_turret_jump and ui.esc_turret_jump:Get())) and turrets and H.can_cast(turrets, me) and now >= (state.farm.mobility_lock_until or 0)
+	local turrets_ready = use_turrets and turrets and H.can_cast(turrets, me) and now >= (state.farm.mobility_lock_until or 0)
 	local real_invis_tp = invis_danger and not H.has_global_reveal(me, now)
 	local near_act = incoming_spell or invis_danger or zone_danger or closest_dist < 850
 	local can_hold_rearm_env = (not real_invis_tp) and (not zone_danger) and (not incoming_spell)
@@ -9486,16 +9684,15 @@ function H.tick_smart_escape(me, now)
 	end
 	local enemy_cc_safe = (closest_enemy ~= nil) and (NPC.HasModifier(closest_enemy, "modifier_tinker_laser_blind") or NPC.HasModifier(closest_enemy, "modifier_tinker_warp_grenade") or H.is_ethereal_self(me))
 	local glim_faded_safe = hold_invis and (NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_INVISIBLE) or not NPC.IsVisibleToEnemies(me))
+	local glim_ready = (glim ~= nil) and (now - (esc.glim_cast_at or -999)) >= 0.25 and (not glim_mod or glim_rem <= break_win) and H.can_cast(glim, me)
+	local fs_ready = (fs ~= nil) and H.can_cast(fs, me)
 	local item_esc_ready = false
-	if manual or (ui.esc_items and ui.esc_items:Get()) then
-		local ww_chk = NPC.GetItem(me, "item_wind_waker", true)
-		local eul_chk = NPC.GetItem(me, "item_cyclone", true)
-		local fs_chk = NPC.GetItem(me, "item_caduceus", true) or NPC.GetItem(me, "item_hurricane_pike", true) or NPC.GetItem(me, "item_force_staff", true)
-		local glim_chk = NPC.GetItem(me, "item_glimmer_cape", true)
-		if (fs_chk and H.can_cast(fs_chk, me))
-			or (ww_chk and near_act and H.can_cast(ww_chk, me))
-			or ((not is_rearm_now) and glim_chk and near_act and (not glim_mod or glim_rem <= break_win) and H.can_cast(glim_chk, me))
-			or (eul_chk and (incoming_spell or closest_dist < 560) and H.can_cast(eul_chk, me)) then
+	if use_items then
+		if fs_ready
+			or (lotus and H.can_cast(lotus, me) and (need_mobility_dispel or need_cast_dispel or incoming_spell or (has_reveal_debuff and has_live_threat)))
+			or (ww and (near_act or manual or ww_sync_blink) and H.can_cast(ww, me))
+			or ((not is_rearm_now) and glim_ready and (near_act or manual))
+			or (eul and (incoming_spell or need_mobility_dispel or need_cast_dispel or eul_sync_blink or closest_dist < 560) and H.can_cast(eul, me)) then
 			item_esc_ready = true
 		end
 	end
@@ -9508,14 +9705,11 @@ function H.tick_smart_escape(me, now)
 		local safe_invis_rearm = (not manual) and can_hold_rearm_env and glim_faded_safe and closest_dist > 520
 		local narrow_finish = (not has_ready_esc) and can_hold_rearm_env and rearm_rem > 0 and rearm_rem <= 0.45 and closest_dist >= 520 and (not manual or rearm_rem <= 0.25)
 		if only_dark_vis or esc_self_rearm or safe_invis_rearm or narrow_finish then
-			if (manual or (ui.esc_items and ui.esc_items:Get())) and near_act and rearm_mod and NPC.IsChannellingAbility(me) and (not (rearm and Ability.IsInAbilityPhase(rearm))) and (now - (state.farm.last_rearm_at or -999)) >= 0.16 and (now - (esc.glim_cast_at or -999)) >= 0.25 and (not glim_mod or glim_rem <= break_win) then
-				local glim_ch = NPC.GetItem(me, "item_glimmer_cape", true)
-				if glim_ch and H.can_cast(glim_ch, me) then
-					state.last_self_invis_at = now
-					esc.glim_cast_at = now
-					if H.cast_during_channel(me, glim_ch, Enum.UnitOrder.DOTA_UNIT_ORDER_CAST_TARGET, me, now) then
-						state.combat.invis_cast_at = now
-					end
+			if use_items and (near_act or manual) and rearm_mod and NPC.IsChannellingAbility(me) and (not (rearm and Ability.IsInAbilityPhase(rearm))) and (now - (state.farm.last_rearm_at or -999)) >= 0.16 and glim_ready then
+				state.last_self_invis_at = now
+				esc.glim_cast_at = now
+				if H.cast_during_channel(me, glim, Enum.UnitOrder.DOTA_UNIT_ORDER_CAST_TARGET, me, now) then
+					state.combat.invis_cast_at = now
 				end
 			elseif (now - (esc.glim_cast_at or -999)) >= 0.35 then
 				H.combat_glimmer_in_rearm(me, now)
@@ -9553,6 +9747,13 @@ function H.tick_smart_escape(me, now)
 		local home_tp_dist = f.tp_is_home and 620 or 700
 		local keep_tp = (not manual) and can_hold_rearm_env and (closest_dist > home_tp_dist or hidden_in_trees or only_dark_vis or (glim_faded_safe and closest_dist > 520))
 		if keep_tp then
+			if use_items and glim_ready and NPC.IsChannellingAbility(me) and (not (keen and Ability.IsInAbilityPhase(keen))) and (closest_dist < 1300 or invis_danger or incoming_spell or tp_near or vis_dark_danger) then
+				state.last_self_invis_at = now
+				esc.glim_cast_at = now
+				if H.cast_during_channel(me, glim, Enum.UnitOrder.DOTA_UNIT_ORDER_CAST_TARGET, me, now) then
+					state.combat.invis_cast_at = now
+				end
+			end
 			esc.phase = "TP"
 			esc.status_text = "KEEN TP"
 			return true
@@ -9572,7 +9773,7 @@ function H.tick_smart_escape(me, now)
 		return true
 	end
 
-	if blink_ready and blink_first and not hold_invis and (closest_dist < 1050 or manual or incoming_spell or invis_danger or zone_danger) then
+	if blink_ready and blink_first and (manual or incoming_spell or zone_danger or tp_near or closest_dist < 650 or ((not hold_invis) and (closest_dist < 1050 or invis_danger or vis_dark_danger))) then
 		local b_max = (Ability.GetCastRange(blink) or 1200)
 		local b_range = math.min(1150, math.max(950, b_max > 0 and b_max or 1150))
 		local esc_pos = H.find_escape_dir_pos(me, me_pos, threat_pos, b_range, cursor_pos, now)
@@ -9584,20 +9785,77 @@ function H.tick_smart_escape(me, now)
 		end
 	end
 
-	if manual or ui.esc_items:Get() then
-		local ww = NPC.GetItem(me, "item_wind_waker", true)
-		local glim = NPC.GetItem(me, "item_glimmer_cape", true)
-		local eul = NPC.GetItem(me, "item_cyclone", true)
-		if (not blink_first or not blink_ready) and (incoming_spell or invis_danger or closest_dist < 850 or (manual and closest_enemy ~= nil)) then
-			if ww and H.can_cast(ww, me) and not hold_invis then
+	if use_items then
+		if lotus and H.can_cast(lotus, me) and (not NPC.HasModifier(me, "modifier_item_lotus_orb_active")) then
+			local lotus_need = need_mobility_dispel or need_cast_dispel or incoming_spell
+				or ((not hold_invis) and ((has_reveal_debuff and has_live_threat) or ((not blink_ready) and closest_dist < 750)))
+			if lotus_need and H.cast_target(me, lotus, me, true, "tnk_esc") then
+				esc.next_order_at = now + 0.07
+				esc.phase = "LOTUS"
+				esc.status_text = "LOTUS"
+				return true
+			end
+		end
+
+		if ww and H.can_cast(ww, me) then
+			local ww_urgent = incoming_spell or zone_danger or need_mobility_dispel or (need_cast_dispel and has_live_threat)
+			local ww_wait_mute = (not ww_urgent) and blink_enabled and (blink_cd > ww_dur - 0.12) and (blink_cd <= 3.05) and (glim_ready or turrets_ready or fs_ready)
+			local ww_for_blink = ww_sync_blink and (has_live_threat or manual)
+			local ww_seq_first = (not blink_first) and (has_live_threat or (manual and not blink_ready))
+			local ww_no_blink = (not blink_ready) and (has_live_threat or manual)
+			if (not ww_wait_mute) and (ww_urgent or ((not hold_invis) and (ww_for_blink or ww_seq_first or ww_no_blink))) then
 				if H.cast_target(me, ww, me, true, "tnk_esc") then
 					esc.next_order_at = now + 0.07
 					esc.phase = "WW"
-					esc.status_text = "WIND WAKER"
+					esc.status_text = ww_for_blink and "WW -> BLINK" or "WIND WAKER"
 					return true
 				end
 			end
-			if glim and (now - (esc.glim_cast_at or -999)) >= 0.25 and (not glim_mod or glim_rem <= break_win) and H.can_cast(glim, me) then
+		end
+
+		if eul and H.can_cast(eul, me) then
+			local eul_urgent = incoming_spell or need_mobility_dispel or (need_cast_dispel and has_live_threat)
+			local eul_for_blink = eul_sync_blink and (has_live_threat or (manual and hp_drop >= 0.03))
+			local eul_desperate = (not blink_ready) and (not turrets_ready) and (not fs_ready) and (not glim_ready) and (not hold_invis) and (closest_dist < 420)
+			if eul_urgent or ((not hold_invis) and (eul_for_blink or eul_desperate)) then
+				if H.cast_target(me, eul, me, true, "tnk_esc") then
+					esc.next_order_at = now + 0.07
+					esc.phase = "EUL"
+					esc.status_text = eul_for_blink and "EUL -> BLINK" or (eul_urgent and "EUL DODGE" or "EUL SAFE")
+					return true
+				end
+			elseif (not hold_invis) and (not blink_ready) and action_enemy and Entity.IsAlive(action_enemy) then
+				local eul_range = H.combat_cast_range(me, eul, 550)
+				local blocked_tgt = NPC.HasState(action_enemy, Enum.ModifierState.MODIFIER_STATE_DEBUFF_IMMUNE)
+					or NPC.HasState(action_enemy, Enum.ModifierState.MODIFIER_STATE_MAGIC_IMMUNE)
+					or (NPC.IsLinkensProtected and NPC.IsLinkensProtected(action_enemy))
+					or (NPC.IsMirrorProtected and NPC.IsMirrorProtected(action_enemy))
+					or NPC.HasModifier(action_enemy, "modifier_antimage_counterspell")
+					or NPC.HasModifier(action_enemy, "modifier_item_lotus_orb_active")
+				if action_dist <= eul_range and (not blocked_tgt) then
+					local other_close = false
+					for i = 1, #enemies do
+						local eh2 = enemies[i]
+						if eh2 and eh2 ~= action_enemy and H.is_escape_targetable_enemy(eh2) and H.dist2d(me_pos, Entity.GetAbsOrigin(eh2)) <= 400 then
+							other_close = true
+							break
+						end
+					end
+					if not other_close and H.cast_target(me, eul, action_enemy, true, "tnk_esc") then
+						esc.next_order_at = now + 0.07
+						esc.phase = "EUL"
+						esc.status_text = "EUL CHASER"
+						return true
+					end
+				end
+			end
+		end
+
+		if glim_ready then
+			local glim_want = (manual and ((not blink_first) or (not blink_ready)))
+				or (((not blink_first) or (not blink_ready)) and (has_live_threat or vis_dark_danger))
+				or (has_magic_threat and closest_dist < 900)
+			if glim_want then
 				state.last_self_invis_at = now
 				esc.glim_cast_at = now
 				if H.cast_target(me, glim, me, true, "tnk_esc") then
@@ -9614,7 +9872,7 @@ function H.tick_smart_escape(me, now)
 			if has_phys_threat and (not has_magic_threat or hp < max_hp * 0.65) then
 				local eb = NPC.GetItem(me, "item_ethereal_blade", true)
 				if eb and H.can_cast(eb, me) then
-					local eb_tgt = (phys_target and not NPC.HasState(phys_target, Enum.ModifierState.MODIFIER_STATE_DEBUFF_IMMUNE) and H.dist2d(me_pos, Entity.GetAbsOrigin(phys_target)) <= 790) and phys_target or me
+					local eb_tgt = (action_phys and not NPC.HasState(action_phys, Enum.ModifierState.MODIFIER_STATE_DEBUFF_IMMUNE) and H.dist2d(me_pos, Entity.GetAbsOrigin(action_phys)) <= 790) and action_phys or me
 					if H.cast_target(me, eb, eb_tgt, true, "tnk_esc") then
 						esc.next_order_at = now + 0.07
 						esc.phase = "ETHEREAL"
@@ -9643,26 +9901,14 @@ function H.tick_smart_escape(me, now)
 			end
 		end
 
-		local blink_cd_e = blink and (Ability.GetCooldown(blink) or 0) or 0
-		local eul_for_blink = (blink ~= nil and blink_cd_e > 0.35 and blink_cd_e <= 3.15 and closest_dist < 880)
-		if not hold_invis and (incoming_spell or closest_dist < 560 or eul_for_blink) and eul and H.can_cast(eul, me) then
-			if H.cast_target(me, eul, me, true, "tnk_esc") then
-				esc.next_order_at = now + 0.07
-				esc.phase = "EUL"
-				esc.status_text = eul_for_blink and "EUL -> BLINK" or "EUL SAFE"
-				return true
-			end
-		end
-
-		if H.try_neutral_escape(me, me_pos, threat_pos, closest_enemy, closest_dist, esc_dir_x, esc_dir_y, hold_invis, incoming_spell, has_phys_threat, has_magic_threat, now) then
+		if H.try_neutral_escape(me, me_pos, threat_pos, action_enemy, action_dist, esc_dir_x, esc_dir_y, hold_invis, incoming_spell, has_phys_threat, has_magic_threat, now) then
 			return true
 		end
 
-		local fs = NPC.GetItem(me, "item_caduceus", true) or NPC.GetItem(me, "item_hurricane_pike", true) or NPC.GetItem(me, "item_force_staff", true)
-		if not hold_invis and fs and H.can_cast(fs, me) then
+		if not hold_invis and fs and fs_ready then
 			local fs_nm = Ability.GetName(fs) or ""
-			if fs_nm == "item_hurricane_pike" and closest_enemy and closest_dist <= 420 and not (NPC.IsLinkensProtected and NPC.IsLinkensProtected(closest_enemy)) and not NPC.HasState(closest_enemy, Enum.ModifierState.MODIFIER_STATE_DEBUFF_IMMUNE) then
-				if H.cast_target(me, fs, closest_enemy, true, "tnk_esc") then
+			if fs_nm == "item_hurricane_pike" and action_enemy and action_dist <= 420 and not (NPC.IsLinkensProtected and NPC.IsLinkensProtected(action_enemy)) and not NPC.HasState(action_enemy, Enum.ModifierState.MODIFIER_STATE_DEBUFF_IMMUNE) then
+				if H.cast_target(me, fs, action_enemy, true, "tnk_esc") then
 					esc.next_order_at = now + 0.08
 					esc.phase = "FORCE"
 					esc.status_text = "PIKE OUT"
@@ -9688,14 +9934,16 @@ function H.tick_smart_escape(me, now)
 			end
 		end
 
+		if (not hold_invis) and (not blink_ready) and shiva and H.can_cast(shiva, me) and action_enemy and action_dist < 820 and (not NPC.HasModifier(action_enemy, "modifier_item_shivas_guard_blast")) then
+			H.cast_no_target(me, shiva, true, "tnk_esc")
+		end
+
 		local phase_b = NPC.GetItem(me, "item_phase_boots", true)
 		if phase_b and H.can_cast(phase_b, me) then
 			H.cast_no_target(me, phase_b, true, "tnk_esc")
 		end
 
-		local need_bkb_dispel = NPC.IsSilenced(me)
-			or NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_ROOTED)
-			or NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_TETHERED)
+		local need_bkb_dispel = is_silenced or is_rooted
 		local enemy_casting_near = false
 		if NPC.HasModifier(me, "modifier_teleporting") or NPC.HasModifier(me, "modifier_tinker_rearm") then
 			for i = 1, #enemies do
@@ -9727,7 +9975,7 @@ function H.tick_smart_escape(me, now)
 		end
 	end
 
-	if blink_ready and not hold_invis and (closest_dist < 1150 or manual or incoming_spell or invis_danger or zone_danger or (glim_mod and (glim_revealed or glim_rem <= break_win))) then
+	if blink_ready and (manual or incoming_spell or zone_danger or tp_near or closest_dist < 650 or ((not hold_invis) and (closest_dist < 1150 or invis_danger or vis_dark_danger)) or (glim_mod and (glim_revealed or glim_rem <= break_win))) then
 		local b_max = (Ability.GetCastRange(blink) or 1200)
 		local b_range = math.min(1150, math.max(950, b_max > 0 and b_max or 1150))
 		local esc_pos = H.find_escape_dir_pos(me, me_pos, threat_pos, b_range, cursor_pos, now)
@@ -9739,7 +9987,7 @@ function H.tick_smart_escape(me, now)
 		end
 	end
 
-	if (manual or ui.esc_turret_jump:Get()) and not hold_invis and turrets and H.can_cast(turrets, me) and now >= (state.farm.mobility_lock_until or 0) and (manual or invis_danger or zone_danger or (closest_enemy and closest_dist < 950) or (glim_mod and (glim_revealed or glim_rem <= break_win))) then
+	if use_turrets and not hold_invis and turrets and H.can_cast(turrets, me) and now >= (state.farm.mobility_lock_until or 0) and (manual or invis_danger or zone_danger or (closest_enemy and closest_dist < 950) or (glim_mod and (glim_revealed or glim_rem <= break_win))) then
 		local jump_cast = H.vec_ground(me_pos.x - esc_dir_x * 105, me_pos.y - esc_dir_y * 105, me_pos.z)
 		if H.cast_pos(me, turrets, jump_cast, true, "tnk_esc") then
 			state.farm.mobility_lock_until = now + (manual and 0.56 or 1.15)
@@ -9753,7 +10001,7 @@ function H.tick_smart_escape(me, now)
 
 	local rlvl_esc = (rearm and Ability.GetLevel(rearm)) or 0
 	local auto_rearm_t = (not manual and rlvl_esc >= 2 and (not blink_ready) and (closest_dist > 520 or enemy_cc_safe))
-	if can_hold_rearm_env and (manual or auto_rearm_t) and (manual or (ui.esc_rearm_turrets and ui.esc_rearm_turrets:Get())) and rearm and turrets and Ability.GetLevel(turrets) >= 1 and Ability.GetCooldown(turrets) > 0.6 and (now - (esc.rearm_abort_at or -999)) > 1.2 and H.can_cast(rearm, me) then
+	if can_hold_rearm_env and (not hold_invis) and (manual or auto_rearm_t) and use_rearm_turrets and rearm and turrets and Ability.GetLevel(turrets) >= 1 and Ability.GetCooldown(turrets) > 0.6 and (now - (esc.rearm_abort_at or -999)) > 1.2 and H.can_cast(rearm, me) then
 		if H.start_rearm_cast(me, rearm, now, "tnk_esc") then
 			esc.rearm_cast_at = now
 			esc.next_order_at = now + 0.25
@@ -9764,8 +10012,8 @@ function H.tick_smart_escape(me, now)
 	end
 
 	local warp = NPC.GetAbility(me, "tinker_warp_grenade")
-	if not hold_invis and not blink_ready and ui.esc_warp:Get() and warp and closest_enemy and closest_dist <= 720 and not NPC.HasState(closest_enemy, Enum.ModifierState.MODIFIER_STATE_DEBUFF_IMMUNE) and H.can_cast(warp, me) then
-		if H.cast_target(me, warp, closest_enemy, true, "tnk_esc") then
+	if not hold_invis and not blink_ready and use_warp and warp and action_enemy and action_dist <= 720 and not NPC.HasState(action_enemy, Enum.ModifierState.MODIFIER_STATE_DEBUFF_IMMUNE) and H.can_cast(warp, me) then
+		if H.cast_target(me, warp, action_enemy, true, "tnk_esc") then
 			esc.next_order_at = now + 0.14
 			esc.phase = "WARP"
 			esc.status_text = "WARP FLARE"
@@ -9774,9 +10022,9 @@ function H.tick_smart_escape(me, now)
 	end
 
 	local laser = NPC.GetAbility(me, "tinker_laser")
-	local pt_pos = (phys_target and Entity.IsAlive(phys_target)) and Entity.GetAbsOrigin(phys_target) or nil
-	local l_tgt = (pt_pos and H.dist2d(me_pos, pt_pos) <= 650) and phys_target or ((closest_enemy and closest_dist <= 620) and closest_enemy or nil)
-	if not hold_invis and not blink_ready and ui.esc_laser:Get() and laser and l_tgt and not NPC.HasState(l_tgt, Enum.ModifierState.MODIFIER_STATE_DEBUFF_IMMUNE) and not NPC.HasModifier(l_tgt, "modifier_tinker_laser_blind") and H.can_cast(laser, me) then
+	local pt_pos = (action_phys and Entity.IsAlive(action_phys)) and Entity.GetAbsOrigin(action_phys) or nil
+	local l_tgt = (pt_pos and H.dist2d(me_pos, pt_pos) <= 650) and action_phys or ((action_enemy and action_dist <= 620) and action_enemy or nil)
+	if not hold_invis and not blink_ready and use_laser and laser and l_tgt and not NPC.HasState(l_tgt, Enum.ModifierState.MODIFIER_STATE_DEBUFF_IMMUNE) and not NPC.HasModifier(l_tgt, "modifier_tinker_laser_blind") and H.can_cast(laser, me) then
 		if H.cast_target(me, laser, l_tgt, true, "tnk_esc") then
 			esc.next_order_at = now + 0.18
 			esc.phase = "LASER"
@@ -9817,7 +10065,7 @@ function H.tick_smart_escape(me, now)
 		H.move_to(me, safe_walk, true, "tnk_esc")
 		esc.next_order_at = now + 0.10
 		esc.phase = "MOVE"
-		esc.status_text = manual and "ESCAPE MOVE" or (hold_invis and string.format("GLIM %.1fs", glim_rem) or "RETREAT")
+		esc.status_text = hold_invis and string.format("GLIM %.1fs", math.max(0, glim_rem)) or (manual and "ESCAPE MOVE" or "RETREAT")
 	end
 	return true
 end
@@ -10322,7 +10570,7 @@ function H.try_neutral_escape(me, me_pos, threat_pos, closest_enemy, closest_dis
 			return true
 		end
 	elseif nm == "item_psychic_headband" then
-		if closest_enemy and closest_dist <= (H.combat_cast_range(me, it, 650) + H.combat_hull_pad(me, closest_enemy)) and not NPC.HasState(closest_enemy, Enum.ModifierState.MODIFIER_STATE_DEBUFF_IMMUNE) and not (NPC.IsLinkensProtected and NPC.IsLinkensProtected(closest_enemy)) then
+		if H.is_escape_targetable_enemy(closest_enemy) and closest_dist <= (H.combat_cast_range(me, it, 650) + H.combat_hull_pad(me, closest_enemy)) and not NPC.HasState(closest_enemy, Enum.ModifierState.MODIFIER_STATE_DEBUFF_IMMUNE) and not (NPC.IsLinkensProtected and NPC.IsLinkensProtected(closest_enemy)) then
 			if H.cast_target(me, it, closest_enemy, true, "tnk_esc") then
 				f.last_neut_at = now
 				esc.next_order_at = now + 0.08
@@ -27691,7 +27939,8 @@ function script.OnUpdate()
 	local cmb_on = (ui.combat_enable and ui.combat_enable:Get() == true)
 	local ddg_on = (ui.dodge_enable and ui.dodge_enable:Get() == true)
 	local af_on = (ui.antifail_rearm and ui.antifail_rearm:Get() == true)
-	if (not farm_on and not cmb_on and not ddg_on and not af_on) or not me or NPC.GetUnitName(me) ~= K.HERO_NAME then
+	local esc_key_bound = ui.escape_key and ui.escape_key:Get() ~= Enum.ButtonCode.KEY_NONE
+	if (not farm_on and not cmb_on and not ddg_on and not af_on and not esc_key_bound) or not me or NPC.GetUnitName(me) ~= K.HERO_NAME then
 		if state.is_hero_active then H.clear_inv_hits() end
 		state.is_hero_active = false
 		return
@@ -27750,6 +27999,9 @@ function script.OnUpdate()
 		state.escape.manual = false
 		state.escape.status_text = ""
 		state.escape.next_order_at = 0
+		state.escape.cyclone_blink_queued = false
+		state.escape.cyclone_blink_sent = false
+		state.escape.ww_move_at = 0
 		return
 	end
 	if state.farm.was_dead then
@@ -27778,6 +28030,9 @@ function script.OnUpdate()
 		state.escape.manual = false
 		state.escape.status_text = ""
 		state.escape.next_order_at = 0
+		state.escape.cyclone_blink_queued = false
+		state.escape.cyclone_blink_sent = false
+		state.escape.ww_move_at = 0
 		state.ext_cast_yield_until = 0
 		state.ext_move_yield_until = 0
 		if state.farm_active and NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_INVULNERABLE) then

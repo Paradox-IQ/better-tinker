@@ -71,7 +71,7 @@ Switch styles on the fly from the draggable Combat Slot Bar (click, mouse wheel,
 
 ## 3. Smart Escape & Turret Auto-Dodger
 
-- **Smart Escape (Auto + Manual Bind):** when danger approaches during Auto-Farm (or anytime via your manual escape key, even from fountain), executes an escape chain in your chosen direction (Cursor, Fountain, or Nearest Tower): `Blink` + `Deploy Turrets` + `Force / Caduceus / Wind Waker / Glimmer / Laser / Warp Flare` + `TP home`.
+- **Smart Escape (Auto + Manual Bind):** when danger approaches during Auto-Farm (or anytime via your manual escape key, even from fountain), executes an escape chain in your chosen direction (Cursor, Fountain, or Nearest Tower) while respecting your escape item sequence and all tool toggles. Syncs `Eul` and `Wind Waker` with `Blink` cooldown (buffering an instant post-cyclone `Blink` and preferring a zero-turn cone when danger is close), defensively cyclones a solo chaser when `Blink` is on long cooldown, preserves unrevealed `Glimmer` invisibility without breaking it via Turrets or `Rearm`, casts `Glimmer` safely inside `Rearm` and `Keen Teleport` channels, and uses `Lotus Orb`, `Shiva's Guard`, `Force / Caduceus`, `Deploy Turrets`, `Laser`, `Warp Flare`, and `TP home`.
 - **Turret Auto-Dodger:** instant `400u` recoil jump out of enemy Blinks, AoE ultimates, stuns, hooks, charges, and melee swings. Includes an interactive per-enemy visual threat matrix and anti-fail sync with built-in Auto-Disabler.
 
 ---

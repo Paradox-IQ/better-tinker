@@ -1,7 +1,9 @@
-[v1.2.16]
+[v1.2.17]
 ru:
-- Комбо бережёт Ethereal Blade, если опасный физический керри успеет включить БКБ до попадания. Если контроля хватает на разворот и полёт, Тинкер применяет предмет по врагу.
-- При удержании Ethereal комбо продолжается без ожидания снаряда. Опцию можно отключить в настройках предметов комбо.
+- Переработан Смарт-Эскейп по ручному бинду и в автофарме: теперь уважаются порядок побега (сначала сейв или Блинк) и все галочки инструментов побега, а Glimmer, Wind Waker и Eul срабатывают и без видимого врага поблизости.
+- Умная синхронизация Eul и Wind Waker с откатом Блинка: герой поднимает себя в ветерок только когда Блинк успеет откатиться до приземления, заранее буферизирует мгновенный Блинк на выходе (а при близкой угрозе выбирает быстрый вектор без лишнего разворота), а когда Блинк далеко в откате при близком враге подкидывает одиночного преследователя.
+- Сохранение инвиза Glimmer и усиленные сейвы: ручной побег больше не сбивает собственный нераскрытый Glimmer турелями или Реармом, добавлен безопасный каст Glimmer внутри каналов Rearm и Keen Teleport, а также добавлены Lotus Orb для снятия рута/отражения и Shiva's Guard для замедления погони.
 en:
-- Combos hold Ethereal Blade if a nearby physical threat can activate BKB before impact. Tinker can still cast it on the enemy if a disable covers the turn and projectile travel.
-- While Ethereal is held, the combo continues without waiting for a projectile. You can turn this off in combo item settings.
+- Overhauled manual and Auto-Farm Smart Escape: respects your escape item sequence (save first or Blink first) and all escape tool toggles, and casts Glimmer, Wind Waker, and Eul even when no enemy is currently visible nearby.
+- Smart Eul and Wind Waker Blink-CD sync: self-cyclones only when Blink will be ready before landing, buffers an instant post-cyclone Blink (picking a fast zero-turn cone when danger is close), and defensively cyclones a solo nearby chaser when Blink is on long cooldown.
+- Glimmer invisibility hold and extra saves: manual escape no longer breaks unrevealed Glimmer with Turrets or Rearm, casts Glimmer safely inside Rearm and Keen Teleport channels, and adds Lotus Orb dispel/reflect plus Shiva's Guard slow against close chasers.
