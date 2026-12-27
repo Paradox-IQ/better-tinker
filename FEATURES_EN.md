@@ -4,7 +4,7 @@
 
 ---
 
-## 1. Smart Auto-Farm (Jungle + Lanes + Stacking, updated in v1.2.15)
+## 1. Smart Auto-Farm (Jungle + Lanes + Stacking, updated in v1.2.18)
 
 - **Unified Route Planner (Patch 7.42):** evaluates solo camps, double spots, the ancient triangle, lane waves, stacks, and Wisdom Shrines under a shared gold-per-second score factoring travel time, clear time, mana budget, creep HP regen, magic resistance, auras, and bulky ancients/centaurs/owls. Forced minute-end `:00` detours and mid-route target hijacks are gone.
 - **Strict Map Filter & TP Anchor Enforcement:**
@@ -15,6 +15,7 @@
   - Hover over the dot between the camps to see the enabled camp count. The tooltip shows `TP OFF` when the map or mode blocks landing. An amber dot means `1/2`. One camp is still enabled and TP remains available in modes that include jungle farming.
   - Once `Keen Conveyance` is learned, Auto-Farm allows up to 10 estimated seconds of walking to single and double camps, capped at 3000 units of travel (before level 6 without Keen Teleport, the cap is disabled so fountain exits never stall). This includes the walk after TP. A ready, enabled Blink can cover up to 1100 extra units with alternate clean-angle fallback around trees and cliffs. If the jump fails, Auto-Farm will not walk the extra distance.
   - An enabled camp stays eligible. When walking there would exceed the limit, Auto-Farm can take a safe TP even if the time saving is small. If no suitable route is available, the HUD shows `No short route` while scanning for alternatives. If the message persists, check whether you have enabled lanes or camps close to friendly TP destinations.
+  - **Double-Camp Discipline (v1.2.18):** when an enabled double camp is alive, Auto-Farm no longer takes a solo half on low leftover mana or near minute end, allows `:50.5+` pair pre-respawn when either half is already cleared, and returns to Fountain for mana instead of farming one half or idling.
   - Changing menu filters mid-channel never aborts an active `TP` or `Rearm`; the new policy applies immediately once the channel finishes.
 - **Intelligent Auto-Stacking from :40:**
   - Starting at `:40`, the planner weighs whether clearing now or stacking is better based on clear time, mana cost, ancient safety, pull-path risk, allied farmers, stack cap, and stop level.
@@ -60,7 +61,8 @@ Switch styles on the fly from the draggable Combat Slot Bar (click, mouse wheel,
 - **Enemy AoE Danger-Zone Avoidance:** never Blinks, Force-pushes, Turret-jumps, or walks into enemy `Chronosphere`, `Black Hole`, `Static Storm`, `Kinetic Field`, `Arena of Blood`, `Macropyre`, `Upheaval`, `Pit of Malice`, `Bramble Maze`, `Dream Coil`, `Freezing Field`, `Mystic Flare`, `Smoke Screen`, or `Phoenix` Supernova egg.
 - **Extra Targets & Items:** supports `Tempest Double`, `Spirit Bear`, `Meepo` clones, `Vengeful Spirit Aghs`, and `Brewlings`, plus `Heaven's Halberd` and `Skypiercer`.
 - **Patch 7.42 Neutral Artifacts:** pruned strictly to the 18 active neutral items in Patch 7.42 (including `Brick`, `Metamorphic Mandible`, `Idol of Scree'Auk`, `Witchbane`, `Riftshadow Prism`, and `Demonicon`) across combat, farm, and escape.
-- **Inventory ON/OFF Badges (v1.2.13):** clickable badges appear only while viewing your own Tinker HUD (inspecting enemies or allies hides them cleanly without shifting layout on return). `Alt-click` always passes through to Dota 2 for item pings without resetting panel caches. Optional `Ctrl+Click` mode; `Bloodstone`, `Lotus Orb`, and `Eternal Shroud` share the `Sustain` toggle.
+- **Inventory ON/OFF Badges (v1.2.18):** clickable badges (including `Blink Dagger`) appear only while viewing your own Tinker HUD via native `override_selection_entity` with optional `LIB_HEROES_DATA` fallback and fixed lower-HUD and slot panel lookup (inspecting enemies or allies hides them cleanly without shifting layout on return). `Alt-click` always passes through to Dota 2 for item pings without resetting panel caches. Optional `Ctrl+Click` mode; `Bloodstone`, `Lotus Orb`, and `Eternal Shroud` share the `Sustain` toggle.
+- **Combo Speed & Dagon / Ethereal Blade Ordering (v1.2.18):** removed artificial pauses after instant items when already facing the target and tightened `Deploy Turrets`, `Warp Flare`, and `Blink` cast windows (keeping ping-safe movement and Blink guards). In `AUTO`, `BURST`, and `LOCK`, non-lethal `Dagon` now fires after core spells (`Deploy Turrets`, `Laser`, `Warp Flare`) and before `Rearm`, re-checks `Ethereal Blade` if the BKB reserve cleared mid-combo, and casts `Laser` and `Deploy Turrets` during `Ethereal Blade` flight instead of stalling.
 - **BKB / Lotus Orb / Blade Mail Awareness** + **Auto-Blind Laser** against enemy physical cores + **non-hero bind isolation** (hotkeys and HUD bars hide automatically on other heroes).
 - **Save Ethereal Blade vs ready BKB (v1.2.16)** is on by default in Items & Protections. It works while the combo key is held. Custom slots require Ethereal Blade in the sequence.
   - Tinker saves E-Blade if a nearby physical threat can activate BKB before impact. The check accounts for active inventory slots, mana and cooldown. Dagon and the rest of the combo continue. Linken's Sphere uses the next permitted breaker if available.
@@ -78,7 +80,7 @@ Switch styles on the fly from the draggable Combat Slot Bar (click, mouse wheel,
 
 ## 4. HUD, Config Sharing & Auto-Updater
 
-- **Live Theme, Blur Sync & Compact HUD:** syncs with `Menu.Style` theme colors and blur factor, hides cleanly under the menu, and supports mouse dragging (`Ctrl+Drag` option). Features a dedicated **Auto Farm** tab and Umbrella-style compact controls.
+- **Live Theme, FPS Optimization & Compact HUD (v1.2.18):** syncs with `Menu.Style` theme colors, hides cleanly under the menu, and supports mouse dragging (`Ctrl+Drag` option). GPU blur behind HUD panels is now a separate toggle (off by default) for higher FPS alongside hero-gated danger zone scans and lighter farm-map and circle rendering. Features a dedicated **Auto Farm** tab and Umbrella-style compact controls.
 - **Config Manager:** save, load, rename, and share configs using compact CRC16-verified codes (persisting `Bloodstone` HP threshold and `Combo Constructor` sequences with backwards compatibility for legacy profiles).
 - **Built-in Auto-Updater:** checks 6 fresh/fallback version sources (GitHub Raw, jsDelivr Data API, GitHub Releases API, and tagged CDN endpoints) and downloads from 4 mirrors, picking the highest version found. Defaults to **Ask me** mode (top-right What's New card with scrollable version history and Update / Skip controls).
 
