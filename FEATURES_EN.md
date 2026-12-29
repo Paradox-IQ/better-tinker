@@ -4,7 +4,7 @@
 
 ---
 
-## 1. Smart Auto-Farm (Jungle + Lanes + Stacking, updated in v1.2.18)
+## 1. Smart Auto-Farm (Jungle + Lanes + Stacking, updated in v1.2.19)
 
 - **Unified Route Planner (Patch 7.42):** evaluates solo camps, double spots, the ancient triangle, lane waves, stacks, and Wisdom Shrines under a shared gold-per-second score factoring travel time, clear time, mana budget, creep HP regen, magic resistance, auras, and bulky ancients/centaurs/owls. Forced minute-end `:00` detours and mid-route target hijacks are gone.
 - **Strict Map Filter & TP Anchor Enforcement:**
@@ -15,7 +15,8 @@
   - Hover over the dot between the camps to see the enabled camp count. The tooltip shows `TP OFF` when the map or mode blocks landing. An amber dot means `1/2`. One camp is still enabled and TP remains available in modes that include jungle farming.
   - Once `Keen Conveyance` is learned, Auto-Farm allows up to 10 estimated seconds of walking to single and double camps, capped at 3000 units of travel (before level 6 without Keen Teleport, the cap is disabled so fountain exits never stall). This includes the walk after TP. A ready, enabled Blink can cover up to 1100 extra units with alternate clean-angle fallback around trees and cliffs. If the jump fails, Auto-Farm will not walk the extra distance.
   - An enabled camp stays eligible. When walking there would exceed the limit, Auto-Farm can take a safe TP even if the time saving is small. If no suitable route is available, the HUD shows `No short route` while scanning for alternatives. If the message persists, check whether you have enabled lanes or camps close to friendly TP destinations.
-  - **Double-Camp Discipline (v1.2.18):** when an enabled double camp is alive, Auto-Farm no longer takes a solo half on low leftover mana or near minute end, allows `:50.5+` pair pre-respawn when either half is already cleared, and returns to Fountain for mana instead of farming one half or idling.
+  - **Double-Camp Discipline (v1.2.18-v1.2.19):** when an enabled double camp is alive, Auto-Farm no longer takes a solo half on low leftover mana (returning to Fountain instead), allows `:50.5+` pair pre-respawn when either half is already cleared, and near minute end takes a fast solo half when the full pair cannot finish before `:00` instead of idling. Unreachable stack pulls no longer reserve the pair.
+  - **Routing & Wisdom Shrine Resilience (v1.2.19):** midpoint danger checks now apply across all TP anchors (towers, outposts, creeps), dead cached towers and lost outposts are skipped, the level 20 `Keen Teleport` channel talent is accounted for, and Wisdom Shrine retries up to 3 times with a 20s backoff instead of giving up for 7 minutes.
   - Changing menu filters mid-channel never aborts an active `TP` or `Rearm`; the new policy applies immediately once the channel finishes.
 - **Intelligent Auto-Stacking from :40:**
   - Starting at `:40`, the planner weighs whether clearing now or stacking is better based on clear time, mana cost, ancient safety, pull-path risk, allied farmers, stack cap, and stop level.
@@ -82,7 +83,8 @@ Switch styles on the fly from the draggable Combat Slot Bar (click, mouse wheel,
 
 - **Live Theme, FPS Optimization & Compact HUD (v1.2.18):** syncs with `Menu.Style` theme colors, hides cleanly under the menu, and supports mouse dragging (`Ctrl+Drag` option). GPU blur behind HUD panels is now a separate toggle (off by default) for higher FPS alongside hero-gated danger zone scans and lighter farm-map and circle rendering. Features a dedicated **Auto Farm** tab and Umbrella-style compact controls.
 - **Config Manager:** save, load, rename, and share configs using compact CRC16-verified codes (persisting `Bloodstone` HP threshold and `Combo Constructor` sequences with backwards compatibility for legacy profiles).
-- **Built-in Auto-Updater:** checks 6 fresh/fallback version sources (GitHub Raw, jsDelivr Data API, GitHub Releases API, and tagged CDN endpoints) and downloads from 4 mirrors, picking the highest version found. Defaults to **Ask me** mode (top-right What's New card with scrollable version history and Update / Skip controls).
+- **Status Pill Decision Tooltip (v1.2.19):** hovering the Auto-Farm Status Pill shows the reason behind the current decision (fast solo camp when a double misses `:00`, TP skipped for route danger, unreachable stack timing, Fountain refill for double-camp mana, or active Smart Escape trigger).
+- **Built-in Auto-Updater (updated in v1.2.19):** checks 6 fresh/fallback version sources (GitHub Raw, jsDelivr Data API, GitHub Releases API, and tagged CDN endpoints) and downloads from 4 mirrors, picking the highest version found. Defaults to **Ask me** mode (top-right What's New card with scrollable version history and Update / Skip controls). Path normalization prevents removing the active copy, old duplicates are safely quarantined to `.bak`, and the installed file is verified after cleanup.
 
 ---
 

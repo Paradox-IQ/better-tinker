@@ -484,6 +484,29 @@ local localization = qLocalization.new({
 		tnk_pill_escape = "Escaping!",
 		tnk_pill_wait = "Waiting Creeps",
 		tnk_pill_no_route = "No short route",
+		tnk_why_off = "Auto-Farm is disabled",
+		tnk_why_manual_pause = "Paused briefly after a manual command",
+		tnk_why_pair_late_solo = "Double camp misses :00 respawn, farming fast solo camp",
+		tnk_why_pair_mana_home = "Not enough mana for live double camp, refilling at Fountain",
+		tnk_why_tp_danger = "Teleport skipped due to enemy danger on landing or route",
+		tnk_why_stack_unreach = "Stack timing unreachable in time, farming available camp",
+		tnk_why_no_short_route = "Active camps exceed walk limit with no safe TP anchor",
+		tnk_why_wait_respawn = "Waiting for neutral camps to respawn or next safe wave",
+		tnk_why_fountain_regen = "Refilling HP, mana, or Bottle charges at Fountain",
+		tnk_why_stack_plan = "Timing camp pull for the :00 stack window",
+		tnk_why_pre_respawn = "Pre-positioning for the :00 camp respawn",
+		tnk_why_best_pair = "Highest-GPM safe double camp selected",
+		tnk_why_best_camp = "Highest-GPM safe jungle camp selected",
+		tnk_why_best_lane = "Highest-GPM safe lane wave selected",
+		tnk_why_pre_wave = "Anticipating incoming lane wave from safe position",
+		tnk_why_wisdom = "Moving to claim the 7:00 Wisdom Shrine",
+		tnk_why_esc_manual = "Manual Smart Escape active",
+		tnk_why_esc_aoe = "Escaping dangerous AOE zone",
+		tnk_why_esc_proj = "Dodging incoming enemy spell projectile",
+		tnk_why_esc_invis = "Retreating from nearby invisible enemy threat",
+		tnk_why_esc_tp = "Retreating from nearby enemy teleport",
+		tnk_why_esc_vision = "Retreating after being spotted on dark map",
+		tnk_why_esc_enemy = "Retreating from nearby enemy hero threat",
 		tnk_pill_pause = "Manual Pause",
 		tnk_pill_map_btn = "Map",
 		tnk_map_safe = "Safe",
@@ -1121,6 +1144,29 @@ local localization = qLocalization.new({
 		tnk_pill_escape = "Эскейп!",
 		tnk_pill_wait = "Ждем крипов",
 		tnk_pill_no_route = "Нет короткого пути",
+		tnk_why_off = "Автофарм выключен",
+		tnk_why_manual_pause = "Короткая пауза после ручной команды",
+		tnk_why_pair_late_solo = "Двойной кемп не успевает до :00, выбран быстрый одиночный",
+		tnk_why_pair_mana_home = "Не хватает маны на двойной кемп, возврат на фонтан",
+		tnk_why_tp_danger = "Телепорт отклонен из-за опасности в точке посадки или на пути",
+		tnk_why_stack_unreach = "Стак недостижим по таймингу, выбран доступный кемп",
+		tnk_why_no_short_route = "Активные кемпы дальше пешего лимита без безопасного ТП",
+		tnk_why_wait_respawn = "Ожидание респавна кемпов или следующей безопасной пачки",
+		tnk_why_fountain_regen = "Восстановление HP, маны или зарядов Боттла на фонтане",
+		tnk_why_stack_plan = "Подготовка стака кемпа к окну :00",
+		tnk_why_pre_respawn = "Заранее выходим на позицию к респавну :00",
+		tnk_why_best_pair = "Выбран самый выгодный безопасный двойной кемп",
+		tnk_why_best_camp = "Выбран самый выгодный безопасный лесной кемп",
+		tnk_why_best_lane = "Выбрана самая выгодная безопасная пачка на линии",
+		tnk_why_pre_wave = "Заранее встречаем подходящую пачку из безопасной позиции",
+		tnk_why_wisdom = "Идем забирать Алтарь мудрости",
+		tnk_why_esc_manual = "Активен ручной Смарт-Эскейп",
+		tnk_why_esc_aoe = "Выход из опасной AOE-зоны",
+		tnk_why_esc_proj = "Уклонение от летящего вражеского снаряда",
+		tnk_why_esc_invis = "Отступление от угрозы невидимого врага",
+		tnk_why_esc_tp = "Отступление от вражеского телепорта рядом",
+		tnk_why_esc_vision = "Отступление после засвета на темной карте",
+		tnk_why_esc_enemy = "Отступление от близкой угрозы вражеского героя",
 		tnk_pill_pause = "Пауза",
 		tnk_pill_map_btn = "Карта",
 		tnk_map_safe = "Чисто",
@@ -1615,23 +1661,38 @@ local K = {
 	SCRIPT_TITLE = "Tinker Pro",
 	DB_KEY = "tinker_pro",
 	FINGERPRINT_KEY = "tnk_group_main",
-	VERSION = "v1.2.18",
+	VERSION = "v1.2.19",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Исправлено исчезновение переключателей предметов в инвентаре (включая Blink Dagger): проверка своего HUD переведена на нативный override_selection_entity с необязательной проверкой LIB_HEROES_DATA, исправлен резервный поиск нижней панели и восстановлен поиск слотов через Panorama.GetPanelByName.",
-			"Исправлен выбор одиночной половины живого двойного кемпа в автофарме: при нехватке остаточной маны или в конце минуты скрипт больше не забирает один лагерь из включенной пары, допускает пре-респавн пары при зачищенной одной половине и уходит на фонтан за маной вместо простоя.",
-			"Оптимизирована производительность и FPS: тяжелое размытие фона за HUD-панелями вынесено в отдельную настройку и выключено по умолчанию, убраны лишние сканы карты и объектов при отсутствии опасных героев, снижена нагрузка на отрисовку кругов/карты фарма и добавлено кэширование проверок частиц, звуков и маршрутов.",
-			"Ускорена цепочка комбо и исправлен порядок Dagon с Ethereal Blade: убраны искусственные паузы после мгновенных предметов при взгляде на цель, поджаты окна каста Турелей, Шарда и Блинка, а в Авто, Прокасте и Локе нелетальный Dagon теперь уходит после основных скиллов перед Rearm с повторной проверкой Ethereal Blade и кастом Лазера/Турелей во время его полета."
+			"Усилена безопасность автообновления: нормализация путей исключает удаление собственной копии при смешении относительного и абсолютного пути, старые дубликаты безопасно переносятся в .bak, а после очистки обязательно перепроверяется целостность установленного файла.",
+			"Исправлены простои автофарма и маршрутизация: в конце минуты при нехватке времени на пару выбирается быстрая одиночная половина, недостижимый по времени стак больше не блокирует фарм живых кемпов, добавлена проверка опасности на середине маршрута при любом ТП, пропуск мертвых вышек и захваченных аванпостов, учет таланта 20 уровня на скорость Keen Teleport и повторные попытки для Алтаря мудрости.",
+			"Улучшен Смарт-Эскейп и защита от сбоев: обнаружение опасных зон работает даже в руте, стане и Kinetic Field, соблюдаются выключенные предметы и прыжок турелями, игнорируются уже задодженные снаряды, убран лишний поиск Блинка после отправки из циклона, а подсчет GPM устойчив к кратковременной недоступности данных игрока.",
+			"Исправлены тайминги комбо и добавлена подсказка решений автофарма: расчет летального прокаста учитывает ману на Hex и реальное снижение HP от Аганима, убрано ожидание полета Ethereal Blade при выключенном Dagon, ожидание после Hex привязано к конкретной цели, а при наведении на плашку статуса отображается причина текущего решения."
 		},
 		en = {
-			"Fixed missing Inventory ON/OFF Badges (including Blink Dagger): switched own-HUD detection to native override_selection_entity with safe optional LIB_HEROES_DATA checks, fixed invalid lower HUD panel fallback, and restored Panorama.GetPanelByName slot fallback.",
-			"Fixed Auto-Farm taking solo halves of live enabled double camps: no longer farms a single half from an active pair when low on leftover mana or near minute end, allows :50.5+ pair pre-respawn when either half is cleared, and refills at Fountain when leftover mana cannot afford a 3W pair.",
-			"Optimized FPS and performance: moved GPU blur behind HUD panels to a dedicated toggle (off by default), gated full-map danger zone scans by actual match heroes, reduced circle/farm-map draw overhead, and memoized particle, sound, and route lookups.",
-			"Faster combo chaining and fixed Dagon vs Ethereal Blade order: removed artificial pauses after instant items when already facing the target, tightened Turrets, Shard, and Blink cast windows, and in Auto, Burst, and Lock non-lethal Dagon now fires after core spells before Rearm while re-checking Ethereal Blade and casting Laser or Turrets during its flight."
+			"Hardened auto-updater safety: normalized path comparison prevents deleting the active copy when relative and absolute paths mix, old duplicates are safely quarantined to .bak, and the installed file is verified after cleanup.",
+			"Fixed Auto-Farm idle gaps and routing: when a double camp misses the :00 respawn a fast solo half is taken instead, unreachable stack pulls no longer block live camps, midpoint danger is checked on all TP routes, dead towers and lost outposts are skipped, the level 20 Keen Teleport channel talent is accounted for, and Wisdom Shrine retries instead of giving up for 7 minutes.",
+			"Improved Smart Escape and stability: urgent danger zones are detected even while rooted, stunned, or trapped in Kinetic Field, disabled items and turret-jump toggles are respected, evaded projectiles are ignored, redundant post-cyclone Blink searches stop after sending, and GPM tracking ignores transient missing player stats.",
+			"Fixed combo math and added status decision tooltip: lethal burst calc deducts ready Hex mana and reads live Scepter HP reduction, Rearm no longer waits for Ethereal Blade flight without Dagon, Hex micro-wait is scoped to the cast target, and hovering the Status Pill explains the current Auto-Farm or Escape decision."
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.19",
+			ru = {
+				"Усилена безопасность автообновления: нормализация путей исключает удаление собственной копии при смешении относительного и абсолютного пути, старые дубликаты безопасно переносятся в .bak, а после очистки обязательно перепроверяется целостность установленного файла.",
+				"Исправлены простои автофарма и маршрутизация: в конце минуты при нехватке времени на пару выбирается быстрая одиночная половина, недостижимый по времени стак больше не блокирует фарм живых кемпов, добавлена проверка опасности на середине маршрута при любом ТП, пропуск мертвых вышек и захваченных аванпостов, учет таланта 20 уровня на скорость Keen Teleport и повторные попытки для Алтаря мудрости.",
+				"Улучшен Смарт-Эскейп и защита от сбоев: обнаружение опасных зон работает даже в руте, стане и Kinetic Field, соблюдаются выключенные предметы и прыжок турелями, игнорируются уже задодженные снаряды, убран лишний поиск Блинка после отправки из циклона, а подсчет GPM устойчив к кратковременной недоступности данных игрока.",
+				"Исправлены тайминги комбо и добавлена подсказка решений автофарма: расчет летального прокаста учитывает ману на Hex и реальное снижение HP от Аганима, убрано ожидание полета Ethereal Blade при выключенном Dagon, ожидание после Hex привязано к конкретной цели, а при наведении на плашку статуса отображается причина текущего решения."
+			},
+			en = {
+				"Hardened auto-updater safety: normalized path comparison prevents deleting the active copy when relative and absolute paths mix, old duplicates are safely quarantined to .bak, and the installed file is verified after cleanup.",
+				"Fixed Auto-Farm idle gaps and routing: when a double camp misses the :00 respawn a fast solo half is taken instead, unreachable stack pulls no longer block live camps, midpoint danger is checked on all TP routes, dead towers and lost outposts are skipped, the level 20 Keen Teleport channel talent is accounted for, and Wisdom Shrine retries instead of giving up for 7 minutes.",
+				"Improved Smart Escape and stability: urgent danger zones are detected even while rooted, stunned, or trapped in Kinetic Field, disabled items and turret-jump toggles are respected, evaded projectiles are ignored, redundant post-cyclone Blink searches stop after sending, and GPM tracking ignores transient missing player stats.",
+				"Fixed combo math and added status decision tooltip: lethal burst calc deducts ready Hex mana and reads live Scepter HP reduction, Rearm no longer waits for Ethereal Blade flight without Dagon, Hex micro-wait is scoped to the cast target, and hovering the Status Pill explains the current Auto-Farm or Escape decision."
+			},
+		},
 		{
 			ver = "v1.2.18",
 			ru = {
@@ -2145,6 +2206,7 @@ local K = {
 	TURRET_CAST_BASE = 600,
 	TALENT_TURRET_KB = "special_bonus_unique_tinker_deploy_turrets_knockback",
 	TALENT_REARM_CH = "special_bonus_unique_tinker_rearm_channel_time",
+	TALENT_KEEN_CH = "special_bonus_unique_tinker_5",
 	COMBAT_SLOTS = {
 		{ id = 1, kind = "dynamic", key = "tnk_slot_1", short = "tnk_slot_1_short", desc = "tnk_slot_1_desc", icon = "panorama/images/spellicons/tinker_rearm_png.vtex_c" },
 		{ id = 2, kind = "burst", key = "tnk_slot_2", short = "tnk_slot_2_short", desc = "tnk_slot_2_desc", icon = "panorama/images/items/starforge_png.vtex_c" },
@@ -3212,6 +3274,63 @@ function H.upd_scan_files(include_log)
 	return found
 end
 
+function H.upd_norm_path(p)
+	local s = tostring(p or ""):gsub("\\", "/")
+	while s:sub(1, 2) == "./" do
+		s = s:sub(3)
+	end
+	return s:lower()
+end
+
+function H.upd_same_script_entry(path_a, path_b, name_b)
+	local na = H.upd_norm_path(path_a)
+	local nb = H.upd_norm_path(path_b)
+	if na == "" then
+		return false
+	end
+	if na == nb then
+		return true
+	end
+	local ba = na:match("([^/]+)$")
+	local bb = (type(name_b) == "string" and name_b ~= "") and (H.upd_norm_path(name_b):match("([^/]+)$") or name_b:lower()) or nb:match("([^/]+)$")
+	return ba ~= nil and bb ~= nil and ba == bb
+end
+
+function H.upd_quarantine_dup(path)
+	if not H.upd_path_safe(path) then
+		return false
+	end
+	local has_rm = os and type(os.remove) == "function"
+	local has_rn = os and type(os.rename) == "function"
+	if has_rn then
+		local bak_p = path .. ".bak"
+		if H.upd_path_safe(bak_p) then
+			if H.upd_read_file(bak_p) == nil then
+				if os.rename(path, bak_p) == true and H.upd_read_file(path) == nil then
+					return true
+				end
+			else
+				local stamp = (os and type(os.time) == "function") and tostring(os.time()) or "old"
+				local alt_bak = path .. "." .. stamp .. ".old.bak"
+				if H.upd_path_safe(alt_bak) and os.rename(path, alt_bak) == true and H.upd_read_file(path) == nil then
+					return true
+				end
+				if has_rm then
+					os.remove(bak_p)
+					if os.rename(path, bak_p) == true and H.upd_read_file(path) == nil then
+						return true
+					end
+				end
+			end
+		end
+		return H.upd_read_file(path) == nil
+	end
+	if has_rm then
+		os.remove(path)
+	end
+	return H.upd_read_file(path) == nil
+end
+
 function H.upd_consolidate_files()
 	local sdir = H.upd_scripts_dir()
 	if not sdir then
@@ -3268,13 +3387,12 @@ function H.upd_consolidate_files()
 	if not canon_ok then
 		return 0, #files - 1, false
 	end
-	local canon_low = canon_path:lower()
 	local canon_bytes = H.upd_read_file(canon_path)
 	local removed = 0
 	local locked = 0
 	for i = 1, #files do
 		local f = files[i]
-		if f.path:lower() ~= canon_low and not f.is_canon then
+		if not f.is_canon and not H.upd_same_script_entry(canon_path, f.path, f.name) then
 			local same_ver_diff = false
 			if H.upd_ver_cmp(f.ver_t, best.ver_t) == 0 and canon_bytes then
 				local dup_bytes = H.upd_read_file(f.path)
@@ -3288,20 +3406,26 @@ function H.upd_consolidate_files()
 					Log.Write("[" .. K.SCRIPT_TITLE .. "] Preserved modified duplicate script: " .. f.name .. " (" .. f.ver .. ")")
 				end
 			else
-				if H.upd_path_safe(f.path) and os and type(os.remove) == "function" then
-					os.remove(f.path)
-				end
-				if H.upd_read_file(f.path) == nil then
+				if H.upd_quarantine_dup(f.path) then
 					removed = removed + 1
 					if Log and type(Log.Write) == "function" then
-						Log.Write("[" .. K.SCRIPT_TITLE .. "] Removed duplicate script: " .. f.name .. " (" .. f.ver .. ")")
+						Log.Write("[" .. K.SCRIPT_TITLE .. "] Quarantined duplicate script: " .. f.name .. " (" .. f.ver .. ")")
 					end
 				else
 					locked = locked + 1
 					if Log and type(Log.Write) == "function" then
-						Log.Write("[" .. K.SCRIPT_TITLE .. "] Failed to remove duplicate script: " .. f.name)
+						Log.Write("[" .. K.SCRIPT_TITLE .. "] Failed to quarantine duplicate script: " .. f.name)
 					end
 				end
+			end
+		end
+	end
+	if canon_bytes and H.upd_read_file(canon_path) ~= canon_bytes then
+		H.upd_write_file(canon_path, canon_bytes)
+		if H.upd_read_file(canon_path) ~= canon_bytes then
+			locked = locked + 1
+			if Log and type(Log.Write) == "function" then
+				Log.Write("[" .. K.SCRIPT_TITLE .. "] Failed to restore canonical script after cleanup: " .. tostring(canon_path))
 			end
 		end
 	end
@@ -4120,7 +4244,13 @@ local state = {
 		wisdom_cache = {},
 		wisdom_at = -999,
 		wisdom_claimed = {},
+		wisdom_retry_at = {},
+		wisdom_retry_bkt = {},
+		wisdom_retry_cnt = {},
 		wisdom_arrived_at = 0,
+		decision_key = "",
+		tp_danger_rejected = false,
+		sess_has_tp = false,
 		tp_pre_reposition_at = -999,
 		tp_dest_pos = nil,
 		tp_dest_key = nil,
@@ -4260,6 +4390,7 @@ local state = {
 		last_linken_tgt = nil,
 		eblade_flight_until = 0,
 		eblade_tgt = nil,
+		hex_cast_tgt = nil,
 		starforge_until = 0,
 		cast_phase_until = 0,
 		cast_phase_ab = nil,
@@ -5210,6 +5341,7 @@ function H.reset_gpm_session(now)
 	f.sess_prev_lh, f.sess_prev_xp, f.sess_prev_st = f.sess_lh0, f.sess_xp0, f.sess_stacks0
 	f.sess_lh, f.sess_xp, f.sess_st = 0, 0, 0
 	f.sess_init = true
+	f.sess_has_tp = (tp ~= nil)
 	f.gpm_reset_req = false
 	f.gpm = 0
 	f.cs_min = 0
@@ -5367,6 +5499,7 @@ function H.reset_match_state()
 		c.dyn_sub = "burst"
 		c.eblade_flight_until = 0
 		c.eblade_tgt = nil
+		c.hex_cast_tgt = nil
 		c.starforge_until = 0
 		c.cast_phase_until = 0
 		c.cast_phase_ab = nil
@@ -5442,7 +5575,13 @@ function H.reset_match_state()
 	f.wisdom_cache = {}
 	f.wisdom_at = -999
 	f.wisdom_claimed = {}
+	f.wisdom_retry_at = {}
+	f.wisdom_retry_bkt = {}
+	f.wisdom_retry_cnt = {}
 	f.wisdom_arrived_at = 0
+	f.decision_key = ""
+	f.tp_danger_rejected = false
+	f.sess_has_tp = false
 	f.tp_pre_reposition_at = -999
 	f.tp_dest_pos = nil
 	f.tp_dest_key = nil
@@ -5568,6 +5707,7 @@ function H.reset_match_state()
 		cb.blink_backoff_until = 0
 		cb.eblade_flight_until = 0
 		cb.eblade_tgt = nil
+		cb.hex_cast_tgt = nil
 		cb.starforge_until = 0
 		cb.invis_hold_until = 0
 		cb.dyn_sub = nil
@@ -7854,7 +7994,7 @@ function H.analyze_creeps_clear(me, creeps, now, kind)
 					local l_dmg = l_base * (1 + amp)
 					local has_scep = (NPC.HasScepter and NPC.HasScepter(me)) == true
 					local scep_pct = has_scep and (Ability.GetLevelSpecialValueFor(laser, "scepter_reduction_pct") or 9) or 0
-					if type(scep_pct) ~= "number" or scep_pct < 0 or scep_pct > 25 then scep_pct = has_scep and 9 or 0 end
+					if type(scep_pct) ~= "number" or scep_pct <= 0 or scep_pct > 25 then scep_pct = has_scep and 9 or 0 end
 					local l_eff_dmg = l_dmg + (has_scep and ((top.hp or 0) * (scep_pct * 0.01)) or 0)
 					local l_splash = Ability.GetLevelSpecialValueFor(laser, "radius_explosion") or 0
 					if type(l_splash) ~= "number" then l_splash = 0 end
@@ -9574,9 +9714,8 @@ function H.tick_smart_escape(me, now)
 		local projs = tp_mgr.GetAll() or {}
 		for i = 1, #projs do
 			local p = projs[i]
-			if p and p.target == me and not p.attack and p.source and not Entity.IsSameTeam(me, p.source) and H.is_hero_threat_unit(p.source) then
+			if p and p.target == me and not p.attack and not p.evaded and p.source and not Entity.IsSameTeam(me, p.source) and H.is_hero_threat_unit(p.source) then
 				incoming_spell = true
-				f.last_hero_dmg_at = now
 				if not closest_enemy then
 					closest_enemy = p.source
 					closest_dist = H.dist2d(me_pos, Entity.GetAbsOrigin(p.source))
@@ -9626,13 +9765,20 @@ function H.tick_smart_escape(me, now)
 	end
 
 	local zone_exit = nil
+	local zone_blink_exit = nil
+	local zone_urgent = false
 	if manual or auto_on then
 		local dz_esc = H.combat_danger_zones(me, now)
 		if dz_esc and #dz_esc > 0 then
-			zone_exit = H.find_danger_exit_pos(me, me_pos, dz_esc, H.get_fountains(me), true)
+			zone_exit, zone_urgent = H.find_danger_exit_pos(me, me_pos, dz_esc, H.get_fountains(me), true, false)
+			if not zone_exit then
+				local ze_b, zu_b = H.find_danger_exit_pos(me, me_pos, dz_esc, H.get_fountains(me), true, true)
+				zone_blink_exit = ze_b
+				zone_urgent = zone_urgent or (zu_b == true)
+			end
 		end
 	end
-	local zone_danger = (zone_exit ~= nil)
+	local zone_danger = (zone_exit ~= nil) or (zone_blink_exit ~= nil) or (zone_urgent == true)
 
 	local tp_near = false
 	for i = 1, #th.tp_alerts do
@@ -9767,18 +9913,18 @@ function H.tick_smart_escape(me, now)
 		end
 		if use_blink and blink and H.is_item_enabled_safe(blink) and (not NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_MUTED)) and (not NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_ROOTED)) and (not NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_TETHERED)) and (NPC.GetMana(me) or 0) >= (Ability.GetManaCost(blink) or 0) then
 			local blink_cd_c = Ability.GetCooldown(blink) or 0
-			if cyc_rem <= 0.24 and blink_cd_c <= cyc_rem + 0.02 then
+			if cyc_rem <= 0.24 and blink_cd_c <= cyc_rem + 0.02 and (not esc.cyclone_blink_queued) and (not esc.cyclone_blink_sent) then
 				local b_max = Ability.GetCastRange(blink) or 1200
 				local b_range = math.min(1150, math.max(950, b_max > 0 and b_max or 1150))
 				local land_pos = H.find_post_cyclone_blink_pos(me, me_pos, threat_pos, b_range, cursor_pos, is_ww, closest_enemy, closest_dist, zone_danger, incoming_spell, now)
 				local lat = (NetChannel and type(NetChannel.GetLatency) == "function") and (NetChannel.GetLatency() or 0.04) or 0.04
 				if land_pos then
-					if (not is_ww) and Ability.IsReady(blink) and blink_cd_c <= 0.01 and not esc.cyclone_blink_queued then
+					if (not is_ww) and Ability.IsReady(blink) and blink_cd_c <= 0.01 then
 						if H.issue_order(me, Enum.UnitOrder.DOTA_UNIT_ORDER_CAST_POSITION, nil, land_pos, blink, true, true, "tnk_esc") then
 							esc.cyclone_blink_queued = true
 							esc.status_text = "BLINK QUEUED"
 						end
-					elseif not esc.cyclone_blink_queued and not esc.cyclone_blink_sent and cyc_rem <= math.max(0.055, lat + 0.04) and blink_cd_c <= lat + 0.01 then
+					elseif cyc_rem <= math.max(0.055, lat + 0.04) and blink_cd_c <= lat + 0.01 then
 						if H.issue_order(me, Enum.UnitOrder.DOTA_UNIT_ORDER_CAST_POSITION, nil, land_pos, blink, false, true, "tnk_esc") then
 							esc.cyclone_blink_sent = true
 							esc.status_text = "BLINK LAND"
@@ -9869,7 +10015,7 @@ function H.tick_smart_escape(me, now)
 				if H.cast_during_channel(me, glim, Enum.UnitOrder.DOTA_UNIT_ORDER_CAST_TARGET, me, now) then
 					state.combat.invis_cast_at = now
 				end
-			elseif (now - (esc.glim_cast_at or -999)) >= 0.35 then
+			elseif use_items and (now - (esc.glim_cast_at or -999)) >= 0.35 then
 				H.combat_glimmer_in_rearm(me, now)
 			end
 			esc.phase = "REARM"
@@ -9934,7 +10080,8 @@ function H.tick_smart_escape(me, now)
 	if blink_ready and blink_first and (manual or incoming_spell or zone_danger or tp_near or closest_dist < 650 or ((not hold_invis) and (closest_dist < 1050 or invis_danger or vis_dark_danger))) then
 		local b_max = (Ability.GetCastRange(blink) or 1200)
 		local b_range = math.min(1150, math.max(950, b_max > 0 and b_max or 1150))
-		local esc_pos = H.find_escape_dir_pos(me, me_pos, threat_pos, b_range, cursor_pos, now)
+		local b_pref = cursor_pos or zone_blink_exit
+		local esc_pos = ((not cursor_pos) and zone_blink_exit and H.dist2d(me_pos, zone_blink_exit) <= b_range) and zone_blink_exit or H.find_escape_dir_pos(me, me_pos, threat_pos, b_range, b_pref, now)
 		if esc_pos and H.cast_pos(me, blink, esc_pos, true, "tnk_esc") then
 			esc.next_order_at = now + 0.08
 			esc.phase = "BLINK"
@@ -10136,7 +10283,8 @@ function H.tick_smart_escape(me, now)
 	if blink_ready and (manual or incoming_spell or zone_danger or tp_near or closest_dist < 650 or ((not hold_invis) and (closest_dist < 1150 or invis_danger or vis_dark_danger)) or (glim_mod and (glim_revealed or glim_rem <= break_win))) then
 		local b_max = (Ability.GetCastRange(blink) or 1200)
 		local b_range = math.min(1150, math.max(950, b_max > 0 and b_max or 1150))
-		local esc_pos = H.find_escape_dir_pos(me, me_pos, threat_pos, b_range, cursor_pos, now)
+		local b_pref = cursor_pos or zone_blink_exit
+		local esc_pos = ((not cursor_pos) and zone_blink_exit and H.dist2d(me_pos, zone_blink_exit) <= b_range) and zone_blink_exit or H.find_escape_dir_pos(me, me_pos, threat_pos, b_range, b_pref, now)
 		if esc_pos and H.cast_pos(me, blink, esc_pos, true, "tnk_esc") then
 			esc.next_order_at = now + 0.08
 			esc.phase = "BLINK"
@@ -10159,7 +10307,7 @@ function H.tick_smart_escape(me, now)
 
 	local rlvl_esc = (rearm and Ability.GetLevel(rearm)) or 0
 	local auto_rearm_t = (not manual and rlvl_esc >= 2 and (not blink_ready) and (closest_dist > 520 or enemy_cc_safe))
-	if can_hold_rearm_env and (not hold_invis) and (manual or auto_rearm_t) and use_rearm_turrets and rearm and turrets and Ability.GetLevel(turrets) >= 1 and Ability.GetCooldown(turrets) > 0.6 and (now - (esc.rearm_abort_at or -999)) > 1.2 and H.can_cast(rearm, me) then
+	if can_hold_rearm_env and (not hold_invis) and (manual or auto_rearm_t) and use_turrets and use_rearm_turrets and rearm and turrets and Ability.GetLevel(turrets) >= 1 and Ability.GetCooldown(turrets) > 0.6 and (now - (esc.rearm_abort_at or -999)) > 1.2 and H.can_cast(rearm, me) then
 		if H.start_rearm_cast(me, rearm, now, "tnk_esc") then
 			esc.rearm_cast_at = now
 			esc.next_order_at = now + 0.25
@@ -10523,6 +10671,22 @@ function H.get_rearm_channel_time(me, rearm)
 		rch = math.max(0.5, rch - 0.25)
 	end
 	return rch
+end
+
+function H.get_keen_channel_time(me, keen, is_outpost)
+	local base = is_outpost and 4.0 or 3.0
+	local field = is_outpost and "outpost_channel_time" or "channel_time_tooltip"
+	if keen and Ability.GetLevelSpecialValueFor then
+		local v = Ability.GetLevelSpecialValueFor(keen, field)
+		if type(v) == "number" and v >= 1.5 and v <= 6.0 then
+			base = v
+		end
+	end
+	local ktal = (me and K.TALENT_KEEN_CH) and NPC.GetAbility(me, K.TALENT_KEEN_CH) or nil
+	if ktal and (Ability.GetLevel(ktal) or 0) >= 1 and base >= (is_outpost and 3.9 or 2.9) then
+		base = math.max(1.5, base - 0.5)
+	end
+	return base
 end
 
 function H.try_neutral_mobility(me, me_pos, dest_pos, d_dest, now)
@@ -11263,6 +11427,11 @@ function H.cast_keen_smart(me, keen, anchor_pos, anchor_key, anchor_ent, now)
 	if not H.farm_tp_route_allowed(origin, landing) or not H.is_tp_dest_safe(me, landing, now, false) then return false end
 	local limit = H.camp_route_limit(me, f.target, now)
 	if limit and not H.camp_leg_distance(landing, f.target.stand_pos, limit) then return false end
+	if f.target and f.target.stand_pos and not H.camp_transfer_safe(me, landing, f.target.stand_pos, now) then
+		f.tp_danger_rejected = true
+		f.decision_key = "tnk_why_tp_danger"
+		return false
+	end
 	local transfer = false
 	if anchor_key and anchor_key:sub(1, 3) == "tw_" then
 		if not origin or Entity.GetTeamNum(anchor_ent) ~= Entity.GetTeamNum(me) then return false end
@@ -11274,8 +11443,11 @@ function H.cast_keen_smart(me, keen, anchor_pos, anchor_key, anchor_ent, now)
 		if not H.farm_anchor_allowed(me, origin, tower.lane) then
 			local me_pos_ck = Entity.GetAbsOrigin(me)
 			if not limit or not me_pos_ck or not H.camp_tower_transit(not H.camp_leg_distance(me_pos_ck, f.target.stand_pos, limit)) then return false end
-			if not H.is_tp_dest_safe(me, f.target.stand_pos, now, false)
-				or not H.camp_transfer_safe(me, landing, f.target.stand_pos, now) then return false end
+			if not H.is_tp_dest_safe(me, f.target.stand_pos, now, false) then
+				f.tp_danger_rejected = true
+				f.decision_key = "tnk_why_tp_danger"
+				return false
+			end
 			transfer = true
 		end
 	end
@@ -11441,7 +11613,10 @@ function H.check_tp_channel_safety(me, now)
 end
 
 function H.select_keen_anchor(me, dest_pos, now, allow_rearm, camp_limit)
-	if not H.is_tp_dest_safe(me, dest_pos, now, false) then return nil end
+	if not H.is_tp_dest_safe(me, dest_pos, now, false) then
+		state.farm.tp_danger_rejected = true
+		return nil
+	end
 	local keen = NPC.GetAbility(me, "tinker_keen_teleport")
 	if not keen or Ability.GetLevel(keen) < 1 then return nil end
 	local klvl = Ability.GetLevel(keen)
@@ -11470,6 +11645,7 @@ function H.select_keen_anchor(me, dest_pos, now, allow_rearm, camp_limit)
 	local bad = state.farm.keen_bad_anchors or {}
 
 	local best_pos = nil
+	local anchor_danger_rej = false
 	local must_tp = camp_limit ~= nil and not H.camp_leg_distance(me_pos, dest_pos, camp_limit)
 	local tower_transfer = H.camp_tower_transit(must_tp)
 	local best_eta = must_tp and math.huge or (walk_eta - 1.2)
@@ -11479,6 +11655,9 @@ function H.select_keen_anchor(me, dest_pos, now, allow_rearm, camp_limit)
 	local best_tw_d_land = 999999
 
 	local towers = H.update_towers(me, now)
+	local my_team_a = Entity.GetTeamNum(me)
+	local keen_ch = H.get_keen_channel_time(me, keen, false)
+	local op_ch = H.get_keen_channel_time(me, keen, true)
 	for i = 1, #towers do
 		local tw = towers[i]
 		local key = "tw_" .. tostring(Entity.GetIndex(tw.ent) or i)
@@ -11489,13 +11668,13 @@ function H.select_keen_anchor(me, dest_pos, now, allow_rearm, camp_limit)
 				local d_cur_raw = H.dist2d(tw.pos, dest_pos)
 				for oi = 1, #towers do
 					local otw = towers[oi]
-					if oi ~= i and otw.is_ally and otw.pos and otw.lane == tw.lane then
+					if oi ~= i and otw.is_ally and otw.pos and otw.ent and Entity.IsAlive(otw.ent) and otw.lane == tw.lane then
 						local d_o_raw = H.dist2d(otw.pos, dest_pos)
 						local other_key = "tw_" .. tostring(Entity.GetIndex(otw.ent) or oi)
 						if (d_o_raw + 400) < d_cur_raw and H.dist2d(me_pos, otw.pos) > 950
 							and (not bad[other_key] or now >= bad[other_key]) and H.eval_risk_at(otw.pos, now) < 75 then
 							local oland = H.resolve_farm_landing(otw.pos, dest_pos, other_key, now, camp_limit)
-							if oland and H.dist2d(me_pos, oland) > 950 and H.eval_risk_at(oland, now) < 75 and H.is_tp_dest_safe(me, oland, now, false) then
+							if oland and H.dist2d(me_pos, oland) > 950 and H.eval_risk_at(oland, now) < 75 and H.is_tp_dest_safe(me, oland, now, false) and H.camp_transfer_safe(me, oland, dest_pos, now) then
 								skip_far_tier = true
 								break
 							end
@@ -11505,25 +11684,32 @@ function H.select_keen_anchor(me, dest_pos, now, allow_rearm, camp_limit)
 			end
 			if not skip_far_tier then
 				local land = H.resolve_farm_landing(tw.pos, dest_pos, key, now, camp_limit)
-				if land and (not tower_transfer or H.camp_transfer_safe(me, land, dest_pos, now)) then
-					local d_tw_raw = H.dist2d(land, dest_pos)
-					local d_tw_dest = H.path_dist(land, dest_pos)
-					if not camp_limit and d_tw_raw <= 1500 and d_tw_dest > d_tw_raw * 1.35 then
-						d_tw_dest = d_tw_raw * 1.20
-					end
-					if H.eval_risk_at(land, now) < 75 and d_tw_dest < best_tw_d_land then
-						best_tw_d_land = d_tw_dest
-					end
-					if H.dist2d(me_pos, land) > 950 and H.eval_risk_at(land, now) < 75 and H.is_tp_dest_safe(me, land, now, false) then
-						if must_tp or (d_tw_dest + 850) < d_walk then
-							local tw_blk = (blink and d_tw_dest > 550) and math.min(2.2, (d_tw_dest - 400) / ms) or 0
-							local eta = rearm_extra + 3.0 + math.max(0, d_tw_dest / ms - tw_blk)
-							if eta < best_eta and eta < best_score then
-								best_eta = eta
-								best_score = eta
-								best_pos = land
-								best_key = key
-								best_ent = tw.ent
+				if land then
+					local mid_ok = H.camp_transfer_safe(me, land, dest_pos, now)
+					if not mid_ok then
+						anchor_danger_rej = true
+					else
+						local d_tw_raw = H.dist2d(land, dest_pos)
+						local d_tw_dest = H.path_dist(land, dest_pos)
+						if not camp_limit and d_tw_raw <= 1500 and d_tw_dest > d_tw_raw * 1.35 then
+							d_tw_dest = d_tw_raw * 1.20
+						end
+						if H.eval_risk_at(land, now) < 75 and d_tw_dest < best_tw_d_land then
+							best_tw_d_land = d_tw_dest
+						end
+						if H.dist2d(me_pos, land) > 950 and H.eval_risk_at(land, now) < 75 then
+							if not H.is_tp_dest_safe(me, land, now, false) then
+								anchor_danger_rej = true
+							elseif must_tp or (d_tw_dest + 850) < d_walk then
+								local tw_blk = (blink and d_tw_dest > 550) and math.min(2.2, (d_tw_dest - 400) / ms) or 0
+								local eta = rearm_extra + keen_ch + math.max(0, d_tw_dest / ms - tw_blk)
+								if eta < best_eta and eta < best_score then
+									best_eta = eta
+									best_score = eta
+									best_pos = land
+									best_key = key
+									best_ent = tw.ent
+								end
 							end
 						end
 					end
@@ -11536,19 +11722,23 @@ function H.select_keen_anchor(me, dest_pos, now, allow_rearm, camp_limit)
 	for i = 1, #outposts do
 		local op = outposts[i]
 		local key = "op_" .. tostring(Entity.GetIndex(op.ent) or i)
-		if op.is_ally and op.pos and (not bad[key] or now >= bad[key]) then
+		if op.is_ally and op.pos and op.ent and Entity.IsAlive(op.ent) and Entity.GetTeamNum(op.ent) == my_team_a and (not bad[key] or now >= bad[key]) then
 			local land = H.resolve_farm_landing(op.pos, dest_pos, key, now, camp_limit)
-			if land and H.dist2d(me_pos, land) > 950 and H.eval_risk_at(land, now) < 75 and H.is_tp_dest_safe(me, land, now, false) then
-				local d_land = H.path_dist(land, dest_pos)
-				if must_tp or (d_land + 850) < d_walk then
-					local op_blk = (blink and d_land > 550) and math.min(2.2, (d_land - 400) / ms) or 0
-					local eta = rearm_extra + 4.0 + math.max(0, d_land / ms - op_blk)
-					if eta < best_eta and eta < best_score then
-						best_eta = eta
-						best_score = eta
-						best_pos = land
-						best_key = key
-						best_ent = op.ent
+			if land and H.dist2d(me_pos, land) > 950 and H.eval_risk_at(land, now) < 75 then
+				if (not H.is_tp_dest_safe(me, land, now, false)) or (not H.camp_transfer_safe(me, land, dest_pos, now)) then
+					anchor_danger_rej = true
+				else
+					local d_land = H.path_dist(land, dest_pos)
+					if must_tp or (d_land + 850) < d_walk then
+						local op_blk = (blink and d_land > 550) and math.min(2.2, (d_land - 400) / ms) or 0
+						local eta = rearm_extra + op_ch + math.max(0, d_land / ms - op_blk)
+						if eta < best_eta and eta < best_score then
+							best_eta = eta
+							best_score = eta
+							best_pos = land
+							best_key = key
+							best_ent = op.ent
+						end
 					end
 				end
 			end
@@ -11597,77 +11787,81 @@ function H.select_keen_anchor(me, dest_pos, now, allow_rearm, camp_limit)
 					local side_ok = (mst_tp == "FREE" or caut_tp == 0 or near_al_tw_tp)
 						or (mst_tp == "CAUTIOUS" and ((has_blk_tp and caut_tp == 1 and land_diag <= 200 and H.eval_risk_at(land, now) < 25) or (land_diag <= -150)))
 						or (mst_tp == "DARK" and land_diag <= -350 and H.eval_risk_at(land, now) < 22)
-					if land and side_ok and not mid_river and H.dist2d(me_pos, land) > 950 and H.eval_risk_at(land, now) < max_cr_risk and H.is_tp_dest_safe(me, land, now, false) then
-						local near_etw = false
-						for ti = 1, #towers do
-							local etw = towers[ti]
-							if not etw.is_ally and etw.pos and (H.dist2d(land, etw.pos) < 1400 or H.dist2d(cpos, etw.pos) < 880) then
-								near_etw = true
-								break
-							end
-						end
-						local under_fire = false
-						local is_cbt_melee = false
-						local combat_pen = 0
-						if not near_etw then
-							local en_c = NPCs.InRadius(cpos, 640, my_team, Enum.TeamType.TEAM_ENEMY, false, true) or {}
-							local en_cnt = 0
-							for ei = 1, #en_c do
-								local eu = en_c[ei]
-								if eu and Entity.IsAlive(eu) and (NPC.IsLaneCreep(eu) or Entity.IsHero(eu)) then
-									en_cnt = en_cnt + 1
+					if land and side_ok and not mid_river and H.dist2d(me_pos, land) > 950 and H.eval_risk_at(land, now) < max_cr_risk then
+						if (not H.is_tp_dest_safe(me, land, now, false)) or (not H.camp_transfer_safe(me, land, dest_pos, now)) then
+							anchor_danger_rej = true
+						else
+							local near_etw = false
+							for ti = 1, #towers do
+								local etw = towers[ti]
+								if not etw.is_ally and etw.pos and (H.dist2d(land, etw.pos) < 1400 or H.dist2d(cpos, etw.pos) < 880) then
+									near_etw = true
+									break
 								end
 							end
-							if en_cnt >= 1 then
-								local ally_front = 0
-								if fpos_c then
-									local d_cr_f = H.dist2d(cpos, fpos_c)
-									local al_near_c = NPCs.InRadius(cpos, 460, my_team, Enum.TeamType.TEAM_FRIEND, false, true) or {}
-									for ai = 1, #al_near_c do
-										local au = al_near_c[ai]
-										if au and au ~= cr and Entity.IsAlive(au) and NPC.IsLaneCreep(au) then
-											local ap = Entity.GetAbsOrigin(au)
-											if ap and H.dist2d(ap, fpos_c) > (d_cr_f + 45) then
-												ally_front = ally_front + 1
+							local under_fire = false
+							local is_cbt_melee = false
+							local combat_pen = 0
+							if not near_etw then
+								local en_c = NPCs.InRadius(cpos, 640, my_team, Enum.TeamType.TEAM_ENEMY, false, true) or {}
+								local en_cnt = 0
+								for ei = 1, #en_c do
+									local eu = en_c[ei]
+									if eu and Entity.IsAlive(eu) and (NPC.IsLaneCreep(eu) or Entity.IsHero(eu)) then
+										en_cnt = en_cnt + 1
+									end
+								end
+								if en_cnt >= 1 then
+									local ally_front = 0
+									if fpos_c then
+										local d_cr_f = H.dist2d(cpos, fpos_c)
+										local al_near_c = NPCs.InRadius(cpos, 460, my_team, Enum.TeamType.TEAM_FRIEND, false, true) or {}
+										for ai = 1, #al_near_c do
+											local au = al_near_c[ai]
+											if au and au ~= cr and Entity.IsAlive(au) and NPC.IsLaneCreep(au) then
+												local ap = Entity.GetAbsOrigin(au)
+												if ap and H.dist2d(ap, fpos_c) > (d_cr_f + 45) then
+													ally_front = ally_front + 1
+												end
 											end
 										end
 									end
-								end
-								if is_back then
-									if (is_rng and ally_front == 0) or (en_cnt >= 2 and hp_f < 0.78) then
-										under_fire = true
+									if is_back then
+										if (is_rng and ally_front == 0) or (en_cnt >= 2 and hp_f < 0.78) then
+											under_fire = true
+										else
+											combat_pen = 1.8
+										end
 									else
-										combat_pen = 1.8
-									end
-								else
-									if hp_f < 0.72 or hp_c < 360 or en_cnt >= 5 then
-										under_fire = true
-									else
-										is_cbt_melee = true
-										combat_pen = 2.4
+										if hp_f < 0.72 or hp_c < 360 or en_cnt >= 5 then
+											under_fire = true
+										else
+											is_cbt_melee = true
+											combat_pen = 2.4
+										end
 									end
 								end
 							end
-						end
-						if not near_etw and not under_fire then
-							local d_land = H.path_dist(land, dest_pos)
-							if must_tp or (d_land + 850) < d_walk then
-								local cr_blk = (blink and d_land > 550) and math.min(2.2, (d_land - 400) / ms) or 0
-								local real_eta = rearm_extra + 3.0 + math.max(0, d_land / ms - cr_blk)
-								local sg_bonus = is_sg and -0.6 or 0
-								local home_bias = (fpos_c and cpos) and ((H.dist2d(cpos, fpos_c) - H.dist2d(dest_pos, fpos_c)) * (is_back and 0.0004 or 0.0014)) or 0
-								local rank_sc = real_eta + tw_pen + sg_bonus + home_bias + combat_pen
-								if is_back then
-									if not back_c or rank_sc < back_c.rank then
-										back_c = { eta = real_eta, rank = rank_sc, pos = land, key = key, ent = cr }
-									end
-								elseif not is_cbt_melee then
-									if not melee_c or rank_sc < melee_c.rank then
-										melee_c = { eta = real_eta, rank = rank_sc, pos = land, key = key, ent = cr }
-									end
-								else
-									if not melee_cbt or rank_sc < melee_cbt.rank then
-										melee_cbt = { eta = real_eta, rank = rank_sc, pos = land, key = key, ent = cr }
+							if not near_etw and not under_fire then
+								local d_land = H.path_dist(land, dest_pos)
+								if must_tp or (d_land + 850) < d_walk then
+									local cr_blk = (blink and d_land > 550) and math.min(2.2, (d_land - 400) / ms) or 0
+									local real_eta = rearm_extra + keen_ch + math.max(0, d_land / ms - cr_blk)
+									local sg_bonus = is_sg and -0.6 or 0
+									local home_bias = (fpos_c and cpos) and ((H.dist2d(cpos, fpos_c) - H.dist2d(dest_pos, fpos_c)) * (is_back and 0.0004 or 0.0014)) or 0
+									local rank_sc = real_eta + tw_pen + sg_bonus + home_bias + combat_pen
+									if is_back then
+										if not back_c or rank_sc < back_c.rank then
+											back_c = { eta = real_eta, rank = rank_sc, pos = land, key = key, ent = cr }
+										end
+									elseif not is_cbt_melee then
+										if not melee_c or rank_sc < melee_c.rank then
+											melee_c = { eta = real_eta, rank = rank_sc, pos = land, key = key, ent = cr }
+										end
+									else
+										if not melee_cbt or rank_sc < melee_cbt.rank then
+											melee_cbt = { eta = real_eta, rank = rank_sc, pos = land, key = key, ent = cr }
+										end
 									end
 								end
 							end
@@ -11688,6 +11882,9 @@ function H.select_keen_anchor(me, dest_pos, now, allow_rearm, camp_limit)
 		end
 	end
 
+	if best_pos == nil and anchor_danger_rej then
+		state.farm.tp_danger_rejected = true
+	end
 	return best_pos, best_eta, best_key, needs_rearm, best_ent
 end
 
@@ -12654,6 +12851,8 @@ end
 function H.drop_camp_route(tgt, now)
 	local f = state.farm
 	H.log_dbg("[FARM ROUTE] lost route to " .. tostring(tgt.id))
+	f.camp_route_blocked = true
+	f.decision_key = "tnk_why_no_short_route"
 	H.set_farm_target(nil, now)
 	f.next_decide_at = now + 0.18
 	f.status_text = L("tnk_pill_no_route")
@@ -12685,6 +12884,12 @@ function H.pick_best_target(me, now)
 	local camp_tp = has_keen and (not keen_ready or H.can_cast(keen, me))
 	f.camp_route_blocked = false
 	f.pair_mana_blocked = false
+	f.tp_danger_rejected = false
+	local stack_pair_viable = {}
+	local stack_camp_viable = {}
+	local had_pair_late = {}
+	local had_stack_unreach = false
+	local stack_unreach_camp = {}
 	local mana = NPC.GetMana(me) or 0
 	local max_mana = math.max(1, NPC.GetMaxMana(me) or 1)
 	local mana_pct = mana / max_mana * 100
@@ -12752,6 +12957,7 @@ function H.pick_best_target(me, now)
 							local cannot_afford_clear = (eff_avail < H.calc_clear_mana(me, math.max(1, m_both), use_tp))
 							local too_late = (sec + eta + extra_rearm_m + clear_eta) > 58.2
 							if too_late or (sec >= 45.0 and (cannot_clear_anc or cannot_afford_clear)) then
+								stack_pair_viable[p.id] = true
 								local main_c = (c1.tier >= c2.tier) and c1 or c2
 								local stack_val = (cl1 and 0 or (c1.tier == 3 and 165 or (c1.tier == 2 and 125 or 95)))
 									+ (cl2 and 0 or (c2.tier == 3 and 165 or (c2.tier == 2 and 125 or 95)))
@@ -12775,6 +12981,10 @@ function H.pick_best_target(me, now)
 									}
 								end
 							end
+						elseif sec >= 48.0 and (not (tp_win or walk_win)) and d <= max_walk_st and arr_sec > (target_cast_sec - 0.15) then
+							had_stack_unreach = true
+							stack_unreach_camp[c1.id] = true
+							stack_unreach_camp[c2.id] = true
 						end
 					end
 				end
@@ -12797,6 +13007,7 @@ function H.pick_best_target(me, now)
 					local solo_pull_t = ((c.tier == 3) and 53.6 or 54.2) - math.min(1.0, math.max(0, c_st - 1) * 0.5)
 					if d <= (sec >= 47.5 and 1850 or 850) and need_stack and stacks_ok and H.farm_stack_safe(me, stand, c.pull_pos, false, now, max_risk) then
 						if sec + eta <= (solo_pull_t - 0.35) then
+							stack_camp_viable[c.id] = true
 							local solo_val = (c.tier == 3 and 165 or (c.tier == 2 and 125 or 95))
 							local solo_mult = (c.tier == 3 and 2.15 or (c.tier == 2 and 1.85 or 1.55))
 							local gps = (solo_val * solo_mult) / math.max(4.5, (60 - sec) + clear_eta_est * 0.5)
@@ -12814,6 +13025,9 @@ function H.pick_best_target(me, now)
 									label = "STACK",
 								}
 							end
+						elseif sec >= 48.0 then
+							had_stack_unreach = true
+							stack_unreach_camp[c.id] = true
 						end
 					end
 				end
@@ -12832,11 +13046,8 @@ function H.pick_best_target(me, now)
 			local safe_pair = H.can_clear_ancient_safely(me, c1, now) and H.can_clear_ancient_safely(me, c2, now)
 			local ally_pair = H.ally_farming_camp(me, c1) or H.ally_farming_camp(me, c2)
 			if not f.camp_disabled[c1.id] and not f.camp_disabled[c2.id] and not ally_pair then
-				local p_st_chk = p.stack_stand_pos or p.stand_pos
-				if H.stack_enabled(me) and dt >= 90 and sec >= 48.0 and sec <= 53.8 and (c1.tier >= 1 or c2.tier >= 1) and (not cl1_r or not cl2_r)
-					and math.max(H.farm_stack_count(c1), H.farm_stack_count(c2)) < max_st_cap
-					and H.farm_stack_safe(me, p_st_chk, p.pull_pos, false, now, max_risk) then
-					if (not safe_pair) or (sec + H.dist2d(me_pos, p.stand_pos) / ms + 4.8) > 58.2 then
+				if sec >= 48.0 and sec <= 53.8 then
+					if stack_pair_viable[p.id] or ((not safe_pair) and (stack_camp_viable[c1.id] or stack_camp_viable[c2.id])) then
 						pair_covered[c1.id] = true
 						pair_covered[c2.id] = true
 					end
@@ -12887,12 +13098,15 @@ function H.pick_best_target(me, now)
 						local can_afford = (eff_avail >= mana_req) or multi_trip or early_walk_ok
 						local pool_max_p = max_mana + bot_fnt_m
 						local pair_pool_ok = (mana_req <= pool_max_p) or multi_trip or early_walk_ok
-						if pair_pool_ok and ((not cl1_raw and not cl2_raw) or tri_solo_big or (allow_future and (cl1_raw or cl2_raw))) then
-							pair_covered[c1.id] = true
-							pair_covered[c2.id] = true
-						end
-						if gold > 0 and pair_pool_ok and (not can_afford) then
-							f.pair_mana_blocked = true
+						local pair_cov_cond = pair_pool_ok and ((not cl1_raw and not cl2_raw) or tri_solo_big or (allow_future and (cl1_raw or cl2_raw)))
+						if not can_afford then
+							if pair_cov_cond then
+								pair_covered[c1.id] = true
+								pair_covered[c2.id] = true
+							end
+							if gold > 0 and pair_pool_ok then
+								f.pair_mana_blocked = true
+							end
 						end
 						if gold > 0 and can_afford then
 							local clear_t = (allow_future and math.max(60 - sec, travel_t) or travel_t) + (use_tp and not keen_ready and 0 or opening_delay) + m_req * 0.56 + math.max(0, m_req - 1) * rearm_ch + (is_tri_pair and 4.8 or (has_hard_p and 4.0 or 3.0))
@@ -12902,6 +13116,10 @@ function H.pick_best_target(me, now)
 							local big_stack_go = (max_st_p >= 3) or has_dmg_p
 							local ok_min = big_stack_go or ((not bad_late_tp) and (not hard_late) and ((dt < 60) or allow_future or ((sec + clear_t) <= 58.2)))
 							if ok_min then
+								if pair_cov_cond then
+									pair_covered[c1.id] = true
+									pair_covered[c2.id] = true
+								end
 								local full_mult = (eff_avail >= mana_req) and 1.28 or 0.92
 								local both_mult = (not cl1 and not cl2) and 1.80 or (tri_solo_big and 1.45 or 1.0)
 								local tri_mult = (is_tri_pair and p.team == my_team) and (max_st_p >= 2 and 1.75 or 1.58) or 1.0
@@ -12935,6 +13153,9 @@ function H.pick_best_target(me, now)
 										label = tostring(m_req) .. "W x2",
 									}
 								end
+							elseif pair_cov_cond then
+								had_pair_late[c1.id] = true
+								had_pair_late[c2.id] = true
 							end
 						end
 					end
@@ -13276,7 +13497,7 @@ function H.pick_best_target(me, now)
 			for si = 1, #shrines do
 				local sh = shrines[si]
 				local is_own_w = (sh.team == my_team)
-				if (is_own_w or (allow_en_w and (state.threat.map_state == "FREE" or caut == 0))) and (f.wisdom_claimed[sh.id] or 0) < wis_bkt then
+				if (is_own_w or (allow_en_w and (state.threat.map_state == "FREE" or caut == 0))) and (f.wisdom_claimed[sh.id] or 0) < wis_bkt and now >= ((f.wisdom_retry_at and f.wisdom_retry_at[sh.id]) or 0) then
 					local pre_spawn_w = (dt < (wis_bkt * 420 + 0.6))
 					local w_rdy = H.is_wisdom_shrine_ready(sh)
 					if pre_spawn_w and w_rdy == false then
@@ -13315,7 +13536,39 @@ function H.pick_best_target(me, now)
 		end
 	end
 
-	if best and H.farm_plan_allowed(me, best, now) then return best end
+	if best and H.farm_plan_allowed(me, best, now) then
+		if best.kind == "stack" then
+			f.decision_key = "tnk_why_stack_plan"
+		elseif best.kind == "wisdom" then
+			f.decision_key = "tnk_why_wisdom"
+		elseif best.pre_respawn then
+			f.decision_key = "tnk_why_pre_respawn"
+		elseif best.pre_wave_tp then
+			f.decision_key = "tnk_why_pre_wave"
+		elseif best.kind == "camp" and had_pair_late[best.id] then
+			f.decision_key = "tnk_why_pair_late_solo"
+		elseif best.kind == "camp" and stack_unreach_camp[best.id] then
+			f.decision_key = "tnk_why_stack_unreach"
+		elseif best.kind == "pair" then
+			f.decision_key = "tnk_why_best_pair"
+		elseif best.kind == "lane" then
+			f.decision_key = "tnk_why_best_lane"
+		else
+			f.decision_key = "tnk_why_best_camp"
+		end
+		return best
+	end
+	if f.pair_mana_blocked then
+		f.decision_key = "tnk_why_pair_mana_home"
+	elseif f.tp_danger_rejected then
+		f.decision_key = "tnk_why_tp_danger"
+	elseif f.camp_route_blocked then
+		f.decision_key = "tnk_why_no_short_route"
+	elseif had_stack_unreach then
+		f.decision_key = "tnk_why_stack_unreach"
+	else
+		f.decision_key = "tnk_why_wait_respawn"
+	end
 	if state.farm_active and f.camp_route_blocked and ui.debug and ui.debug:Get() and now >= (f.next_route_log_at or 0) then
 		f.next_route_log_at = now + 5
 		local count, towers = 0, 0
@@ -13492,6 +13745,7 @@ function H.is_target_valid(me, tgt, now)
 		if not (ui.grab_wisdom and ui.grab_wisdom:Get()) then return false end
 		local wb_v = tgt.wis_bkt or math.floor((H.dota_time(now) + 2) / 420)
 		if (f.wisdom_claimed[tgt.id] or 0) >= wb_v then return false end
+		if now < ((f.wisdom_retry_at and f.wisdom_retry_at[tgt.id]) or 0) then return false end
 		local pre_spawn_v = (H.dota_time(now) < (wb_v * 420 + 0.6))
 		if (not pre_spawn_v) and tgt.shrine and H.is_wisdom_shrine_ready(tgt.shrine) == false then
 			f.wisdom_claimed[tgt.id] = wb_v
@@ -13956,10 +14210,29 @@ function H.step_safe_for_tp(me, now)
 	return false
 end
 
+function H.backoff_wisdom_shrine(f, id, w_bkt, now)
+	f.wisdom_retry_at = f.wisdom_retry_at or {}
+	f.wisdom_retry_bkt = f.wisdom_retry_bkt or {}
+	f.wisdom_retry_cnt = f.wisdom_retry_cnt or {}
+	if f.wisdom_retry_bkt[id] ~= w_bkt then
+		f.wisdom_retry_bkt[id] = w_bkt
+		f.wisdom_retry_cnt[id] = 0
+	end
+	local cnt = (f.wisdom_retry_cnt[id] or 0) + 1
+	f.wisdom_retry_cnt[id] = cnt
+	if cnt >= 3 then
+		f.wisdom_claimed[id] = w_bkt
+		f.wisdom_retry_at[id] = 0
+	else
+		f.wisdom_retry_at[id] = now + 20.0
+	end
+end
+
 function H.tick_fountain(me, now)
 	local f = state.farm
 	f.fsm = "FOUNTAIN"
 	f.status_text = L("tnk_pill_fountain")
+	f.decision_key = "tnk_why_fountain_regen"
 	f.target_badge = ""
 	if H.is_channeling(me, now) or now < (f.next_order_at or 0) then return end
 
@@ -15108,7 +15381,7 @@ function H.tick_autofarm(me, now)
 			local tp_miss_f = keen_ok_f and math.max(0, k_cost_f - mana) or math.max(0, (r_cost_f + k_cost_f) - mana)
 			local rch_f = H.get_rearm_channel_time(me, rearm)
 			local m_reg_f = math.max(2.0, NPC.GetManaRegen(me) or 4.0)
-			local wait_tp_t = (tp_miss_f / m_reg_f) + (keen_ok_f and 3.0 or (rch_f + 3.0))
+			local wait_tp_t = (tp_miss_f / m_reg_f) + (keen_ok_f and H.get_keen_channel_time(me, keen, false) or (rch_f + H.get_keen_channel_time(me, keen, false)))
 			local walk_home_t = H.dist2d(me_pos, fpos) / math.max(280, NPC.GetMoveSpeed(me) or 310)
 			if H.can_cast(keen, me) then
 				if H.cast_pos(me, keen, fpos) then
@@ -15289,8 +15562,17 @@ function H.tick_autofarm(me, now)
 				f.wisdom_arrived_at = now
 			end
 			local el_w = now - f.wisdom_arrived_at
-			f.target_badge = string.format("XP %.1fs", math.max(0, 3.3 - el_w))
-			if el_w >= 3.35 then
+			local cap_w = (w_rdy_live == true) and 7.5 or 3.3
+			f.target_badge = string.format("XP %.1fs", math.max(0, cap_w - el_w))
+			if w_rdy_live == true then
+				if el_w >= 7.5 then
+					H.backoff_wisdom_shrine(f, tgt.id, w_bkt_now, now)
+					f.wisdom_arrived_at = 0
+					H.set_farm_target(nil, now)
+					f.next_decide_at = 0
+					return
+				end
+			elseif el_w >= 3.35 then
 				f.wisdom_claimed[tgt.id] = w_bkt_now
 				f.wisdom_arrived_at = 0
 				H.set_farm_target(nil, now)
@@ -15309,7 +15591,7 @@ function H.tick_autofarm(me, now)
 			return
 		end
 		if (now - (f.wisdom_started_at or now)) >= 10.5 or (now - (f.wisdom_progress_at or now)) >= 3.0 then
-			f.wisdom_claimed[tgt.id] = w_bkt_now
+			H.backoff_wisdom_shrine(f, tgt.id, w_bkt_now, now)
 			f.wisdom_arrived_at = 0
 			H.set_farm_target(nil, now)
 			f.next_decide_at = 0
@@ -16699,6 +16981,14 @@ function H.tick_background(me, now)
 		local stacks_tot = tp and (tp.camps_stacked or 0) or 0
 		if not f.sess_init then
 			H.reset_gpm_session(now)
+		elseif f.sess_has_tp and tp == nil then
+			f.sess_last_tick = now
+		elseif (not f.sess_has_tp) and tp ~= nil then
+			f.sess_has_tp = true
+			f.sess_prev_farm = farm_g
+			f.sess_prev_earned = earned_tot
+			f.sess_prev_lh, f.sess_prev_xp, f.sess_prev_st = lh_tot, xp_tot, stacks_tot
+			f.sess_last_tick = now
 		else
 			local step = (f.sess_last_tick and now > f.sess_last_tick) and math.min(1.0, now - f.sess_last_tick) or 0
 			if farm_g < (f.sess_prev_farm or 0) then
@@ -17158,6 +17448,53 @@ function H.draw_status_hud(scr)
 		Render.Text(R.font_fa, 12, glyph, Vec2(math.floor(ax + (edge_w - size.x) * 0.5), cy - 6), H.panel_alpha(ink, arrow))
 		if docked then
 			h.status_btns[#h.status_btns + 1] = { id = "fold", x = ax, y = py, w = edge_w, h = hh }
+		end
+	end
+	if fade > 0.8 and (not h.drag_target) and Input.IsCursorInRect(px, py, w, hh) then
+		local over_btn = false
+		for bi = 1, #h.status_btns do
+			local b = h.status_btns[bi]
+			if b.id ~= "toggle_farm" and Input.IsCursorInRect(b.x, b.y, b.w, b.h) then
+				over_btn = true
+				break
+			end
+		end
+		if not over_btn then
+			local why_key
+			if state.escape.active then
+				local er = th.escape_reason
+				if er == "MANUAL" then why_key = "tnk_why_esc_manual"
+				elseif er == "AOE" then why_key = "tnk_why_esc_aoe"
+				elseif er == "PROJ" then why_key = "tnk_why_esc_proj"
+				elseif er == "TP" then why_key = "tnk_why_esc_tp"
+				elseif er == "VISION" then why_key = "tnk_why_esc_vision"
+				elseif er == "INVIS" or (type(er) == "string" and er:find("INVIS", 1, true)) then why_key = "tnk_why_esc_invis"
+				else why_key = "tnk_why_esc_enemy"
+				end
+			elseif not on then
+				why_key = "tnk_why_off"
+			elseif f.fsm == "PAUSE" then
+				why_key = "tnk_why_manual_pause"
+			elseif f.fsm == "FOUNTAIN" then
+				why_key = f.pair_mana_blocked and "tnk_why_pair_mana_home" or "tnk_why_fountain_regen"
+			elseif type(f.decision_key) == "string" and f.decision_key ~= "" then
+				why_key = f.decision_key
+			else
+				why_key = "tnk_why_wait_respawn"
+			end
+			local l2 = L(why_key)
+			local w1 = H.text_size(R.font_b, 11, st_txt).x
+			local w2 = H.text_size(R.font_n, 10, l2).x
+			local tw_t = math.min(scr.x - 12, math.max(w1, w2) + 16)
+			local th_t = 38
+			local tx = H.clamp(px, 6, scr.x - tw_t - 6)
+			local ty = (py + hh + 6 + th_t <= scr.y - 6) and (py + hh + 6) or math.max(6, py - th_t - 6)
+			Render.FilledRect(Vec2(tx, ty), Vec2(tx + tw_t, ty + th_t), Color(12, 14, 18, 245), 6, Enum.DrawFlags.RoundCornersAll)
+			Render.Rect(Vec2(tx, ty), Vec2(tx + tw_t, ty + th_t), Color(255, 255, 255, 42), 6, Enum.DrawFlags.RoundCornersAll, 1)
+			Render.PushClip(Vec2(tx + 4, ty), Vec2(tx + tw_t - 4, ty + th_t), true)
+			Render.Text(R.font_b, 11, st_txt, Vec2(tx + 8, ty + 5), st_col)
+			Render.Text(R.font_n, 10, l2, Vec2(tx + 8, ty + 21), Color(185, 192, 204, 240))
+			Render.PopClip()
 		end
 	end
 end
@@ -18809,18 +19146,43 @@ function H.upd_install(target_ver, manual)
 			H.upd_refresh_ui()
 			return
 		end
-		local path_low = path:lower()
+		local target_ver_t = H.upd_parse_ver(target_ver)
 		local all_files = H.upd_scan_files(true)
 		for i = 1, #all_files do
 			local f = all_files[i]
-			if f.path:lower() ~= path_low then
-				if os and type(os.remove) == "function" and H.upd_path_safe(f.path) then
-					os.remove(f.path)
+			if not H.upd_same_script_entry(path, f.path, f.name) then
+				local preserve = false
+				if target_ver_t then
+					local vcmp = H.upd_ver_cmp(f.ver_t, target_ver_t)
+					if vcmp > 0 then
+						preserve = true
+					elseif vcmp == 0 then
+						local dup_bytes = H.upd_read_file(f.path)
+						if dup_bytes and dup_bytes ~= body then
+							preserve = true
+						end
+					end
 				end
-				if H.upd_read_file(f.path) == nil and Log and type(Log.Write) == "function" then
-					Log.Write("[" .. K.SCRIPT_TITLE .. "] Cleaned duplicate after update: " .. f.name)
+				if preserve then
+					if Log and type(Log.Write) == "function" then
+						Log.Write("[" .. K.SCRIPT_TITLE .. "] Preserved duplicate after update: " .. f.name .. " (" .. f.ver .. ")")
+					end
+				elseif H.upd_quarantine_dup(f.path) and Log and type(Log.Write) == "function" then
+					Log.Write("[" .. K.SCRIPT_TITLE .. "] Quarantined duplicate after update: " .. f.name)
 				end
 			end
+		end
+		if H.upd_read_file(path) ~= body then
+			H.upd_write_file(path, body)
+		end
+		if H.upd_read_file(path) ~= body then
+			if Log and type(Log.Write) == "function" then
+				Log.Write("[" .. K.SCRIPT_TITLE .. "] Installed file missing after cleanup: " .. tostring(path or "nil"))
+			end
+			u.st = "nowrite"
+			u.err = "write"
+			H.upd_refresh_ui()
+			return
 		end
 		H.upd_kv_set("upd_post_ver", target_ver)
 		u.st = "ready"
@@ -20828,13 +21190,6 @@ end
 
 function H.find_danger_exit_pos(me, me_pos, zones, prefer_pos, urgent_only, allow_blink_over_traps)
 	if not me or not me_pos or not zones or #zones == 0 then return nil, false end
-	if NPC.IsStunned(me)
-		or NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_ROOTED)
-		or NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_HEXED)
-		or NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_NIGHTMARED)
-	then
-		return nil, false
-	end
 	local me_bkb = H.me_has_debuff_immune(me)
 	local me_sil = (NPC.IsSilenced and NPC.IsSilenced(me) == true) or false
 	local active_z = {}
@@ -20859,6 +21214,13 @@ function H.find_danger_exit_pos(me, me_pos, zones, prefer_pos, urgent_only, allo
 		end
 	end
 	if #active_z == 0 then return nil, false end
+	if NPC.IsStunned(me)
+		or NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_ROOTED)
+		or NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_HEXED)
+		or NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_NIGHTMARED)
+	then
+		return nil, any_urgent
+	end
 	local enc_traps = {}
 	if not allow_blink_over_traps then
 		local traps = state.combat and state.combat.danger_traps or {}
@@ -20868,7 +21230,7 @@ function H.find_danger_exit_pos(me, me_pos, zones, prefer_pos, urgent_only, allo
 			end
 		end
 		if #enc_traps == 0 and NPC.HasModifier(me, "modifier_disruptor_kinetic_field") then
-			return nil, false
+			return nil, any_urgent
 		end
 	end
 	local bx, by, bl = H.norm2d(sum_x, sum_y)
@@ -21101,7 +21463,7 @@ function H.calc_laser_hero_dmg(me, target, chk)
 	local hp_eff = chk.hp or 0
 	if has_scep and not chk.bkb then
 		local sp = Ability.GetLevelSpecialValueFor(laser, "scepter_reduction_pct") or 9
-		if type(sp) ~= "number" or sp < 0 or sp > 25 then sp = 9 end
+		if type(sp) ~= "number" or sp <= 0 or sp > 25 then sp = 9 end
 		hp_eff = hp_eff * (1 - sp * 0.01)
 	end
 	local need = hp_eff + (chk.all_bar or 0)
@@ -21172,6 +21534,16 @@ function H.calc_hero_combo_burst(me, target, chk)
 	local laser_counted = false
 	local use_it = ui.cmb_use_items
 	local hull_b = H.combat_hull_pad(me, target)
+	if tgt_ok and (not lotus_block) and use_it and use_it:Get("tnk_ci_hex") and not H.combat_should_skip_hex(chk) then
+		local hx = NPC.GetItem(me, "item_sheepstick", true)
+		if hx and H.can_cast(hx, me) and dist <= H.combat_cast_range(me, hx, 800) + hull_b then
+			local mc_hx = (Ability.GetManaCost and Ability.GetManaCost(hx)) or 0
+			if type(mc_hx) ~= "number" then mc_hx = 0 end
+			if rem_m >= mc_hx then
+				rem_m = rem_m - mc_hx
+			end
+		end
+	end
 	local laser = NPC.GetAbility(me, "tinker_laser")
 	if tgt_ok and laser and H.can_cast(laser, me) and (not chk.block_reflect) and (not bm_block) and (not lotus_block or chk.is_laser_lethal) and dist <= H.combat_cast_range(me, laser, 600) + hull_b then
 		local mc_l = (Ability.GetManaCost and Ability.GetManaCost(laser)) or 0
@@ -21231,7 +21603,9 @@ function H.calc_hero_combo_burst(me, target, chk)
 	local net_tot = math.max(0, (pure_tot + rem_mag) - (chk.all_bar or 0))
 	local hp_eff = chk.hp or 0
 	if laser_counted and NPC.HasScepter and NPC.HasScepter(me) then
-		hp_eff = hp_eff * 0.91
+		local sp = (laser and Ability.GetLevelSpecialValueFor and Ability.GetLevelSpecialValueFor(laser, "scepter_reduction_pct")) or 9
+		if type(sp) ~= "number" or sp <= 0 or sp > 25 then sp = 9 end
+		hp_eff = hp_eff * (1 - sp * 0.01)
 	end
 	return net_tot, net_tot >= hp_eff
 end
@@ -21737,7 +22111,9 @@ function H.combat_pop_linken(me, target, chk, dist, now)
 			if try_pop(dg, 700, true) then return true end
 		elseif choice == "tnk_lnk_hex" and not (resp_lotus and chk.lotus) then
 			local hx = NPC.GetItem(me, "item_sheepstick", true)
-			if try_pop(hx, 800, true) then return true end
+			if try_pop(hx, 800, true) then
+				return true
+			end
 		end
 	end
 	return false
@@ -22502,6 +22878,9 @@ function H.combat_cast_items(me, target, chk, style, dist, now, item_phase)
 		local cd_b = Ability.GetCooldown(ab) or 0
 		if H.cast_target(me, ab, target, true, "tnk_cmb") then
 			H.combat_mark_item_cast(anm, now)
+			if anm == "item_sheepstick" then
+				state.combat.hex_cast_tgt = target
+			end
 			H.combat_lock_instant_item(me, ab, cd_b, chk.pos, now)
 			H.trace_combat(now, anm, target, "CAST", style)
 			return true
@@ -22521,7 +22900,7 @@ function H.combat_cast_items(me, target, chk, style, dist, now, item_phase)
 		end
 		if chk.eb_hold and not chk.ethereal and ui.cmb_use_items:Get("tnk_ci_eblade") then
 			local hex_at = state.combat.item_cast_at and state.combat.item_cast_at["item_sheepstick"]
-			if hex_at and (now - hex_at) < 0.14 then
+			if state.combat.hex_cast_tgt == target and hex_at and (now - hex_at) < 0.14 then
 				local eb = NPC.GetItem(me, "item_ethereal_blade", true)
 				if eb and H.can_cast(eb, me) and not H.combat_item_debounced("item_ethereal_blade", now) and not chk.linken and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) and not bm_block and dist <= H.combat_cast_range(me, eb, 800) + hull_i then
 					return true
@@ -22797,8 +23176,28 @@ function H.combat_try_rearm(me, now)
 		return false
 	end
 	do
+		local slot_info_r = K.COMBAT_SLOTS[state.combat.slot]
+		local cur_style_r = state.combat.resolved_style or (slot_info_r and slot_info_r.kind) or ""
+		local dagon_enabled_r = false
+		if cur_style_r == "custom" then
+			local sl_r = H.combat_get_custom_slot and H.combat_get_custom_slot(state.combat.slot) or nil
+			local acts_r = sl_r and sl_r.actions or nil
+			if acts_r then
+				for ai = 1, #acts_r do
+					if acts_r[ai] == "rearm" then
+						break
+					end
+					if acts_r[ai] == "dagon" then
+						dagon_enabled_r = true
+						break
+					end
+				end
+			end
+		elseif ui.cmb_use_items and ui.cmb_use_items:Get("tnk_ci_dagon") then
+			dagon_enabled_r = true
+		end
 		local eb_t = state.combat.eblade_tgt
-		if eb_t and Entity.IsNPC(eb_t) and now < (state.combat.eblade_flight_until or 0) and Entity.IsAlive(eb_t) and not Entity.IsDormant(eb_t)
+		if dagon_enabled_r and eb_t and Entity.IsNPC(eb_t) and now < (state.combat.eblade_flight_until or 0) and Entity.IsAlive(eb_t) and not Entity.IsDormant(eb_t)
 			and not NPC.HasModifier(eb_t, "modifier_item_ethereal_blade_ethereal")
 			and not NPC.HasState(eb_t, Enum.ModifierState.MODIFIER_STATE_ATTACK_IMMUNE)
 			and not NPC.HasState(eb_t, Enum.ModifierState.MODIFIER_STATE_INVULNERABLE)
@@ -22808,15 +23207,13 @@ function H.combat_try_rearm(me, now)
 			local dg_f = H.combat_find_dagon(me)
 			local mp_r = Entity.GetAbsOrigin(me)
 			local tp_r = Entity.GetAbsOrigin(eb_t)
-			if dg_f and H.can_cast(dg_f, me) and mp_r and tp_r and H.dist2d(mp_r, tp_r) <= H.combat_cast_range(me, dg_f, 700) + H.combat_hull_pad(me, eb_t) then
+			if dg_f and H.can_cast(dg_f, me) and not H.combat_item_debounced(Ability.GetName(dg_f), now) and mp_r and tp_r and H.dist2d(mp_r, tp_r) <= H.combat_cast_range(me, dg_f, 700) + H.combat_hull_pad(me, eb_t) then
 				return false
 			end
 		end
-		local slot_info_r = K.COMBAT_SLOTS[state.combat.slot]
-		local cur_style_r = state.combat.resolved_style or (slot_info_r and slot_info_r.kind) or ""
-		if cur_style_r ~= "custom" and cur_style_r ~= "siege" then
+		if cur_style_r ~= "custom" and cur_style_r ~= "siege" and dagon_enabled_r then
 			local tgt_r = state.combat.target
-			if tgt_r and Entity.IsAlive(tgt_r) and not Entity.IsDormant(tgt_r) and ui.cmb_use_items and ui.cmb_use_items:Get("tnk_ci_dagon") then
+			if tgt_r and Entity.IsAlive(tgt_r) and not Entity.IsDormant(tgt_r) then
 				local dg_r = H.combat_find_dagon(me)
 				if dg_r and H.can_cast(dg_r, me) and not H.combat_item_debounced(Ability.GetName(dg_r), now) then
 					local mp_r = Entity.GetAbsOrigin(me)
@@ -25063,7 +25460,11 @@ function H.combat_exec_action(me, target, chk, dist, act_id, now, req_r)
 		end
 		return false
 	elseif act_id == "hex" then
-		return (not chk.hexed) and try_t(NPC.GetItem(me, "item_sheepstick", true), 800, true, true, false, 0.03)
+		if (not chk.hexed) and try_t(NPC.GetItem(me, "item_sheepstick", true), 800, true, true, false, 0.03) then
+			state.combat.hex_cast_tgt = target
+			return true
+		end
+		return false
 	elseif act_id == "eblade" then
 		local eb = not chk.eb_hold and NPC.GetItem(me, "item_ethereal_blade", true) or nil
 		if (not chk.ethereal) and try_t(eb, 800, true, true, true, 0.03) then
