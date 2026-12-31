@@ -494,6 +494,17 @@ local localization = qLocalization.new({
 		tnk_why_wait_respawn = "Waiting for neutral camps to respawn or next safe wave",
 		tnk_why_fountain_regen = "Refilling HP, mana, or Bottle charges at Fountain",
 		tnk_why_stack_plan = "Timing camp pull for the :00 stack window",
+		tnk_farm_path = "Planned route",
+		tnk_farm_land = "Ground",
+		tnk_farm_budget = "Mana %d / %d needed, including %d to get home",
+		tnk_farm_skip = "Holding %s to save %d mana",
+		tnk_farm_pull = "Pull in %.1f s, extra camp value ~%d gold",
+		tnk_farm_credit = "The game credited %d stacks",
+		tnk_farm_growth = "New creeps seen alongside the old group. Credit pending",
+		tnk_farm_unknown = "Last stack unconfirmed",
+		tnk_farm_check_w = "Waiting for March confirmation",
+		tnk_farm_check_s = "Waiting for the Shiva blast",
+		tnk_farm_probe = "Debug estimate %.0f of %.0f gold, %d creeps at risk",
 		tnk_why_pre_respawn = "Pre-positioning for the :00 camp respawn",
 		tnk_why_best_pair = "Highest-GPM safe double camp selected",
 		tnk_why_best_camp = "Highest-GPM safe jungle camp selected",
@@ -777,7 +788,7 @@ local localization = qLocalization.new({
 		tnk_combat_show_custom = "Show Custom Slots on Bar",
 		tnk_combat_show_custom_tip = "Shows Custom Constructor Slots 5-7 on the Slot Bar. Disable to keep only the 4 main styles.",
 		tnk_inv_item_badges = "Inventory ON/OFF Badges",
-		tnk_inv_item_badges_tip = "Toggle Combat items on your own hero only. Alt-click always goes to the game. Bloodstone, Lotus and Shroud share Sustain.",
+		tnk_inv_item_badges_tip = "Toggle Combat items on your own hero only. Alt-click always goes to the game. Bloodstone, Lotus and Shroud share Sustain. In slots 5-7 a click temporarily mutes the action in this slot only, including Linken's breaks. The saved sequence stays intact.",
 		tnk_gear_inv_badges = "Inventory Badges Options",
 		tnk_inv_ctrl_toggle = "Ctrl+Click to Toggle Item",
 		tnk_inv_ctrl_toggle_tip = "Requires holding Ctrl when clicking an inventory slot so normal clicks never toggle items.",
@@ -811,7 +822,11 @@ local localization = qLocalization.new({
 		tnk_combat_respect_bm = "Respect Blade Mail",
 		tnk_combat_respect_bm_tip = "Holds heavy burst nukes into active Blade Mail when Tinker HP is below 55%.",
 		tnk_combat_items_list = "Combat Items",
+		tnk_combat_charges = "Optional charge items",
+		tnk_combat_charges_tip = "Off by default. In Burst and Lock, including Auto, use charges on real enemies after main spells. Distiller targets the enemy directly. Grenade requires a reliable aim and more than 55% HP after costs.",
 		tnk_cmb_use_items_tip = "Drag for priority. Sustain enables Bloodstone. In Custom also add Bloodstone to the sequence.",
+		tnk_combat_neutrals = "Neutral items in combos",
+		tnk_combat_neutrals_tip = "Choose which offensive neutrals Combat may use. Offensive Neutrals in Combat Items is the master switch. Farm and escape have separate settings.",
 		tnk_bs_health = "Bloodstone below HP",
 		tnk_bs_health_tip = "0% uses the style threshold (55%, Siege 72%). Other values override it for all styles. Requires Sustain and combat contact. Full HP never triggers.",
 		tnk_gear_citems = "Combat Items Selection",
@@ -1154,6 +1169,17 @@ local localization = qLocalization.new({
 		tnk_why_wait_respawn = "Ожидание респавна кемпов или следующей безопасной пачки",
 		tnk_why_fountain_regen = "Восстановление HP, маны или зарядов Боттла на фонтане",
 		tnk_why_stack_plan = "Подготовка стака кемпа к окну :00",
+		tnk_farm_path = "Маршрут",
+		tnk_farm_land = "По земле",
+		tnk_farm_budget = "Мана %d из %d нужных, включая %d на возврат",
+		tnk_farm_skip = "Пропускаю %s, сохраняю %d маны",
+		tnk_farm_pull = "До отвода %.1f с, новая пачка даст около %d золота",
+		tnk_farm_credit = "Игра начислила стаки ×%d",
+		tnk_farm_growth = "Видны старые и новые крипы. Зачет не подтвержден",
+		tnk_farm_unknown = "Последний стак не подтвержден",
+		tnk_farm_check_w = "Жду подтверждения March",
+		tnk_farm_check_s = "Жду попадания волны Shiva",
+		tnk_farm_probe = "Прогноз отладки %.0f из %.0f золота, под угрозой %d крипов",
 		tnk_why_pre_respawn = "Заранее выходим на позицию к респавну :00",
 		tnk_why_best_pair = "Выбран самый выгодный безопасный двойной кемп",
 		tnk_why_best_camp = "Выбран самый выгодный безопасный лесной кемп",
@@ -1437,7 +1463,7 @@ local localization = qLocalization.new({
 		tnk_combat_show_custom = "Показать слоты Конструктора",
 		tnk_combat_show_custom_tip = "Показывает кастомные слоты 5-7 на панели. Выключите, чтобы оставить только 4 основных стиля.",
 		tnk_inv_item_badges = "Переключатель шмоток в инвентаре",
-		tnk_inv_item_badges_tip = "Переключатели комбо только при просмотре своего героя. Alt-клик всегда уходит игре. Bloodstone, Lotus и Shroud используют общий сейв-сустейн.",
+		tnk_inv_item_badges_tip = "Переключатели комбо только при просмотре своего героя. Alt-клик всегда уходит игре. Bloodstone, Lotus и Shroud используют общий сейв-сустейн. В слотах 5-7 клик временно отключает действие только в выбранном слоте, включая сбитие Линки. Сохраненная цепочка остается прежней.",
 		tnk_gear_inv_badges = "Настройки бейджей инвентаря",
 		tnk_inv_ctrl_toggle = "Переключать через Ctrl+Клик",
 		tnk_inv_ctrl_toggle_tip = "Требует зажать Ctrl при клике на предмет в инвентаре, чтобы случайные клики не переключали его.",
@@ -1471,7 +1497,11 @@ local localization = qLocalization.new({
 		tnk_combat_respect_bm = "Учитывать Blade Mail",
 		tnk_combat_respect_bm_tip = "Придерживает сильный прокаст в активную БМ, если у Тинкера меньше 55% HP.",
 		tnk_combat_items_list = "Боевые предметы",
+		tnk_combat_charges = "Предметы с зарядами",
+		tnk_combat_charges_tip = "По умолчанию выключены. В Burst и Lock, включая Авто, применяются по реальным героям после основных кнопок. Distiller применяется в цель. Для гранаты нужен надежный прицел и запас выше 55% HP после затрат.",
 		tnk_cmb_use_items_tip = "Перетащите для смены приоритета. Сейв-сустейн разрешает Bloodstone. В Custom добавьте Bloodstone в цепочку.",
+		tnk_combat_neutrals = "Нейтралки в комбо",
+		tnk_combat_neutrals_tip = "Разрешите отдельные предметы. Общий переключатель находится в списке боевых предметов. Фарм и спасение настраиваются отдельно.",
 		tnk_bs_health = "Bloodstone при HP ниже",
 		tnk_bs_health_tip = "0% оставляет порог стиля (55%, в осаде 72%). Остальные значения задают общий порог. Нужны сейв-сустейн и контакт с врагом. При полном HP не срабатывает.",
 		tnk_gear_citems = "Выбор боевых предметов",
@@ -1635,6 +1665,7 @@ local UI = localization.WrapLibrary(Menu)
 local L = localization.Get
 
 local K = {
+	COMBAT_NEUTRALS = { "item_brick", "item_crippling_crossbow", "item_psychic_headband", "item_jidi_pollen_bag", "item_heavy_blade", "item_riftshadow_prism", "item_demonicon" },
 	AUTO_NEUTRAL_ITEMS = {
 		item_ash_legion_shield = { "Ash Legion Shield", "ns", "ne" },
 		item_kobold_cup = { "Kobold Cup", "nm", "ne" },
@@ -1661,23 +1692,46 @@ local K = {
 	SCRIPT_TITLE = "Tinker Pro",
 	DB_KEY = "tinker_pro",
 	FINGERPRINT_KEY = "tnk_group_main",
-	VERSION = "v1.2.19",
+	VERSION = "v1.2.20",
 	DUP_GUARD_MIN_VER = { 1, 0, 0 },
 	CHANGELOG = {
 		ru = {
-			"Усилена безопасность автообновления: нормализация путей исключает удаление собственной копии при смешении относительного и абсолютного пути, старые дубликаты безопасно переносятся в .bak, а после очистки обязательно перепроверяется целостность установленного файла.",
-			"Исправлены простои автофарма и маршрутизация: в конце минуты при нехватке времени на пару выбирается быстрая одиночная половина, недостижимый по времени стак больше не блокирует фарм живых кемпов, добавлена проверка опасности на середине маршрута при любом ТП, пропуск мертвых вышек и захваченных аванпостов, учет таланта 20 уровня на скорость Keen Teleport и повторные попытки для Алтаря мудрости.",
-			"Улучшен Смарт-Эскейп и защита от сбоев: обнаружение опасных зон работает даже в руте, стане и Kinetic Field, соблюдаются выключенные предметы и прыжок турелями, игнорируются уже задодженные снаряды, убран лишний поиск Блинка после отправки из циклона, а подсчет GPM устойчив к кратковременной недоступности данных игрока.",
-			"Исправлены тайминги комбо и добавлена подсказка решений автофарма: расчет летального прокаста учитывает ману на Hex и реальное снижение HP от Аганима, убрано ожидание полета Ethereal Blade при выключенном Dagon, ожидание после Hex привязано к конкретной цели, а при наведении на плашку статуса отображается причина текущего решения."
+			"Автофарм сохраняет ману на March, Rearm и возврат. Учитывает время полета волны Shiva и не тратит лишний March, если ее урона хватает.",
+			"Живые крипы важнее пустого кеша. При выборе стака учитываются ожидание, обратный путь и время зачистки. Отвод проверяет цель выстрела.",
+			"Отмененный March больше не засчитывается. В подсказке статуса видны маршрут, запас маны и результат стака. Исправлен расчет GPM при пропаже статистики.",
+			"В слотах 5-7 метка предмета временно отключает его только в выбранном комбо. Порядок сохраняется. Расчет урона учитывает ману по шагам до Rearm.",
+			"Добавлен раздельный выбор боевых нейтралок. Blood Grenade и Essence Distiller доступны по желанию и изначально выключены.",
+			"Уточнены проверки Auto Blind, Bottle и ожидания Dagon при смене цели. Инвентарь подтверждает клик при отпускании. Названия клавиш обновляются при смене языка.",
 		},
 		en = {
-			"Hardened auto-updater safety: normalized path comparison prevents deleting the active copy when relative and absolute paths mix, old duplicates are safely quarantined to .bak, and the installed file is verified after cleanup.",
-			"Fixed Auto-Farm idle gaps and routing: when a double camp misses the :00 respawn a fast solo half is taken instead, unreachable stack pulls no longer block live camps, midpoint danger is checked on all TP routes, dead towers and lost outposts are skipped, the level 20 Keen Teleport channel talent is accounted for, and Wisdom Shrine retries instead of giving up for 7 minutes.",
-			"Improved Smart Escape and stability: urgent danger zones are detected even while rooted, stunned, or trapped in Kinetic Field, disabled items and turret-jump toggles are respected, evaded projectiles are ignored, redundant post-cyclone Blink searches stop after sending, and GPM tracking ignores transient missing player stats.",
-			"Fixed combo math and added status decision tooltip: lethal burst calc deducts ready Hex mana and reads live Scepter HP reduction, Rearm no longer waits for Ethereal Blade flight without Dagon, Hex micro-wait is scoped to the cast target, and hovering the Status Pill explains the current Auto-Farm or Escape decision."
+			"Auto-Farm reserves mana for March, Rearm and the return trip. It waits for a lethal Shiva wave before spending another March.",
+			"Visible creeps take priority over an empty cache. Stack planning accounts for waiting, walking back and clearing. Pulls check the actual attack target.",
+			"Cancelled March casts no longer count. Hover over the status bar for the planned route, mana and stack results. Fixed GPM tracking across missing samples.",
+			"Inventory badges in slots 5-7 temporarily mute items in the selected combo without editing the saved sequence. Damage estimates follow the action order up to Rearm.",
+			"Added individual offensive neutral preferences. Blood Grenade and Essence Distiller are available as optional items, both off by default.",
+			"Improved Auto Blind, Bottle and Dagon wait checks on target changes. Inventory clicks confirm on release. Bind names now follow the selected language.",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.2.20",
+			ru = {
+				"Автофарм сохраняет ману на March, Rearm и возврат. Учитывает время полета волны Shiva и не тратит лишний March, если ее урона хватает.",
+				"Живые крипы важнее пустого кеша. При выборе стака учитываются ожидание, обратный путь и время зачистки. Отвод проверяет цель выстрела.",
+				"Отмененный March больше не засчитывается. В подсказке статуса видны маршрут, запас маны и результат стака. Исправлен расчет GPM при пропаже статистики.",
+				"В слотах 5-7 метка предмета временно отключает его только в выбранном комбо. Порядок сохраняется. Расчет урона учитывает ману по шагам до Rearm.",
+				"Добавлен раздельный выбор боевых нейтралок. Blood Grenade и Essence Distiller доступны по желанию и изначально выключены.",
+				"Уточнены проверки Auto Blind, Bottle и ожидания Dagon при смене цели. Инвентарь подтверждает клик при отпускании. Названия клавиш обновляются при смене языка.",
+			},
+			en = {
+				"Auto-Farm reserves mana for March, Rearm and the return trip. It waits for a lethal Shiva wave before spending another March.",
+				"Visible creeps take priority over an empty cache. Stack planning accounts for waiting, walking back and clearing. Pulls check the actual attack target.",
+				"Cancelled March casts no longer count. Hover over the status bar for the planned route, mana and stack results. Fixed GPM tracking across missing samples.",
+				"Inventory badges in slots 5-7 temporarily mute items in the selected combo without editing the saved sequence. Damage estimates follow the action order up to Rearm.",
+				"Added individual offensive neutral preferences. Blood Grenade and Essence Distiller are available as optional items, both off by default.",
+				"Improved Auto Blind, Bottle and Dagon wait checks on target changes. Inventory clicks confirm on release. Bind names now follow the selected language.",
+			},
+		},
 		{
 			ver = "v1.2.19",
 			ru = {
@@ -2282,6 +2336,8 @@ local K = {
 		{ id = "bloodstone", code = "v", key = "tnk_act_bloodstone", icon = "panorama/images/items/bloodstone_png.vtex_c" },
 	},
 	HUD_INV_ITEMS = {
+		item_blood_grenade = { w = "cmb_charges", item = "Blood Grenade", charges = true },
+		item_essence_distiller = { w = "cmb_charges", item = "Essence Distiller", charges = true },
 		item_sheepstick = { w = "cmb_use_items", item = "tnk_ci_hex" },
 		item_starforge = { w = "cmb_use_items", item = "tnk_ci_starforge" },
 		item_meteor_hammer = { w = "cmb_use_items", item = "tnk_ci_starforge" },
@@ -3532,6 +3588,21 @@ end
 
 local ui = {}
 
+function H.refresh_bind_names()
+	local function rename(bind, key, toggle)
+		if not bind or type(bind.Properties) ~= "function" then return end
+		if toggle then bind:Properties(L(key), nil, true) else bind:Properties(L(key)) end
+	end
+	rename(ui.farm_key, "tnk_bind_farm_name", true)
+	rename(ui.escape_key, "tnk_bind_escape_name")
+	rename(ui.map_key, "tnk_bind_map_name")
+	rename(ui.dodge_panel_key, "tnk_bind_dodge_name")
+	rename(ui.combat_key, "tnk_bind_combat_name")
+	rename(ui.march_spam_key, "tnk_bind_mspam_name")
+	rename(ui.combat_slot_next, "tnk_bind_slot_next")
+	rename(ui.combat_slot_prev, "tnk_bind_slot_prev")
+end
+
 do
 	local tab = UI.Create("Heroes", "Hero List", K.TAB_NAME)
 	tab:Image(K.HERO_ICON)
@@ -3571,7 +3642,6 @@ do
 
 	ui.farm_key = g_farm:Bind("tnk_farm_key", Enum.ButtonCode.KEY_6, "\u{e1c1}")
 	ui.farm_key:ToolTip("tnk_farm_key_tip")
-	ui.farm_key:Properties(L("tnk_bind_farm_name"), nil, true)
 
 	ui.farm_strict_lock = g_farm:Switch("tnk_farm_strict_lock", false, "\u{f023}")
 	ui.farm_strict_lock:ToolTip("tnk_farm_strict_lock_tip")
@@ -3720,7 +3790,6 @@ do
 
 	ui.escape_key = g_safety:Bind("tnk_escape_key", Enum.ButtonCode.KEY_NONE, "\u{e1c1}")
 	ui.escape_key:ToolTip("tnk_escape_key_tip")
-	ui.escape_key:Properties(L("tnk_bind_escape_name"))
 
 	ui.caution_level = g_safety:Combo("tnk_caution_level", { "tnk_caut_greedy", "tnk_caut_balanced", "tnk_caut_safe" }, 1)
 	ui.caution_level:Icon("\u{f3ed}")
@@ -3760,7 +3829,6 @@ do
 	ui.map_show_towers:ToolTip("tnk_map_show_towers_tip")
 	ui.map_key = g_visuals:Bind("tnk_map_key", Enum.ButtonCode.KEY_NONE, "\u{e1c1}")
 	ui.map_key:ToolTip("tnk_map_key_tip")
-	ui.map_key:Properties(L("tnk_bind_map_name"))
 	ui.hud_gpm = g_visuals:Switch("tnk_hud_gpm", true, "\u{f201}")
 	ui.hud_gpm:ToolTip("tnk_hud_gpm_tip")
 	local g_gpm = ui.hud_gpm:Gear("tnk_gear_gpm")
@@ -3805,7 +3873,6 @@ do
 	ui.dodge_enable:ToolTip("tnk_dodge_enable_tip")
 	ui.dodge_panel_key = g_dodge:Bind("tnk_dodge_panel_key", Enum.ButtonCode.KEY_NONE, "\u{e1c1}")
 	ui.dodge_panel_key:ToolTip("tnk_dodge_panel_key_tip")
-	ui.dodge_panel_key:Properties(L("tnk_bind_dodge_name"))
 	ui.dodge_panel_open = g_dodge:Switch("tnk_dodge_panel_open", false, "\u{f0ca}")
 	ui.dodge_panel_open:ToolTip("tnk_dodge_panel_open_tip")
 	ui.dodge_invis_safe = g_dodge:Switch("tnk_dodge_invis_safe", true, "\u{f070}")
@@ -3839,10 +3906,8 @@ do
 	ui.combat_enable:ToolTip("tnk_combat_enable_tip")
 	ui.combat_key = g_cmb_main:Bind("tnk_combat_key", Enum.ButtonCode.KEY_NONE, "\u{e1c1}")
 	ui.combat_key:ToolTip("tnk_combat_key_tip")
-	ui.combat_key:Properties(L("tnk_bind_combat_name"))
 	ui.march_spam_key = g_cmb_main:Bind("tnk_march_spam_key", Enum.ButtonCode.KEY_NONE, "\u{e1c1}")
 	ui.march_spam_key:ToolTip("tnk_march_spam_key_tip")
-	ui.march_spam_key:Properties(L("tnk_bind_mspam_name"))
 	local g_mspam = ui.march_spam_key:Gear("tnk_gear_mspam")
 	ui.mspam_glimmer = g_mspam:Switch("tnk_mspam_glimmer", true, "\u{f070}")
 	ui.mspam_glimmer:ToolTip("tnk_mspam_glimmer_tip")
@@ -3858,10 +3923,9 @@ do
 	ui.combat_slot:ToolTip("tnk_combat_slot_tip")
 	ui.combat_slot_next = g_cmb_main:Bind("tnk_combat_slot_next", Enum.ButtonCode.KEY_NONE, "\u{e1c1}")
 	ui.combat_slot_next:ToolTip("tnk_combat_slot_next_tip")
-	ui.combat_slot_next:Properties(L("tnk_bind_slot_next"))
 	ui.combat_slot_prev = g_cmb_main:Bind("tnk_combat_slot_prev", Enum.ButtonCode.KEY_NONE, "\u{e1c1}")
 	ui.combat_slot_prev:ToolTip("tnk_combat_slot_prev_tip")
-	ui.combat_slot_prev:Properties(L("tnk_bind_slot_prev"))
+	H.refresh_bind_names()
 	ui.combat_target_mode = g_cmb_main:Combo("tnk_combat_target_mode", { "tnk_ctm_cursor", "tnk_ctm_lowhp", "tnk_ctm_threat" }, 0)
 	ui.combat_target_mode:Icon("\u{f05b}")
 	ui.combat_target_mode:ToolTip("tnk_combat_target_mode_tip")
@@ -3975,6 +4039,23 @@ do
 	ui.cmb_use_items:Icon("\u{e196}")
 	ui.cmb_use_items:DragAllowed(true)
 	ui.cmb_use_items:ToolTip("tnk_cmb_use_items_tip")
+	do
+		local options = {}
+		for _, id in ipairs(K.COMBAT_NEUTRALS) do
+			local label = K.AUTO_NEUTRAL_ITEMS[id][1]
+			options[#options + 1] = { label, "panorama/images/items/" .. id:sub(6) .. "_png.vtex_c", true }
+			K.HUD_INV_ITEMS[id] = { w = "cmb_neutrals", item = label, neutral = true }
+		end
+		ui.cmb_neutrals = g_cmb_items:MultiSelect("tnk_combat_neutrals", options, false)
+		ui.cmb_neutrals:Icon("\u{f6e8}")
+		ui.cmb_neutrals:ToolTip("tnk_combat_neutrals_tip")
+	end
+	ui.cmb_charges = g_cmb_items:MultiSelect("tnk_combat_charges", {
+		{ "Essence Distiller", "panorama/images/items/essence_distiller_png.vtex_c", false },
+		{ "Blood Grenade", "panorama/images/items/blood_grenade_png.vtex_c", false },
+	}, false)
+	ui.cmb_charges:Icon("\u{f0c3}")
+	ui.cmb_charges:ToolTip("tnk_combat_charges_tip")
 	ui.bs_health = g_cmb_items:Slider("tnk_bs_health", 0, 100, 0, "%d%%")
 	ui.bs_health:Image("panorama/images/items/bloodstone_png.vtex_c")
 	ui.bs_health:ToolTip("tnk_bs_health_tip")
@@ -4629,6 +4710,8 @@ local function refresh_disabled()
 	ui.combat_respect_lotus:Disabled(not cmb_on)
 	ui.combat_respect_bm:Disabled(not cmb_on)
 	ui.cmb_use_items:Disabled(not cmb_on)
+	ui.cmb_neutrals:Disabled(not cmb_on)
+	ui.cmb_charges:Disabled(not cmb_on)
 	ui.bs_health:Disabled(not cmb_on)
 	ui.cmb_turret_mode:Disabled(not cmb_on)
 	ui.combat_glimmer_rearm:Disabled(not cmb_on)
@@ -5308,6 +5391,7 @@ function H.refresh_multiselect_tooltips()
 	local lang = localization.GetLanguage()
 	if state.ms_tip_lang == lang then return end
 	state.ms_tip_lang = lang
+	H.refresh_bind_names()
 	local function apply_tips(w, keys)
 		if not w or type(w.UpdateToolTips) ~= "function" or type(keys) ~= "table" then return end
 		local tips = {}
@@ -5342,6 +5426,7 @@ function H.reset_gpm_session(now)
 	f.sess_lh, f.sess_xp, f.sess_st = 0, 0, 0
 	f.sess_init = true
 	f.sess_has_tp = (tp ~= nil)
+	f.sess_gap_active, f.sess_gap_mixed = 0, false
 	f.gpm_reset_req = false
 	f.gpm = 0
 	f.cs_min = 0
@@ -5413,6 +5498,9 @@ function H.reset_match_state()
 	f.cleared = {}
 	f.camp_seen = {}
 	f.active_marches = {}
+	f.march_pending = nil
+	f.stack_watch, f.stack_result = nil, nil
+	f.shadow_hits, f.shadow_route, f.shadow_log_at = nil, nil, nil
 	f.target = nil
 	f.target_set_at = 0
 	f.camp_dying_until = {}
@@ -5505,8 +5593,13 @@ function H.reset_match_state()
 		c.cast_phase_ab = nil
 		c.cast_phase_cd = 0
 		c.item_cast_at = {}
+		c.charge_lock_until = 0
 		c.bs_pending_at, c.bs_reason, c.bs_log_at = nil, nil, nil
 		H.clear_inv_hits()
+		R.inv_press = nil
+		R.inv_lmb = false
+		R.inv_lmb_hw = false
+		R.inv_lmb_up_at = nil
 		c.invis_hold_until = 0
 		c.rearm_spot_pos = nil
 		c.was_rearming = false
@@ -5580,8 +5673,11 @@ function H.reset_match_state()
 	f.wisdom_retry_cnt = {}
 	f.wisdom_arrived_at = 0
 	f.decision_key = ""
+	f.budget_need, f.budget_exit, f.budget_mana = nil, nil, nil
+	f.skip_item, f.skip_cost, f.skip_at, f.shiva_wave = nil, nil, nil, nil
 	f.tp_danger_rejected = false
 	f.sess_has_tp = false
+	f.sess_gap_active, f.sess_gap_mixed = 0, false
 	f.tp_pre_reposition_at = -999
 	f.tp_dest_pos = nil
 	f.tp_dest_key = nil
@@ -6024,6 +6120,8 @@ end
 
 function H.cast_pos(me, ab, pos, exec_fast, ident, queue)
 	if not H.can_cast(ab, me) or not pos then return false end
+	local pending = state.farm and state.farm.march_pending
+	if pending and pending.ability == ab and pending.role ~= nil then return false end
 	return H.issue_order(me, Enum.UnitOrder.DOTA_UNIT_ORDER_CAST_POSITION, nil, pos, ab, queue, exec_fast, ident)
 end
 
@@ -7252,7 +7350,7 @@ function H.init_camps(me)
 			end
 			return nil
 		end
-		local jcm = _G and _G["JungleCampsManager"]
+		local jcm = JungleCampsManager or (_G and _G["JungleCampsManager"])
 		if type(jcm) == "table" and type(jcm.camps) == "table" and #jcm.camps > 0 then
 			for i = 1, #jcm.camps do
 				local jc = jcm.camps[i]
@@ -7412,7 +7510,7 @@ function H.refresh_jcm_links()
 	local f = state.farm
 	if not f.camps_init then return end
 	local now = GameRules.GetGameTime() or 0
-	local jcm = _G and _G["JungleCampsManager"]
+	local jcm = JungleCampsManager or (_G and _G["JungleCampsManager"])
 	local missing_new = false
 	if type(jcm) == "table" and type(jcm.camps) == "table" then
 		for i = 1, #jcm.camps do
@@ -7454,7 +7552,7 @@ function H.refresh_jcm_links()
 	end
 end
 
-function H.record_march(me, cast_pos, now)
+function H.record_march(me, cast_pos, now, role, param, bucket)
 	local march = NPC.GetAbility(me, "tinker_march_of_the_machines")
 	if not march then return end
 	local lvl = Ability.GetLevel(march)
@@ -7467,33 +7565,117 @@ function H.record_march(me, cast_pos, now)
 	local me_pos = Entity.GetAbsOrigin(me)
 	if not me_pos then return end
 	local dx, dy = H.norm2d(cast_pos.x - me_pos.x, cast_pos.y - me_pos.y)
-	local list = state.farm.active_marches
-	list[#list + 1] = {
+	local f = state.farm
+	local cp = (Ability.GetCastPoint and Ability.GetCastPoint(march, true)) or 0.53
+	local lat = (NetChannel and NetChannel.GetLatency and NetChannel.GetLatency()) or 0.05
+	local assist = role == "assist" and state.assist
+	f.march_pending = {
+		ability = march, owner = me, issued = now, cp = cp,
+		deadline = now + cp + H.clamp(lat * 2 + 0.25, 0.30, 0.80),
+		role = role, param = param, bucket = bucket,
+		id = f.target and f.target.id, since = f.target_set_at,
+		pair = assist and assist.pair, arrived = assist and assist.arrived_at,
 		pos = cast_pos,
 		fx = dx,
 		fy = dy,
-		start = now,
-		spawn_end = now + dur,
-		full_end = now + dur + ((K.MARCH_HALF * 2) / math.max(100, K.MARCH_SPEED)),
 		per_robot = per,
 		dur = dur,
 		amp = H.get_spell_amp(me),
 	}
 end
 
-function H.prune_marches(now, me)
-	local list = state.farm.active_marches
-	local march = me and Entity.IsAlive(me) and NPC.GetAbility(me, "tinker_march_of_the_machines") or nil
-	local march_ready = march and Ability.IsReady(march) or false
-	local rearm_recent = (now - (state.farm.last_rearm_at or -999)) < 3.5
-	for i = #list, 1, -1 do
-		local m = list[i]
-		local age = now - m.start
-		local ghost = (not rearm_recent) and march_ready and age >= 0.65 and age < 1.15
-		if now > m.full_end or ghost then
-			table.remove(list, i)
+function H.commit_march(f, m, start)
+	m.start = start
+	m.spawn_end = start + m.dur
+	m.full_end = m.spawn_end + (K.MARCH_HALF * 2 / math.max(100, K.MARCH_SPEED))
+	f.active_marches[#f.active_marches + 1] = m
+	m.ability, m.owner = nil, nil
+	local tgt = f.target
+	if m.role == "assist" then
+		local as = state.assist
+		if as and as.active and as.pair == m.pair and as.arrived_at == m.arrived then
+			as.casts_done = (as.casts_done or 0) + 1
+			as.cast_idx = (as.cast_idx or 0) + 1
+			if as.casts_done >= as.casts_want and m.param then
+				as.active, as.pair = false, nil
+			end
+		end
+		m.pair = nil
+	elseif tgt and tgt.id == m.id and f.target_set_at == m.since then
+		if m.role == "clear" or m.role == "pre" then
+			local pre = m.role == "pre"
+			f.casts_done = pre and 1 or (f.casts_done or 0) + 1
+			f.cast_dir_idx = pre and 1 or (f.cast_dir_idx or 0) + 1
+			if tgt.kind == "pair" then
+				f.pair_cast_idx = pre and 1 or (f.pair_cast_idx or 0) + 1
+				f.pair_casts_done = pre and 1 or (f.pair_casts_done or 0) + 1
+				f.pair_march_at = start
+			end
+			if pre then f.pre_spawn_cast_min, f.plan_locked = m.param, false end
+		elseif m.role == "wave" then
+			f.prewave_casts = (f.prewave_casts or 0) + 1
+			f.casts_done = (f.casts_done or 0) + 1
+			if f.prewave_casts >= m.param then
+				f.prewave_done = true
+				if m.bucket >= 0 and f.prewave_cast_bucket then f.prewave_cast_bucket[tgt.lane] = m.bucket end
+			end
+		elseif m.role == "stack" and tgt.kind == "stack" then
+			f.stack_phase = "PULL"
+			H.watch_stack(tgt, start)
 		end
 	end
+end
+
+function H.prune_marches(now, me)
+	local f = state.farm
+	local p = f.march_pending
+	if p then
+		local age = now - p.issued
+		local ab = me and me == p.owner and Entity.IsAlive(me) and NPC.GetAbility(me, "tinker_march_of_the_machines")
+		if ab ~= p.ability or age < 0 or age > 5 then
+			f.march_pending = nil
+		else
+			local phase = Ability.IsInAbilityPhase and Ability.IsInAbilityPhase(ab)
+			local cd = Ability.GetCooldown(ab) or 0
+			local since = Ability.SecondsSinceLastUse and Ability.SecondsSinceLastUse(ab)
+			if phase then
+				p.saw_phase = true
+				p.phase_drop_at = nil
+				if now <= p.deadline then
+					p.phase_end = now + p.cp + 0.15
+				end
+			end
+			local limit = math.max(p.deadline, p.phase_end or p.deadline)
+			local used_at = type(since) == "number" and since > 0 and now - since
+			local used = used_at and used_at >= p.issued + math.max(0, p.cp - 0.10) and used_at <= limit
+			if not phase and (used or (cd > 0 and now <= limit)) then
+				f.march_pending = nil
+				H.commit_march(f, p, used and used_at or math.min(now, p.issued + p.cp))
+			else
+				local phase_cancel = false
+				if p.saw_phase and not phase then
+					p.phase_drop_at = p.phase_drop_at or now
+					phase_cancel = (now - p.phase_drop_at) >= 0.15
+				end
+				local disabled_cancel = H.is_disabled_self and H.is_disabled_self(me) and age >= 0.08
+					and (not p.saw_phase or (not phase and p.phase_drop_at ~= nil and (now - p.phase_drop_at) >= 0.15))
+				if disabled_cancel or phase_cancel or (now >= p.deadline and (not phase or now >= p.deadline + 1)) then
+					f.march_pending = nil
+					if ui.debug and ui.debug:Get() then H.log_dbg("[MARCH] unconfirmed " .. tostring(p.role or "manual")) end
+				end
+			end
+		end
+	end
+	local list = f.active_marches
+	for i = #list, 1, -1 do
+		if now > list[i].full_end or now < list[i].start then table.remove(list, i) end
+	end
+end
+
+function H.march_ends_at(pt, m)
+	local proj = (pt.x - m.pos.x) * m.fx + (pt.y - m.pos.y) * m.fy
+	local travel = H.clamp(K.MARCH_HALF + proj, 180, K.MARCH_HALF * 2)
+	return m.start + m.dur + travel / math.max(100, K.MARCH_SPEED)
 end
 
 function H.has_active_march_at(pt, now)
@@ -7501,7 +7683,7 @@ function H.has_active_march_at(pt, now)
 	local list = state.farm.active_marches
 	for i = 1, #list do
 		local m = list[i]
-		if now < (m.full_end - 0.15) and H.point_inside_march(pt, m.pos, m.fx, m.fy, 80) then
+		if now < (H.march_ends_at(pt, m) - 0.15) and H.point_inside_march(pt, m.pos, m.fx, m.fy, 80) then
 			return true
 		end
 	end
@@ -7514,7 +7696,7 @@ function H.has_fresh_march_at(pt, now, max_age)
 	local lim = max_age or 3.6
 	for i = 1, #list do
 		local m = list[i]
-		if now < (m.full_end - 0.6) and (now - m.start) <= lim and H.point_inside_march(pt, m.pos, m.fx, m.fy, 80) then
+		if now < (H.march_ends_at(pt, m) - 0.6) and (now - m.start) <= lim and H.point_inside_march(pt, m.pos, m.fx, m.fy, 80) then
 			return true
 		end
 	end
@@ -7588,13 +7770,16 @@ function H.is_camp_cleared(c, now)
 	local dt = H.dota_time(t_now)
 	local sec = dt % 60
 	local vis = c.pos and FogOfWar.IsPointVisible(c.pos)
-	local fresh_min_fog = (dt >= 60 and sec <= 14.0 and not vis)
-	if c.jcm and not fresh_min_fog then
-		if c.jcm.is_farmed_ == true then return true end
-		local gc = c.jcm.get_gold_bounty_cache
-		if type(gc) == "table" and gc.value ~= nil and gc.value <= 0 then return true end
+	if not vis then
+		if not c.jcm or (dt >= 60 and sec <= 14.0) then return false end
 		local sc = c.jcm.stacks_cache
-		if type(sc) == "table" and sc.count ~= nil and sc.count <= 0 then return true end
+		local count = type(sc) == "table" and sc.count or nil
+		if type(sc) == "table" and (sc.invisible_count or 0) > 0 then return false end
+		if (type(count) == "number" and count > 0) or (type(c.jcm.creeps_alive) == "table" and #c.jcm.creeps_alive > 0) then return false end
+		local cached = c.jcm.get_gold_bounty_cache
+		local value = type(cached) == "table" and cached.value or nil
+		if type(value) == "number" and value > 0 then return false end
+		return c.jcm.is_farmed_ == true or (count == 0 and value == 0)
 	end
 	if (dt < 60 or sec >= 3.0) and vis then
 		if #H.get_camp_live_creeps(c) == 0 then
@@ -7835,6 +8020,13 @@ function H.is_siege_creep(u)
 	return nm:find("siege", 1, true) ~= nil or nm:find("catapult", 1, true) ~= nil
 end
 
+function H.creep_reward(c, kind)
+	local gmin = NPC.GetGoldBountyMin and NPC.GetGoldBountyMin(c)
+	local gmax = NPC.GetGoldBountyMax and NPC.GetGoldBountyMax(c)
+	local reward = gmin and gmax and (gmin + gmax) * 0.5 or 0
+	return reward > 0 and reward or (kind == "lane" and 42 or 22.5)
+end
+
 function H.analyze_creeps_clear(me, creeps, now, kind)
 	local march = NPC.GetAbility(me, "tinker_march_of_the_machines")
 	local mlvl = march and Ability.GetLevel(march) or 0
@@ -7875,9 +8067,7 @@ function H.analyze_creeps_clear(me, creeps, now, kind)
 				elseif uname and (uname:find("centaur_khan", 1, true) ~= nil or uname:find("enraged_wildkin", 1, true) ~= nil or uname:find("radigull", 1, true) ~= nil) then
 					ehp = ehp + 160
 				end
-				local gmin = NPC.GetGoldBountyMin and NPC.GetGoldBountyMin(c) or 20
-				local gmax = NPC.GetGoldBountyMax and NPC.GetGoldBountyMax(c) or 25
-				est_gold = est_gold + (gmin + gmax) * 0.5
+				est_gold = est_gold + H.creep_reward(c, kind)
 				total_hp = total_hp + hp
 				units[#units + 1] = { unit = c, pos = c_pos, hp = hp, ehp = ehp, mult = mult, uname = uname }
 			end
@@ -7948,7 +8138,7 @@ function H.analyze_creeps_clear(me, creeps, now, kind)
 		local shiva = NPC.GetItem(me, "item_shivas_guard", true)
 		local hp_pct = (Entity.GetHealth(me) or 0) / math.max(1, Entity.GetMaxHealth(me) or 1)
 		local me_pos = Entity.GetAbsOrigin(me)
-		if ui.fin_shiva:Get() and shiva and H.can_cast(shiva, me) and #units >= 2 and me_pos and H.dist2d(me_pos, top.pos) <= 780 then
+		if marches_needed > 0 and ui.fin_shiva:Get() and shiva and H.can_cast(shiva, me) and #units >= 2 and me_pos and H.dist2d(me_pos, top.pos) <= 780 then
 			finisher = "shiva"
 			fin_target = top.unit
 		else
@@ -8072,7 +8262,7 @@ function H.analyze_creeps_clear(me, creeps, now, kind)
 	}
 end
 
-function H.estimate_fog_camp_clear(me, camp, now, allow_cleared)
+function H.estimate_fog_camp_clear(me, camp, now, allow_cleared, via_tp)
 	local t_now = now or GameRules.GetGameTime()
 	local f = state.farm
 	local seen = f.camp_seen[camp.id]
@@ -8125,8 +8315,9 @@ function H.estimate_fog_camp_clear(me, camp, now, allow_cleared)
 	local amp = H.get_spell_amp(me)
 	local eff_amp = 1 + amp
 	local shiva_item = NPC.GetItem(me, "item_shivas_guard", true)
-	local shiva_ready = shiva_item and ui.fin_shiva and ui.fin_shiva:Get() and H.can_cast(shiva_item, me)
-	local eff_ehp = shiva_ready and math.max(0, ehp - 225 * eff_amp) or ehp
+	local shiva_ready = shiva_item and ui.use_finishers and ui.use_finishers:Get() and ui.fin_shiva and ui.fin_shiva:Get() and H.can_cast(shiva_item, me)
+	local blast = shiva_ready and Ability.GetLevelSpecialValueFor(shiva_item, "blast_damage") or 0
+	local eff_ehp = math.max(0, ehp - math.max(0, blast) * eff_amp)
 	local cluster_dmg = per * m_cnt * K.MARCH_CLUSTER_HIT_FRAC * eff_amp
 	local solo_dmg = per * m_cnt * K.MARCH_SOLO_HIT_FRAC * eff_amp
 	local margin = math.max(0.5, 1.0 + ((ui.dmg_margin and ui.dmg_margin:Get() or 20) / 100.0))
@@ -8135,6 +8326,13 @@ function H.estimate_fog_camp_clear(me, camp, now, allow_cleared)
 	local eff_rate = (camp.tier == 3) and (0.78 * eff_cluster + 0.22 * eff_solo) or (((camp.tier or 1) >= 2) and (0.68 * eff_cluster + 0.32 * eff_solo) or eff_cluster)
 	local max_cap = (camp.tier == 3 and stacks >= 2) and 8 or 5
 	local raw_needed = math.max(1, math.ceil(eff_ehp / math.max(80, eff_rate)))
+	if blast > 0 then
+		local without_blast = math.max(1, math.ceil(ehp / math.max(80, eff_rate)))
+		if raw_needed < without_blast then
+			local floor = H.calc_clear_mana(me, raw_needed, via_tp)
+			if (NPC.GetMana(me) or 0) < floor + (Ability.GetManaCost(shiva_item) or 75) then raw_needed = without_blast end
+		end
+	end
 	if real_m and real_m > raw_needed then
 		raw_needed = math.min(max_cap, real_m)
 	end
@@ -9725,7 +9923,7 @@ function H.tick_smart_escape(me, now)
 		end
 	end
 
-	local dp = _G and _G["LIB_DAMAGE_PREDICTION"]
+	local dp = LIB_DAMAGE_PREDICTION or (_G and _G["LIB_DAMAGE_PREDICTION"])
 	if type(dp) == "table" and type(dp.unit_attack) == "table" then
 		for att, sw in pairs(dp.unit_attack) do
 			if sw and sw.target == me and att and H.is_hero_threat_unit(att) and not Entity.IsSameTeam(me, att) then
@@ -10461,8 +10659,10 @@ function H.get_active_channel_ability(me)
 		local it = NPC.GetItemByIndex(me, i)
 		if it and Ability.IsChannelling(it) then return it end
 	end
-	local tp = NPC.GetItemByIndex(me, 16)
+	local tp = NPC.GetItemByIndex(me, 15)
 	if tp and Ability.IsChannelling(tp) then return tp end
+	local neut = NPC.GetItemByIndex(me, 16)
+	if neut and Ability.IsChannelling(neut) then return neut end
 	for i = 0, 10 do
 		local ab = NPC.GetAbilityByIndex(me, i)
 		if ab and Ability.IsChannelling(ab) then return ab end
@@ -10470,15 +10670,12 @@ function H.get_active_channel_ability(me)
 	return nil
 end
 
-function H.bottle_has_rune(bottle)
+function H.bottle_rune_free(bottle)
 	if not bottle or not Bottle or type(Bottle.GetRuneType) ~= "function" then return false end
+	if Item and Item.IsItemEnabled and not Item.IsItemEnabled(bottle) then return false end
 	local rt = Bottle.GetRuneType(bottle)
-	if type(rt) ~= "number" then return false end
-	if Enum and Enum.RuneType and Enum.RuneType.DOTA_RUNE_INVALID ~= nil and rt == Enum.RuneType.DOTA_RUNE_INVALID then
-		return false
-	end
-	local max_r = (Enum and Enum.RuneType and Enum.RuneType.DOTA_RUNE_COUNT) or 10
-	return rt >= 0 and rt < max_r
+	local invalid = Enum and Enum.RuneType and Enum.RuneType.DOTA_RUNE_INVALID
+	return type(rt) == "number" and (rt == -1 or rt == (invalid or 4294967295))
 end
 
 function H.tick_bottle(me, now)
@@ -10489,8 +10686,8 @@ function H.tick_bottle(me, now)
 
 	local bottle = NPC.GetItem(me, "item_bottle", true)
 	if not bottle or Ability.CanBeExecuted(bottle) ~= -1 then return end
-	if Item.GetCurrentCharges(bottle) <= 0 then return end
-	if H.bottle_has_rune(bottle) then return end
+	if (Item.GetCurrentCharges(bottle) or 0) <= 0 then return end
+	if not H.bottle_rune_free(bottle) then return end
 	if NPC.HasModifier(me, "modifier_bottle_regeneration") then return end
 
 	local hp = Entity.GetHealth(me) or 0
@@ -10570,17 +10767,18 @@ function H.get_neutral_item(me)
 			if it then return it, nm end
 		end
 	end
-	local cmb_n = { "item_brick", "item_crippling_crossbow", "item_psychic_headband", "item_jidi_pollen_bag", "item_heavy_blade", "item_riftshadow_prism", "item_demonicon" }
-	for i = 1, #cmb_n do
-		local it = NPC.GetItem(me, cmb_n[i], true)
-		if it then return it, cmb_n[i] end
-	end
 	return nil, nil
 end
 
 function H.auto_neutral_selected(name)
 	local item = name and K.AUTO_NEUTRAL_ITEMS[name]
 	return item and ui.auto_neutrals:Get(item[1])
+end
+
+function H.combat_neutral_enabled(name)
+	local item = name and K.AUTO_NEUTRAL_ITEMS and K.AUTO_NEUTRAL_ITEMS[name]
+	if not item or not ui.cmb_use_items or not ui.cmb_use_items:Get("tnk_ci_neutrals") then return false end
+	return ui.cmb_neutrals and ui.cmb_neutrals:Get(item[1]) == true
 end
 
 function H.tick_neutrals(me, now)
@@ -10741,7 +10939,83 @@ function H.try_neutral_mobility(me, me_pos, dest_pos, d_dest, now)
 	return false
 end
 
-function H.try_neutral_farm(me, me_pos, tgt, live_creeps, top_unit, now)
+function H.farm_item_budget(me, res, march_count)
+	local f = state.farm
+	local need = math.max(0, march_count or 0)
+	local home = H.mana_reserve_for_home(me)
+	local total = home
+	if need > 0 then
+		local req, _, _, ret = H.calc_clear_mana(me, need, false)
+		total = req
+		home = ret or home
+	elseif res.finisher == "laser" then
+		local q = NPC.GetAbility(me, "tinker_laser")
+		if q then total = total + (Ability.GetManaCost(q) or 125) end
+	end
+	f.budget_mana = NPC.GetMana(me) or 0
+	f.budget_exit, f.budget_need = home, total
+	return total
+end
+
+function H.farm_can_spend(me, it, reserve, fallback, now)
+	local cost = Ability.GetManaCost(it) or fallback or 0
+	if cost <= 0 or (NPC.GetMana(me) or 0) >= reserve + cost then return true end
+	local f = state.farm
+	f.skip_item, f.skip_cost, f.skip_at = Ability.GetName(it), cost, now
+	return false
+end
+
+function H.farm_shiva_finish(me, pos, it, units)
+	local damage = Ability.GetLevelSpecialValueFor(it, "blast_damage")
+	local radius = Ability.GetLevelSpecialValueFor(it, "blast_radius")
+	local speed = Ability.GetLevelSpecialValueFor(it, "blast_speed")
+	if not damage or damage <= 0 or not radius or radius <= 0 or not speed or speed <= 0 or #units == 0 then return end
+	local raw = damage * (1 + H.get_spell_amp(me))
+	local far = 0
+	for i = 1, #units do
+		local u = units[i]
+		local p = Entity.GetAbsOrigin(u)
+		if not p or not Entity.IsAlive(u) or Entity.IsDormant(u)
+			or NPC.HasState(u, Enum.ModifierState.MODIFIER_STATE_DEBUFF_IMMUNE)
+			or NPC.HasState(u, Enum.ModifierState.MODIFIER_STATE_MAGIC_IMMUNE)
+			or NPC.HasState(u, Enum.ModifierState.MODIFIER_STATE_INVULNERABLE)
+			or NPC.HasState(u, Enum.ModifierState.MODIFIER_STATE_OUT_OF_GAME) then return end
+		local mult = NPC.GetMagicalArmorDamageMultiplier and NPC.GetMagicalArmorDamageMultiplier(u)
+		if not mult or mult <= 0 then return end
+		local d_u = H.dist2d(pos, p)
+		if d_u > radius - 25 then return end
+		local t_u = d_u / speed + 0.12
+		local reg = (NPC.GetHealthRegen and NPC.GetHealthRegen(u)) or 1.5
+		if type(reg) ~= "number" or reg < 0 then reg = 1.5 end
+		local bar_mag = 0
+		if NPC.GetBarriers then
+			local b = NPC.GetBarriers(u)
+			if b then
+				bar_mag = ((b.magic and b.magic.current) or 0) + ((b.all and b.all.current) or 0)
+			end
+		end
+		if (Entity.GetHealth(u) or math.huge) + reg * t_u + bar_mag > raw * mult then return end
+		far = math.max(far, d_u)
+	end
+	return far / speed + 0.12
+end
+
+function H.farm_wait_shiva(me, live, now)
+	local f = state.farm
+	local p = f.shiva_wave
+	if not p then return false end
+	if not f.target or p.id ~= f.target.id or p.since ~= f.target_set_at or now >= p.until_at or now < p.at or NPC.GetItem(me, "item_shivas_guard", true) ~= p.item
+		or (now - p.at >= 0.25 and Ability.IsReady(p.item)) then
+		f.shiva_wave = nil
+		return false
+	end
+	for i = 1, #live do
+		if not p.targets[live[i]] then f.shiva_wave = nil return false end
+	end
+	return #live > 0
+end
+
+function H.try_neutral_farm(me, me_pos, tgt, live_creeps, top_unit, now, reserve)
 	if not me or not me_pos or not tgt or tgt.kind == "lane" then return false end
 	local f = state.farm
 	local it, nm = H.get_neutral_item(me)
@@ -10750,7 +11024,7 @@ function H.try_neutral_farm(me, me_pos, tgt, live_creeps, top_unit, now)
 		if live_creeps and #live_creeps >= 2 and top_unit and Entity.IsAlive(top_unit) then
 			local tp = Entity.GetAbsOrigin(top_unit)
 			if tp and H.dist2d(me_pos, tp) <= 650 then
-				if H.cast_no_target(me, it, true, "tnk_farm") then
+				if H.farm_can_spend(me, it, reserve or 0, 0, now) and H.cast_no_target(me, it, true, "tnk_farm") then
 					f.last_neut_at = now
 					f.next_order_at = now + 0.16
 					return true
@@ -10762,7 +11036,7 @@ function H.try_neutral_farm(me, me_pos, tgt, live_creeps, top_unit, now)
 			local tp = Entity.GetAbsOrigin(top_unit)
 			local nr_br = H.combat_cast_range(me, it, 600) + H.combat_hull_pad(me, top_unit)
 			if tp and H.dist2d(me_pos, tp) <= nr_br then
-				if H.cast_target(me, it, top_unit, true, "tnk_farm") then
+				if H.farm_can_spend(me, it, reserve or 0, 0, now) and H.cast_target(me, it, top_unit, true, "tnk_farm") then
 					f.last_neut_at = now
 					f.next_order_at = now + 0.16
 					return true
@@ -10774,7 +11048,7 @@ function H.try_neutral_farm(me, me_pos, tgt, live_creeps, top_unit, now)
 			local tp = Entity.GetAbsOrigin(top_unit)
 			local nr_cb = H.combat_cast_range(me, it, 700) + H.combat_hull_pad(me, top_unit)
 			if tp and H.dist2d(me_pos, tp) <= nr_cb then
-				if H.cast_target(me, it, top_unit, true, "tnk_farm") then
+				if H.farm_can_spend(me, it, reserve or 0, 50, now) and H.cast_target(me, it, top_unit, true, "tnk_farm") then
 					f.last_neut_at = now
 					f.next_order_at = now + 0.16
 					return true
@@ -11018,7 +11292,7 @@ function H.get_avail_mana(me, extra_sec, plan_mode)
 	local sec_w = math.max(0, extra_sec or 0)
 	local bottle = NPC.GetItem(me, "item_bottle", true)
 	local charges = bottle and Item.GetCurrentCharges(bottle) or 0
-	if charges > 0 and H.bottle_has_rune(bottle) then charges = 0 end
+	if charges > 0 and not H.bottle_rune_free(bottle) then charges = 0 end
 	local active_b_mana = 0
 	local active_b_rem = 0
 	local bmod = NPC.GetModifier(me, "modifier_bottle_regeneration")
@@ -11031,7 +11305,7 @@ function H.get_avail_mana(me, extra_sec, plan_mode)
 	local recent_hdmg = (now_m - (state.farm.last_hero_dmg_at or -999)) < 2.2
 	if auto_bot and charges > 0 and not recent_hdmg then
 		if plan_mode then
-			local plan_sips = math.min(charges, math.max(1, math.floor((math.max(sec_w, 6.0)) / 2.6)))
+			local plan_sips = math.min(charges, math.max(1, math.floor(math.max(sec_w, 6.0) / 2.7)))
 			bottle_gain = plan_sips * 60
 		else
 			local rem_win = math.max(0, sec_w - active_b_rem)
@@ -11083,9 +11357,9 @@ function H.fountain_ready_to_leave(me, chan_t)
 	local eff_t = (chan_t or 3.0) + 2.6
 	local hp_gain = eff_t * (max_hp * 0.05)
 	local mn_gain = eff_t * (max_mana * 0.06 + 14) - k_cost
-	if ui.auto_bottle and ui.auto_bottle:Get() and ui.bottle_fountain_tp and ui.bottle_fountain_tp:Get() then
+	if ui.auto_bottle and ui.auto_bottle:Get() and ui.bottle_channel and ui.bottle_channel:Get() and ui.bottle_fountain_tp and ui.bottle_fountain_tp:Get() then
 		local bottle = NPC.GetItem(me, "item_bottle", true)
-		if bottle and not H.bottle_has_rune(bottle) then
+		if bottle and H.bottle_rune_free(bottle) and (Item.GetCurrentCharges(bottle) or 0) > 0 then
 			hp_gain = hp_gain + 110
 			mn_gain = mn_gain + 60
 		end
@@ -11899,11 +12173,11 @@ function H.has_any_live_neutrals(now)
 		return f.neutrals_exist
 	end
 	f.neutrals_chk_at = now
-	local jcm = _G and _G["JungleCampsManager"]
+	local jcm = JungleCampsManager or (_G and _G["JungleCampsManager"])
 	if type(jcm) == "table" and type(jcm.camps) == "table" then
 		for i = 1, #jcm.camps do
 			local jc = jcm.camps[i]
-			if jc and not jc.is_farmed_ and jc.creeps_alive and #jc.creeps_alive > 0 then
+			if jc and not jc.is_farmed_ and type(jc.creeps_alive) == "table" and #jc.creeps_alive > 0 then
 				f.neutrals_exist = true
 				return true
 			end
@@ -12153,9 +12427,17 @@ function H.stack_enabled(me)
 		and H.get_farm_phase(me) ~= "LATE"
 end
 
-function H.farm_stack_count(c)
-	local seen = state.farm.camp_seen[c.id]
-	return (c.jcm and c.jcm.stacks_cache and c.jcm.stacks_cache.count) or (seen and seen.stacks) or 1
+function H.farm_stack_count(c, now)
+	local sc = c.jcm and c.jcm.stacks_cache
+	local count = type(sc) == "table" and sc.count
+	if type(count) == "number" and count > 0 then return count end
+	local seen = state.farm.camp_seen and state.farm.camp_seen[c.id]
+	if seen and type(seen.stacks) == "number" and seen.stacks > 1 then
+		if type(seen.at) ~= "number" then return seen.stacks end
+		local t = now or GameRules.GetGameTime()
+		if t >= seen.at and math.floor(H.dota_time(seen.at) / 60) == math.floor(H.dota_time(t) / 60) then return seen.stacks end
+	end
+	return 1
 end
 
 function H.farm_plan_allowed(me, t, now)
@@ -12173,7 +12455,7 @@ function H.farm_plan_allowed(me, t, now)
 	if not H.stack_enabled(me) then return false end
 	if f.target == t and (f.stack_phase == "PULL" or f.stack_phase == "AGGRO") then return true end
 	local cap = ui.max_camp_stacks and ui.max_camp_stacks:Get() or 2
-	return H.farm_stack_count(a) < cap and (not b or H.farm_stack_count(b) < cap)
+	return H.farm_stack_count(a, now) < cap and (not b or H.farm_stack_count(b, now) < cap)
 end
 
 function H.has_any_lane_creeps(now)
@@ -12415,7 +12697,7 @@ function H.collect_lane_waves(me, now)
 	local towers = H.update_towers(me, now)
 	local caut = ui.caution_level and ui.caution_level:Get() or 1
 	local max_risk = (caut == 0) and 105 or ((caut == 2) and 40 or 70)
-	local lgm = _G and _G["LaneGroupsManager"]
+	local lgm = LaneGroupsManager or (_G and _G["LaneGroupsManager"])
 	local seen_lanes, grouped = {}, {}
 
 	if type(lgm) == "table" and type(lgm.visible_enemy) == "table" then
@@ -12435,17 +12717,21 @@ function H.collect_lane_waves(me, now)
 					end
 				end
 				if H.farm_lane_allowed(ln, now) and not H.is_side_lane_locked(ln, grp.position_, towers, now, #grp.creeps_refs) and not H.ally_lane_blocked(me, grp.position_, #grp.creeps_refs, near_tw_g) then
-					local live = {}
+					local live, added = {}, {}
 					for ci = 1, #grp.creeps_refs do
 						local cu = grp.creeps_refs[ci]
-						if cu and Entity.IsAlive(cu) and not H.is_siege_creep(cu) then live[#live + 1] = cu end
+						if cu and not added[cu] and Entity.IsAlive(cu) and not Entity.IsDormant(cu) and not H.is_siege_creep(cu) then
+							added[cu] = true
+							live[#live + 1] = cu
+						end
 					end
 					if #live >= 3 then
 						local stand = H.find_stealth_lane_stand(me, grp.position_, fpos, max_risk, now, live)
 						if stand and H.is_lane_wave_safe(me, grp.position_, stand, towers, now) then
 							local risk = H.eval_risk_at(stand, now)
 							if risk <= max_risk then
-								local gold = (grp.get_gold_bounty_cache and grp.get_gold_bounty_cache.value) or (#live * 42)
+								local gc = grp.get_gold_bounty_cache
+								local gold = (gc and type(gc.value) == "number" and gc.value > 0) and gc.value or (#live * 42)
 								seen_lanes[ln] = true
 								out[#out + 1] = {
 									kind = "lane",
@@ -12642,58 +12928,42 @@ function H.update_camp_visibility(me, now)
 	for i = 1, #f.camps do
 		local c = f.camps[i]
 		local vis = FogOfWar.IsPointVisible(c.pos)
-		local jcm_empty = false
-		if c.jcm and (dt < 60 or sec >= 14.0 or vis) then
-			if c.jcm.is_farmed_ == true then
-				jcm_empty = true
-			else
-				local gc_v = c.jcm.get_gold_bounty_cache
-				if type(gc_v) == "table" and gc_v.value ~= nil and gc_v.value <= 0 then jcm_empty = true end
-				local sc_v = c.jcm.stacks_cache
-				if type(sc_v) == "table" and sc_v.count ~= nil and sc_v.count <= 0 then jcm_empty = true end
-			end
-		end
-		if jcm_empty and (dt < 60 or sec >= 3.0) then
-			H.mark_camp_cleared(c.id, now, 0)
-			f.camp_empty_since[c.id] = nil
-		else
-			if vis then
-				local creeps = H.get_camp_live_creeps(c)
-				if #creeps > 0 then
-					f.camp_empty_since[c.id] = nil
-					local m_act = H.has_active_march_at(c.pos, now)
-					if (not m_act) and (now >= (f.camp_dying_until[c.id] or 0) or (now - (f.last_cleared_at or -999)) >= 1.5) then
-						f.cleared[c.id] = nil
-						f.camp_dying_until[c.id] = nil
-					end
-					local res = H.analyze_creeps_clear(me, creeps, now)
-					local max_e = 0
-					local has_hard = false
-					local any_dmg = false
-					for ci = 1, #creeps do
-						local cu = creeps[ci]
-						local mult = (cu and NPC.GetMagicalArmorDamageMultiplier and NPC.GetMagicalArmorDamageMultiplier(cu)) or 0.75
-						if type(mult) ~= "number" or mult < 0.05 then mult = 0.75 end
-						local chp = Entity.GetHealth(cu) or 0
-						local cmhp = math.max(1, Entity.GetMaxHealth(cu) or 1)
-						local ce = chp / mult
-						if ce > max_e then max_e = ce end
-						if chp < cmhp * 0.88 then any_dmg = true end
-						if H.is_hard_pack_creep(cu) then has_hard = true end
-					end
-					f.camp_seen[c.id] = { gold = res.est_gold, ehp = max_e, real_m = (not m_act) and res.marches_needed or nil, stacks = math.max(1, math.floor(#creeps / 3)), hard_pack = has_hard, damaged = any_dmg, at = now }
-				elseif (dt < 60 or sec >= 3.0) and H.dist2d(me_pos, c.pos) < 2600 then
-					if not f.camp_empty_since[c.id] then
-						f.camp_empty_since[c.id] = now
-					elseif (now - f.camp_empty_since[c.id]) >= 0.35 then
-						H.mark_camp_cleared(c.id, now, 0)
-					end
-				else
-					f.camp_empty_since[c.id] = nil
+		if vis then
+			local creeps = H.get_camp_live_creeps(c)
+			if #creeps > 0 then
+				f.camp_empty_since[c.id] = nil
+				local m_act = H.has_active_march_at(c.pos, now)
+				if (not m_act) and (now >= (f.camp_dying_until[c.id] or 0) or (now - (f.last_cleared_at or -999)) >= 1.5) then
+					f.cleared[c.id] = nil
+					f.camp_dying_until[c.id] = nil
+				end
+				local res = H.analyze_creeps_clear(me, creeps, now)
+				local max_e = 0
+				local has_hard = false
+				local any_dmg = false
+				for ci = 1, #creeps do
+					local cu = creeps[ci]
+					local mult = (cu and NPC.GetMagicalArmorDamageMultiplier and NPC.GetMagicalArmorDamageMultiplier(cu)) or 0.75
+					if type(mult) ~= "number" or mult < 0.05 then mult = 0.75 end
+					local chp = Entity.GetHealth(cu) or 0
+					local cmhp = math.max(1, Entity.GetMaxHealth(cu) or 1)
+					local ce = chp / mult
+					if ce > max_e then max_e = ce end
+					if chp < cmhp * 0.88 then any_dmg = true end
+					if H.is_hard_pack_creep(cu) then has_hard = true end
+				end
+				f.camp_seen[c.id] = { gold = res.est_gold, ehp = max_e, real_m = (not m_act) and res.marches_needed or nil, stacks = math.max(1, math.floor(#creeps / 3)), hard_pack = has_hard, damaged = any_dmg, at = now }
+			elseif (dt < 60 or sec >= 3.0) and H.dist2d(me_pos, c.pos) < 2600 then
+				if not f.camp_empty_since[c.id] then
+					f.camp_empty_since[c.id] = now
+				elseif (now - f.camp_empty_since[c.id]) >= 0.35 then
+					H.mark_camp_cleared(c.id, now, 0)
 				end
 			else
 				f.camp_empty_since[c.id] = nil
 			end
+		else
+			f.camp_empty_since[c.id] = nil
 		end
 	end
 end
@@ -12858,6 +13128,135 @@ function H.drop_camp_route(tgt, now)
 	f.status_text = L("tnk_pill_no_route")
 	f.target_badge = ""
 end
+function H.track_lane_shot(me, data, now)
+	local s, t = data.source, data.target
+	local speed = data.moveSpeed or 0
+	if not data.isAttack or not me or not s or not t or speed <= 0 or (not data.handle and not data.launch_tick) then return end
+	if not Entity.IsNPC(t) or not NPC.IsLaneCreep(t) or not Entity.IsAlive(t) or Entity.IsDormant(t) or Entity.IsSameTeam(me, t) then return end
+	if not Entity.IsNPC(s) or Entity.IsDormant(s) or not Entity.IsSameTeam(me, s) then return end
+	local a, b = Entity.GetAbsOrigin(s), Entity.GetAbsOrigin(t)
+	if not a or not b then return end
+	local dmg = (NPC.GetTrueDamage(s) or 0) * (NPC.GetArmorDamageMultiplier(t) or 0)
+	local flight = H.dist2d(a, b) / speed
+	if dmg <= 0 or flight <= 0 or flight > 4 then return end
+	local f = state.farm
+	local hits = f.shadow_hits or {}
+	for i = #hits, 1, -1 do
+		local p = hits[i]
+		if now >= p.impact or now < p.at then
+			table.remove(hits, i)
+		elseif p.src == s and p.unit == t and ((data.handle and p.handle == data.handle) or (data.launch_tick and p.tick == data.launch_tick)) then
+			return
+		end
+	end
+	if #hits >= 48 then table.remove(hits, 1) end
+	hits[#hits + 1] = { src = s, unit = t, dmg = dmg, at = now, impact = now + flight, handle = data.handle, tick = data.launch_tick }
+	f.shadow_hits = hits
+end
+
+function H.shadow_wave_value(me, march, w, now, approach, gold)
+	local hits = state.farm.shadow_hits
+	if not hits or not hits[1] or not march or not w.pos or not w.stand_pos then return gold, 0 end
+	local cp = (Ability.GetCastPoint and Ability.GetCastPoint(march, true)) or 0.53
+	local delay = approach + cp + H.combat_instant_turn_lock(me, w.pos)
+	local dx, dy, d = H.norm2d(w.pos.x - w.stand_pos.x, w.pos.y - w.stand_pos.y)
+	local offset = d > 1 and math.min(295 + H.get_cast_range_bonus(me), 540) or 0
+	local speed = Ability.GetLevelSpecialValueFor(march, "speed") or 0
+	if speed <= 0 then speed = K.MARCH_SPEED end
+	local lost, count = 0, 0
+	for _, unit in ipairs(w.creeps) do
+		if Entity.IsAlive(unit) and not Entity.IsDormant(unit) and not H.is_siege_creep(unit) then
+			local pos = Entity.GetAbsOrigin(unit)
+			local hp = Entity.GetHealth(unit) or 0
+			if pos and hp > 0 then
+				local proj = (pos.x - w.stand_pos.x) * dx + (pos.y - w.stand_pos.y) * dy - offset
+				local eta = delay + H.clamp(K.MARCH_HALF + proj, 180, K.MARCH_HALF * 2) / math.max(100, speed)
+				local pending = 0
+				for i = 1, #hits do
+					local p = hits[i]
+					if p.unit == unit and now >= p.at and p.impact > now and p.impact < now + eta then pending = pending + p.dmg end
+				end
+				if pending >= hp then
+					lost, count = lost + H.creep_reward(unit, "lane"), count + 1
+				end
+			end
+		end
+	end
+	return math.max(0, gold - lost), count
+end
+
+
+function H.farm_stack_quote(a, b, sec, clear_sec, stand, pull, speed, can_cash, priority)
+	local current, extra = 0, 0
+	local function add(est)
+		if est and (est.est_gold or 0) > 0 then
+			current = current + est.est_gold
+			extra = extra + est.est_gold / math.max(1, est.stacks or 1)
+		end
+	end
+	add(a)
+	add(b)
+	local back = pull and stand and H.dist2d(pull, stand) / math.max(1, speed) or 0
+	local cycle = math.max(1, 60 - sec) + back + clear_sec
+	local gold = extra + (can_cash and current or 0)
+	return gold * priority / cycle, extra, cycle
+end
+
+function H.watch_stack(tgt, now)
+	local f = state.farm
+	local dt = H.dota_time(now)
+	if not tgt or tgt.kind ~= "stack" or dt % 60 < 40 then return end
+	local spawn = now + (60 - dt % 60)
+	if f.stack_watch and math.abs(f.stack_watch.spawn - spawn) < 0.5 then return end
+	local obs = { spawn = spawn, id = tgt.id, camps = {}, sample_at = spawn + 0.2 }
+	local function observe(camp)
+		if not camp or not FogOfWar.IsPointVisible(camp.pos) then return end
+		local creeps = H.get_camp_live_creeps(camp)
+		if #creeps == 0 then return end
+		local prev = {}
+		for i = 1, #creeps do prev[creeps[i]] = true end
+		obs.camps[#obs.camps + 1] = { camp = camp, prev = prev, count = #creeps }
+	end
+	if tgt.pair then observe(tgt.pair.c1) observe(tgt.pair.c2) else observe(tgt.camp) end
+	local pl = Players.GetLocal()
+	local tp = pl and Player.GetTeamPlayer and Player.GetTeamPlayer(pl)
+	obs.credit = tp and tp.camps_stacked
+	f.stack_watch = obs
+end
+
+function H.check_stack_result(now)
+	local f = state.farm
+	local obs = f.stack_watch
+	if not obs or now < obs.sample_at then return end
+	obs.sample_at = now + 0.35
+	local credits
+	if obs.credit ~= nil then
+		local pl = Players.GetLocal()
+		local tp = pl and Player.GetTeamPlayer and Player.GetTeamPlayer(pl)
+		if tp and tp.camps_stacked then credits = tp.camps_stacked - obs.credit end
+	end
+	if (not credits or credits <= 0) and now < obs.spawn + 6 then
+		for _, c in ipairs(obs.camps) do
+			if not c.grew and FogOfWar.IsPointVisible(c.camp.pos) then
+				local live = H.get_camp_live_creeps(c.camp)
+				if #live > c.count then
+					local keep = 0
+					for i = 1, #live do if c.prev[live[i]] then keep = keep + 1 end end
+					c.grew = keep > 0 and keep < #live
+				end
+			end
+		end
+		return
+	end
+	local grew = 0
+	for _, c in ipairs(obs.camps) do if c.grew then grew = grew + 1 end end
+	local credit = math.max(0, credits or 0)
+	f.stack_result = { at = now, credit = credit, grew = grew }
+	f.stack_watch = nil
+	if ui.debug and ui.debug:Get() then
+		H.log_dbg(string.format("[STACK] %s credited=%s visible_growth=%d", tostring(obs.id), tostring(credits or "?"), grew))
+	end
+end
 
 function H.pick_best_target(me, now)
 	local f = state.farm
@@ -12899,8 +13298,8 @@ function H.pick_best_target(me, now)
 	local is_full_mana = (mana_pct >= (min_mn - 6)) or in_fnt
 	local avail_m = H.get_avail_mana(me, 8.0, true)
 	local bottle = NPC.GetItem(me, "item_bottle", true)
-	local has_bottle = bottle and not H.bottle_has_rune(bottle)
-	local bot_fnt_m = (has_bottle and ui.auto_bottle and ui.auto_bottle:Get()) and 180 or 0
+	local has_bottle = bottle and H.bottle_rune_free(bottle)
+	local bot_fnt_m = (has_bottle and ui.auto_bottle and ui.auto_bottle:Get()) and math.min(3, Item.GetCurrentCharges(bottle) or 0) * 60 or 0
 	local eff_avail = in_fnt and math.max(avail_m, max_mana + bot_fnt_m) or avail_m
 	local my_team = f.my_team or Entity.GetTeamNum(me)
 	local mode = ui.farm_mode and ui.farm_mode:Get() or 0
@@ -12924,7 +13323,7 @@ function H.pick_best_target(me, now)
 				if stackable_pair and not f.camp_disabled[c1.id] and not f.camp_disabled[c2.id] and not H.ally_farming_camp(me, c1) and not H.ally_farming_camp(me, c2) and not H.has_active_march_at(p.pos, now) then
 					local cl1 = H.is_camp_cleared(c1, now)
 					local cl2 = H.is_camp_cleared(c2, now)
-					local st1_c, st2_c = H.farm_stack_count(c1), H.farm_stack_count(c2)
+					local st1_c, st2_c = H.farm_stack_count(c1, now), H.farm_stack_count(c2, now)
 					if (not cl1 or not cl2) and math.max(st1_c, st2_c) < max_st_cap then
 						local st_pos = p.stack_stand_pos or p.stand_pos
 						local d = H.dist2d(me_pos, st_pos)
@@ -12949,8 +13348,8 @@ function H.pick_best_target(me, now)
 						local walk_win = (not use_tp) and (sec >= 45.0 or d <= 850) and d <= max_walk_st and arr_sec <= (target_cast_sec - 0.15)
 						local need_m = H.calc_clear_mana(me, 1, use_tp)
 						if (tp_win or walk_win) and avail_m >= need_m and H.farm_stack_safe(me, st_pos, p.pull_pos, use_tp, now, max_risk) then
-							local est1 = (not cl1) and H.estimate_fog_camp_clear(me, c1, now) or nil
-							local est2 = (not cl2) and H.estimate_fog_camp_clear(me, c2, now) or nil
+							local est1 = (not cl1) and H.estimate_fog_camp_clear(me, c1, now, false, use_tp) or nil
+							local est2 = (not cl2) and H.estimate_fog_camp_clear(me, c2, now, false, use_tp) or nil
 							local m_both = math.max((not cl1 and not cl2) and 2 or 1, est1 and est1.marches_needed or 0, est2 and est2.marches_needed or 0)
 							local clear_eta = m_both * 0.6 + math.max(0, m_both - 1) * rearm_ch + 5.2
 							local cannot_clear_anc = (not H.can_clear_ancient_safely(me, c1, now)) or (not H.can_clear_ancient_safely(me, c2, now))
@@ -12959,10 +13358,10 @@ function H.pick_best_target(me, now)
 							if too_late or (sec >= 45.0 and (cannot_clear_anc or cannot_afford_clear)) then
 								stack_pair_viable[p.id] = true
 								local main_c = (c1.tier >= c2.tier) and c1 or c2
-								local stack_val = (cl1 and 0 or (c1.tier == 3 and 165 or (c1.tier == 2 and 125 or 95)))
-									+ (cl2 and 0 or (c2.tier == 3 and 165 or (c2.tier == 2 and 125 or 95)))
-								local st_mult = ((not cl1 and not cl2) and 1.80 or 1.15) * (is_own_tri and 1.45 or 1.15)
-								local gps = (stack_val * st_mult) / math.max(4.5, (60 - sec) + clear_eta * 0.5)
+								local priority = ((not cl1 and not cl2) and 1.80 or 1.15) * (is_own_tri and 1.45 or 1.15)
+								local after_pull = eff_avail - (Ability.GetManaCost(march) or 120)
+								local can_cash = not cannot_clear_anc and after_pull >= H.calc_clear_mana(me, m_both, use_tp)
+								local gps, extra, cycle = H.farm_stack_quote(est1, est2, sec, clear_eta, st_pos, p.pull_pos, ms, can_cash, priority)
 								if gps > best_gps then
 									best_gps = gps
 									best = {
@@ -12977,6 +13376,7 @@ function H.pick_best_target(me, now)
 										use_tp = use_tp,
 										marches_needed = 1,
 										gps = gps,
+										stack_gold = extra, stack_cycle = cycle, stack_due = target_cast_sec,
 										label = use_tp and "TP STACK" or "STACK x2",
 									}
 								end
@@ -13002,15 +13402,15 @@ function H.pick_best_target(me, now)
 					local stand = c.stack_wait_pos or c.stand_pos
 					local eta = H.dist2d(me_pos, stand) / ms
 					local need_stack = sec + eta + opening_delay + clear_eta_est > 58.2 or (sec >= 47.5 and (unsafe_anc or avail_m < clear_mana_est))
-					local c_st = H.farm_stack_count(c)
+					local c_st = H.farm_stack_count(c, now)
 					local stacks_ok = (c_st < max_st_cap)
 					local solo_pull_t = ((c.tier == 3) and 53.6 or 54.2) - math.min(1.0, math.max(0, c_st - 1) * 0.5)
 					if d <= (sec >= 47.5 and 1850 or 850) and need_stack and stacks_ok and H.farm_stack_safe(me, stand, c.pull_pos, false, now, max_risk) then
 						if sec + eta <= (solo_pull_t - 0.35) then
 							stack_camp_viable[c.id] = true
-							local solo_val = (c.tier == 3 and 165 or (c.tier == 2 and 125 or 95))
-							local solo_mult = (c.tier == 3 and 2.15 or (c.tier == 2 and 1.85 or 1.55))
-							local gps = (solo_val * solo_mult) / math.max(4.5, (60 - sec) + clear_eta_est * 0.5)
+							local priority = (c.tier == 3 and 2.15 or (c.tier == 2 and 1.85 or 1.55))
+							local can_cash = not unsafe_anc and avail_m >= clear_mana_est
+							local gps, extra, cycle = H.farm_stack_quote(est, nil, sec, clear_eta_est, stand, c.pull_pos, ms, can_cash, priority)
 							if gps > best_gps then
 								best_gps = gps
 								best = {
@@ -13022,6 +13422,7 @@ function H.pick_best_target(me, now)
 									pull_pos = c.pull_pos,
 									marches_needed = 0,
 									gps = gps,
+									stack_gold = extra, stack_cycle = cycle, stack_due = solo_pull_t,
 									label = "STACK",
 								}
 							end
@@ -13054,8 +13455,8 @@ function H.pick_best_target(me, now)
 				end
 			end
 			if not f.camp_disabled[c1.id] and not f.camp_disabled[c2.id] and safe_pair and not ally_pair then
-				local st1_s = (c1.jcm and c1.jcm.stacks_cache and c1.jcm.stacks_cache.count) or (f.camp_seen[c1.id] and f.camp_seen[c1.id].stacks) or 1
-				local st2_s = (c2.jcm and c2.jcm.stacks_cache and c2.jcm.stacks_cache.count) or (f.camp_seen[c2.id] and f.camp_seen[c2.id].stacks) or 1
+				local st1_s = H.farm_stack_count(c1, now)
+				local st2_s = H.farm_stack_count(c2, now)
 				local use_safe_tri = is_tri_pair and p.stand_pos_safe ~= nil and (hero_lvl_p < 16 or hp_pct < 75 or (math.max(st1_s, st2_s) >= 2 and (hero_lvl_p < 22 or hp_pct < 85)))
 				local p_stand = use_safe_tri and p.stand_pos_safe or p.stand_pos
 				local risk = H.eval_risk_at(p_stand, now)
@@ -13085,8 +13486,8 @@ function H.pick_best_target(me, now)
 						pair_alive_ok = (not cl1 or not cl2)
 					end
 					if pair_alive_ok then
-						local est1 = (not cl1) and H.estimate_fog_camp_clear(me, c1, now, allow_future) or { marches_needed = 0, est_gold = 0, stacks = 0, hard_pack = false, damaged = false }
-						local est2 = (not cl2) and H.estimate_fog_camp_clear(me, c2, now, allow_future) or { marches_needed = 0, est_gold = 0, stacks = 0, hard_pack = false, damaged = false }
+						local est1 = (not cl1) and H.estimate_fog_camp_clear(me, c1, now, allow_future, use_tp) or { marches_needed = 0, est_gold = 0, stacks = 0, hard_pack = false, damaged = false }
+						local est2 = (not cl2) and H.estimate_fog_camp_clear(me, c2, now, allow_future, use_tp) or { marches_needed = 0, est_gold = 0, stacks = 0, hard_pack = false, damaged = false }
 						local gold = est1.est_gold + est2.est_gold
 						local m_req = math.max((not cl1 and not cl2) and 2 or 1, math.max(est1.marches_needed, est2.marches_needed))
 						local has_hard_p = (est1.hard_pack == true) or (est2.hard_pack == true)
@@ -13179,7 +13580,7 @@ function H.pick_best_target(me, now)
 					local allow_future = (pre_respawn or pre_stage) and ((dt < 60) or cl_raw)
 					local cl = cl_raw and not allow_future
 					if not cl then
-						local est = H.estimate_fog_camp_clear(me, c, now, allow_future)
+						local est = H.estimate_fog_camp_clear(me, c, now, allow_future, use_tp)
 						if est and est.est_gold > 0 then
 							local m_req = math.max(1, est.marches_needed)
 							local has_hard_c = (est.hard_pack == true)
@@ -13232,6 +13633,11 @@ function H.pick_best_target(me, now)
 		end
 	end
 
+	local shadow
+	if ui.debug and ui.debug:Get() and state.farm_active then
+		shadow = { id = best and best.id, gps = best_gps, losses = {} }
+	end
+	f.shadow_route = nil
 	local towers_w = H.update_towers(me, now)
 	local waves = H.collect_lane_waves(me, now)
 	for i = 1, #waves do
@@ -13330,7 +13736,19 @@ function H.pick_best_target(me, now)
 				end
 				local chain_m = H.eval_chain_bonus(me, w.stand_pos, "lane", w.id, eff_avail - (mana_req - home_res), now, max_risk)
 				local risk_damp = (eff_w_risk >= 22) and math.max(0.52, 1.0 - (eff_w_risk - 20) * 0.014) or 1.0
-				local gps = (w.gold * lane_bonus * full_mult * near_lane_mult * late_min_mult * tempo_mult * chain_m * risk_damp / clear_t) - eff_w_risk * 0.65
+				local wave_gold = (res.est_gold or 0) > 0 and res.est_gold or w.gold
+				local scale = lane_bonus * full_mult * near_lane_mult * late_min_mult * tempo_mult * chain_m * risk_damp / clear_t
+				local gps = wave_gold * scale - eff_w_risk * 0.65
+				if shadow then
+					local expected, lost = wave_gold, 0
+					if not tw_def_tag then
+						local approach = travel_t + (use_tp and not keen_ready and 0 or opening_delay)
+						expected, lost = H.shadow_wave_value(me, march, w, now, approach, wave_gold)
+					end
+					if lost > 0 then shadow.losses[w.id] = { gold = wave_gold, expected = expected, count = lost } end
+					local alt = expected * scale - eff_w_risk * 0.65
+					if expected > 0 and alt > shadow.gps then shadow.id, shadow.gps = w.id, alt end
+				end
 				if gps > best_gps then
 					best_gps = gps
 					best = {
@@ -13356,7 +13774,7 @@ function H.pick_best_target(me, now)
 		local max_w_pw = math.min(6.0, (ui.precast_max_wait and ui.precast_max_wait:Get()) or 6.0)
 		local max_d_wave = math.min(3600, math.floor(math.max(max_w_pw, 6.0) * 325) + 650)
 		local p_waves = {}
-		local lgm_pw = _G and _G["LaneGroupsManager"]
+		local lgm_pw = LaneGroupsManager or (_G and _G["LaneGroupsManager"])
 		if type(lgm_pw) == "table" then
 			local lgs_pw = { lgm_pw.hidden_enemy, lgm_pw.invisible_enemy, lgm_pw.predicted_enemy }
 			for li = 1, #lgs_pw do
@@ -13462,6 +13880,7 @@ function H.pick_best_target(me, now)
 							local fb_ok = on_time and not had_best and d_pw <= 2400 and eta_pw <= max_w_pw
 							if imm_ok or fb_ok then
 								local gps_pw = imm_ok and (195 / math.max(2.8, math.max(walk_pw, eta_pw) + 1.8)) or (18 - d_pw * 0.001)
+								if shadow and gps_pw > shadow.gps then shadow.id, shadow.gps = "lane_" .. tostring(pw.lane), gps_pw end
 								if gps_pw > best_gps then
 									best_gps = gps_pw
 									best = {
@@ -13512,6 +13931,7 @@ function H.pick_best_target(me, now)
 							local wrisk = w_stand and H.eval_risk_at(w_stand, now) or 999
 							if w_stand and wrisk <= (is_own_w and 38 or 24) then
 								local w_gps = (is_own_w and 48 or 55) - dw * 0.008 - wrisk * 0.3
+								if shadow and w_gps > shadow.gps then shadow.id, shadow.gps = sh.id, w_gps end
 								if w_gps > best_gps then
 									best_gps = w_gps
 									best = {
@@ -13556,6 +13976,18 @@ function H.pick_best_target(me, now)
 		else
 			f.decision_key = "tnk_why_best_camp"
 		end
+		if shadow and best.kind == "lane" and not best.pre_wave_tp then
+			local loss = shadow.losses[best.id]
+			if loss then
+				loss.at, loss.id, loss.alternative = now, best.id, shadow.id
+				f.shadow_route = loss
+				if shadow.id ~= best.id and now >= (f.shadow_log_at or 0) then
+					f.shadow_log_at = now + 2
+					H.log_dbg(string.format("[FARM SHADOW] actual=%s alt=%s gold=%.0f estimate=%.0f at_risk=%d", tostring(best.id), tostring(shadow.id or "wait"), loss.gold, loss.expected, loss.count))
+				end
+			end
+		end
+		best.why_key = f.decision_key
 		return best
 	end
 	if f.pair_mana_blocked then
@@ -13645,6 +14077,8 @@ function H.set_farm_target(nxt, now)
 			f.fsm = nxt and "TRAVEL" or "IDLE"
 		end
 		f.target = nxt
+		f.budget_need, f.budget_exit, f.budget_mana = nil, nil, nil
+		f.skip_item, f.skip_cost, f.skip_at, f.shiva_wave = nil, nil, nil, nil
 		f.target_set_at = t_now
 		f.arrived_at = 0
 		f.pair_cast_idx = 0
@@ -14529,7 +14963,7 @@ function H.check_incoming_lane_wave(me, tgt, me_pos, now)
 	end
 	local dt_pw = H.dota_time(now)
 	local pw_done_bkt = (f.prewave_cast_bucket and f.prewave_cast_bucket[tgt.lane]) or -1
-	local lgm = _G and _G["LaneGroupsManager"]
+	local lgm = LaneGroupsManager or (_G and _G["LaneGroupsManager"])
 	if type(lgm) == "table" then
 		local lg_lists = { lgm.visible_enemy, lgm.invisible_enemy, lgm.hidden_enemy, lgm.predicted_enemy }
 		local lg_max_li = tower_blocks_pred and 1 or #lg_lists
@@ -14939,18 +15373,10 @@ function H.try_prewave_lane(me, tgt, me_pos, now)
 			local off = math.min(295 + cb, 540)
 			local aim_p = Vector(me_pos.x + dx * off, me_pos.y + dy * off, me_pos.z)
 			if H.cast_pos(me, march_pw, aim_p, true, "tnk_farm") then
-				H.record_march(me, aim_p, now)
-				f.prewave_casts = (f.prewave_casts or 0) + 1
-				f.casts_done = (f.casts_done or 0) + 1
+				local bucket = H.lane_wave_bucket(me, tgt.lane, pw_pos, H.dota_time(now))
+				H.record_march(me, aim_p, now, "wave", want_pw, bucket)
 				f.cast_lock_until = now + 0.54
 				f.next_order_at = now + 0.54
-				if f.prewave_casts >= want_pw then
-					f.prewave_done = true
-					local pb_d = H.lane_wave_bucket(me, tgt.lane, pw_pos, H.dota_time(now))
-					if pb_d >= 0 and f.prewave_cast_bucket then
-						f.prewave_cast_bucket[tgt.lane] = pb_d
-					end
-				end
 				return true
 			end
 		elseif not Ability.IsReady(march_pw) and (f.prewave_casts or 0) < want_pw and rearm_pw and H.can_cast(rearm_pw, me) then
@@ -15075,7 +15501,7 @@ function H.try_march_before_home_tp(me, me_pos, now)
 			local bx_l, by_l = H.norm2d(w_ctr.x - me_pos.x, w_ctr.y - me_pos.y)
 			local aim_l = Vector(me_pos.x + bx_l * 240, me_pos.y + by_l * 240, me_pos.z)
 			if H.cast_pos(me, march, aim_l, true, "tnk_farm") then
-				H.record_march(me, aim_l, now)
+				H.record_march(me, aim_l, now, "farm")
 				local f = state.farm
 				f.cast_lock_until = now + 0.50
 				f.next_order_at = now + 0.50
@@ -15101,6 +15527,9 @@ function H.disable_autofarm(now)
 	f.fsm = "IDLE"
 	f.status_text = L("tnk_pill_off")
 	f.target_badge = ""
+	if f.march_pending and f.march_pending.role and f.march_pending.role ~= "assist" then
+		f.march_pending = nil
+	end
 	H.set_farm_target(nil, now or GameRules.GetGameTime())
 	if ui.farm_key and type(ui.farm_key.SetToggled) == "function" then
 		ui.farm_key:SetToggled(false)
@@ -15197,6 +15626,7 @@ function H.tick_autofarm(me, now)
 	end
 
 	if H.step_out_of_spawn_boxes(me, now) then return end
+	if f.march_pending and f.march_pending.role and f.march_pending.role ~= "assist" then return end
 
 	local hp_frac = (Entity.GetHealth(me) or 0) / math.max(1, Entity.GetMaxHealth(me) or 1)
 	local mana = NPC.GetMana(me) or 0
@@ -15425,13 +15855,15 @@ function H.tick_autofarm(me, now)
 	if now >= (f.next_decide_at or 0) then
 		if not f.target or not H.is_target_valid(me, f.target, now) then
 			H.set_farm_target(H.pick_best_target(me, now), now)
-		elseif f.target.kind == "stack" and f.stack_phase == "WAIT" and H.dota_time(now) % 60 < 47.5
+		elseif f.target.kind == "stack" and f.stack_phase == "WAIT" and H.dota_time(now) % 60 < math.min(49.5, (f.target.stack_due or 51.5) - 2)
 			and now >= (f.stack_review_at or 0) and now - (f.target_set_at or 0) >= 0.6 then
 			f.stack_review_at = now + 0.6
 			local cand = H.pick_best_target(me, now)
 			if cand and cand.kind ~= "stack" and not cand.use_tp and H.dist2d(me_pos, cand.stand_pos) <= 1650
 				and (cand.gps or 0) > (f.target.gps or 0) * 1.30 then
 				H.set_farm_target(cand, now)
+			elseif cand and cand.kind == "stack" and cand.id == f.target.id then
+				f.target.gps, f.target.stack_cycle = cand.gps, cand.stack_cycle
 			end
 		elseif f.fsm == "TRAVEL" and not f.plan_locked and f.target.kind ~= "stack" and f.target.kind ~= "wisdom" and (now - (f.tp_started_at or -999)) >= 10.0 and (now - (f.target_set_at or 0)) >= 2.2 and H.dist2d(me_pos, f.target.stand_pos) > 1100 then
 			local cand = H.pick_best_target(me, now)
@@ -15447,7 +15879,7 @@ function H.tick_autofarm(me, now)
 		local dt_wait = H.dota_time(now)
 		local sec_wait = dt_wait % 60
 		local bottle = ui.auto_bottle and ui.auto_bottle:Get() and NPC.GetItem(me, "item_bottle", true)
-		local has_bottle = bottle and not H.bottle_has_rune(bottle)
+		local has_bottle = bottle and H.bottle_rune_free(bottle)
 		local near_respawn = (dt_wait >= 60 and sec_wait >= 48.0)
 		local low_hp_idle = (hp_pct < 72)
 		local low_mana_idle = (mana_pct < 62) or (mana_pct < 74 and b_charges == 0)
@@ -15701,7 +16133,7 @@ function H.tick_autofarm(me, now)
 					return
 				end
 				local c1_s, c2_s = pr.c1, pr.c2
-				local st1, st2 = H.farm_stack_count(c1_s), H.farm_stack_count(c2_s)
+				local st1, st2 = H.farm_stack_count(c1_s, now), H.farm_stack_count(c2_s, now)
 				local max_st = math.max(st1, st2)
 				local cast_sec = (max_st >= 3) and 51.2 or ((max_st == 2) and 51.7 or 52.2)
 				f.target_badge = "STACK :" .. tostring(math.floor(cast_sec))
@@ -15725,8 +16157,7 @@ function H.tick_autofarm(me, now)
 						local off = dvec.off or pr.cast_off or K.MARCH_PAIR_CAST_OFFSET
 						local cp = Vector(me_pos.x + dvec.x * off, me_pos.y + dvec.y * off, me_pos.z)
 						if (NPC.GetMana(me) or 0) >= (Ability.GetManaCost(march_st) or 120) + H.mana_reserve_for_home(me) and H.cast_pos(me, march_st, cp, true, "tnk_farm") then
-							H.record_march(me, cp, now)
-							f.stack_phase = "PULL"
+							H.record_march(me, cp, now, "stack")
 							f.cast_lock_until = now + 0.48
 							f.next_order_at = now + 0.48
 							return
@@ -15772,7 +16203,7 @@ function H.tick_autofarm(me, now)
 
 		local creeps = H.get_camp_live_creeps(tgt.camp)
 		local vis = FogOfWar.IsPointVisible(tgt.camp.pos)
-		local stacks = (tgt.camp.jcm and tgt.camp.jcm.stacks_cache and tgt.camp.jcm.stacks_cache.count) or math.max(1, math.floor(#creeps / 3))
+		local stacks = math.max(H.farm_stack_count(tgt.camp, now), math.floor(#creeps / 3))
 		local pull_sec = ((tgt.camp.tier == 3) and 53.6 or 54.2) - math.min(1.0, math.max(0, stacks - 1) * 0.5)
 
 		if not f.stack_phase or f.stack_phase == "WAIT" then
@@ -15796,6 +16227,11 @@ function H.tick_autofarm(me, now)
 
 		if f.stack_phase == "AGGRO" then
 			f.target_badge = "AGGRO"
+			if sec > 55.4 or sec < 40 then
+				H.set_farm_target(nil, now)
+				f.next_decide_at = 0
+				return
+			end
 			if #creeps == 0 then
 				if sec < 54.5 then
 					H.move_to_smart(me, tgt.camp.pos:Extend2D(me_pos, 320), now)
@@ -15825,10 +16261,14 @@ function H.tick_autofarm(me, now)
 					local my_arng = H.get_attack_range(me)
 					if H.dist2d(me_pos, cr_pos) <= (my_arng - 10) then
 						f.stack_proj_launched = false
-						H.attack_target(me, cr)
+						if not H.attack_target(me, cr) then
+							f.next_order_at = now + 0.12
+							return
+						end
 						f.stack_hit_at = now
 						f.stack_creep = cr
 						f.stack_creep_origin = cr_pos
+						H.watch_stack(tgt, now)
 						f.next_order_at = now + 0.12
 					else
 						H.move_to_smart(me, cr_pos:Extend2D(me_pos, my_arng - 35), now)
@@ -15905,7 +16345,7 @@ function H.tick_autofarm(me, now)
 						local bx_l, by_l = H.norm2d((sx_l / lc_n) - me_pos.x, (sy_l / lc_n) - me_pos.y)
 						local aim_l = Vector(me_pos.x + bx_l * 240, me_pos.y + by_l * 240, me_pos.z)
 						if H.cast_pos(me, march, aim_l, true, "tnk_farm") then
-							H.record_march(me, aim_l, now)
+							H.record_march(me, aim_l, now, "farm")
 							f.cast_lock_until = now + 0.50
 							f.next_order_at = now + 0.50
 							f.farm_last_action_at = now
@@ -16169,21 +16609,12 @@ function H.tick_autofarm(me, now)
 					pre_aim = Vector(me_pos.x + bx_p * 140, me_pos.y + by_p * 140, me_pos.z)
 				end
 				if pre_aim and H.cast_pos(me, march, pre_aim) then
-					H.record_march(me, pre_aim, now)
-					f.pre_spawn_cast_min = cur_min
-					f.casts_done = 1
-					f.cast_dir_idx = 1
-					if tgt.kind == "pair" then
-						f.pair_cast_idx = 1
-						f.pair_casts_done = 1
-						f.pair_march_at = now
-					end
-					f.plan_locked = false
+					H.record_march(me, pre_aim, now, "pre", cur_min)
 					f.cast_lock_until = now + 0.54
 					f.next_order_at = now + 0.54
 					f.target_badge = "PRE :00"
 					if ui.debug and ui.debug:Get() then
-						H.log_dbg("[PRE:00] cast March #1 at :" .. string.format("%.1f", sec_now) .. " on " .. tostring(tgt.id))
+						H.log_dbg("[PRE:00] requested March #1 at :" .. string.format("%.1f", sec_now) .. " on " .. tostring(tgt.id))
 					end
 					return
 				end
@@ -16525,11 +16956,22 @@ function H.tick_autofarm(me, now)
 		end
 	end
 
-	if H.try_neutral_farm(me, me_pos, tgt, live_creeps, res.top_unit, now) then return end
+	if H.farm_wait_shiva(me, live_creeps, now) then return end
+	local reserve = H.farm_item_budget(me, res, math.max(res.marches_needed or 0, pair_fog_needed or 0))
+	if res.finisher ~= "laser" and res.finisher ~= "aa" and H.try_neutral_farm(me, me_pos, tgt, live_creeps, res.top_unit, now, reserve) then return end
 
 	if res.finisher == "shiva" and res.fin_target then
 		local shiva = NPC.GetItem(me, "item_shivas_guard", true)
-		if shiva and H.cast_no_target(me, shiva) then
+		local finish = shiva and (pair_fog_needed or 0) == 0 and H.farm_shiva_finish(me, me_pos, shiva, live_creeps)
+		local floor_mp = finish and H.mana_reserve_for_home(me) or reserve
+		if shiva and H.farm_can_spend(me, shiva, floor_mp, 75, now) and H.cast_no_target(me, shiva) then
+			if finish then
+				local victims = {}
+				for i = 1, #live_creeps do victims[live_creeps[i]] = true end
+				f.shiva_wave = { id = tgt.id, since = f.target_set_at, targets = victims, item = shiva, at = now, until_at = now + finish }
+				f.budget_need = floor_mp + (Ability.GetManaCost(shiva) or 75)
+				f.budget_exit = floor_mp
+			end
 			f.finishing_aa = false
 			f.next_order_at = now + 0.16
 			f.farm_last_action_at = now
@@ -16537,7 +16979,7 @@ function H.tick_autofarm(me, now)
 		end
 	elseif res.finisher == "laser" and res.fin_target and Entity.IsAlive(res.fin_target) and tgt.kind ~= "lane" then
 		local laser_f = NPC.GetAbility(me, "tinker_laser")
-		if laser_f and H.can_cast(laser_f, me) then
+		if laser_f and H.can_cast(laser_f, me) and H.farm_can_spend(me, laser_f, (res.marches_needed == 0 and pair_fog_needed == 0) and f.budget_exit or reserve, 125, now) then
 			local l_rng_f = 600 + H.get_cast_range_bonus(me)
 			local tp_lf = Entity.GetAbsOrigin(res.fin_target)
 			if tp_lf then
@@ -16730,21 +17172,14 @@ function H.tick_autofarm(me, now)
 			aim_dir = Vector(me_pos.x + dx * off, me_pos.y + dy * off, me_pos.z)
 		end
 		if H.cast_pos(me, march, aim_dir) then
-			H.record_march(me, aim_dir, now)
+			H.record_march(me, aim_dir, now, "clear")
 			f.finishing_aa = false
-			f.casts_done = (f.casts_done or 0) + 1
-			f.cast_dir_idx = (f.cast_dir_idx or 0) + 1
-			if tgt.kind == "pair" then
-				f.pair_cast_idx = (f.pair_cast_idx or 0) + 1
-				f.pair_casts_done = (f.pair_casts_done or 0) + 1
-				f.pair_march_at = now
-			end
 			f.cast_lock_until = now + 0.54
 			f.next_order_at = now + 0.54
 			f.farm_last_action_at = now
 			if ui.debug and ui.debug:Get() then
-				H.log_dbg(string.format("[CAST] March #%d/%d on %s | live=%d | mana=%d",
-					f.casts_done, f.plan_casts or 0, tostring(tgt.id), #live_creeps, math.floor(mana)))
+				H.log_dbg(string.format("[ORDER] March #%d/%d on %s | live=%d | mana=%d",
+					(f.casts_done or 0) + 1, f.plan_casts or 0, tostring(tgt.id), #live_creeps, math.floor(mana)))
 			end
 			return
 		end
@@ -16879,6 +17314,13 @@ function H.tick_background(me, now)
 	H.update_towers(me, now)
 	H.has_any_live_neutrals(now)
 	H.prune_marches(now, me)
+	if f_bg.stack_watch then H.check_stack_result(now) end
+	if f_bg.shadow_hits then
+		local shots = f_bg.shadow_hits
+		if not state.farm_active or not (ui.debug and ui.debug:Get()) or not shots[#shots] or now - shots[#shots].at > 4 or now < shots[#shots].at then
+			f_bg.shadow_hits, f_bg.shadow_route = nil, nil
+		end
+	end
 	H.update_enemy_memory(me, now)
 	local th_bg = state.threat
 	if not th_bg._ward_at or now < th_bg._ward_at or (now - th_bg._ward_at) >= 0.15 then
@@ -16979,18 +17421,35 @@ function H.tick_background(me, now)
 		local lh_tot = tp and (tp.lasthit_count or 0) or 0
 		local xp_tot = tp and (tp.totalearned_xp or 0) or 0
 		local stacks_tot = tp and (tp.camps_stacked or 0) or 0
+		local counting = cur_fa_g and now >= (f.manual_pause_until or 0)
+		local step = (f.sess_last_tick and now > f.sess_last_tick) and math.min(1.0, now - f.sess_last_tick) or 0
 		if not f.sess_init then
 			H.reset_gpm_session(now)
 		elseif f.sess_has_tp and tp == nil then
+			if counting and f.sess_counting then
+				f.sess_gap_active = (f.sess_gap_active or 0) + step
+			else
+				f.sess_gap_mixed = true
+			end
+			f.sess_counting = counting
 			f.sess_last_tick = now
+			return
 		elseif (not f.sess_has_tp) and tp ~= nil then
 			f.sess_has_tp = true
 			f.sess_prev_farm = farm_g
 			f.sess_prev_earned = earned_tot
 			f.sess_prev_lh, f.sess_prev_xp, f.sess_prev_st = lh_tot, xp_tot, stacks_tot
 			f.sess_last_tick = now
+			f.sess_counting = counting
 		else
-			local step = (f.sess_last_tick and now > f.sess_last_tick) and math.min(1.0, now - f.sess_last_tick) or 0
+			local gap_sec = f.sess_gap_active or 0
+			local continuous = counting and f.sess_counting and not f.sess_gap_mixed
+			if continuous then
+				step = step + gap_sec
+			else
+				f.sess_active_sec = (f.sess_active_sec or 0) + gap_sec
+			end
+			f.sess_gap_active, f.sess_gap_mixed = 0, false
 			if farm_g < (f.sess_prev_farm or 0) then
 				H.reset_gpm_session(now)
 				return
@@ -17000,8 +17459,7 @@ function H.tick_background(me, now)
 			f.sess_prev_farm = farm_g
 			f.sess_prev_earned = earned_tot
 			local gain_tick = d_farm + math.min(math.max(0, d_earn - d_farm), step * 2.5)
-			local counting = cur_fa_g and now >= (f.manual_pause_until or 0)
-			if counting and f.sess_counting then
+			if continuous then
 				f.sess_active_sec = (f.sess_active_sec or 0) + step
 				f.sess_clean_gold = (f.sess_clean_gold or 0) + gain_tick
 				f.sess_lh = (f.sess_lh or 0) + math.max(0, lh_tot - (f.sess_prev_lh or lh_tot))
@@ -17261,6 +17719,47 @@ function H.draw_world_visuals(me, now, scr)
 	end
 end
 
+function H.farm_status_rows(f, now)
+	local rows = {}
+	local t = f.target
+	if t then
+		local label
+		if t.kind == "lane" then
+			label = t.lane == 1 and L("tnk_map_lane_top") or (t.lane == 2 and L("tnk_map_lane_mid") or L("tnk_map_lane_bot"))
+		elseif t.kind == "stack" then label = L("tnk_pill_stack")
+		elseif t.kind == "camp" then label = L("tnk_pill_camp")
+		elseif t.kind == "pair" then label = L("tnk_pill_double") end
+		if label then
+			local via = t.use_tp and "TP" or L("tnk_farm_land")
+			rows[#rows + 1] = L("tnk_farm_path") .. "   " .. via .. " / " .. label
+		end
+		if t.kind == "stack" and t.stack_due and f.stack_phase == "WAIT" then
+			local wait = t.stack_due - H.dota_time(now) % 60
+			if wait >= 0 then rows[#rows + 1] = string.format(L("tnk_farm_pull"), wait, math.floor(t.stack_gold or 0)) end
+		end
+		if f.budget_need and f.budget_exit and f.budget_mana and f.fsm == "FARM" then
+			rows[#rows + 1] = string.format(L("tnk_farm_budget"), math.floor(f.budget_mana), math.ceil(f.budget_need), math.ceil(f.budget_exit))
+		end
+		if f.skip_item and now >= f.skip_at and now - f.skip_at < 2.5 then
+			local neutral = K.AUTO_NEUTRAL_ITEMS[f.skip_item]
+			local name = neutral and neutral[1] or (f.skip_item == "item_shivas_guard" and "Shiva" or (f.skip_item == "tinker_laser" and "Laser" or tostring(f.skip_item)))
+			rows[#rows + 1] = string.format(L("tnk_farm_skip"), name, math.floor(f.skip_cost))
+		end
+		if f.march_pending and f.march_pending.role then rows[#rows + 1] = L("tnk_farm_check_w")
+		elseif f.shiva_wave and f.shiva_wave.until_at > now then rows[#rows + 1] = L("tnk_farm_check_s") end
+		local trace = f.shadow_route
+		if trace and trace.id == t.id and ui.debug and ui.debug:Get() and now >= trace.at and now - trace.at <= 2 then
+			rows[#rows + 1] = string.format(L("tnk_farm_probe"), trace.expected, trace.gold, trace.count)
+		end
+	end
+	local st = f.stack_result
+	if st and now >= st.at and now - st.at < 7 then
+		rows[#rows + 1] = st.credit > 0 and string.format(L("tnk_farm_credit"), st.credit)
+			or L(st.grew > 0 and "tnk_farm_growth" or "tnk_farm_unknown")
+	end
+	return rows
+end
+
 function H.draw_status_hud(scr)
 	if not (ui.hud_status and ui.hud_status:Get()) then
 		state.hud.status_rect = nil
@@ -17477,6 +17976,8 @@ function H.draw_status_hud(scr)
 				why_key = "tnk_why_manual_pause"
 			elseif f.fsm == "FOUNTAIN" then
 				why_key = f.pair_mana_blocked and "tnk_why_pair_mana_home" or "tnk_why_fountain_regen"
+			elseif f.target and f.target.why_key then
+				why_key = f.target.why_key
 			elseif type(f.decision_key) == "string" and f.decision_key ~= "" then
 				why_key = f.decision_key
 			else
@@ -17485,15 +17986,20 @@ function H.draw_status_hud(scr)
 			local l2 = L(why_key)
 			local w1 = H.text_size(R.font_b, 11, st_txt).x
 			local w2 = H.text_size(R.font_n, 10, l2).x
+			local rows = on and not state.escape.active and f.fsm ~= "PAUSE" and f.fsm ~= "FOUNTAIN"
+				and H.farm_status_rows(f, GameRules.GetGameTime()) or {}
+			for i = 1, #rows do w2 = math.max(w2, H.text_size(R.font_n, 10, rows[i]).x) end
 			local tw_t = math.min(scr.x - 12, math.max(w1, w2) + 16)
-			local th_t = 38
+			local th_t = 38 + 14 * #rows
 			local tx = H.clamp(px, 6, scr.x - tw_t - 6)
 			local ty = (py + hh + 6 + th_t <= scr.y - 6) and (py + hh + 6) or math.max(6, py - th_t - 6)
-			Render.FilledRect(Vec2(tx, ty), Vec2(tx + tw_t, ty + th_t), Color(12, 14, 18, 245), 6, Enum.DrawFlags.RoundCornersAll)
-			Render.Rect(Vec2(tx, ty), Vec2(tx + tw_t, ty + th_t), Color(255, 255, 255, 42), 6, Enum.DrawFlags.RoundCornersAll, 1)
+			H.panel_frame(tx, ty, tw_t, th_t, theme, theme.main_background, 6, 0.96, false, true)
 			Render.PushClip(Vec2(tx + 4, ty), Vec2(tx + tw_t - 4, ty + th_t), true)
 			Render.Text(R.font_b, 11, st_txt, Vec2(tx + 8, ty + 5), st_col)
-			Render.Text(R.font_n, 10, l2, Vec2(tx + 8, ty + 21), Color(185, 192, 204, 240))
+			Render.Text(R.font_n, 10, l2, Vec2(tx + 8, ty + 21), theme.primary_widgets_text)
+			for i = 1, #rows do
+				Render.Text(R.font_n, 10, rows[i], Vec2(tx + 8, ty + 21 + i * 14), i == 1 and theme.primary or theme.primary_widgets_text)
+			end
 			Render.PopClip()
 		end
 	end
@@ -20770,6 +21276,7 @@ function H.combat_glimmer_in_rearm(me, now)
 	local slot_info = K.COMBAT_SLOTS[state.combat.slot]
 	if slot_info and slot_info.kind == "custom" then
 		local sl = H.combat_get_custom_slot(state.combat.slot)
+		if H.custom_muted(sl, "glimmer") and not (state.escape and state.escape.active) then return false end
 		local acts = sl and sl.actions or nil
 		if acts then
 			local glim_idx, rearm_idx = nil, nil
@@ -21517,12 +22024,89 @@ function H.calc_item_hero_dmg(me, it, target, chk)
 	local lethal = (not chk.unkillable) and (not chk.bkb) and eff >= need
 	return eff, lethal
 end
+function H.resolve_burst(me, chk, pure_tot, mag_tot, laser_counted, laser)
+	local rem_mag = math.max(0, mag_tot - (chk.magic_bar or 0))
+	local net_tot = math.max(0, (pure_tot + rem_mag) - (chk.all_bar or 0))
+	local hp_eff = chk.hp or 0
+	if laser_counted and NPC.HasScepter and NPC.HasScepter(me) then
+		local sp = (laser and Ability.GetLevelSpecialValueFor and Ability.GetLevelSpecialValueFor(laser, "scepter_reduction_pct")) or 9
+		if type(sp) ~= "number" or sp <= 0 or sp > 25 then sp = 9 end
+		hp_eff = hp_eff * (1 - sp * 0.01)
+	end
+	return net_tot, net_tot >= hp_eff
+end
+
+function H.preview_custom_burst(me, target, chk, sl, dist, mana)
+	local now = GameRules.GetGameTime()
+	local pure, magic, laser = 0, 0, nil
+	local paid = {}
+	for _, id in ipairs(sl.actions or {}) do
+		if id == "rearm" then break end
+		if id ~= "blink" and id ~= "bloodstone" then
+			local status, _, ab = H.combat_action_status(me, target, chk, dist, id, now, nil, true)
+			if status == "out_of_range" or status == "wait" then break end
+			if status == "ready" and ab and not paid[ab] then
+				local cost = Ability.GetManaCost(ab) or 0
+				if mana >= cost then
+					paid[ab] = true
+					mana = mana - cost
+					if id == "laser" then
+						laser, pure = ab, pure + (chk.laser_dmg or 0)
+					elseif id == "warp" then
+						magic = magic + (chk.warp_dmg or 0)
+					elseif id == "dagon" or id == "eblade" or id == "shiva" then
+						magic = magic + H.calc_item_hero_dmg(me, ab, target, chk)
+					end
+				end
+			end
+		end
+	end
+	return H.resolve_burst(me, chk, pure, magic, laser ~= nil, laser)
+end
+
+function H.active_custom()
+	local c = state.combat
+	local sid = c and c.slot
+	if sid and sid >= 5 and sid <= 7 then return H.combat_get_custom_slot(sid) end
+end
+
+function H.custom_muted(sl, id)
+	return sl and sl.muted and sl.muted[id] == true
+end
+
+function H.custom_has_step(sl, id, first_cycle)
+	if not sl or not sl.actions then return false end
+	for i = 1, #sl.actions do
+		local a = sl.actions[i]
+		if a == id or (id == "force" and a == "caduceus") then return true end
+		if first_cycle and a == "rearm" then break end
+	end
+	return false
+end
+
+function H.combat_step_enabled(sl, id, key)
+	if sl then return not H.custom_muted(sl, id) and H.custom_has_step(sl, id, true) end
+	return not key or (ui.cmb_use_items and ui.cmb_use_items:Get(key) == true)
+end
+
+function H.custom_step_blocked(id)
+	local sl = H.active_custom()
+	if not sl then return false end
+	if id == "caduceus" then id = "force" end
+	if H.custom_muted(sl, id) then return true end
+	if id == "bloodstone" then return not (ui.cmb_use_items and ui.cmb_use_items:Get("tnk_ci_sustain")) end
+	if id == "starforge" then return not (ui.cmb_use_items and ui.cmb_use_items:Get("tnk_ci_starforge")) end
+	if id == "blink" then return ui.combat_blink_mode and ui.combat_blink_mode:Get() == 2 end
+	return false
+end
 
 function H.calc_hero_combo_burst(me, target, chk)
 	if not me or not chk or chk.unkillable or chk.bkb then return 0, false end
 	local me_pos = Entity.GetAbsOrigin(me)
 	local dist = (me_pos and chk.pos) and H.dist2d(me_pos, chk.pos) or 9999
 	local rem_m = (NPC.GetMana and NPC.GetMana(me)) or 0
+	local sl = H.active_custom()
+	if sl then return H.preview_custom_burst(me, target, chk, sl, dist, rem_m) end
 	local resp_lotus = ui.combat_respect_lotus and ui.combat_respect_lotus:Get()
 	local resp_bm = ui.combat_respect_bm and ui.combat_respect_bm:Get()
 	local my_hp_pct = (Entity.GetHealth(me) or 1) / math.max(1, Entity.GetMaxHealth(me) or 1)
@@ -21599,15 +22183,7 @@ function H.calc_hero_combo_burst(me, target, chk)
 			end
 		end
 	end
-	local rem_mag = math.max(0, mag_tot - (chk.magic_bar or 0))
-	local net_tot = math.max(0, (pure_tot + rem_mag) - (chk.all_bar or 0))
-	local hp_eff = chk.hp or 0
-	if laser_counted and NPC.HasScepter and NPC.HasScepter(me) then
-		local sp = (laser and Ability.GetLevelSpecialValueFor and Ability.GetLevelSpecialValueFor(laser, "scepter_reduction_pct")) or 9
-		if type(sp) ~= "number" or sp <= 0 or sp > 25 then sp = 9 end
-		hp_eff = hp_eff * (1 - sp * 0.01)
-	end
-	return net_tot, net_tot >= hp_eff
+	return H.resolve_burst(me, chk, pure_tot, mag_tot, laser_counted, laser)
 end
 
 function H.combat_should_skip_warp(me, chk, dist, now)
@@ -22068,7 +22644,9 @@ function H.combat_pop_linken(me, target, chk, dist, now)
 		end
 		return false
 	end
-	for _, choice in ipairs(items) do
+	local sl = H.active_custom()
+	for _, key in ipairs(items) do
+		local choice = (sl and H.custom_muted(sl, string.sub(key, 9))) and "" or key
 		if choice == "tnk_lnk_force" then
 			local fs = NPC.GetItem(me, "item_force_staff", true)
 			if try_pop(fs, 550, true) then return true end
@@ -22704,25 +23282,26 @@ function H.bloodstone_ready(me, target, chk, dist, style, now)
 		local resp_lot = ui.combat_respect_lotus and ui.combat_respect_lotus:Get()
 		local lot_blk = resp_lot and chk.lotus
 		local pad = H.combat_hull_pad(me, target)
+		local sl = style == "custom" and H.active_custom()
 		local laser = NPC.GetAbility(me, "tinker_laser")
-		if laser and H.can_cast(laser, me) and not chk.linken and not chk.block_reflect and not (lot_blk and not chk.is_laser_lethal)
+		if (not sl or not H.custom_muted(sl, "laser")) and laser and H.can_cast(laser, me) and not chk.linken and not chk.block_reflect and not (lot_blk and not chk.is_laser_lethal)
 			and dist <= H.combat_cast_range(me, laser, 600) + pad then return bs, "laser" end
 		local flare = NPC.GetAbility(me, "tinker_warp_grenade")
-		if flare and Ability.GetLevel(flare) >= 1 and H.can_cast(flare, me) and not chk.linken and not chk.block_reflect and not lot_blk
+		if (not sl or not H.custom_muted(sl, "warp")) and flare and Ability.GetLevel(flare) >= 1 and H.can_cast(flare, me) and not chk.linken and not chk.block_reflect and not lot_blk
 			and dist <= H.combat_cast_range(me, flare, 700) + pad then return bs, "flare" end
-		local dagon = ui.cmb_use_items:Get("tnk_ci_dagon") and H.combat_find_dagon(me) or nil
+		local dagon = H.combat_step_enabled(sl, "dagon", "tnk_ci_dagon") and H.combat_find_dagon(me) or nil
 		if dagon and H.can_cast(dagon, me) and not chk.linken and not chk.block_reflect and not lot_blk
 			and dist <= H.combat_cast_range(me, dagon, 700) + pad then return bs, "dagon" end
-		local eblade = not chk.eb_hold and ui.cmb_use_items:Get("tnk_ci_eblade") and NPC.GetItem(me, "item_ethereal_blade", true) or nil
+		local eblade = not chk.eb_hold and H.combat_step_enabled(sl, "eblade", "tnk_ci_eblade") and NPC.GetItem(me, "item_ethereal_blade", true) or nil
 		if eblade and H.can_cast(eblade, me) and not chk.linken and not chk.block_reflect and not lot_blk
 			and dist <= H.combat_cast_range(me, eblade, 800) + pad then return bs, "eblade" end
 		local turrets = NPC.GetAbility(me, "tinker_deploy_turrets")
-		if turrets and Ability.GetLevel(turrets) >= 1 and H.can_cast(turrets, me) then
+		if (not sl or not H.custom_muted(sl, "turrets")) and turrets and Ability.GetLevel(turrets) >= 1 and H.can_cast(turrets, me) then
 			local t_lvl = Ability.GetLevel(turrets) or 1
 			local t_reach = H.combat_cast_range(me, turrets, K.TURRET_CAST_BASE or 600) + ((K.TURRET_SEARCH_RAD and K.TURRET_SEARCH_RAD[t_lvl]) or 650)
 			if dist <= t_reach then return bs, "turrets" end
 		end
-		local shiva = ui.cmb_use_items:Get("tnk_ci_shiva") and NPC.GetItem(me, "item_shivas_guard", true) or nil
+		local shiva = H.combat_step_enabled(sl, "shiva", "tnk_ci_shiva") and NPC.GetItem(me, "item_shivas_guard", true) or nil
 		if shiva and H.can_cast(shiva, me) and dist <= 900 then return bs, "shiva" end
 	end
 	local pos = Entity.GetAbsOrigin(me)
@@ -23083,7 +23662,7 @@ function H.combat_cast_items(me, target, chk, style, dist, now, item_phase)
 				local nn = Ability.GetName(neut) or ""
 				local cd_n = Ability.GetCooldown(neut) or 0
 				local me_pos_n = Entity.GetAbsOrigin(me)
-				if not H.combat_item_debounced(nn, now) then
+				if H.combat_neutral_enabled(nn) and not H.combat_item_debounced(nn, now) then
 					if nn == "item_brick" and not chk.ethereal and not chk.linken and not bm_block and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus) then
 						local nr_b = H.combat_cast_range(me, neut, 600) + hull_i
 						if dist <= nr_b and H.cast_target(me, neut, target, true, "tnk_cmb") then
@@ -23187,7 +23766,7 @@ function H.combat_try_rearm(me, now)
 					if acts_r[ai] == "rearm" then
 						break
 					end
-					if acts_r[ai] == "dagon" then
+					if acts_r[ai] == "dagon" and not H.custom_muted(sl_r, "dagon") then
 						dagon_enabled_r = true
 						break
 					end
@@ -23197,7 +23776,7 @@ function H.combat_try_rearm(me, now)
 			dagon_enabled_r = true
 		end
 		local eb_t = state.combat.eblade_tgt
-		if dagon_enabled_r and eb_t and Entity.IsNPC(eb_t) and now < (state.combat.eblade_flight_until or 0) and Entity.IsAlive(eb_t) and not Entity.IsDormant(eb_t)
+		if dagon_enabled_r and eb_t and eb_t == state.combat.target and Entity.IsNPC(eb_t) and now < (state.combat.eblade_flight_until or 0) and Entity.IsAlive(eb_t) and not Entity.IsDormant(eb_t)
 			and not NPC.HasModifier(eb_t, "modifier_item_ethereal_blade_ethereal")
 			and not NPC.HasState(eb_t, Enum.ModifierState.MODIFIER_STATE_ATTACK_IMMUNE)
 			and not NPC.HasState(eb_t, Enum.ModifierState.MODIFIER_STATE_INVULNERABLE)
@@ -23981,6 +24560,82 @@ function H.combat_step_to_cast_range(me, target, chk, dist, want_r, now)
 	return true
 end
 
+function H.charge_item_ready(me, name, now)
+	local it = NPC.GetItem(me, name, true)
+	if not it or H.combat_item_debounced(name, now) or not H.can_cast(it, me) then return end
+	if not Item.GetCurrentCharges or (Item.GetCurrentCharges(it) or 0) <= 0 then return end
+	return it
+end
+
+function H.grenade_aim(me, it, target, chk, dist, now)
+	local hp_cost = Ability.GetHealthCost and Ability.GetHealthCost(it)
+	local bonus = Ability.GetLevelSpecialValueFor(it, "bonus_health")
+	if not hp_cost or hp_cost <= 0 or not bonus or bonus < 0 then return end
+	local loss = hp_cost + ((Item.GetCurrentCharges(it) or 0) == 1 and bonus or 0)
+	if (Entity.GetHealth(me) or 0) - loss <= (Entity.GetMaxHealth(me) or 1) * 0.55 then return end
+	local speed = Ability.GetLevelSpecialValueFor(it, "speed")
+	local radius = Ability.GetLevelSpecialValueFor(it, "radius")
+	if not speed or speed <= 0 or not radius or radius <= 0 then return end
+	local r = H.combat_cast_range(me, it, 900)
+	if dist > r then return end
+	local aim = chk.pos
+	local cast = ((Ability.GetCastPoint and Ability.GetCastPoint(it, true)) or 0.20) + H.combat_instant_turn_lock(me, aim)
+	local eta = cast + dist / speed
+	local free = math.max(0, eta - (chk.cc_immobile_rem or 0))
+	if free > 0 and NPC.IsRunning and NPC.IsRunning(target) then
+		local c = state.combat
+		if c.tgt_prev_ent ~= target or not c.tgt_prev_t or now - c.tgt_prev_t > 0.12 or now < c.tgt_prev_t then return end
+		if (c.tgt_vel_spd or 0) < 70 or (c.tgt_vel_spd or 0) > 650 then return end
+		local offset = c.tgt_vel_spd * free
+		if offset > radius or not c.tgt_vel_x or not c.tgt_vel_y then return end
+		aim = Vector(aim.x + c.tgt_vel_x * offset, aim.y + c.tgt_vel_y * offset, aim.z)
+		local pos = Entity.GetAbsOrigin(me)
+		if not pos or H.dist2d(pos, aim) > r then return end
+		eta = cast + H.dist2d(pos, aim) / speed
+	end
+	return aim, cast, eta
+end
+
+function H.combat_try_charges(me, target, chk, dist, now)
+	local w = ui.cmb_charges
+	if not w or not target or not chk or not chk.valid or not chk.pos or chk.unit_kind ~= "hero" then return false end
+	local c = state.combat
+	if (c.slot or 1) > 3 or now < (c.charge_lock_until or 0) or c.laser_pending or now < (c.sf_impact_until or 0) then return false end
+	if chk.unkillable or chk.invuln_timed or chk.bkb or chk.bm or chk.is_combo_lethal then return false end
+	if c.eblade_tgt == target and now < (c.eblade_flight_until or 0) then return false end
+	if w:Get("Essence Distiller") and not chk.lotus and not chk.block_reflect and not chk.linken then
+		local name = "item_essence_distiller"
+		local it = H.charge_item_ready(me, name, now)
+		if it and dist <= H.combat_cast_range(me, it, 850) + H.combat_hull_pad(me, target) then
+			local cd = Ability.GetCooldown(it) or 0
+			if H.cast_target(me, it, target, true, "tnk_cmb") then
+				H.combat_mark_item_cast(name, now)
+				H.combat_lock_instant_item(me, it, cd, chk.pos, now)
+				c.charge_lock_until = now + 0.26
+				H.trace_combat(now, name, target, "CAST", "charge")
+				return true
+			end
+		end
+	end
+	if w:Get("Blood Grenade") then
+		local name = "item_blood_grenade"
+		local it = H.charge_item_ready(me, name, now)
+		if it then
+			local aim, cast, eta = H.grenade_aim(me, it, target, chk, dist, now)
+			local cd = Ability.GetCooldown(it) or 0
+			if aim and H.cast_pos(me, it, aim, true, "tnk_cmb") then
+				H.combat_mark_item_cast(name, now)
+				H.combat_lock_cast_move(it, cd, now, cast, cast + 0.06)
+				c.last_cast_at, c.next_order_at = now, now + cast
+				c.charge_lock_until = now + eta
+				H.trace_combat(now, name, target, "CAST", "charge")
+				return true
+			end
+		end
+	end
+	return false
+end
+
 function H.combat_cast_burst(me, target, chk, dist, now, dyn_opts)
 	local me_pos = Entity.GetAbsOrigin(me)
 	if not me_pos then return false end
@@ -24245,6 +24900,7 @@ function H.combat_cast_burst(me, target, chk, dist, now, dyn_opts)
 		end
 	end
 
+	if not pending_r and H.combat_try_charges(me, target, chk, dist, now) then return true end
 	if pending_r then
 		if allow_blink then
 			local bpos = H.combat_find_safe_blink_pos(me, target, "burst", now, pending_r)
@@ -24478,6 +25134,7 @@ function H.combat_cast_lock(me, target, chk, dist, now)
 		end
 	end
 
+	if not pend_l and H.combat_try_charges(me, target, chk, dist, now) then return true end
 	local laser_ready_in_r = laser and H.can_cast(laser, me) and dist <= l_real_l and not chk.linken and not bm_block and not (resp_bkb and chk.bkb) and not (resp_lotus and chk.lotus and (chk.block_reflect or not chk.is_laser_lethal))
 	local min_cd_l = H.combat_rearm_min_cd(me)
 	local need_rearm = (not turrets_ready) and (not laser_ready_in_r)
@@ -25250,6 +25907,7 @@ function H.combat_load_custom_slots()
 end
 
 function H.combat_save_custom_slots()
+	R.inv_badge_cache_at = nil
 	H.upd_kv_set("custom_slots_v3", H.combat_encode_custom())
 end
 
@@ -25268,8 +25926,9 @@ function H.combat_reset_custom_slot(slot_id)
 	H.combat_save_custom_slots()
 end
 
-function H.combat_action_status(me, target, chk, dist, act_id, now, next_req_r)
-	if not me or not target or not chk or not chk.valid then return "skip", 0 end
+function H.combat_action_status(me, target, chk, dist, act_id, now, next_req_r, preview)
+	if not me or not target or not chk or (not chk.valid and not preview) then return "skip", 0 end
+	if H.custom_step_blocked(act_id) then return "skip", 0 end
 	local resp_bkb = ui.combat_respect_bkb and ui.combat_respect_bkb:Get()
 	local resp_lotus = ui.combat_respect_lotus and ui.combat_respect_lotus:Get()
 	local resp_bm = ui.combat_respect_bm and ui.combat_respect_bm:Get()
@@ -25287,7 +25946,7 @@ function H.combat_action_status(me, target, chk, dist, act_id, now, next_req_r)
 		if chk.linken then return "skip", 0 end
 		local r = H.combat_cast_range(me, ab, base_r) + hull_c
 		if dist > r then return "out_of_range", r end
-		return "ready", r
+		return "ready", r, ab
 	end
 
 	if act_id == "blink" then
@@ -25321,19 +25980,19 @@ function H.combat_action_status(me, target, chk, dist, act_id, now, next_req_r)
 		if not sf or not H.can_cast(sf, me) or (resp_bkb and chk.bkb) then return "skip", 0 end
 		local sr = H.combat_cast_range(me, sf, 600)
 		if dist > sr + 15 then return "out_of_range", sr end
-		return "ready", sr
+		return "ready", sr, sf
 	elseif act_id == "glimmer" then
 		local glim = NPC.GetItem(me, "item_glimmer_cape", true)
 		if glim and H.can_cast(glim, me) and not H.combat_item_debounced("item_glimmer_cape", now) and not NPC.HasModifier(me, "modifier_item_glimmer_cape_fade") then
-			return "ready", 0
+			return "ready", 0, glim
 		end
 		return "skip", 0
 	elseif act_id == "force" or act_id == "caduceus" then
 		if dist >= 380 and my_hp_pct >= 0.55 then return "skip", 0 end
-		local cad = NPC.GetItem(me, "item_caduceus", true)
-		local fs = H.combat_get_item(me, { "item_hurricane_pike", "item_force_staff" })
+		local cad = ui.cmb_use_items and ui.cmb_use_items:Get("tnk_ci_caduceus") and NPC.GetItem(me, "item_caduceus", true)
+		local fs = ui.cmb_use_items and ui.cmb_use_items:Get("tnk_ci_force") and H.combat_get_item(me, { "item_hurricane_pike", "item_force_staff" })
 		if (cad and H.can_cast(cad, me)) or (fs and H.can_cast(fs, me)) then
-			return "ready", 0
+			return "ready", 0, (cad and H.can_cast(cad, me)) and cad or fs
 		end
 		return "skip", 0
 	elseif act_id == "eul" then
@@ -25349,7 +26008,7 @@ function H.combat_action_status(me, target, chk, dist, act_id, now, next_req_r)
 		local sh = NPC.GetItem(me, "item_shivas_guard", true)
 		if not sh or not H.can_cast(sh, me) or H.combat_item_debounced("item_shivas_guard", now) then return "skip", 0 end
 		if dist > 860 then return "out_of_range", 820 end
-		return "ready", 820
+		return "ready", 820, sh
 	elseif act_id == "nullifier" then
 		return chk_tgt(NPC.GetItem(me, "item_nullifier", true), 900, true, true, false)
 	elseif act_id == "atos" then
@@ -25358,7 +26017,7 @@ function H.combat_action_status(me, target, chk, dist, act_id, now, next_req_r)
 		if gl and H.can_cast(gl, me) and not H.combat_item_debounced("item_gungir", now) and not (resp_bkb and chk.bkb) then
 			local gr = H.combat_cast_range(me, gl, 1100)
 			if dist > gr + 15 then return "out_of_range", gr end
-			return "ready", gr
+			return "ready", gr, gl
 		end
 		return chk_tgt(NPC.GetItem(me, "item_rod_of_atos", true), 1150, true, true, false)
 	elseif act_id == "halberd" then
@@ -25371,22 +26030,22 @@ function H.combat_action_status(me, target, chk, dist, act_id, now, next_req_r)
 	elseif act_id == "bkb" then
 		local bkb = NPC.GetItem(me, "item_black_king_bar", true)
 		if bkb and H.can_cast(bkb, me) and not H.combat_item_debounced("item_black_king_bar", now) and not H.me_has_debuff_immune(me) then
-			return "ready", 0
+			return "ready", 0, bkb
 		end
 		return "skip", 0
 	elseif act_id == "laser" then
 		return chk_tgt(NPC.GetAbility(me, "tinker_laser"), 600, true, chk.block_reflect or (not chk.is_laser_lethal), true)
 	elseif act_id == "warp" then
-		local st_w, r_w = chk_tgt(NPC.GetAbility(me, "tinker_warp_grenade"), 700, true, true, false)
+		local st_w, r_w, warp = chk_tgt(NPC.GetAbility(me, "tinker_warp_grenade"), 700, true, true, false)
 		if st_w == "ready" and now < (state.combat.sf_impact_until or 0) then
 			return "wait", r_w
 		end
-		return st_w, r_w
+		return st_w, r_w, warp
 	elseif act_id == "march" then
 		local m = NPC.GetAbility(me, "tinker_march_of_the_machines")
 		if not m or not H.can_cast(m, me) then return "skip", 0 end
 		if dist > 880 then return "out_of_range", 820 end
-		return "ready", 820
+		return "ready", 820, m
 	elseif act_id == "turrets" or act_id == "turret_pull" or act_id == "turret_push" then
 		local turrets = NPC.GetAbility(me, "tinker_deploy_turrets")
 		if not turrets or not H.can_cast(turrets, me) or now < (state.farm.mobility_lock_until or 0) then return "skip", 0 end
@@ -25394,7 +26053,7 @@ function H.combat_action_status(me, target, chk, dist, act_id, now, next_req_r)
 		local tmode = ui.cmb_turret_mode and ui.cmb_turret_mode:Get() or 0
 		local max_r = (act_id == "turret_push" or tmode == 3) and 580 or (t_rng + 520)
 		if dist > max_r then return "out_of_range", t_rng end
-		return "ready", t_rng
+		return "ready", t_rng, turrets
 	elseif act_id == "rearm" then
 		local rearm = NPC.GetAbility(me, "tinker_rearm")
 		if not rearm or not H.can_cast(rearm, me) then return "skip", 0 end
@@ -25417,6 +26076,7 @@ end
 function H.combat_exec_action(me, target, chk, dist, act_id, now, req_r)
 	local me_pos = Entity.GetAbsOrigin(me)
 	if not me_pos or not target or not chk or not chk.valid then return false end
+	if H.custom_step_blocked(act_id) then return false end
 	local resp_bkb = ui.combat_respect_bkb and ui.combat_respect_bkb:Get()
 	local resp_lotus = ui.combat_respect_lotus and ui.combat_respect_lotus:Get()
 	local resp_bm = ui.combat_respect_bm and ui.combat_respect_bm:Get()
@@ -25661,7 +26321,7 @@ function H.combat_cast_custom(me, target, chk, dist, now)
 				state.combat.next_order_at = now + 0.03
 				return true
 			end
-			if sl.opt_blink then
+			if sl.opt_blink and not H.custom_step_blocked("blink") then
 				local bpos = H.combat_find_safe_blink_pos(me, target, "custom", now, req_r)
 				if bpos then
 					local blk = H.find_blink(me)
@@ -25695,7 +26355,7 @@ function H.combat_cast_custom(me, target, chk, dist, now)
 				break
 			end
 		end
-		if any_cd_c and sl.opt_blink and H.combat_try_reposition_blink(me, target, chk, "custom", dist, now, true) then
+		if any_cd_c and sl.opt_blink and not H.custom_step_blocked("blink") and H.combat_try_reposition_blink(me, target, chk, "custom", dist, now, true) then
 			return true
 		end
 		if H.combat_try_rearm(me, now) then
@@ -25760,7 +26420,7 @@ function H.tick_auto_blind(me, now)
 				if K.PHYS_CORES[un] or chk.unit_kind == "bear" or dmg_est >= 90 then
 					local trig = false
 					local d_me = H.dist2d(me_pos, chk.pos)
-					local pred_dp = _G and _G["LIB_DAMAGE_PREDICTION"]
+					local pred_dp = LIB_DAMAGE_PREDICTION or (_G and _G["LIB_DAMAGE_PREDICTION"])
 					local pred_tbl = (type(pred_dp) == "table" and type(pred_dp.unit_attack) == "table") and pred_dp.unit_attack or nil
 					local atk_rec = pred_tbl and pred_tbl[eh] or nil
 					local pred_tgt = atk_rec and atk_rec.target or nil
@@ -26252,6 +26912,7 @@ function H.builder_queue(slot, acts, qx, qy, size, gap, me, theme, btns, interac
 	end
 	local ease = 1 - math.exp(-20 * R.hud_dt)
 	local hover
+	local sl = H.combat_get_custom_slot(slot)
 	for i, tile in ipairs(queue.tiles) do
 		local target = i
 		if to then
@@ -26265,10 +26926,14 @@ function H.builder_queue(slot, acts, qx, qy, size, gap, me, theme, btns, interac
 		tile.alpha = math.min(1, tile.alpha + R.hud_dt / 0.16)
 		local x, y, a
 		if not drag or i ~= drag.from then x, y, a = H.builder_queue_tile(tile, qx, qy, size, me, theme, tile.alpha, i) end
+		if a and H.custom_muted(sl, a.id) then
+			H.panel_fill(x, y, size, size, H.panel_alpha(theme.main_background, 0.62), 5)
+			H.panel_fill(x + 4, y + math.floor(size / 2), size - 8, 2, theme.primary, 1)
+		end
 		if a and interactive and not drag then
 			if Input.IsCursorInRect(x, y, size, size) then
 				Render.Rect(Vec2(x, y), Vec2(x + size, y + size), theme.primary, 5, Enum.DrawFlags.RoundCornersAll, 1.25)
-				hover = "#" .. tostring(i) .. " " .. L(a.key)
+				hover = "#" .. tostring(i) .. " " .. L(a.key) .. (H.custom_muted(sl, a.id) and (" / " .. L("tnk_badge_off")) or "")
 			end
 			btns[#btns + 1] = { id = "qslot", idx = i, x = x, y = y, w = size, h = size }
 		end
@@ -26474,6 +27139,11 @@ function H.combo_builder_on_key(data)
 						queue.tiles[b.idx].removed = true
 					end
 					table.remove(sl.actions, b.idx)
+					if sl.muted then
+						for aid in pairs(sl.muted) do
+							if not H.custom_has_step(sl, aid) then sl.muted[aid] = nil end
+						end
+					end
 					H.combat_save_custom_slots()
 				elseif is_lmb and sl.actions[b.idx] then
 					R.builder_drag = { slot = bsid, from = b.idx, id = sl.actions[b.idx] }
@@ -26497,6 +27167,7 @@ function H.combo_builder_on_key(data)
 					H.combat_save_custom_slots()
 				elseif b.id == "clear" then
 					sl.actions = {}
+					sl.muted = nil
 					H.combat_save_custom_slots()
 				elseif b.id == "reset" then
 					H.combat_reset_custom_slot(bsid)
@@ -26517,7 +27188,14 @@ end
 function H.clear_inv_hits()
 	R.inv_rects, R.inv_panels, R.inv_hits = {}, {}, {}
 	R.inv_badge_cache, R.inv_badge_cache_at, R.lower_hud_panel = nil, nil, nil
-	R.inv_swallow_up = false
+	R.inv_custom_slot = nil
+	R.inv_miss_at = {}
+	if R.inv_press then R.inv_press.cancelled = true end
+	if Menu and type(Menu.Opened) == "function" and Menu.Opened() then
+		R.inv_lmb = false
+		R.inv_lmb_hw = false
+		R.inv_lmb_up_at = nil
+	end
 end
 
 function H.inv_alt_held()
@@ -26541,7 +27219,7 @@ function H.is_my_hero_hud_active(me)
 			return false
 		end
 	end
-	local lib = _G and _G["LIB_HEROES_DATA"]
+	local lib = LIB_HEROES_DATA or (_G and _G["LIB_HEROES_DATA"])
 	if type(lib) == "table" then
 		local hu = nil
 		if type(lib.my_hero) == "table" and lib.my_hero.hud_unit ~= nil then
@@ -26570,8 +27248,13 @@ function H.is_my_hero_hud_active(me)
 	return true
 end
 
-function H.refresh_inv_rects(scr, now)
+function H.inventory_slot(index)
+	return index < 6 and index or index + 10
+end
+
+function H.refresh_inv_rects(scr, now, need_slots)
 	local same_res = (R.inv_rects_w == scr.x and R.inv_rects_h == scr.y)
+	local miss = (same_res and R.inv_miss_at) or {}
 	local cached_hud = R.lower_hud_panel
 	local hud_ok = (not cached_hud) or (cached_hud:IsValid() and cached_hud:IsVisible())
 	local panels_ok = true
@@ -26583,16 +27266,25 @@ function H.refresh_inv_rects(scr, now)
 				break
 			end
 		end
+		if panels_ok and need_slots then
+			for sl in pairs(need_slots) do
+				if not R.inv_rects[sl] and not (miss[sl] and now >= miss[sl] and (now - miss[sl]) < 3.0) then
+					panels_ok = false
+					break
+				end
+			end
+		end
 	end
 	if same_res and hud_ok and panels_ok and next(R.inv_rects or {}) ~= nil
 		and now >= (R.inv_rects_at or 0) and (now - (R.inv_rects_at or 0)) < 0.25 then
 		return
 	end
 	local old = (same_res and R.inv_panels) or {}
+	R.inv_miss_at = miss
 	R.inv_rects_at = now
 	R.inv_rects_w, R.inv_rects_h = scr.x, scr.y
 	R.inv_rects, R.inv_panels = {}, {}
-	local hom = _G and _G["HudOverlayManager"]
+	local hom = HudOverlayManager or (_G and _G["HudOverlayManager"])
 	local has_hom = type(hom) == "table" and type(hom.GetInventorySlotPanel) == "function"
 	local has_hom_val = type(hom) == "table" and type(hom.is_inventory_slot_panel_valid) == "function"
 	local hud = (has_hom and type(hom.lower_hud_panel) == "function" and hom:lower_hud_panel()) or nil
@@ -26602,68 +27294,128 @@ function H.refresh_inv_rects(scr, now)
 	R.lower_hud_panel = (hud and hud:IsValid()) and hud or nil
 	if R.lower_hud_panel and not R.lower_hud_panel:IsVisible() then return end
 	if not has_hom and not R.lower_hud_panel and not (Panorama and type(Panorama.GetPanelByName) == "function") then return end
-	for slot = 0, 5 do
-		local name = "inventory_slot_" .. slot
-		local p = old[slot]
-		if not (p and p:IsValid() and p:IsVisible()) then
-			p = nil
-			if has_hom then
-				local hp = hom:GetInventorySlotPanel(slot)
-				if hp and hp:IsValid() and hp:IsVisible() and (not has_hom_val or hom:is_inventory_slot_panel_valid(slot)) then
-					p = hp
+	for index = 0, 7 do
+		local slot = H.inventory_slot(index)
+		local skip_slot = slot >= 16 and (not need_slots or not need_slots[slot])
+		local p = (not skip_slot) and old[slot] or nil
+		local cached_ok = p and p:IsValid() and p:IsVisible()
+		if not skip_slot and not cached_ok then
+			if not (miss[slot] and now >= miss[slot] and (now - miss[slot]) < 3.0) then
+				local name = "inventory_slot_" .. slot
+				p = nil
+				if has_hom then
+					local hp = hom:GetInventorySlotPanel(slot)
+					if hp and hp:IsValid() and hp:IsVisible() and (not has_hom_val or hom:is_inventory_slot_panel_valid(slot)) then
+						p = hp
+					end
 				end
+				if not (p and p:IsValid() and p:IsVisible()) and R.lower_hud_panel then
+					p = R.lower_hud_panel:FindChildTraverse(name)
+				end
+				if not (p and p:IsValid() and p:IsVisible()) and Panorama and type(Panorama.GetPanelByName) == "function" then
+					p = Panorama.GetPanelByName(name, false)
+				end
+				if slot == 16 and not (p and p:IsValid() and p:IsVisible()) then
+					if R.lower_hud_panel then
+						p = R.lower_hud_panel:FindChildTraverse("inventory_neutral_slot")
+					end
+					if not (p and p:IsValid() and p:IsVisible()) and Panorama and type(Panorama.GetPanelByName) == "function" then
+						p = Panorama.GetPanelByName("inventory_neutral_slot", false)
+					end
+				end
+			else
+				p = nil
 			end
-		end
-		if not (p and p:IsValid() and p:IsVisible()) and R.lower_hud_panel then
-			p = R.lower_hud_panel:FindChildTraverse(name)
-		end
-		if not (p and p:IsValid() and p:IsVisible()) and Panorama and type(Panorama.GetPanelByName) == "function" then
-			p = Panorama.GetPanelByName(name, false)
 		end
 		if p and p:IsValid() and p:IsVisible() then
 			local b = p:GetBounds()
-			if b and b.w and b.w > 12 and b.h > 12 and b.x >= 0 and b.x < scr.x and b.y >= 0 and b.y < scr.y then
+			if b and b.w and b.w > 12 and b.h and b.h > 12 and b.x >= 0 and b.x < scr.x and b.y >= 0 and b.y < scr.y then
 				R.inv_rects[slot] = { x = b.x, y = b.y, w = b.w, h = b.h }
 				R.inv_panels[slot] = p
+				miss[slot] = nil
+			elseif not skip_slot then
+				miss[slot] = now
 			end
+		elseif not skip_slot and not (miss[slot] and now >= miss[slot] and (now - miss[slot]) < 3.0) then
+			miss[slot] = now
+		end
+	end
+end
+
+function H.custom_badge_id(sl, info, it)
+	if not sl or not sl.actions or #sl.actions == 0 then return end
+	local id
+	if info.blink then
+		if ui.combat_blink_mode and ui.combat_blink_mode:Get() == 2 then return end
+		id = "blink"
+		if sl.opt_blink or (ui.combat_blink_cursor and ui.combat_blink_cursor:Get()) then return id end
+	elseif info.w == "combat_glimmer_rearm" then
+		id = "glimmer"
+		if ui.combat_glimmer_rearm and ui.combat_glimmer_rearm:Get() then return id end
+	elseif info.w == "cmb_use_items" and info.item then
+		id = string.sub(info.item, 8)
+		if id == "sustain" then
+			if Ability.GetName(it) ~= "item_bloodstone" or not (ui.cmb_use_items and ui.cmb_use_items:Get(info.item)) then return end
+			id = "bloodstone"
+		elseif id == "caduceus" then
+			if not (ui.cmb_use_items and ui.cmb_use_items:Get(info.item)) then return end
+			id = "force"
+		elseif id == "starforge" and not (ui.cmb_use_items and ui.cmb_use_items:Get(info.item)) then
+			return
+		end
+	else
+		return
+	end
+	if H.custom_has_step(sl, id) and (info.item ~= "tnk_ci_force" or (ui.cmb_use_items and ui.cmb_use_items:Get(info.item))) then return id end
+	if sl.opt_linken and ui.combat_linken_pop and info.item ~= "tnk_ci_caduceus" and Ability.GetName(it) ~= "item_gungir" then
+		for _, key in ipairs(ui.combat_linken_pop:ListEnabled() or {}) do
+			if string.sub(key, 9) == id then return id end
 		end
 	end
 end
 
 function H.draw_inventory_badges(me, scr, now)
+	H.inv_sync_lmb(now, false)
 	R.inv_hits = {}
 	if not (ui.combat_enable and ui.combat_enable:Get() and ui.inv_item_badges and ui.inv_item_badges:Get())
 		or (Menu and type(Menu.Opened) == "function" and Menu.Opened())
 		or not H.is_my_hero_hud_active(me) then
-		if R.inv_badge_cache or next(R.inv_rects) or R.inv_swallow_up then H.clear_inv_hits() end
+		if R.inv_badge_cache or next(R.inv_rects) or R.inv_press then H.clear_inv_hits() end
 		return
 	end
-	H.ensure_render()
-	H.refresh_inv_rects(scr, now)
-	local need_cache = (not R.inv_badge_cache_at) or (now - R.inv_badge_cache_at) >= 0.10 or now < R.inv_badge_cache_at
+	if R.inv_press and not R.inv_press.cancelled and not H.inv_press_valid(me, R.inv_press) then R.inv_press.cancelled = true end
+	local sl = H.active_custom()
+	local need_cache = sl ~= R.inv_custom_slot or (not R.inv_badge_cache_at) or (now - R.inv_badge_cache_at) >= 0.10 or now < R.inv_badge_cache_at
 	if need_cache then
 		R.inv_badge_cache_at = now
+		R.inv_custom_slot = sl
 		local nc = {}
-		for slot = 0, 5 do
+		for index = 0, 7 do
+			local slot = H.inventory_slot(index)
 			local it = NPC.GetItemByIndex(me, slot)
 			if it then
 				local info = K.HUD_INV_ITEMS[Ability.GetName(it) or ""]
-				if info and ui[info.w] then
+				if info and ui[info.w] and ((slot < 6 and not info.neutral) or (slot >= 16 and info.neutral and ui.cmb_use_items and ui.cmb_use_items:Get("tnk_ci_neutrals"))) then
 					local is_on = false
-					if info.blink then
+					local aid = H.custom_badge_id(sl, info, it)
+					if sl then
+						is_on = aid ~= nil and not H.custom_muted(sl, aid)
+					elseif info.blink then
 						is_on = (ui[info.w]:Get() ~= 2)
 					elseif info.item then
 						is_on = (ui[info.w]:Get(info.item) == true)
 					else
 						is_on = (ui[info.w]:Get() == true)
 					end
-					nc[slot] = { handle = it, info = info, on = is_on }
+					if not sl or aid then nc[slot] = { handle = it, info = info, on = is_on, action = aid } end
 				end
 			end
 		end
 		R.inv_badge_cache = nc
 	end
 	if not R.inv_badge_cache or next(R.inv_badge_cache) == nil then return end
+	H.ensure_render()
+	H.refresh_inv_rects(scr, now, R.inv_badge_cache)
 	local th = H.panel_theme()
 	local accent = th.primary
 	local fsz = math.max(9, math.floor(scr.y / 102))
@@ -26674,12 +27426,13 @@ function H.draw_inventory_badges(me, scr, now)
 	local ctrl_down = ctrl_req and H.ctrl_held()
 	local alt_down = H.inv_alt_held()
 	local mx, my = Input.GetCursorPos()
-	for slot = 0, 5 do
+	for index = 0, 7 do
+		local slot = H.inventory_slot(index)
 		local b = R.inv_rects[slot]
 		local entry = R.inv_badge_cache[slot]
 		local sp = R.inv_panels and R.inv_panels[slot]
 		local sp_vis = sp and sp:IsValid() and sp:IsVisible()
-		if b and entry and sp_vis then
+		if b and entry and sp_vis and entry.handle == NPC.GetItemByIndex(me, slot) then
 			local info = entry.info
 			local is_on = entry.on
 			local lbl = is_on and on_lbl or off_lbl
@@ -26689,7 +27442,7 @@ function H.draw_inventory_badges(me, scr, now)
 			local bx = math.floor(b.x + b.w - bw - 1)
 			local by = math.floor(b.y + 1)
 			local hx, hy, hw, hh = ctrl_req and b.x or bx, ctrl_req and b.y or by, ctrl_req and b.w or bw, ctrl_req and b.h or bh
-			local hov = not alt_down and (not ctrl_req or ctrl_down) and (mx >= hx and mx <= hx + hw and my >= hy and my <= hy + hh)
+			local hov = not alt_down and (not ctrl_req or ctrl_down) and (mx >= hx and mx < hx + hw and my >= hy and my < hy + hh)
 			H.panel_fill(bx, by, bw, bh, H.panel_alpha(th.main_background, 0.92), 3)
 			if is_on then
 				H.panel_fill(bx, by, bw, bh, H.panel_alpha(accent, 0.16), 3)
@@ -26697,7 +27450,121 @@ function H.draw_inventory_badges(me, scr, now)
 			Render.Rect(Vec2(bx, by), Vec2(bx + bw, by + bh), hov and accent or (is_on and H.panel_alpha(accent, 0.58) or th.outline), 3, Enum.DrawFlags.RoundCornersAll, 1.0)
 			Render.Text(R.font_b, fsz, lbl, Vec2(bx + math.floor((bw - tsz.x) * 0.5), by + math.floor((bh - tsz.y) * 0.5)), is_on and accent or th.primary_widgets_text)
 			if not alt_down and (not ctrl_req or ctrl_down) then
-				R.inv_hits[#R.inv_hits + 1] = { x = hx, y = hy, w = hw, h = hh, slot = slot, info = info, owner = me, item = entry.handle, panel = sp, bounds = b, ctrl = ctrl_req }
+				R.inv_hits[#R.inv_hits + 1] = { x = hx, y = hy, w = hw, h = hh, slot = slot, info = info, action = entry.action, custom = sl, owner = me, item = entry.handle, panel = sp, bounds = b, ctrl = ctrl_req }
+			end
+		end
+	end
+end
+
+function H.inv_hit_valid(me, h, mx, my)
+	if not h or (h.info.neutral and not (ui.cmb_use_items and ui.cmb_use_items:Get("tnk_ci_neutrals"))) or h.owner ~= me or h.custom ~= H.active_custom() then return false end
+	if mx < h.x or mx >= h.x + h.w or my < h.y or my >= h.y + h.h then return false end
+	local ctrl = ui.inv_ctrl_toggle and ui.inv_ctrl_toggle:Get()
+	if h.ctrl ~= ctrl or (ctrl and not H.ctrl_held()) or H.inv_alt_held() then return false end
+	local scr, p, b = Render.ScreenSize(), h.panel, h.bounds
+	local live = p and p:IsValid() and p:IsVisible() and p:GetBounds()
+	local hud = R.lower_hud_panel
+	return live and b and R.inv_panels[h.slot] == p and (not hud or (hud:IsValid() and hud:IsVisible()))
+		and scr.x == R.inv_rects_w and scr.y == R.inv_rects_h
+		and live.x == b.x and live.y == b.y and live.w == b.w and live.h == b.h
+		and h.item and NPC.GetItemByIndex(me, h.slot) == h.item
+		and K.HUD_INV_ITEMS[Ability.GetName(h.item) or ""] == h.info
+		and H.custom_badge_id(h.custom, h.info, h.item) == h.action
+end
+
+function H.inv_press_valid(me, press)
+	if press.cancelled or Input.IsInputCaptured() then return false end
+	local mx, my = Input.GetCursorPos()
+	local dx, dy = mx - press.x, my - press.y
+	return dx * dx + dy * dy <= 36 and H.inv_hit_valid(me, press.hit, mx, my)
+end
+
+function H.toggle_inv_hit(h)
+	local wkey = h.info.item or h.info.w
+	local w = ui[h.info.w]
+	if w then
+		local new_on
+		if h.custom and h.action then
+			local sl = h.custom
+			sl.muted = sl.muted or {}
+			new_on = H.custom_muted(sl, h.action) == true
+			sl.muted[h.action] = not new_on or nil
+		elseif h.info.blink then
+			local cur_b = w:Get()
+			local nv
+			if cur_b == 2 then
+				nv = R.inv_last_blink_mode or 0
+			else
+				R.inv_last_blink_mode = cur_b
+				nv = 2
+			end
+			w:Set(nv)
+			new_on = (nv ~= 2)
+		elseif h.info.item then
+			new_on = not (w:Get(h.info.item) == true)
+			w:Set(h.info.item, new_on)
+			if (w:Get(h.info.item) == true) ~= new_on and type(w.Set) == "function" and type(w.ListEnabled) == "function" then
+				local cur_list = w:ListEnabled() or {}
+				local next_list = {}
+				local inserted = false
+				for li = 1, #cur_list do
+					local id_l = cur_list[li]
+					if id_l == h.info.item then
+						if new_on then
+							next_list[#next_list + 1] = id_l
+							inserted = true
+						end
+					else
+						next_list[#next_list + 1] = id_l
+					end
+				end
+				if new_on and not inserted then
+					next_list[#next_list + 1] = h.info.item
+				end
+				w:Set(next_list)
+				new_on = (w:Get(h.info.item) == true)
+			end
+		else
+			new_on = not (w:Get() == true)
+			w:Set(new_on)
+		end
+		if not h.custom then refresh_disabled() end
+		if R.inv_badge_cache and h.slot ~= nil and R.inv_badge_cache[h.slot] then
+			R.inv_badge_cache[h.slot].on = new_on
+		end
+		R.inv_badge_cache_at = nil
+		H.log_dbg("INV BADGE " .. tostring(wkey) .. " -> " .. tostring(new_on))
+		if not h.custom and h.info.blink then
+			local gt_ib = GameRules.GetGameTime() or 0
+			H.push_toast("slot", "Blink: " .. (new_on and L("tnk_hud_on") or L("tnk_hud_off")), "", nil, nil, "panorama/images/items/blink_png.vtex_c", 2.2, gt_ib)
+		end
+	end
+end
+
+function H.inv_sync_lmb(now, force_immediate)
+	if not R.inv_lmb then
+		R.inv_lmb_hw = false
+		R.inv_lmb_up_at = nil
+		return
+	end
+	if Input and type(Input.IsKeyDown) == "function" and Enum and Enum.ButtonCode and Enum.ButtonCode.KEY_MOUSE1 ~= nil then
+		if Input.IsKeyDown(Enum.ButtonCode.KEY_MOUSE1, true) then
+			R.inv_lmb_hw = true
+			R.inv_lmb_up_at = nil
+		elseif R.inv_lmb_hw then
+			local t = now or os.clock()
+			if force_immediate then
+				R.inv_lmb = false
+				R.inv_lmb_hw = false
+				R.inv_lmb_up_at = nil
+				R.inv_press = nil
+			elseif not R.inv_lmb_up_at or t < R.inv_lmb_up_at then
+				R.inv_lmb_up_at = t
+			elseif (t - R.inv_lmb_up_at) >= 0.15 then
+				R.inv_lmb = false
+				R.inv_lmb_hw = false
+				R.inv_lmb_up_at = nil
+				R.inv_press = nil
 			end
 		end
 	end
@@ -26705,106 +27572,44 @@ end
 
 function H.inv_badges_on_key(data)
 	if not data or data.key ~= Enum.ButtonCode.KEY_MOUSE1 then return true end
-	local me = state.is_hero_active and Heroes.GetLocal()
-	if H.inv_alt_held() then
-		R.inv_hits = {}
-		R.inv_swallow_up = false
-		return true
+	local down = data.event == Enum.EKeyEvent.EKeyEvent_KEY_DOWN
+	if not down and data.event ~= Enum.EKeyEvent.EKeyEvent_KEY_UP then return true end
+	if down then
+		H.inv_sync_lmb(os.clock(), true)
 	end
-	if not me or not (ui.combat_enable and ui.combat_enable:Get() and ui.inv_item_badges and ui.inv_item_badges:Get())
-		or (Menu and type(Menu.Opened) == "function" and Menu.Opened())
-		or not H.is_my_hero_hud_active(me) then
-		H.clear_inv_hits()
-		return true
+	local press = R.inv_press
+	local held = R.inv_lmb
+	if down and press and press.cancelled then
+		R.inv_press = nil
+		press = nil
+		held = false
 	end
-	if data.event == Enum.EKeyEvent.EKeyEvent_KEY_UP then
-		if R.inv_swallow_up then
-			R.inv_swallow_up = false
-			return false
+	R.inv_lmb = down
+	if down then
+		R.inv_lmb_up_at = nil
+		if Input and type(Input.IsKeyDown) == "function" and Enum and Enum.ButtonCode and Enum.ButtonCode.KEY_MOUSE1 ~= nil and Input.IsKeyDown(Enum.ButtonCode.KEY_MOUSE1, true) == true then
+			R.inv_lmb_hw = true
 		end
-		return true
+	else
+		R.inv_lmb_hw = false
+		R.inv_lmb_up_at = nil
+		R.inv_press = nil
 	end
-	if data.event ~= Enum.EKeyEvent.EKeyEvent_KEY_DOWN then return true end
-	if Input.IsInputCaptured() then return true end
-	local ctrl = ui.inv_ctrl_toggle and ui.inv_ctrl_toggle:Get()
-	if ctrl and not H.ctrl_held() then return true end
-	local hits = R.inv_hits or {}
-	if #hits == 0 then return true end
+	if not press and (not down or held) then return true end
+	local me = state.is_hero_active and Heroes.GetLocal()
+	local visible = me and ui.combat_enable and ui.combat_enable:Get() and ui.inv_item_badges and ui.inv_item_badges:Get()
+		and not (Menu and type(Menu.Opened) == "function" and Menu.Opened()) and H.is_my_hero_hud_active(me)
+	if press then
+		if not visible or not H.inv_press_valid(me, press) then press.cancelled = true end
+		if not down and not press.cancelled then H.toggle_inv_hit(press.hit) end
+		return false
+	end
+	if not visible then H.clear_inv_hits() return true end
+	if Input.IsInputCaptured() or H.inv_alt_held() then return true end
 	local mx, my = Input.GetCursorPos()
-	for i = 1, #hits do
-		local h = hits[i]
-		if mx >= h.x and mx <= h.x + h.w and my >= h.y and my <= h.y + h.h then
-			local scr, p, b = Render.ScreenSize(), h.panel, h.bounds
-			local live = p and p:IsValid() and p:IsVisible() and p:GetBounds()
-			local hud = R.lower_hud_panel
-			if h.owner ~= me or h.ctrl ~= ctrl or not live or not b
-				or (hud and (not hud:IsValid() or not hud:IsVisible()))
-				or scr.x ~= R.inv_rects_w or scr.y ~= R.inv_rects_h
-				or live.x ~= b.x or live.y ~= b.y or live.w ~= b.w or live.h ~= b.h
-				or not h.item or NPC.GetItemByIndex(me, h.slot) ~= h.item then
-				H.clear_inv_hits()
-				return true
-			end
-			local clk = os.clock()
-			local wkey = h.info.item or h.info.w
-			local same_w = (R.inv_last_w == wkey)
-			if (clk - (R.inv_last_at or 0)) >= (same_w and 0.16 or 0.06) then
-				local w = ui[h.info.w]
-				if w then
-					local new_on
-					if h.info.blink then
-						local cur_b = w:Get()
-						local nv
-						if cur_b == 2 then
-							nv = R.inv_last_blink_mode or 0
-						else
-							R.inv_last_blink_mode = cur_b
-							nv = 2
-						end
-						w:Set(nv)
-						new_on = (nv ~= 2)
-					elseif h.info.item then
-						new_on = not (w:Get(h.info.item) == true)
-						w:Set(h.info.item, new_on)
-						if (w:Get(h.info.item) == true) ~= new_on and type(w.Set) == "function" and type(w.ListEnabled) == "function" then
-							local cur_list = w:ListEnabled() or {}
-							local next_list = {}
-							local inserted = false
-							for li = 1, #cur_list do
-								local id_l = cur_list[li]
-								if id_l == h.info.item then
-									if new_on then
-										next_list[#next_list + 1] = id_l
-										inserted = true
-									end
-								else
-									next_list[#next_list + 1] = id_l
-								end
-							end
-							if new_on and not inserted then
-								next_list[#next_list + 1] = h.info.item
-							end
-							w:Set(next_list)
-							new_on = (w:Get(h.info.item) == true)
-						end
-					else
-						new_on = not (w:Get() == true)
-						w:Set(new_on)
-					end
-					refresh_disabled()
-					if R.inv_badge_cache and h.slot ~= nil and R.inv_badge_cache[h.slot] then
-						R.inv_badge_cache[h.slot].on = new_on
-					end
-					R.inv_last_at, R.inv_badge_cache_at = clk, nil
-					R.inv_last_w = wkey
-					H.log_dbg("INV BADGE " .. tostring(wkey) .. " -> " .. tostring(new_on))
-					if h.info.blink then
-						local gt_ib = GameRules.GetGameTime() or 0
-						H.push_toast("slot", "Blink: " .. (new_on and L("tnk_hud_on") or L("tnk_hud_off")), "", nil, nil, "panorama/images/items/blink_png.vtex_c", 2.2, gt_ib)
-					end
-				end
-			end
-			R.inv_swallow_up = true
+	for _, h in ipairs(R.inv_hits or {}) do
+		if H.inv_hit_valid(me, h, mx, my) then
+			R.inv_press = { hit = h, x = mx, y = my }
 			return false
 		end
 	end
@@ -26965,6 +27770,8 @@ function H.cfg_schema()
 		{ k = "ciu", w = "cmb_use_items", item = "tnk_ci_sustain", master = "cui", t = "b", def = true },
 		{ k = "bsh", w = "bs_health", t = "i", def = 0 },
 		{ k = "cix", w = "cmb_use_items", item = "tnk_ci_neutrals", master = "cui", t = "b", def = true },
+		{ k = "ced", w = "cmb_charges", item = "Essence Distiller", t = "b", def = false },
+		{ k = "cbg", w = "cmb_charges", item = "Blood Grenade", t = "b", def = false },
 		{ k = "ctu", w = "cmb_turret_mode", t = "i", def = 0 },
 		{ k = "cgr", w = "combat_glimmer_rearm", t = "b", def = true },
 		{ k = "ctp", w = "combat_turret_pull", t = "b", def = true },
@@ -26999,6 +27806,9 @@ function H.cfg_schema()
 		local item = K.AUTO_NEUTRAL_ITEMS[id]
 		schema[#schema + 1] = { k = "n_" .. id:sub(6), w = "auto_neutrals", item = item[1],
 			master = "an", legacy = item, t = "b", def = true }
+	end
+	for _, id in ipairs(K.COMBAT_NEUTRALS or {}) do
+		schema[#schema + 1] = { k = "cn_" .. id:sub(6), w = "cmb_neutrals", item = K.AUTO_NEUTRAL_ITEMS[id][1], t = "b", def = true }
 	end
 	return schema
 end
@@ -27096,7 +27906,7 @@ function H.cfg_apply_snapshot(snap)
 			if v == nil then v = std[e.k] end
 			if v ~= nil then
 				if e.item then
-					w:Set(e.item, snap[e.master] ~= false and (v == true or v == 1 or v == "1"))
+					w:Set(e.item, (not e.master or snap[e.master] ~= false) and (v == true or v == 1 or v == "1"))
 				elseif e.t == "b" and e.k ~= "clp" and e.k ~= "cui" then
 					w:Set(v == true or v == 1 or v == "1")
 				elseif e.t == "i" then
@@ -27117,6 +27927,7 @@ function H.cfg_apply_snapshot(snap)
 	if ui.combat_slot then
 		state.combat.slot = H.clamp((ui.combat_slot:Get() or 0) + 1, 1, #K.COMBAT_SLOTS)
 	end
+	H.clear_inv_hits()
 	refresh_disabled()
 end
 
@@ -27808,13 +28619,7 @@ function H.tick_combat(me, now)
 	end
 	if chk and chk.eb_hold and not chk.bkb and ui.combat_trace and ui.combat_trace:Get()
 		and (now < (c.eb_trace_at or 0) or now - (c.eb_trace_at or -999) >= 1) then
-		local enabled = ui.cmb_use_items and ui.cmb_use_items:Get("tnk_ci_eblade")
-		if style == "custom" then
-			enabled = false
-			for _, act in ipairs(H.combat_get_custom_slot(c.slot).actions or {}) do
-				if act == "eblade" then enabled = true break end
-			end
-		end
+		local enabled = H.combat_step_enabled(H.active_custom(), "eblade", "tnk_ci_eblade")
 		if enabled then
 			H.trace_combat(now, "item_ethereal_blade", target, "SKIP", "reserve_bkb")
 			c.eb_trace_at = now
@@ -27823,8 +28628,9 @@ function H.tick_combat(me, now)
 
 	local cur_blk_on = (ui.combat_blink_cursor and ui.combat_blink_cursor:Get() == true)
 	local bmode = ui.combat_blink_mode and ui.combat_blink_mode:Get() or 0
-	if cur_blk_on and bmode ~= 2 and (now - (c.last_blink_at or -999)) >= 0.25 then
-		local wait_eb_c = target and (c.eblade_tgt == target) and (now < (c.eblade_flight_until or 0)) and chk and chk.valid and (not chk.ethereal) and (ui.cmb_use_items and ui.cmb_use_items:Get("tnk_ci_dagon"))
+	local blink_slot = H.active_custom()
+	if cur_blk_on and not H.custom_muted(blink_slot, "blink") and bmode ~= 2 and (now - (c.last_blink_at or -999)) >= 0.25 then
+		local wait_eb_c = H.combat_step_enabled(blink_slot, "dagon", "tnk_ci_dagon") and target and (c.eblade_tgt == target) and (now < (c.eblade_flight_until or 0)) and chk and chk.valid and (not chk.ethereal)
 		local tgt_dist = (me_pos and target and chk and chk.valid and chk.pos) and H.dist2d(me_pos, chk.pos) or 9999
 		local l_rng_c = H.combat_cast_range(me, NPC.GetAbility(me, "tinker_laser"), 600)
 		local hull_cb = (target and chk and chk.valid) and H.combat_hull_pad(me, target) or 48
@@ -27838,21 +28644,21 @@ function H.tick_combat(me, now)
 		local lethal_now = false
 		if target and chk and chk.valid and (not chk.linken) and (not chk.unkillable) and (not bm_block_cb) and (not (resp_bkb_cb and chk.bkb)) then
 			local l_ab_cb = NPC.GetAbility(me, "tinker_laser")
-			if tgt_dist <= l_real_c and ((chk.is_laser_lethal and l_ab_cb and H.can_cast(l_ab_cb, me) and not chk.block_reflect) or ((not (resp_lot_cb and chk.lotus)) and chk.is_combo_lethal)) then
+			if tgt_dist <= l_real_c and ((H.combat_step_enabled(blink_slot, "laser") and chk.is_laser_lethal and l_ab_cb and H.can_cast(l_ab_cb, me) and not chk.block_reflect) or ((not (resp_lot_cb and chk.lotus)) and chk.is_combo_lethal)) then
 				lethal_now = true
 			elseif not (resp_lot_cb and chk.lotus) then
 				local warp_cb = NPC.GetAbility(me, "tinker_warp_grenade")
-				if chk.is_warp_lethal and warp_cb and (Ability.GetLevel(warp_cb) or 0) > 0 and H.can_cast(warp_cb, me) and tgt_dist <= (H.combat_cast_range(me, warp_cb, 700) + hull_cb) then
+				if H.combat_step_enabled(blink_slot, "warp") and chk.is_warp_lethal and warp_cb and (Ability.GetLevel(warp_cb) or 0) > 0 and H.can_cast(warp_cb, me) and tgt_dist <= (H.combat_cast_range(me, warp_cb, 700) + hull_cb) then
 					lethal_now = true
 				end
-				if not lethal_now and ui.cmb_use_items and ui.cmb_use_items:Get("tnk_ci_dagon") then
+				if not lethal_now and ui.cmb_use_items and H.combat_step_enabled(blink_slot, "dagon", "tnk_ci_dagon") then
 					local dg_lcb = H.combat_find_dagon(me)
 					if dg_lcb and H.can_cast(dg_lcb, me) and tgt_dist <= (H.combat_cast_range(me, dg_lcb, 700) + hull_cb) then
 						local _, dg_lk = H.calc_item_hero_dmg(me, dg_lcb, target, chk)
 						if dg_lk then lethal_now = true end
 					end
 				end
-				if not lethal_now and ui.cmb_use_items and ui.cmb_use_items:Get("tnk_ci_caduceus") then
+				if not lethal_now and ui.cmb_use_items and H.combat_step_enabled(blink_slot, "force", "tnk_ci_caduceus") then
 					local cad_lcb = NPC.GetItem(me, "item_caduceus", true)
 					if cad_lcb and H.can_cast(cad_lcb, me) and tgt_dist <= (850 + H.get_cast_range_bonus(me) + hull_cb) then
 						local _, cad_lk = H.calc_item_hero_dmg(me, cad_lcb, target, chk)
@@ -27863,12 +28669,12 @@ function H.tick_combat(me, now)
 		end
 		local inst_item_ready = false
 		if target and chk and chk.valid and (not chk.linken) and (not (resp_bkb_cb and chk.bkb)) and (not (resp_lot_cb and chk.lotus)) and tgt_dist >= 340 and tgt_dist <= l_real_c and ui.cmb_use_items then
-			local hx_cb = ui.cmb_use_items:Get("tnk_ci_hex") and (not H.combat_should_skip_hex(chk)) and NPC.GetItem(me, "item_sheepstick", true) or nil
-			local or_cb = ui.cmb_use_items:Get("tnk_ci_orchid") and (not chk.silenced) and H.combat_get_item(me, { "item_bloodthorn", "item_orchid" }) or nil
-			local hlb_cb = ui.cmb_use_items:Get("tnk_ci_halberd") and (not H.combat_should_skip_halberd(chk)) and H.combat_get_item(me, { "item_skypiercer", "item_heavens_halberd" }) or nil
-			local eb_cb = not chk.eb_hold and ui.cmb_use_items:Get("tnk_ci_eblade") and (not chk.ethereal) and NPC.GetItem(me, "item_ethereal_blade", true) or nil
-			local dg_cb = ui.cmb_use_items:Get("tnk_ci_dagon") and (not chk.unkillable) and H.combat_find_dagon(me) or nil
-			local sh_cb = ui.cmb_use_items:Get("tnk_ci_shiva") and NPC.GetItem(me, "item_shivas_guard", true) or nil
+			local hx_cb = H.combat_step_enabled(blink_slot, "hex", "tnk_ci_hex") and (not H.combat_should_skip_hex(chk)) and NPC.GetItem(me, "item_sheepstick", true) or nil
+			local or_cb = H.combat_step_enabled(blink_slot, "orchid", "tnk_ci_orchid") and (not chk.silenced) and H.combat_get_item(me, { "item_bloodthorn", "item_orchid" }) or nil
+			local hlb_cb = H.combat_step_enabled(blink_slot, "halberd", "tnk_ci_halberd") and (not H.combat_should_skip_halberd(chk)) and H.combat_get_item(me, { "item_skypiercer", "item_heavens_halberd" }) or nil
+			local eb_cb = not chk.eb_hold and H.combat_step_enabled(blink_slot, "eblade", "tnk_ci_eblade") and (not chk.ethereal) and NPC.GetItem(me, "item_ethereal_blade", true) or nil
+			local dg_cb = H.combat_step_enabled(blink_slot, "dagon", "tnk_ci_dagon") and (not chk.unkillable) and H.combat_find_dagon(me) or nil
+			local sh_cb = H.combat_step_enabled(blink_slot, "shiva", "tnk_ci_shiva") and NPC.GetItem(me, "item_shivas_guard", true) or nil
 			if (hx_cb and H.can_cast(hx_cb, me) and tgt_dist <= H.combat_cast_range(me, hx_cb, 800) + hull_cb)
 				or (or_cb and H.can_cast(or_cb, me) and tgt_dist <= H.combat_cast_range(me, or_cb, 900) + hull_cb)
 				or (hlb_cb and H.can_cast(hlb_cb, me) and tgt_dist <= H.combat_cast_range(me, hlb_cb, 500) + hull_cb)
@@ -28323,8 +29129,8 @@ function H.tick_march_spam(me, now)
 			local mana = NPC.GetMana(me) or 0
 			local max_mana = math.max(1, NPC.GetMaxMana(me) or 1)
 			local bottle = NPC.GetItem(me, "item_bottle", true)
-			local bot_no_rune = not H.bottle_has_rune(bottle)
-			if bottle and bot_no_rune and Item.IsItemEnabled(bottle) and Ability.CanBeExecuted(bottle) == -1 and Item.GetCurrentCharges(bottle) > 0 and not NPC.HasModifier(me, "modifier_bottle_regeneration") and (hp < max_hp * 0.92 or mana < max_mana * 0.92) then
+			local bot_no_rune = H.bottle_rune_free(bottle)
+			if bottle and bot_no_rune and Item.IsItemEnabled(bottle) and Ability.CanBeExecuted(bottle) == -1 and (Item.GetCurrentCharges(bottle) or 0) > 0 and not NPC.HasModifier(me, "modifier_bottle_regeneration") and (hp < max_hp * 0.92 or mana < max_mana * 0.92) then
 				if H.cast_during_channel(me, bottle, Enum.UnitOrder.DOTA_UNIT_ORDER_CAST_TARGET, me, now) then
 					ms.last_sip_at = now
 				end
@@ -28373,6 +29179,7 @@ function H.tick_march_spam(me, now)
 		local nx, ny = H.norm2d(cp.x - me_pos.x, cp.y - me_pos.y)
 		local mpos = H.vec_ground(me_pos.x + nx * 220, me_pos.y + ny * 220, me_pos.z)
 		if mpos and H.cast_pos(me, march, mpos, true, "tnk_mspam") then
+			H.record_march(me, mpos, now)
 			ms.next_order_at = now + 0.14
 			return true
 		end
@@ -28481,6 +29288,7 @@ function H.tick_farm_assist(me, now)
 		return
 	end
 
+	if state.farm.march_pending and state.farm.march_pending.role == "assist" then return end
 	if (as.arrived_at or 0) <= 0 then
 		as.arrived_at = now
 	end
@@ -28527,14 +29335,8 @@ function H.tick_farm_assist(me, now)
 		local off = dvec.off or (as.use_safe_stand and pr.cast_off_safe) or pr.cast_off or K.MARCH_PAIR_CAST_OFFSET
 		local cp = Vector(me_pos.x + dvec.x * off, me_pos.y + dvec.y * off, me_pos.z)
 		if H.cast_pos(me, march, cp, true, "tnk_ast") then
-			H.record_march(me, cp, now)
-			as.casts_done = (as.casts_done or 0) + 1
-			as.cast_idx = (as.cast_idx or 0) + 1
+			H.record_march(me, cp, now, "assist", #all_lc == 0)
 			as.next_order_at = now + 0.48
-			if as.casts_done >= as.casts_want and #all_lc == 0 then
-				as.active = false
-				as.pair = nil
-			end
 			return
 		end
 	elseif as.casts_done < as.casts_want and rearm and Ability.GetLevel(rearm) >= 1 and H.can_cast(rearm, me) then
@@ -28629,8 +29431,8 @@ function H.draw_farm_assist(me, now, scr)
 			if not f.camp_disabled[c1.id] and not f.camp_disabled[c2.id] then
 				local cl1 = H.is_camp_cleared(c1, now)
 				local cl2 = H.is_camp_cleared(c2, now)
-				local st1 = (c1.jcm and c1.jcm.stacks_cache and c1.jcm.stacks_cache.count) or (f.camp_seen[c1.id] and f.camp_seen[c1.id].stacks) or 1
-				local st2 = (c2.jcm and c2.jcm.stacks_cache and c2.jcm.stacks_cache.count) or (f.camp_seen[c2.id] and f.camp_seen[c2.id].stacks) or 1
+				local st1 = H.farm_stack_count(c1, now)
+				local st2 = H.farm_stack_count(c2, now)
 				local e1 = (not cl1) and H.estimate_fog_camp_clear(me, c1, now, true) or nil
 				local e2 = (not cl2) and H.estimate_fog_camp_clear(me, c2, now, true) or nil
 				dcache[pr.id] = {
@@ -28783,6 +29585,8 @@ function H.on_update_impl()
 	end
 	H.tick_channel_halt_restore(now)
 	if not Entity.IsAlive(me) then
+		state.farm.march_pending = nil
+		state.farm.shiva_wave = nil
 		if not state.farm.was_dead then
 			local dp_me = Entity.GetAbsOrigin(me)
 			if dp_me and not H.in_fountain(me) then
@@ -28972,6 +29776,9 @@ function H.on_update_impl()
 	else
 		if state.farm.target ~= nil then
 			H.set_farm_target(nil, now)
+		end
+		if state.farm.march_pending and state.farm.march_pending.role then
+			state.farm.march_pending = nil
 		end
 		if state.assist then
 			state.assist.active = false
@@ -29241,6 +30048,7 @@ function script.OnPrepareUnitOrders(data)
 			state.rearm_pending = nil
 			if af_kind == "rearm" then state.manual_rearm_stop_until = now + 0.45 end
 			if state.farm then
+				state.farm.march_pending = nil
 				state.farm.tp_auto_active = false
 				state.farm.tp_dest_pos = nil
 				state.farm.tp_dest_key = nil
@@ -29304,6 +30112,9 @@ function script.OnPrepareUnitOrders(data)
 		return false
 	end
 
+	if is_stop_ord and is_manual_in_af and not data.queue and state.farm and state.farm.march_pending then
+		state.farm.march_pending = nil
+	end
 	if is_stop_ord and is_manual_in_af and not data.queue and (NPC.HasModifier(me, "modifier_tinker_rearm") or (state.rearm_pending and now < (state.rearm_pending.until_at or 0))) then
 		state.rearm_pending = nil
 		state.manual_rearm_stop_until = now + 0.45
@@ -29370,10 +30181,16 @@ end
 function script.OnProjectile(data)
 	if not state.is_hero_active or not data then return end
 	local me = Heroes.GetLocal()
-	if me and data.isAttack and data.source == me then
-		state.farm.stack_proj_launched = true
+	local f = state.farm
+	if me and data.isAttack and data.source == me and f.stack_phase == "AGGRO"
+		and data.target and data.target == f.stack_creep and (f.stack_hit_at or 0) > 0
+		and f.target and f.target.kind == "stack" and not f.target.pair then
+		f.stack_proj_launched = true
 	end
 	H.dodge_on_projectile(data)
+	if data.isAttack and state.farm_active and ui.debug and ui.debug:Get() then
+		H.track_lane_shot(me, data, GameRules.GetGameTime())
+	end
 end
 
 function script.OnLinearProjectileCreate(data)

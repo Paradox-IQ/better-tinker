@@ -4,7 +4,7 @@ Better Tinker (Патч 7.42) для Umbrella (Dota 2): умный автофа�
 
 Better Tinker (Patch 7.42) for Umbrella Dota 2: smart Auto-Farm, 4 Combat styles + Combo Constructor, Siege (March + Turrets), predicted Starforge, Smart Escape, Turret Auto-Dodger, and built-in auto-updater.
 
-Latest Version: **v1.2.19** (`1258746` bytes, SHA-256 `A4B5E536DE77`)
+Latest Version: **v1.2.20** (`1298608` bytes, SHA-256 `1E1322DE7FC6`)
 
 ## Download / Скачать
 
@@ -15,16 +15,20 @@ Latest Version: **v1.2.19** (`1258746` bytes, SHA-256 `A4B5E536DE77`)
 
 ---
 
-## What's New in v1.2.19 / Что нового в v1.2.19
+## What's New in v1.2.20 / Что нового в v1.2.20
 
 ### Русский
-- Усилена безопасность автообновления: нормализация путей исключает удаление собственной копии при смешении относительного и абсолютного пути, старые дубликаты безопасно переносятся в .bak, а после очистки обязательно перепроверяется целостность установленного файла.
-- Исправлены простои автофарма и маршрутизация: в конце минуты при нехватке времени на пару выбирается быстрая одиночная половина, недостижимый по времени стак больше не блокирует фарм живых кемпов, добавлена проверка опасности на середине маршрута при любом ТП, пропуск мертвых вышек и захваченных аванпостов, учет таланта 20 уровня на скорость Keen Teleport и повторные попытки для Алтаря мудрости.
-- Улучшен Смарт-Эскейп и защита от сбоев: обнаружение опасных зон работает даже в руте, стане и Kinetic Field, соблюдаются выключенные предметы и прыжок турелями, игнорируются уже задодженные снаряды, убран лишний поиск Блинка после отправки из циклона, а подсчет GPM устойчив к кратковременной недоступности данных игрока.
-- Исправлены тайминги комбо и добавлена подсказка решений автофарма: расчет летального прокаста учитывает ману на Hex и реальное снижение HP от Аганима, убрано ожидание полета Ethereal Blade при выключенном Dagon, ожидание после Hex привязано к конкретной цели, а при наведении на плашку статуса отображается причина текущего решения.
+- Автофарм сохраняет ману на March, Rearm и возврат. Учитывает время полета волны Shiva и не тратит лишний March, если ее урона хватает.
+- Живые крипы важнее пустого кеша. При выборе стака учитываются ожидание, обратный путь и время зачистки. Отвод проверяет цель выстрела.
+- Отмененный March больше не засчитывается. В подсказке статуса видны маршрут, запас маны и результат стака. Исправлен расчет GPM при пропаже статистики.
+- В слотах 5-7 метка предмета временно отключает его только в выбранном комбо. Порядок сохраняется. Расчет урона учитывает ману по шагам до Rearm.
+- Добавлен раздельный выбор боевых нейтралок. Blood Grenade и Essence Distiller доступны по желанию и изначально выключены.
+- Уточнены проверки Auto Blind, Bottle и ожидания Dagon при смене цели. Инвентарь подтверждает клик при отпускании. Названия клавиш обновляются при смене языка.
 
 ### English
-- Hardened auto-updater safety: normalized path comparison prevents deleting the active copy when relative and absolute paths mix, old duplicates are safely quarantined to .bak, and the installed file is verified after cleanup.
-- Fixed Auto-Farm idle gaps and routing: when a double camp misses the :00 respawn a fast solo half is taken instead, unreachable stack pulls no longer block live camps, midpoint danger is checked on all TP routes, dead towers and lost outposts are skipped, the level 20 Keen Teleport channel talent is accounted for, and Wisdom Shrine retries instead of giving up for 7 minutes.
-- Improved Smart Escape and stability: urgent danger zones are detected even while rooted, stunned, or trapped in Kinetic Field, disabled items and turret-jump toggles are respected, evaded projectiles are ignored, redundant post-cyclone Blink searches stop after sending, and GPM tracking ignores transient missing player stats.
-- Fixed combo math and added status decision tooltip: lethal burst calc deducts ready Hex mana and reads live Scepter HP reduction, Rearm no longer waits for Ethereal Blade flight without Dagon, Hex micro-wait is scoped to the cast target, and hovering the Status Pill explains the current Auto-Farm or Escape decision.
+- Auto-Farm reserves mana for March, Rearm and the return trip. It waits for a lethal Shiva wave before spending another March.
+- Visible creeps take priority over an empty cache. Stack planning accounts for waiting, walking back and clearing. Pulls check the actual attack target.
+- Cancelled March casts no longer count. Hover over the status bar for the planned route, mana and stack results. Fixed GPM tracking across missing samples.
+- Inventory badges in slots 5-7 temporarily mute items in the selected combo without editing the saved sequence. Damage estimates follow the action order up to Rearm.
+- Added individual offensive neutral preferences. Blood Grenade and Essence Distiller are available as optional items, both off by default.
+- Improved Auto Blind, Bottle and Dagon wait checks on target changes. Inventory clicks confirm on release. Bind names now follow the selected language.
